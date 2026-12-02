@@ -145,10 +145,10 @@ The full 55 MB box tarball is fingerprinted, not copied: its sha256 is in `RESCU
 - **Prior work.** A search on 2026-12-02 found no complete proof-assistant proof of weak BSD for any specific curve:
   - The nearest is `github.com/wwwourstudio/bsd-389a1-lean-audit`, for 389a1 at rank 2. It keeps the Selmer bounds,
     the rank and the analytic vanishing as open obligations.
+  - A May 2026 Lean project links BSD formulas for 27 curves, but on two existence axioms, and its author states it is
+    not a proof (qiita.com/nanashi8).
   - The nearest non-formal result is arXiv:1010.2431, which proves the BSD formula computationally for rank ≤ 1 and
-    conductor below 5000.
-  - Mathematically, weak BSD for these curves is known curve by curve. The advance here is the kernel-checked proof,
-    plus an engine that runs across the whole family.
+    conductor below 5000. It reaches neither rank 2 nor a proof-assistant check.
 - **Build environment.** The E41/E137 builds import modules from the shared workspace: FamHB, E13Base, GPT's Farey
   checks and GPT's height modules. Their sources are in `box-src/`.
 
