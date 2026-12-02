@@ -1,0 +1,41 @@
+
+namespace R2n41
+open WeierstrassCurve WeierstrassCurve.Affine
+
+theorem two_tors_some {x : ℚ} (h : E.Nonsingular x 0) : (2 : ℤ) • (Point.some x 0 h : E.Point) = 0 := by
+  rw [two_zsmul]
+  exact Point.add_of_Y_eq rfl (by rw [negY_eq, neg_zero])
+
+theorem two_torsion_card : ∃ T2 : Finset E.Point, T2.card = 4 ∧ ∀ t ∈ T2, (2 : ℤ) • t = 0 := by
+  classical
+  refine ⟨{0, Point.some 0 0 h0, Point.some 41 0 h1, Point.some (-41) 0 h2}, ?_, ?_⟩
+  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair]
+    all_goals (try simp [Point.some.injEq])
+    all_goals (try norm_num)
+  · intro t ht
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl | rfl | rfl
+    · exact zsmul_zero 2
+    · exact two_tors_some h0
+    · exact two_tors_some h1
+    · exact two_tors_some h2
+
+/-- rank(E41) = 2 from the descent count 16 (lower bound CLEAN: rank_ge_two). -/
+theorem rank_eq_two_of_descent [Module.Finite ℤ E.Point]
+    (h16 : Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 16) :
+    Module.finrank ℤ E.Point = 2 := by
+  obtain ⟨T2, hc, ht⟩ := two_torsion_card
+  have h1 := B1.two_pow_finrank_mul_card_le E.Point T2 ht
+  rw [hc] at h1
+  have h2 := h1.trans h16
+  have hge := rank_ge_two
+  by_contra hr
+  have h3 : 3 ≤ Module.finrank ℤ E.Point := by omega
+  have : 2 ^ 3 ≤ 2 ^ Module.finrank ℤ E.Point := Nat.pow_le_pow_right (by norm_num) h3
+  omega
+
+end R2n41
+
+theorem E41_same_curve : (EnT41.EnQ 41).toAffine = R2n41.E := by
+  simp [R2n41.Wn, EnT41.EnQ]
+

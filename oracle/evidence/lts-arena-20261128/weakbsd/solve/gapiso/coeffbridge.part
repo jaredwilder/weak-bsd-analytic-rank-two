@@ -1,0 +1,35 @@
+
+/-! ## /solve#2 step 8: the coefficient bridge  F32Q.fib n = a_n(E32)
+fib (tsum over the exponent fiber) = fibF (Finset sum) = hcE (FibHc.fib_eq_hc, CLEAN)
+= hc (same definition) = E32Q.LFunction n (estate E32_LFunction_eq_hc, CLEAN). -/
+
+namespace CoeffBridge
+
+theorem fiber_set (n : ℕ) : F32Q.ex ⁻¹' {n} =
+    (((Finset.range (n + 1) ×ˢ Finset.range (n + 1)).filter (fun p => FibHc.ex p = n) :
+      Finset (ℕ × ℕ)) : Set (ℕ × ℕ)) := by
+  ext p
+  rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_product, Finset.mem_range, Finset.mem_range,
+    Set.mem_preimage, Set.mem_singleton_iff]
+  unfold F32Q.ex FibHc.ex
+  constructor
+  · intro h
+    refine ⟨⟨?_, ?_⟩, h⟩ <;> nlinarith [Nat.zero_le (p.1 ^ 2), Nat.zero_le (p.2 ^ 2)]
+  · intro h; exact h.2
+
+theorem fib_eq_fibF (n : ℕ) : F32Q.fib n = ((FibHc.fibF n : ℤ) : ℂ) := by
+  unfold F32Q.fib FibHc.fibF
+  rw [tsum_congr_set_coe F32Q.wt (fiber_set n), Finset.tsum_subtype', Int.cast_sum]
+  refine Finset.sum_congr rfl (fun p _ => ?_)
+  unfold F32Q.wt
+  push_cast
+  rfl
+
+theorem hc_eq_hcE (n : ℕ) : hc n = FibHc.hcE n := by
+  unfold hc FibHc.hcE
+  rfl
+
+theorem fib_eq_E32 (n : ℕ) : F32Q.fib n = ((E32Q.LFunction n : ℤ) : ℂ) := by
+  rw [fib_eq_fibF, FibHc.fib_eq_hc, ← hc_eq_hcE, ← E32_LFunction_eq_hc]
+
+end CoeffBridge

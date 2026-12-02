@@ -1,0 +1,30 @@
+namespace ExactZero
+open Complex
+
+/-- An integer multiple of c that is smaller than |c| vanishes. -/
+theorem zero_of_int_mul_small {c v : ℂ} {S : ℤ} (hc : c ≠ 0) (hv : v = c * S) (hsmall : ‖v‖ < ‖c‖) :
+    v = 0 := by
+  have hS : S = 0 := by
+    by_contra hS
+    have h1 : (1 : ℝ) ≤ ‖(S : ℂ)‖ := by
+      rw [Complex.norm_intCast]
+      exact_mod_cast Int.one_le_abs hS
+    have : ‖c‖ ≤ ‖v‖ := by
+      rw [hv, norm_mul]
+      calc ‖c‖ = ‖c‖ * 1 := (mul_one _).symm
+        _ ≤ ‖c‖ * ‖(S : ℂ)‖ := by gcongr
+    linarith
+  rw [hv, hS]; simp
+
+/-- **General rank-2 criterion with the exact zero replaced by INTEGRALITY + SMALLNESS** (any E/Q). -/
+theorem weakBSD_rank_two_of_integrality (E : WeierstrassCurve.Affine ℚ) (L Λ G : ℂ → ℂ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s)
+    (c : ℂ) (S : ℤ) (hc0 : c ≠ 0) (hint : L 1 = c * S) (hsmall : ‖L 1‖ < ‖c‖)
+    (h2 : iteratedDeriv 2 Λ 1 ≠ 0) (hr : Module.finrank ℤ E.Point = 2) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E :=
+  R2A.weakBSD_rank_two_template E L Λ G hc hLa hGa hG1 hΛ hΛa hsym
+    (zero_of_int_mul_small hc0 hint hsmall) h2 hr
+
+end ExactZero

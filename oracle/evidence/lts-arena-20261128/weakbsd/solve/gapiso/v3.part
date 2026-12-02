@@ -1,0 +1,31 @@
+
+namespace GapIso
+
+open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum WeierstrassCurve
+
+variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+
+/-- GAP-ISO, L-side step 1: Mathlib's chosen minimal models of W and of C • W are related by an
+INTEGRAL change of variables, at every prime. -/
+theorem minimal_variableChange_integral (W : WeierstrassCurve K) [W.IsElliptic] (C : VariableChange K) :
+    ∃ C' : VariableChange R, C'.map (algebraMap R K) • W.minimal R = (C • W).minimal R := by
+  set D := (W.exists_isMinimal R).choose
+  set E := ((C • W).exists_isMinimal R).choose
+  have hW : W.minimal R = D • W := rfl
+  have hCW : (C • W).minimal R = E • (C • W) := rfl
+  have hX : (E * C * D⁻¹) • W.minimal R = (C • W).minimal R := by
+    rw [hW, hCW, smul_smul, smul_smul, mul_assoc (E * C), inv_mul_cancel, mul_one]
+  haveI : (W.minimal R).IsElliptic := by rw [hW]; infer_instance
+  haveI : IsMinimal R ((E * C * D⁻¹) • W.minimal R) := by rw [hX]; infer_instance
+  obtain ⟨C', hC'⟩ := exists_integral_of_isMinimal R (W.minimal R) (E * C * D⁻¹)
+  exact ⟨C', by rw [hC', hX]⟩
+
+end GapIso
+
+#print axioms GapIso.minimal_variableChange_integral
+
+/-- THE CLOSE ITSELF (OPEN: BSD rank equality for analytic rank >= 2 is the wall). -/
+theorem close_shot : type_of% @WeierstrassCurve.Affine.Rat.weakBSD := by
+  intro E hE
+  sorry

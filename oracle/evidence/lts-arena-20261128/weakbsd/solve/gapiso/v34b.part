@@ -1,0 +1,58 @@
+
+namespace R2
+open WeierstrassCurve WeierstrassCurve.Affine
+
+theorem two_tors_some {x : ℚ} (h : E.Nonsingular x 0) : (2 : ℤ) • (Point.some x 0 h : E.Point) = 0 := by
+  rw [two_zsmul]
+  exact Point.add_of_Y_eq rfl (by rw [negY_eq, neg_zero])
+
+/-- E34 has full rational 2-torsion. -/
+theorem two_torsion_card : ∃ T2 : Finset E.Point, T2.card = 4 ∧ ∀ t ∈ T2, (2 : ℤ) • t = 0 := by
+  classical
+  refine ⟨{0, Point.some 0 0 h0, Point.some 34 0 h1, Point.some (-34) 0 h2}, ?_, ?_⟩
+  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair]
+    all_goals (try simp [Point.some.injEq])
+    all_goals (try norm_num)
+  · intro t ht
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl | rfl | rfl
+    · exact zsmul_zero 2
+    · exact two_tors_some h0
+    · exact two_tors_some h1
+    · exact two_tors_some h2
+
+/-- **rank(E34) = 2 from ONE descent count**: |E(Q)/2E(Q)| ≤ 16 (with rank ≥ 2 CLEAN above). -/
+theorem rank_eq_two_of_descent [Module.Finite ℤ E.Point]
+    (h16 : Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 16) :
+    Module.finrank ℤ E.Point = 2 := by
+  obtain ⟨T2, hc, ht⟩ := two_torsion_card
+  have h1 := B1.two_pow_finrank_mul_card_le E.Point T2 ht
+  rw [hc] at h1
+  have h2 := h1.trans h16
+  have hge := rank_ge_two
+  by_contra hr
+  have h3 : 3 ≤ Module.finrank ℤ E.Point := by omega
+  have : 2 ^ 3 ≤ 2 ^ Module.finrank ℤ E.Point := Nat.pow_le_pow_right (by norm_num) h3
+  omega
+
+/-- **GAP-R2 assembled**: weak BSD for E34 from (i) the descent count 16, (ii) an analytic continuation
+with order exactly 2 at s = 1 (L(1) = 0 exact = the twisted level-32 modular-symbol identity, PARI 0). -/
+theorem weakBSD_of_parts [Module.Finite ℤ E.Point]
+    (h16 : Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 16)
+    (hL : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      analyticOrderAt L 1 = (2 : ℕ)) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  obtain ⟨L, hc, ha, ho⟩ := hL
+  refine ⟨L, hc, ?_⟩
+  rw [ha.meromorphicOrderAt_eq, ho, rank_eq_two_of_descent h16]
+  simp
+
+end R2
+
+#print axioms R2.two_torsion_card
+#print axioms R2.rank_eq_two_of_descent
+#print axioms R2.weakBSD_of_parts
+
+/-- GAP-R2 itself, OPEN: the first analytic-rank-2 weak BSD. -/
+theorem E34_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD R2.E := by
+  sorry

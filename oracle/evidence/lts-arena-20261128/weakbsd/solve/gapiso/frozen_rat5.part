@@ -1,0 +1,35 @@
+
+/-! ## /solve#2 step 12 (/thinkbigger): ONE template for EVERY rank, and the frozen target reduced to
+exactly one statement: a continuation analytic at 1 whose first nonzero Taylor coefficient sits at the rank. -/
+
+/-- **Rank-r weak BSD template, every curve over ℚ, every r.** -/
+theorem weakBSD_order_template (E : WeierstrassCurve.Affine ℚ) (L : ℂ → ℂ) (r : ℕ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hvan : ∀ j < r, iteratedDeriv j L 1 = 0) (hnz : iteratedDeriv r L 1 ≠ 0)
+    (hr : Module.finrank ℤ E.Point = r) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  have h : analyticOrderAt L 1 = (r : ℕ) := by
+    rw [analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero hLa]
+    exact ⟨hvan, hnz⟩
+  refine ⟨L, hc, ?_⟩
+  rw [hLa.meromorphicOrderAt_eq, h, hr]
+  rfl
+
+/-- The frozen target, reduced: weak BSD follows for E as soon as E has an analytic-at-1 continuation
+whose order of vanishing equals its rank (stated via Taylor coefficients). E41's class is discharged
+unconditionally. -/
+theorem Rat_weakBSD_frozen5 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h41 : (∀ n : ℕ, (EnT41.EnQ 41).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (EnT41.EnQ 41).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E41_class E h41.1 h41.2
+  by_cases hA : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      (∀ j < Module.finrank ℤ E.Point, iteratedDeriv j L 1 = 0) ∧
+      iteratedDeriv (Module.finrank ℤ E.Point) L 1 ≠ 0
+  · obtain ⟨L, hc, hLa, hvan, hnz⟩ := hA
+    exact weakBSD_order_template E L _ hc hLa hvan hnz rfl
+  · sorry -- GAP (exact): E has a continuation analytic at 1 whose first nonzero Taylor coefficient
+          -- sits at index rank E(ℚ). (Modularity + the analytic order; open in general.)
+
+#print axioms weakBSD_order_template
+#print axioms Rat_weakBSD_frozen5

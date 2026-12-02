@@ -1,0 +1,14 @@
+
+/-! ## /solve#2 step 8: THE FROZEN TARGET itself (FormalConjectures `Rat.weakBSD`, verbatim statement).
+Case E = E41 (y² = x³ − 1681x, analytic rank 2): DISCHARGED by E41_weakBSD_final (CLEAN, std axioms).
+Every other E: OPEN. This is the Clay problem; the machine route for analytic rank 2 over level 32 is
+weakBSD_rank_two_of_f32_certificate (CLEAN), and the per-p closes 137..761 are in progress. -/
+
+theorem Rat_weakBSD_frozen (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h : E = R2n41.E
+  · subst h
+    exact E41_weakBSD_final
+  · sorry -- GAP: weak BSD for every elliptic curve over ℚ other than E41 (the open problem)
+
+#print axioms Rat_weakBSD_frozen

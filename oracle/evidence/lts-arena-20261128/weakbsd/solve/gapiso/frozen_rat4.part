@@ -1,0 +1,37 @@
+
+/-! ## /solve#2 step 11 (/impossible): THE FROZEN TARGET, now discharged on THREE regions:
+E41's L-and-rank class, every (L analytic at 1, L(1) ≠ 0, rank 0) curve, and every
+(L analytic at 1, L(1) = 0, L'(1) ≠ 0, rank 1) curve. -/
+
+/-- **Rank-1 weak BSD template, every curve over ℚ.** -/
+theorem weakBSD_rank_one_template (E : WeierstrassCurve.Affine ℚ) (L : ℂ → ℂ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1) (hL1 : L 1 = 0)
+    (hd : deriv L 1 ≠ 0) (hr : Module.finrank ℤ E.Point = 1) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  have h1 : analyticOrderAt L 1 = (1 : ℕ) := by
+    rw [analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero hLa]
+    refine ⟨fun j hj => ?_, ?_⟩
+    · interval_cases j
+      simpa using hL1
+    · rw [iteratedDeriv_one]; exact hd
+  refine ⟨L, hc, ?_⟩
+  rw [hLa.meromorphicOrderAt_eq, h1, hr]
+  rfl
+
+theorem Rat_weakBSD_frozen4 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h41 : (∀ n : ℕ, (EnT41.EnQ 41).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (EnT41.EnQ 41).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E41_class E h41.1 h41.2
+  by_cases h0 : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      L 1 ≠ 0 ∧ Module.finrank ℤ E.Point = 0
+  · obtain ⟨L, hc, hLa, hL1, hr⟩ := h0
+    exact weakBSD_rank_zero_template E L hc hLa hL1 hr
+  by_cases h1 : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      L 1 = 0 ∧ deriv L 1 ≠ 0 ∧ Module.finrank ℤ E.Point = 1
+  · obtain ⟨L, hc, hLa, hL1, hd, hr⟩ := h1
+    exact weakBSD_rank_one_template E L hc hLa hL1 hd hr
+  · sorry -- GAP: curves outside these three regions (the open problem)
+
+#print axioms weakBSD_rank_one_template
+#print axioms Rat_weakBSD_frozen4

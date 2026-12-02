@@ -1,0 +1,65 @@
+
+namespace R2n41
+open WeierstrassCurve WeierstrassCurve.Affine
+
+theorem two_tors_some {x : ℚ} (h : E.Nonsingular x 0) : (2 : ℤ) • (Point.some x 0 h : E.Point) = 0 := by
+  rw [two_zsmul]
+  exact Point.add_of_Y_eq rfl (by rw [negY_eq, neg_zero])
+
+theorem two_torsion_card : ∃ T2 : Finset E.Point, T2.card = 4 ∧ ∀ t ∈ T2, (2 : ℤ) • t = 0 := by
+  classical
+  refine ⟨{0, Point.some 0 0 h0, Point.some 41 0 h1, Point.some (-41) 0 h2}, ?_, ?_⟩
+  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair]
+    all_goals (try simp [Point.some.injEq])
+    all_goals (try norm_num)
+  · intro t ht
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl | rfl | rfl
+    · exact zsmul_zero 2
+    · exact two_tors_some h0
+    · exact two_tors_some h1
+    · exact two_tors_some h2
+
+/-- rank(E41) = 2 from the descent count 16 (lower bound CLEAN: rank_ge_two). -/
+theorem rank_eq_two_of_descent [Module.Finite ℤ E.Point]
+    (h16 : Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 16) :
+    Module.finrank ℤ E.Point = 2 := by
+  obtain ⟨T2, hc, ht⟩ := two_torsion_card
+  have h1 := B1.two_pow_finrank_mul_card_le E.Point T2 ht
+  rw [hc] at h1
+  have h2 := h1.trans h16
+  have hge := rank_ge_two
+  by_contra hr
+  have h3 : 3 ≤ Module.finrank ℤ E.Point := by omega
+  have : 2 ^ 3 ≤ 2 ^ Module.finrank ℤ E.Point := Nat.pow_le_pow_right (by norm_num) h3
+  omega
+
+end R2n41
+
+theorem E41_same_curve : (EnT41.EnQ 41).toAffine = R2n41.E := by
+  simp [R2n41.Wn, EnT41.EnQ]
+
+/-- **THE E41 CLOSE** (first analytic-rank-2 weak BSD), standing on the CLEAN sign+1 analytic package
+E41_analytic_package, the CLEAN rank lower bound R2n41.rank_ge_two, the CLEAN rank-2 template and the
+CLEAN integrality criterion. OPEN at exactly: (D) descent count 16 [builder running],
+(B) the bridge package -> (L, Λ, G) with Λ''(1) ≠ 0 [builder running], (Z) integrality + smallness of L(1). -/
+theorem E41_weakBSD_close [Module.Finite ℤ R2n41.E.Point] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD R2n41.E := by
+  obtain ⟨Fr, M, κ, c, d, Gr, hM, hκ, hc, hd, hcont, hFE, hdec, hser, hGr, hGr1, hmel⟩ :=
+    E41_analytic_package
+  -- (D)
+  have hD : Nat.card (R2n41.E.Point ⧸ (zsmulAddGroupHom (α := R2n41.E.Point) 2).range) ≤ 16 := by
+    have hsame : R2D41.E41 = R2n41.E := rfl
+    convert R2D41.descent_bound <;> exact hsame.symm
+  -- (B) the CLEAN bridge: continuation, Λ = G·L, Λ(2-s) = Λ(s), Λ''(1) ≠ 0 (≥ 200 certified)
+  obtain ⟨L, Λ, G, hcL, hLa, hGa, hG1, hΛ, hΛa, hsym, h2⟩ := B41.E41_bridge
+  rw [E41_same_curve] at hcL
+  -- (Z) THE LAST GAP: the exact central zero of the bridge's own L  (PARI: twisted symbol sum S(41) = 0)
+  have hL1 : L 1 = 0 := by
+    sorry
+  exact R2A.weakBSD_rank_two_template R2n41.E L Λ G hcL hLa hGa hG1 hΛ hΛa hsym hL1 h2
+    (R2n41.rank_eq_two_of_descent hD)
+
+#print axioms R2n41.rank_eq_two_of_descent
+#print axioms E41_same_curve
+#print axioms E41_weakBSD_close

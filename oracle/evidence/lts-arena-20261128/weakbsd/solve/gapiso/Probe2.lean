@@ -1,0 +1,13 @@
+import Mathlib
+open DirichletCharacter
+#check @gaussSum_mulShift_of_isPrimitive
+#check @DirichletCharacter.IsPrimitive
+#check @gaussSum_mulShift
+#check @ZMod.stdAddChar
+#check @gaussSum_mul_gaussSum_inv
+#check @DirichletCharacter.gaussSum_mul_gaussSum_inv
+#check @gaussSum_ne_zero_of_isPrimitive
+#check @DirichletCharacter.IsPrimitive.gaussSum_ne_zero
+#check @ZMod.isPrimitive_stdAddChar
+#check @AddChar.IsPrimitive
+#check @gaussSum_sq

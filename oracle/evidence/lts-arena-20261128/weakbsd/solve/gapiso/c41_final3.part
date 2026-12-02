@@ -1,0 +1,38 @@
+
+/-! ## /solve#2 step 6: THE FROZEN TARGET for E41 through the f32 certificate close.
+Everything CLEAN except exactly three named inputs:
+  GAP-a  hcentral : Λ(1) = c·φ_{g41}(0)                         (bridge export, builder running)
+  GAP-b  htw      : φ_{g41}(0) = Σ_a χ41(a)/√41 · φ_{f32}(a/41)  (Birch on rays + theta-eta coefficients
+                                                                  = Jacobi J + Gauss G, builders running)
+  GAP-c  hcert    : the χ41 certificate under PeriodLawNZ         (CLEAN in fareylink/E41FareyLink.lean,
+                                                                  separate build env; port pending) -/
+
+theorem E41_weakBSD_via_f32 : WeierstrassCurve.Affine.NumberField.WeakBSD R2n41.E := by
+  haveI : Module.Finite ℤ R2n41.E.Point := R2D41.E41_MordellWeil
+  have hD : Nat.card (R2n41.E.Point ⧸ (zsmulAddGroupHom (α := R2n41.E.Point) 2).range) ≤ 16 := by
+    have hsame : R2D41.E41 = R2n41.E := rfl
+    convert R2D41.descent_bound <;> exact hsame.symm
+  obtain ⟨L, Λ, G, hcL, hLa, hGa, hG1, hΛ, hΛa, hsym, h2⟩ := B41.E41_bridge
+  rw [E41_same_curve] at hcL
+  let g : ℂ → ℂ := fun z =>
+    ∑' n : ℕ, ((((EnT41.EnQ 41).LFunction (n + 1) : ℤ)) : ℂ) * cexp (2 * π * I * ((n : ℂ) + 1) * z)
+  let w : ℕ → ℂ := fun a => (B41.chi41 a : ℂ) / (Real.sqrt 41 : ℂ)
+  have hcentral : ∃ c : ℂ, Λ 1 = c * GapP.φ g 0 := by
+    sorry -- GAP-a
+  obtain ⟨c, hc⟩ := hcentral
+  have htw : GapP.φ g 0 = ∑ a ∈ Finset.range 41, w a * GapP.φ f32 ((a : ℝ) / 41) := by
+    sorry -- GAP-b
+  have h0 : ∑ a ∈ Finset.range 41, B41.chi41 a = 0 := by decide
+  have hw0 : ∑ a ∈ Finset.range 41, w a = 0 := by
+    have e : ∑ a ∈ Finset.range 41, w a =
+        ((∑ a ∈ Finset.range 41, B41.chi41 a : ℤ) : ℂ) / (Real.sqrt 41 : ℂ) := by
+      simp only [w]; rw [← Finset.sum_div]; push_cast; rfl
+    rw [e, h0]; simp
+  have hcert : ∀ B : ℚ → ℂ, PeriodLawNZ B Binf32 →
+      ∑ a ∈ Finset.range 41, w a * (B ((a : ℚ) / 41) - Binf32) = 0 := by
+    sorry -- GAP-c (CLEAN in E41FareyLink, port)
+  have hcast : ((41 : ℕ) : ℝ) = 41 := by norm_num
+  exact weakBSD_rank_two_of_f32_certificate R2n41.E L Λ G hcL hLa hGa hG1 hΛ hΛa hsym h2
+    (R2n41.rank_eq_two_of_descent hD) g c hc 41 w (by simpa using htw) hw0 (by simpa using hcert)
+
+#print axioms E41_weakBSD_via_f32

@@ -1,0 +1,9 @@
+
+/-! ## /solve#2 step 7 round 1: f32 = the Gaussian theta double sum, UNCONDITIONALLY
+(Jacobi J and Gauss G discharged by JTP.hJ_final / JTP.hG_final, CLEAN). -/
+
+theorem f32_eq_theta_uncond (z : ℂ) (hz : 0 < z.im) :
+    ThetaEta.f32 z = ∑' p : ℕ × ℕ, ThetaEta.tJ z p.1 * ThetaEta.tG z p.2 :=
+  ThetaEta.f32_eq_theta JTP.hJ_final JTP.hG_final z hz
+
+#print axioms f32_eq_theta_uncond

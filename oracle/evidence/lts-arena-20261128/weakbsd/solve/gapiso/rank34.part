@@ -1,0 +1,21 @@
+
+
+/-! ## E34 rank EXACTLY 2: lower bound (R2.rank_ge_two) + 2-descent (R2D.descent_bound). -/
+
+theorem E34_same_curve : R2D.E34 = R2.E := rfl
+
+theorem E34_rank_eq_two [Module.Finite ℤ R2.E.Point] : Module.finrank ℤ R2.E.Point = 2 :=
+  R2.rank_eq_two_of_descent (by convert R2D.descent_bound <;> exact E34_same_curve.symm)
+
+#print axioms E34_rank_eq_two
+
+/-- The close, refired: only the analytic data (A) remains (rank side now fully CLEAN). -/
+theorem E34_weakBSD_of_A [Module.Finite ℤ R2.E.Point]
+    (L Λ G : ℂ → ℂ) (hc : HasseWeil.HasMeromorphicContinuation R2.E L) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s) (hL1 : L 1 = 0)
+    (h2 : iteratedDeriv 2 Λ 1 ≠ 0) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD R2.E :=
+  R2A.weakBSD_rank_two_template R2.E L Λ G hc hLa hGa hG1 hΛ hΛa hsym hL1 h2 E34_rank_eq_two
+
+#print axioms E34_weakBSD_of_A

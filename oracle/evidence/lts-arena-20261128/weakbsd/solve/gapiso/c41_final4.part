@@ -1,0 +1,52 @@
+
+/-! ## /solve#2 step 6: THE FROZEN TARGET for E41 through the f32 certificate close, GAP-c DISCHARGED.
+The χ41 certificate (E41FareyLink, CLEAN) is imported and transported onto Per32's period law. Left:
+  GAP-a  hcentral : Λ(1) = c·φ_{g41}(0)                          (CLEAN in link41, B41.E41_bridge_link; port)
+  GAP-b  htw      : φ_{g41}(0) = Σ_a χ41(a)/√41 · φ_{f32}(a/41)   (L41.birch_on_rays CLEAN given f32's q-expansion;
+                                                                   that expansion = Jacobi J + Gauss G, builder) -/
+
+theorem law_transfer (B : ℚ → ℂ) (Binf : ℂ) (h : PeriodLawNZ B Binf) :
+    E41FareyLink.PeriodLawNZ B Binf := by
+  intro γ hdet h32 x y hx hy
+  have := h ⟨γ.a, γ.b, γ.c, γ.d⟩ hdet h32 x y hx hy
+  simpa [E41FareyLink.Bh, E41FareyLink.act, Bh, act] using this
+
+theorem chi41_agree : ∀ a < 41, B41.chi41 a = E41Farey.chi41 a := by decide
+
+theorem E41_weakBSD_via_f32 : WeierstrassCurve.Affine.NumberField.WeakBSD R2n41.E := by
+  haveI : Module.Finite ℤ R2n41.E.Point := R2D41.E41_MordellWeil
+  have hD : Nat.card (R2n41.E.Point ⧸ (zsmulAddGroupHom (α := R2n41.E.Point) 2).range) ≤ 16 := by
+    have hsame : R2D41.E41 = R2n41.E := rfl
+    convert R2D41.descent_bound <;> exact hsame.symm
+  obtain ⟨L, Λ, G, hcL, hLa, hGa, hG1, hΛ, hΛa, hsym, h2⟩ := B41.E41_bridge
+  rw [E41_same_curve] at hcL
+  let g : ℂ → ℂ := fun z =>
+    ∑' n : ℕ, ((((EnT41.EnQ 41).LFunction (n + 1) : ℤ)) : ℂ) * cexp (2 * π * I * ((n : ℂ) + 1) * z)
+  let w : ℕ → ℂ := fun a => (B41.chi41 a : ℂ) / (Real.sqrt 41 : ℂ)
+  have hcentral : ∃ c : ℂ, Λ 1 = c * GapP.φ g 0 := by
+    sorry -- GAP-a (CLEAN in link41: B41.E41_bridge_link; port)
+  obtain ⟨c, hc⟩ := hcentral
+  have htw : GapP.φ g 0 = ∑ a ∈ Finset.range 41, w a * GapP.φ f32 ((a : ℝ) / 41) := by
+    sorry -- GAP-b (L41.birch_on_rays CLEAN; open only at f32_coeff_eq_E32 = Jacobi J + Gauss G)
+  have h0 : ∑ a ∈ Finset.range 41, B41.chi41 a = 0 := by decide
+  have hw0 : ∑ a ∈ Finset.range 41, w a = 0 := by
+    have e : ∑ a ∈ Finset.range 41, w a =
+        ((∑ a ∈ Finset.range 41, B41.chi41 a : ℤ) : ℂ) / (Real.sqrt 41 : ℂ) := by
+      simp only [w]; rw [← Finset.sum_div]; push_cast; rfl
+    rw [e, h0]; simp
+  have hcert : ∀ B : ℚ → ℂ, PeriodLawNZ B Binf32 →
+      ∑ a ∈ Finset.range 41, w a * (B ((a : ℚ) / 41) - Binf32) = 0 := by
+    intro B hB
+    have hF := E41FareyLink.chi41_boundary_sum_vanishes B Binf32 (law_transfer B Binf32 hB)
+    rw [Fin.sum_univ_eq_sum_range (fun a => (E41Farey.chi41 a) • (B ((a : ℚ) / 41) - Binf32)) 41] at hF
+    have hterm : ∀ a ∈ Finset.range 41, w a * (B ((a : ℚ) / 41) - Binf32) =
+        (1 / (Real.sqrt 41 : ℂ)) * ((E41Farey.chi41 a) • (B ((a : ℚ) / 41) - Binf32)) := by
+      intro a ha
+      simp only [w]
+      rw [chi41_agree a (Finset.mem_range.mp ha), zsmul_eq_mul]
+      ring
+    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, hF, mul_zero]
+  exact weakBSD_rank_two_of_f32_certificate R2n41.E L Λ G hcL hLa hGa hG1 hΛ hΛa hsym h2
+    (R2n41.rank_eq_two_of_descent hD) g c hc 41 w (by simpa using htw) hw0 (by simpa using hcert)
+
+#print axioms E41_weakBSD_via_f32

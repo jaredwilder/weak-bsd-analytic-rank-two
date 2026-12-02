@@ -1,0 +1,33 @@
+
+/-! ## /solve#2 step 18 (/thinkbigger): the GENERAL rank-2 machine behind E41. Order 2 is DERIVED from the data
+the family machinery produces (symmetric Λ = G·L, G(1) ≠ 0, L(1) = 0, Λ''(1) ≠ 0); rank 2 is DERIVED from full
+2-torsion + #E/2E ≤ 16 + two independent points (2 ≤ rank). Any curve over ℚ, no class hypothesis. -/
+
+theorem analyticOrder_two_of_bridge (L Λ G : ℂ → ℂ) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s) (hL1 : L 1 = 0)
+    (h2 : iteratedDeriv 2 Λ 1 ≠ 0) : analyticOrderAt L 1 = 2 := by
+  have hΛ1 : Λ 1 = 0 := by rw [hΛ, hL1, mul_zero]
+  have hoΛ := R2A.order_two_of_symm hΛa hsym hΛ1 h2
+  have hfun : Λ = fun s => G s * L s := funext hΛ
+  have hmul : analyticOrderAt Λ 1 = analyticOrderAt G 1 + analyticOrderAt L 1 := by
+    rw [hfun]; exact analyticOrderAt_mul hGa hLa
+  have hG0 : analyticOrderAt G 1 = 0 := hGa.analyticOrderAt_eq_zero.mpr hG1
+  rw [hG0, zero_add, hoΛ] at hmul
+  exact hmul.symm
+
+/-- **Rank-2 weak BSD for ANY elliptic curve over ℚ** from bridge data + 2-descent. -/
+theorem weakBSD_rank_two_of_bridge_descent (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L Λ G : ℂ → ℂ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s) (hL1 : L 1 = 0)
+    (h2 : iteratedDeriv 2 Λ 1 ≠ 0) (hpos : 2 ≤ Module.finrank ℤ E.Point)
+    (T2 : Finset E.Point) (hT : T2.card = 4) (ht : ∀ t ∈ T2, (2 : ℤ) • t = 0)
+    (hdesc : Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 16) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E :=
+  weakBSD_rank_of_descent E 2
+    ⟨L, hc, hLa, analyticOrder_two_of_bridge L Λ G hLa hGa hG1 hΛ hΛa hsym hL1 h2⟩ hpos T2 hT ht
+    (by norm_num; exact hdesc)
+
+#print axioms analyticOrder_two_of_bridge
+#print axioms weakBSD_rank_two_of_bridge_descent

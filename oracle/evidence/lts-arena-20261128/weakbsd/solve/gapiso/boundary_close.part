@@ -1,0 +1,35 @@
+
+/-! ## /solve#2 step 3: THE FROZEN TARGET (WeakBSD, general E, rank 2) from boundary periods.
+Every link CLEAN: R2A template, GapP.lambda_one_zero_of_boundary, BoundaryLimit.vertical_limit.
+The cusp limits are no longer hypotheses: B(r) := F(r+i) − i∫₀¹ f(r+iu) is the PROVED vertical limit. -/
+
+theorem weakBSD_rank_two_of_boundary_periods (E : WeierstrassCurve.Affine ℚ) (L Λ G : ℂ → ℂ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s) (h2 : iteratedDeriv 2 Λ 1 ≠ 0)
+    (hr : Module.finrank ℤ E.Point = 2)
+    (g f F : ℂ → ℂ) (c : ℂ) (hcentral : Λ 1 = c * GapP.φ g 0)
+    (N : ℕ) (w : ℕ → ℂ)
+    (htw : GapP.φ g 0 = ∑ a ∈ Finset.range N, w a * GapP.φ f ((a : ℝ) / N))
+    (hF : ∀ z : ℂ, 0 < z.im → HasDerivAt F (f z) z)
+    (hint : ∀ a ∈ Finset.range N, IntegrableOn (fun t : ℝ => f (((a : ℝ) / N : ℝ) + I * t)) (Ioi 0))
+    (Binf : ℂ)
+    (hinf : ∀ a ∈ Finset.range N,
+      Tendsto (fun t : ℝ => F (((a : ℝ) / N : ℝ) + I * t)) atTop (𝓝 Binf))
+    (hw0 : ∑ a ∈ Finset.range N, w a = 0)
+    (hfarey : ∑ a ∈ Finset.range N, w a *
+      (F ((((a : ℝ) / N : ℝ) : ℂ) + I) - I * ∫ u in (0 : ℝ)..1, f ((((a : ℝ) / N : ℝ) : ℂ) + I * u)) = 0) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  set B : ℝ → ℂ := fun r => F ((r : ℂ) + I) - I * ∫ u in (0 : ℝ)..1, f ((r : ℂ) + I * u) with hB
+  have h0 : ∀ a ∈ Finset.range N,
+      Tendsto (fun t : ℝ => F (((a : ℝ) / N : ℝ) + I * t)) (𝓝[>] 0) (𝓝 (B ((a : ℝ) / N))) := by
+    intro a ha
+    exact BoundaryLimit.vertical_limit F f _ hF ((hint a ha).mono_set Ioc_subset_Ioi_self)
+  have hΛ1 : Λ 1 = 0 :=
+    GapP.lambda_one_zero_of_boundary Λ g f F c hcentral N w htw hF B Binf hint h0 hinf hw0 hfarey
+  have hL1 : L 1 = 0 := by
+    rw [hΛ] at hΛ1
+    exact (mul_eq_zero.mp hΛ1).resolve_left hG1
+  exact R2A.weakBSD_rank_two_template E L Λ G hc hLa hGa hG1 hΛ hΛa hsym hL1 h2 hr
+
+#print axioms weakBSD_rank_two_of_boundary_periods

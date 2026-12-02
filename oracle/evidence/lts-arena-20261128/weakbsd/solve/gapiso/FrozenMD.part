@@ -1,0 +1,33 @@
+
+/-! ## /solve step 16: THE FROZEN TARGET, general form through the whole Manin-Drinfeld chain. -/
+
+open Complex Real MeasureTheory
+
+/-- **Weak BSD at rank 2 for ANY E/Q from Manin-Drinfeld data** (every link CLEAN: R2A template,
+Link2c.hecke_rays, MDZero.md_exact_zero). Inputs: the completed L-function's bridge data, its central
+value tied to a modular symbol of a Hecke eigenform f (Λ(1) = c·φ_f(0)), the Hecke identity of f on the
+imaginary axis, ray integrability at the cusps, the period statement, one inequality, rank 2. -/
+theorem weakBSD_rank_two_of_manin_drinfeld (E : WeierstrassCurve.Affine ℚ) (L Λ G : ℂ → ℂ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s) (h2 : iteratedDeriv 2 Λ 1 ≠ 0)
+    (hr : Module.finrank ℤ E.Point = 2)
+    (f : ℂ → ℂ) (c : ℂ) (hcentral : Λ 1 = c * Link2c.φ f 0)
+    (p : ℕ) (hp : 0 < p) (ap ω : ℂ)
+    (hT : ∀ t : ℝ, 0 < t → (p : ℂ) * f (p * (I * t)) +
+        (1 / (p : ℂ)) * ∑ k ∈ Finset.range p, f ((I * t + k) / p) = ap * f (I * t))
+    (hI0 : IntegrableOn (fun t : ℝ => f (I * t)) (Set.Ioi 0))
+    (hIp : IntegrableOn (fun t : ℝ => f (p * (I * t))) (Set.Ioi 0))
+    (hIk : ∀ k ∈ Finset.range p, IntegrableOn (fun t : ℝ => f ((I * t + k) / p)) (Set.Ioi 0))
+    (hper : ∀ k ∈ Finset.range p, ∃ m : ℤ, Link2c.φ f ((k : ℝ) / p) - Link2c.φ f 0 = m * ω)
+    (hd : (p : ℂ) + 1 - ap ≠ 0) (hsmall : ‖((p : ℂ) + 1 - ap) * Link2c.φ f 0‖ < ‖ω‖) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  have hrel := Link2c.hecke_rays f p hp ap hT hI0 hIp hIk
+  have hφ0 : Link2c.φ f 0 = 0 := MDZero.md_exact_zero hrel hper hd hsmall
+  have hΛ1 : Λ 1 = 0 := by rw [hcentral, hφ0, mul_zero]
+  have hL1 : L 1 = 0 := by
+    rw [hΛ] at hΛ1
+    exact (mul_eq_zero.mp hΛ1).resolve_left hG1
+  exact R2A.weakBSD_rank_two_template E L Λ G hc hLa hGa hG1 hΛ hΛa hsym hL1 h2 hr
+
+#print axioms weakBSD_rank_two_of_manin_drinfeld

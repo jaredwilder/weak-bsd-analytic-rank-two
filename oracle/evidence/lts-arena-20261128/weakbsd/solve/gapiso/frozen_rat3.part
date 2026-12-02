@@ -1,0 +1,27 @@
+
+/-! ## /solve#2 step 10: THE FROZEN TARGET, discharged on E41's class AND on every rank-0 curve with
+L(1) ≠ 0 (the side the Farey obstruction = Tunnell number certifies; measured 62/62 for n < 400). -/
+
+/-- **Rank-0 weak BSD template, every curve over ℚ**: continuation analytic at 1, L(1) ≠ 0, rank 0. -/
+theorem weakBSD_rank_zero_template (E : WeierstrassCurve.Affine ℚ) (L : ℂ → ℂ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1) (hL1 : L 1 ≠ 0)
+    (hr : Module.finrank ℤ E.Point = 0) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  have h0 : analyticOrderAt L 1 = 0 := hLa.analyticOrderAt_eq_zero.mpr hL1
+  refine ⟨L, hc, ?_⟩
+  rw [hLa.meromorphicOrderAt_eq, h0, hr]
+  rfl
+
+theorem Rat_weakBSD_frozen3 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h41 : (∀ n : ℕ, (EnT41.EnQ 41).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (EnT41.EnQ 41).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E41_class E h41.1 h41.2
+  by_cases h0 : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      L 1 ≠ 0 ∧ Module.finrank ℤ E.Point = 0
+  · obtain ⟨L, hc, hLa, hL1, hr⟩ := h0
+    exact weakBSD_rank_zero_template E L hc hLa hL1 hr
+  · sorry -- GAP: curves outside E41's class that are not (analytic, L(1) ≠ 0, rank 0) - the open problem
+
+#print axioms weakBSD_rank_zero_template
+#print axioms Rat_weakBSD_frozen3

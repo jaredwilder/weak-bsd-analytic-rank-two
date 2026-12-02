@@ -1,0 +1,30 @@
+
+/-! ## /solve#2 step 13 kbk r1 (route 2): THE FROZEN TARGET in the n = 3 class's own environment
+(E32Close and E13Base both define `jac`, so the E41 and E9 discharges live in two builds). -/
+
+theorem weakBSD_order_template' (E : WeierstrassCurve.Affine ℚ) (L : ℂ → ℂ) (r : ℕ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hvan : ∀ j < r, iteratedDeriv j L 1 = 0) (hnz : iteratedDeriv r L 1 ≠ 0)
+    (hr : Module.finrank ℤ E.Point = r) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  have h : analyticOrderAt L 1 = (r : ℕ) := by
+    rw [analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero hLa]
+    exact ⟨hvan, hnz⟩
+  refine ⟨L, hc, ?_⟩
+  rw [hLa.meromorphicOrderAt_eq, h, hr]
+  rfl
+
+theorem Rat_weakBSD_frozen_E9 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h9 : (∀ n : ℕ, (⟨0, 0, 0, -9, 0⟩ : WeierstrassCurve ℚ).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (⟨0, 0, 0, -9, 0⟩ : WeierstrassCurve ℚ).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E9_class E h9.1 h9.2
+  by_cases hA : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      (∀ j < Module.finrank ℤ E.Point, iteratedDeriv j L 1 = 0) ∧
+      iteratedDeriv (Module.finrank ℤ E.Point) L 1 ≠ 0
+  · obtain ⟨L, hc, hLa, hvan, hnz⟩ := hA
+    exact weakBSD_order_template' E L _ hc hLa hvan hnz rfl
+  · sorry -- GAP (exact): the analytic order of an analytic-at-1 continuation equals the rank
+
+#print axioms weakBSD_of_E9_class
+#print axioms Rat_weakBSD_frozen_E9

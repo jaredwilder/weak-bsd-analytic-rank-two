@@ -1,0 +1,40 @@
+
+/-! ## KBK round 1: THE E34 CLOSE, assembled. GAP-R2 = the descent count + the analytic data. -/
+
+/-- **Weak BSD for E34 (first analytic-rank-2 curve)** from exactly two inputs:
+(D) |E34(Q)/2E34(Q)| ≤ 16 (2-Selmer = 16 exactly; port running), and
+(A) a continuation L with Λ = G·L, G(1) ≠ 0, Λ(2 - s) = Λ(s), L(1) = 0 (the twisted level-32
+modular-symbol identity), Λ''(1) ≠ 0 (PARI L''(1)/2 = 6.385). -/
+theorem E34_weakBSD_of_D_A [Module.Finite ℤ R2.E.Point]
+    (hD : Nat.card (R2.E.Point ⧸ (zsmulAddGroupHom (α := R2.E.Point) 2).range) ≤ 16)
+    (L Λ G : ℂ → ℂ) (hc : HasseWeil.HasMeromorphicContinuation R2.E L) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s) (hL1 : L 1 = 0)
+    (h2 : iteratedDeriv 2 Λ 1 ≠ 0) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD R2.E :=
+  R2A.weakBSD_rank_two_template R2.E L Λ G hc hLa hGa hG1 hΛ hΛa hsym hL1 h2
+    (R2.rank_eq_two_of_descent hD)
+
+#print axioms E34_weakBSD_of_D_A
+
+/-! ## Symbol engine law 2: conjugation. Real coefficients => f(-conj z) = conj f(z), termwise
+(so {-r, ∞} = conj {r, ∞}: the plus/minus split of every symbol). -/
+
+namespace SymbolEngine2
+open Complex
+
+theorem term_conj (c : ℝ) (n : ℕ) (z : ℂ) :
+    (c : ℂ) * Complex.exp (2 * Real.pi * I * n * (-(starRingEnd ℂ) z)) =
+      (starRingEnd ℂ) ((c : ℂ) * Complex.exp (2 * Real.pi * I * n * z)) := by
+  rw [map_mul, Complex.conj_ofReal, ← Complex.exp_conj]
+  congr 2
+  simp [map_mul, Complex.conj_ofReal, Complex.conj_I]
+  exact Or.inl (Or.inl (by rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, Complex.conj_ofReal]))
+
+end SymbolEngine2
+
+#print axioms SymbolEngine2.term_conj
+
+/-- The close itself, fired again (OPEN until (D) and (A) are theorems). -/
+theorem E34_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD R2.E := by
+  sorry

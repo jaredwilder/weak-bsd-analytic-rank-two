@@ -1,0 +1,53 @@
+
+/-! ## /solve#2 step 5: THE FROZEN TARGET with EVERY f32 input discharged (Per32, CLEAN).
+Left as hypotheses: the central link, Birch's expansion (needs the theta-eta coefficient match; see
+thetaeta/ThetaEta.lean), and the per-curve combinatorial certificate under the TRUE cusp law PeriodLawNZ
+(CLEAN for N = 41, 137, 257, 313, 353, 457, 761 in fareylink/). -/
+
+theorem bv_eq (q : ℚ) : bv q = F32 ((((q : ℝ)) : ℂ) + I) - I * ∫ u in (0 : ℝ)..1, f32 ((((q : ℝ)) : ℂ) + I * u) := by
+  unfold bv
+  rw [intervalIntegral.integral_symm, intervalIntegral.integral_mul_const]
+  push_cast
+  ring
+
+theorem weakBSD_rank_two_of_f32_certificate (E : WeierstrassCurve.Affine ℚ) (L Λ G : ℂ → ℂ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s) (h2 : iteratedDeriv 2 Λ 1 ≠ 0)
+    (hr : Module.finrank ℤ E.Point = 2)
+    (g : ℂ → ℂ) (c : ℂ) (hcentral : Λ 1 = c * GapP.φ g 0)
+    (N : ℕ) (w : ℕ → ℂ)
+    (htw : GapP.φ g 0 = ∑ a ∈ Finset.range N, w a * GapP.φ f32 ((a : ℝ) / N))
+    (hw0 : ∑ a ∈ Finset.range N, w a = 0)
+    (hcert : ∀ B : ℚ → ℂ, PeriodLawNZ B Binf32 →
+      ∑ a ∈ Finset.range N, w a * (B ((a : ℚ) / N) - Binf32) = 0) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  have hint : ∀ a ∈ Finset.range N,
+      IntegrableOn (fun t : ℝ => f32 (((a : ℝ) / N : ℝ) + I * t)) (Ioi 0) := by
+    intro a _
+    have h := f32_ray_integrable ((a : ℚ) / N)
+    have e : (fun t : ℝ => f32 ((((a : ℚ) / N : ℚ)) + I * t)) =
+        (fun t : ℝ => f32 (((a : ℝ) / N : ℝ) + I * t)) := by
+      funext t; push_cast; rfl
+    rw [e] at h; exact h
+  have hinf : ∀ a ∈ Finset.range N,
+      Tendsto (fun t : ℝ => F32 (((a : ℝ) / N : ℝ) + I * t)) atTop (𝓝 Binf32) := by
+    intro a _
+    refine (inf_tendsto ((a : ℝ) / N)).congr (fun t => ?_)
+    rw [add_comm]
+  refine weakBSD_rank_two_of_period_certificate E L Λ G hc hLa hGa hG1 hΛ hΛa hsym h2 hr g f32 F32 c
+    hcentral N w htw F32_hasDerivAt hint Binf32 hinf hw0
+    (fun B => PeriodLawNZ (fun q : ℚ => B (q : ℝ)) Binf32) ?_ ?_
+  · intro B hB
+    have h := hcert (fun q : ℚ => B (q : ℝ)) hB
+    refine Eq.trans ?_ h
+    refine Finset.sum_congr rfl (fun a _ => ?_)
+    push_cast; rfl
+  · have e : (fun q : ℚ => (fun r : ℝ => F32 ((r : ℂ) + I) - I * ∫ u in (0 : ℝ)..1, f32 ((r : ℂ) + I * u))
+        (q : ℝ)) = bv := by
+      funext q; rw [bv_eq]
+    show PeriodLawNZ (fun q : ℚ => (fun r : ℝ => F32 ((r : ℂ) + I) - I * ∫ u in (0 : ℝ)..1,
+      f32 ((r : ℂ) + I * u)) (q : ℝ)) Binf32
+    rw [e]; exact f32_PeriodLawNZ
+
+#print axioms weakBSD_rank_two_of_f32_certificate

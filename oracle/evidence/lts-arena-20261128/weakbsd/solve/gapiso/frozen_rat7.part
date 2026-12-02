@@ -1,0 +1,40 @@
+
+/-! ## /solve#2 step 14 (/thinkbigger): ONE frozen target that discharges every closed class in reach of
+the E41 build - E41 (analytic rank 2, this session), E32 = y² = x³ − x (rank 0), E5 = y² = x³ − 25x
+(rank 1), both estate closes already in the import chain - plus the every-rank order template. -/
+
+theorem weakBSD_of_E32_class (W : WeierstrassCurve ℚ)
+    (hL : ∀ n : ℕ, (E32R.E : WeierstrassCurve ℚ).LFunction n = W.LFunction n)
+    (hr : Module.finrank ℤ (E32R.E : WeierstrassCurve ℚ).toAffine.Point = Module.finrank ℤ W.toAffine.Point) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine :=
+  weakBSD_transfer E32R.E W hL hr E32_weakBSD
+
+theorem weakBSD_of_E5_class (W : WeierstrassCurve ℚ)
+    (hL : ∀ n : ℕ, E5Q.LFunction n = W.LFunction n)
+    (hr : Module.finrank ℤ E5Q.toAffine.Point = Module.finrank ℤ W.toAffine.Point) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine :=
+  weakBSD_transfer E5Q W hL hr E5_weakBSD
+
+theorem Rat_weakBSD_frozen7 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h41 : (∀ n : ℕ, (EnT41.EnQ 41).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (EnT41.EnQ 41).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E41_class E h41.1 h41.2
+  by_cases h32 : (∀ n : ℕ, (E32R.E : WeierstrassCurve ℚ).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (E32R.E : WeierstrassCurve ℚ).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E32_class E h32.1 h32.2
+  by_cases h5 : (∀ n : ℕ, E5Q.LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ E5Q.toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E5_class E h5.1 h5.2
+  by_cases hA : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      (∀ j < Module.finrank ℤ E.Point, iteratedDeriv j L 1 = 0) ∧
+      iteratedDeriv (Module.finrank ℤ E.Point) L 1 ≠ 0
+  · obtain ⟨L, hc, hLa, hvan, hnz⟩ := hA
+    exact weakBSD_order_template E L _ hc hLa hvan hnz rfl
+  · sorry -- GAP (exact): the analytic order of an analytic-at-1 continuation equals the rank
+
+#print axioms E32_weakBSD
+#print axioms E5_weakBSD
+#print axioms weakBSD_of_E32_class
+#print axioms weakBSD_of_E5_class
+#print axioms Rat_weakBSD_frozen7

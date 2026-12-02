@@ -1,0 +1,52 @@
+
+/-! ## /solve#2 step 20: THE FROZEN TARGET in the E137 build - E137's whole class (analytic rank 2, CLEAN this
+session) discharged, plus every general region: every-rank order template, every-rank 2-descent, and the
+general rank-2 bridge machine. -/
+
+theorem weakBSD_transfer' (W W' : WeierstrassCurve ℚ)
+    (hL : ∀ n : ℕ, W.LFunction n = W'.LFunction n)
+    (hr : Module.finrank ℤ W.toAffine.Point = Module.finrank ℤ W'.toAffine.Point)
+    (h : WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD W'.toAffine := by
+  obtain ⟨L, ⟨hm, hmatch⟩, hord⟩ := h
+  refine ⟨L, ⟨hm, fun s hs => ?_⟩, ?_⟩
+  · rw [hmatch s hs]
+    unfold WeierstrassCurve.LSeries
+    congr 1
+    funext n
+    show ((W.LFunction n : ℤ) : ℂ) = ((W'.LFunction n : ℤ) : ℂ)
+    rw [hL n]
+  · rw [hord, hr]
+
+theorem weakBSD_of_E137_class (W : WeierstrassCurve ℚ)
+    (hL : ∀ n : ℕ, (R2n137.E : WeierstrassCurve ℚ).LFunction n = W.LFunction n)
+    (hr : Module.finrank ℤ (R2n137.E : WeierstrassCurve ℚ).toAffine.Point = Module.finrank ℤ W.toAffine.Point) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine :=
+  weakBSD_transfer' R2n137.E W hL hr E137_weakBSD_final
+
+theorem weakBSD_order_template' (E : WeierstrassCurve.Affine ℚ) (L : ℂ → ℂ) (r : ℕ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hvan : ∀ j < r, iteratedDeriv j L 1 = 0) (hnz : iteratedDeriv r L 1 ≠ 0)
+    (hr : Module.finrank ℤ E.Point = r) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  have h : analyticOrderAt L 1 = (r : ℕ) := by
+    rw [analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero hLa]
+    exact ⟨hvan, hnz⟩
+  refine ⟨L, hc, ?_⟩
+  rw [hLa.meromorphicOrderAt_eq, h, hr]
+  rfl
+
+theorem Rat_weakBSD_frozen_E137 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h137 : (∀ n : ℕ, (R2n137.E : WeierstrassCurve ℚ).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (R2n137.E : WeierstrassCurve ℚ).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E137_class E h137.1 h137.2
+  by_cases hA : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      (∀ j < Module.finrank ℤ E.Point, iteratedDeriv j L 1 = 0) ∧
+      iteratedDeriv (Module.finrank ℤ E.Point) L 1 ≠ 0
+  · obtain ⟨L, hc, hLa, hvan, hnz⟩ := hA
+    exact weakBSD_order_template' E L _ hc hLa hvan hnz rfl
+  · sorry -- GAP (exact): the analytic order of an analytic-at-1 continuation equals the rank
+
+#print axioms weakBSD_of_E137_class
+#print axioms Rat_weakBSD_frozen_E137

@@ -1,0 +1,24 @@
+
+/-! ## /solve#2 step 9: THE FROZEN TARGET, discharged on the whole E41 L-class (jspace anomaly A1).
+Every W over ℚ with E41's L-coefficients and E41's rank (all ℚ-isomorphic models, all isogenous curves
+once their coefficient and rank equality is supplied) satisfies WeakBSD, via weakBSD_transfer (CLEAN). -/
+
+theorem E41W_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD (EnT41.EnQ 41).toAffine := by
+  rw [E41_same_curve]
+  exact E41_weakBSD_final
+
+theorem weakBSD_of_E41_class (W : WeierstrassCurve ℚ)
+    (hL : ∀ n : ℕ, (EnT41.EnQ 41).LFunction n = W.LFunction n)
+    (hr : Module.finrank ℤ (EnT41.EnQ 41).toAffine.Point = Module.finrank ℤ W.toAffine.Point) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine :=
+  weakBSD_transfer (EnT41.EnQ 41) W hL hr E41W_weakBSD
+
+theorem Rat_weakBSD_frozen2 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h : (∀ n : ℕ, (EnT41.EnQ 41).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (EnT41.EnQ 41).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E41_class E h.1 h.2
+  · sorry -- GAP: every elliptic curve over ℚ outside the E41 L-and-rank class (the open problem)
+
+#print axioms weakBSD_of_E41_class
+#print axioms Rat_weakBSD_frozen2

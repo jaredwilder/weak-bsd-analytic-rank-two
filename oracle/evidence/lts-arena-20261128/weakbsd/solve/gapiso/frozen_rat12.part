@@ -1,0 +1,42 @@
+
+/-! ## /solve#2 step 19 kbk r1: the frozen target with the GENERAL rank-2 bridge region - any curve over ℚ
+with a symmetric completed L-function (Λ = G·L, G(1) ≠ 0), L(1) = 0, Λ''(1) ≠ 0, two independent points,
+full 2-torsion and #E/2E ≤ 16. The family bridges (E137..E457 CLEAN) feed exactly this region. -/
+
+theorem Rat_weakBSD_frozen12 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h41 : (∀ n : ℕ, (EnT41.EnQ 41).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (EnT41.EnQ 41).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E41_class E h41.1 h41.2
+  by_cases h5 : (∀ n : ℕ, E5Q.LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ E5Q.toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E5_class E h5.1 h5.2
+  by_cases h9 : (∀ n : ℕ, (⟨0, 0, 0, -9, 0⟩ : WeierstrassCurve ℚ).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (⟨0, 0, 0, -9, 0⟩ : WeierstrassCurve ℚ).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E9_class E h9.1 h9.2
+  by_cases h32 : (∀ p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ),
+      WeierstrassCurve.minimal (p.adicCompletionIntegers ℚ) (E32R.E.baseChange (p.adicCompletion ℚ)) =
+      WeierstrassCurve.minimal (p.adicCompletionIntegers ℚ) (E.baseChange (p.adicCompletion ℚ))) ∧
+      Module.finrank ℤ E32R.E.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_E32_of_minimal E h32.1 h32.2
+  by_cases hb : ∃ L Λ G : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      AnalyticAt ℂ G 1 ∧ G 1 ≠ 0 ∧ (∀ s, Λ s = G s * L s) ∧ AnalyticAt ℂ Λ 1 ∧
+      (∀ s, Λ (2 - s) = Λ s) ∧ L 1 = 0 ∧ iteratedDeriv 2 Λ 1 ≠ 0 ∧ 2 ≤ Module.finrank ℤ E.Point ∧
+      (∃ T2 : Finset E.Point, T2.card = 4 ∧ ∀ t ∈ T2, (2 : ℤ) • t = 0) ∧
+      Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 16
+  · obtain ⟨L, Λ, G, hc, hLa, hGa, hG1, hΛ, hΛa, hsym, hL1, h2, hpos, ⟨T2, hT, ht⟩, hdesc⟩ := hb
+    exact weakBSD_rank_two_of_bridge_descent E L Λ G hc hLa hGa hG1 hΛ hΛa hsym hL1 h2 hpos T2 hT ht hdesc
+  by_cases hd : ∃ r : ℕ, (∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      analyticOrderAt L 1 = r) ∧ r ≤ Module.finrank ℤ E.Point ∧
+      (∃ T2 : Finset E.Point, T2.card = 4 ∧ ∀ t ∈ T2, (2 : ℤ) • t = 0) ∧
+      Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 4 * 2 ^ r
+  · obtain ⟨r, hL, hpos, ⟨T2, hT, ht⟩, hdesc⟩ := hd
+    exact weakBSD_rank_of_descent E r hL hpos T2 hT ht hdesc
+  by_cases hA : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      (∀ j < Module.finrank ℤ E.Point, iteratedDeriv j L 1 = 0) ∧
+      iteratedDeriv (Module.finrank ℤ E.Point) L 1 ≠ 0
+  · obtain ⟨L, hc, hLa, hvan, hnz⟩ := hA
+    exact weakBSD_order_template E L _ hc hLa hvan hnz rfl
+  · sorry -- GAP (exact): the analytic order of an analytic-at-1 continuation equals the rank
+
+#print axioms Rat_weakBSD_frozen12

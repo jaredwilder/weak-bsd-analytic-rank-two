@@ -1,0 +1,36 @@
+
+/-! ## /solve#2 step 4 (/thinkbigger): THE FROZEN TARGET for a whole FAMILY from a period CERTIFICATE.
+The per-curve input is ONLY a combinatorial certificate `hcert` (genN.py: CERT for n = 41, 137, 257, 313,
+353; OBSTRUCTION for the rank-0 controls 17, 73, 89, 97). The cusp law `hlaw` is a fact about f32 alone,
+proved once for every n. -/
+
+theorem weakBSD_rank_two_of_period_certificate (E : WeierstrassCurve.Affine ℚ) (L Λ G : ℂ → ℂ)
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hLa : AnalyticAt ℂ L 1)
+    (hGa : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) (hΛ : ∀ s, Λ s = G s * L s)
+    (hΛa : AnalyticAt ℂ Λ 1) (hsym : ∀ s, Λ (2 - s) = Λ s) (h2 : iteratedDeriv 2 Λ 1 ≠ 0)
+    (hr : Module.finrank ℤ E.Point = 2)
+    (g f F : ℂ → ℂ) (c : ℂ) (hcentral : Λ 1 = c * GapP.φ g 0)
+    (N : ℕ) (w : ℕ → ℂ)
+    (htw : GapP.φ g 0 = ∑ a ∈ Finset.range N, w a * GapP.φ f ((a : ℝ) / N))
+    (hF : ∀ z : ℂ, 0 < z.im → HasDerivAt F (f z) z)
+    (hint : ∀ a ∈ Finset.range N, IntegrableOn (fun t : ℝ => f (((a : ℝ) / N : ℝ) + I * t)) (Ioi 0))
+    (Binf : ℂ)
+    (hinf : ∀ a ∈ Finset.range N,
+      Tendsto (fun t : ℝ => F (((a : ℝ) / N : ℝ) + I * t)) atTop (𝓝 Binf))
+    (hw0 : ∑ a ∈ Finset.range N, w a = 0)
+    (Law : (ℝ → ℂ) → Prop)
+    (hcert : ∀ B : ℝ → ℂ, Law B → ∑ a ∈ Finset.range N, w a * (B ((a : ℝ) / N) - Binf) = 0)
+    (hlaw : Law (fun r : ℝ => F ((r : ℂ) + I) - I * ∫ u in (0 : ℝ)..1, f ((r : ℂ) + I * u))) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  refine weakBSD_rank_two_of_boundary_periods E L Λ G hc hLa hGa hG1 hΛ hΛa hsym h2 hr g f F c hcentral
+    N w htw hF hint Binf hinf hw0 ?_
+  have h := hcert _ hlaw
+  have hsplit : ∀ a ∈ Finset.range N, w a *
+      (F ((((a : ℝ) / N : ℝ) : ℂ) + I) - I * ∫ u in (0 : ℝ)..1, f ((((a : ℝ) / N : ℝ) : ℂ) + I * u)) =
+      w a * ((fun r : ℝ => F ((r : ℂ) + I) - I * ∫ u in (0 : ℝ)..1, f ((r : ℂ) + I * u)) ((a : ℝ) / N)
+        - Binf) + Binf * w a := by
+    intro a _; simp only; ring
+  rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib, h, ← Finset.mul_sum, hw0]
+  ring
+
+#print axioms weakBSD_rank_two_of_period_certificate

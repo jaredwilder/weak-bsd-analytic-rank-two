@@ -1,0 +1,56 @@
+
+/-! ## /solve#2 step 17 (/jspace): ONE descent theorem for EVERY rank. With full rational 2-torsion,
+B1.two_pow_finrank_mul_card_le gives 2^rank · 4 ≤ #E/2E, so a 2-descent bound 4·2^r and r ≤ rank force
+rank = r; analytic order r then gives WeakBSD. Rank 0, 1, 2, ... in one general region. -/
+
+theorem weakBSD_rank_of_descent (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (r : ℕ)
+    (hL : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      analyticOrderAt L 1 = r) (hpos : r ≤ Module.finrank ℤ E.Point)
+    (T2 : Finset E.Point) (hT : T2.card = 4) (ht : ∀ t ∈ T2, (2 : ℤ) • t = 0)
+    (hdesc : Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 4 * 2 ^ r) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  have hrank : Module.finrank ℤ E.Point = r := by
+    apply le_antisymm _ hpos
+    haveI : Module.Finite ℤ E.Point := mordell_weil_Q E
+    have h1 := B1.two_pow_finrank_mul_card_le E.Point T2 ht
+    rw [hT] at h1
+    have h2 : 2 ^ Module.finrank ℤ E.Point ≤ 2 ^ r := by
+      have := h1.trans hdesc
+      omega
+    exact (Nat.pow_le_pow_iff_right (by norm_num)).mp h2
+  obtain ⟨L, hc, hLa, hord⟩ := hL
+  refine ⟨L, hc, ?_⟩
+  rw [hLa.meromorphicOrderAt_eq, hord, hrank]
+  rfl
+
+theorem Rat_weakBSD_frozen10 (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E := by
+  by_cases h41 : (∀ n : ℕ, (EnT41.EnQ 41).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (EnT41.EnQ 41).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E41_class E h41.1 h41.2
+  by_cases h5 : (∀ n : ℕ, E5Q.LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ E5Q.toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E5_class E h5.1 h5.2
+  by_cases h9 : (∀ n : ℕ, (⟨0, 0, 0, -9, 0⟩ : WeierstrassCurve ℚ).LFunction n = WeierstrassCurve.LFunction E n) ∧
+      Module.finrank ℤ (⟨0, 0, 0, -9, 0⟩ : WeierstrassCurve ℚ).toAffine.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_of_E9_class E h9.1 h9.2
+  by_cases h32 : (∀ p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ),
+      WeierstrassCurve.minimal (p.adicCompletionIntegers ℚ) (E32R.E.baseChange (p.adicCompletion ℚ)) =
+      WeierstrassCurve.minimal (p.adicCompletionIntegers ℚ) (E.baseChange (p.adicCompletion ℚ))) ∧
+      Module.finrank ℤ E32R.E.Point = Module.finrank ℤ E.Point
+  · exact weakBSD_E32_of_minimal E h32.1 h32.2
+  by_cases hd : ∃ r : ℕ, (∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      analyticOrderAt L 1 = r) ∧ r ≤ Module.finrank ℤ E.Point ∧
+      (∃ T2 : Finset E.Point, T2.card = 4 ∧ ∀ t ∈ T2, (2 : ℤ) • t = 0) ∧
+      Nat.card (E.Point ⧸ (zsmulAddGroupHom (α := E.Point) 2).range) ≤ 4 * 2 ^ r
+  · obtain ⟨r, hL, hpos, ⟨T2, hT, ht⟩, hdesc⟩ := hd
+    exact weakBSD_rank_of_descent E r hL hpos T2 hT ht hdesc
+  by_cases hA : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1 ∧
+      (∀ j < Module.finrank ℤ E.Point, iteratedDeriv j L 1 = 0) ∧
+      iteratedDeriv (Module.finrank ℤ E.Point) L 1 ≠ 0
+  · obtain ⟨L, hc, hLa, hvan, hnz⟩ := hA
+    exact weakBSD_order_template E L _ hc hLa hvan hnz rfl
+  · sorry -- GAP (exact): the analytic order of an analytic-at-1 continuation equals the rank
+
+#print axioms weakBSD_rank_of_descent
+#print axioms Rat_weakBSD_frozen10
