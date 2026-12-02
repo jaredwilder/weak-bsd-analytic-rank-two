@@ -1,0 +1,359 @@
+[
+  {
+    "step": 2,
+    "phase": "THINK BIGGER",
+    "route": "direct torsion-free finite descent",
+    "proof": "  apply (GPTConsolidatedDirect.whole_iff_direct_descent_law).mpr\n  intro E hE\n  first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidatedDirect.whole_iff_direct_descent_law",
+      "GPTConsolidatedDirect.finite_generation_all"
+    ],
+    "file": "Round02.lean",
+    "round": 2
+  },
+  {
+    "step": 3,
+    "phase": "JSPACE",
+    "route": "finite-index independent basis",
+    "proof": "  intro E hE\n  have hc : \u2203 (L : \u2102 \u2192 \u2102) (r : \u2115) (v : Fin r \u2192 E.Point),\n      HasseWeil.HasAnalyticContinuation E L \u2227 LinearIndependent \u2124 v \u2227\n      Finite (E.Point \u29f8 Submodule.span \u2124 (Set.range v)) \u2227 analyticOrderAt L 1 = r := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,r,v,hL,hv,hf,ha\u27e9 := hc\n  exact GPTConsolidated.finite_index_taylor_certificate E L hL r v hv hf ha",
+    "refs": [
+      "GPTConsolidated.finite_index_basis_rank",
+      "GPTConsolidated.finite_index_taylor_certificate",
+      "GPTConsolidated.finite_rank_zero",
+      "GPTConsolidated.finite_cyclic_quotient_rank",
+      "GPTConsolidated.nontorsion_of_finrank_ne_zero",
+      "GPTConsolidated.no_large_prime_torsion"
+    ],
+    "file": "Round03.lean",
+    "round": 3
+  },
+  {
+    "step": 4,
+    "phase": "THINK BIGGER",
+    "route": "R4 continuation and rank",
+    "proof": "  apply OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R4.main GPTConsolidatedDirect.finite_generation_all\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidatedDirect.finite_generation_all",
+      "GPTConsolidatedFinal.absolute_convergence_all"
+    ],
+    "file": "Round04.lean",
+    "round": 4
+  },
+  {
+    "step": 5,
+    "phase": "JSPACE",
+    "route": "exact Selmer growth and stationary Sha",
+    "proof": "  apply OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.main GPTConsolidatedDirect.finite_generation_all\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidated.growth_rank_le",
+      "GPTConsolidated.growth_rank_eq_iff_stabilization",
+      "GPTConsolidated.rank_eq_of_shifted_dyadic_test",
+      "GPTConsolidated.dyadic_test_of_bounded",
+      "GPTConsolidated.torsion_card_mono_succ"
+    ],
+    "file": "Round05.lean",
+    "round": 5
+  },
+  {
+    "step": 6,
+    "phase": "THINK BIGGER",
+    "route": "finite-level dyadic alternative",
+    "proof": "  apply GPTConsolidated.whole_from_dyadic_test GPTConsolidatedDirect.finite_generation_all\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidated.whole_from_dyadic_test",
+      "GPTConsolidated.sha_growth_lower"
+    ],
+    "file": "Round06.lean",
+    "round": 6
+  },
+  {
+    "step": 7,
+    "phase": "KBK 1/3",
+    "route": "instrument: two-sided growth",
+    "proof": "  intro E hE\n  have h : \u2203 (L : \u2102 \u2192 \u2102) (a C\u2080 D\u2080 N : \u2115),\n      HasseWeil.HasMeromorphicContinuation E L \u2227 meromorphicOrderAt L 1 = a \u2227\n      (\u2200 n \u2265 N, 2^(Module.finrank \u2124 E.Point*n) \u2264 C\u2080*2^(a*n)) \u2227\n      (\u2200 n \u2265 N, 2^(a*n) \u2264 D\u2080*2^(Module.finrank \u2124 E.Point*n)) := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,a,C\u2080,D\u2080,N,hL,ha,h1,h2\u27e9 := h\n  have he := GPTConsolidated.exponent_eq_of_comparable_growth h1 h2\n  exact \u27e8L,hL,ha.trans (by rw [he])\u27e9",
+    "refs": [
+      "GPTConsolidated.exponent_le_of_eventual_domination",
+      "GPTConsolidated.exponent_eq_of_comparable_growth"
+    ],
+    "file": "Round07.lean",
+    "round": 7
+  },
+  {
+    "step": 7,
+    "phase": "KBK 2/3",
+    "route": "parity-squeezed Taylor jet",
+    "proof": "  intro E hE\n  have h : \u2203 (L : \u2102 \u2192 \u2102) (a : \u2115), HasseWeil.HasAnalyticContinuation E L \u2227\n      analyticOrderAt L 1 = a \u2227 Module.finrank \u2124 E.Point % 2 = a % 2 \u2227\n      Module.finrank \u2124 E.Point \u2264 a+1 \u2227 a \u2264 Module.finrank \u2124 E.Point+1 := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,a,hL,ha,hp,hl,hu\u27e9 := h\n  exact GPTConsolidated.rank_from_parity_jet E L hL a ha hp hl hu",
+    "refs": [
+      "GPTConsolidated.parity_squeeze",
+      "GPTConsolidated.rank_from_parity_jet",
+      "GPTConsolidated.no_parity_only_upper_bound"
+    ],
+    "file": "Round08.lean",
+    "round": 8
+  },
+  {
+    "step": 7,
+    "phase": "KBK 3/3",
+    "route": "parity amplifies growth to four",
+    "proof": "  apply GPTConsolidated.whole_from_parity_four_test GPTConsolidatedDirect.finite_generation_all\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidated.whole_from_parity_four_test",
+      "GPTConsolidatedParity.rank_eq_from_parity_growth",
+      "GPTConsolidatedParity.one_dimensional_growth_passes",
+      "GPTConsolidatedParity.two_dimensional_growth_fails"
+    ],
+    "file": "Round09.lean",
+    "round": 9
+  },
+  {
+    "step": 8,
+    "phase": "THINK BIGGER",
+    "route": "first-layer Sha certificate",
+    "proof": "  apply GPTConsolidated.whole_from_small_sha_two GPTConsolidatedDirect.finite_generation_all\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidated.whole_from_small_sha_two",
+      "GPTConsolidatedTorsion.layer_card_bound",
+      "GPTConsolidatedTorsion.small_first_layer_four_test"
+    ],
+    "file": "Round10.lean",
+    "round": 10
+  },
+  {
+    "step": 9,
+    "phase": "JSPACE",
+    "route": "reversibility of Selmer comparison",
+    "proof": "  have h3 : OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3 := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  apply (GPTConsolidatedEquiv.weakBSD_iff_stabilization GPTConsolidatedDirect.finite_generation_all h3).mpr\n  first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidatedEquiv.weakBSD_iff_stabilization",
+      "GPTConsolidatedEquiv.stabilization_from_weakBSD",
+      "GPTConsolidatedFinite.finite_no_infinite_two_divisible",
+      "GPTConsolidatedFinite.tower_layer_order"
+    ],
+    "file": "Round11.lean",
+    "round": 11
+  },
+  {
+    "step": 10,
+    "phase": "THINK BIGGER",
+    "route": "modularity and central rank after audited convergence",
+    "proof": "  apply GPTConsolidatedFinal.whole_from_modularity_rank\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidatedFinal.absolute_convergence_all",
+      "GPTConsolidatedFinal.whole_from_modularity_rank",
+      "GPTConsolidatedAnalytic.continuation_of_modularity"
+    ],
+    "file": "Round12.lean",
+    "round": 12
+  },
+  {
+    "step": 11,
+    "phase": "IMPOSSIBLE",
+    "route": "strong BSD route, audit all dependencies",
+    "proof": "  intro E hE\n  have hs : WeierstrassCurve.Affine.NumberField.StrongBSD E := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  exact hs.weakBSD",
+    "refs": [
+      "GPTWeakBSD.no_pointwise_completion_of_dirichlet",
+      "GPTWeakBSD.inverse_completion_entire",
+      "GPTConsolidatedEquiv.weakBSD_iff_stabilization"
+    ],
+    "file": "Round13.lean",
+    "round": 13
+  },
+  {
+    "step": 12,
+    "phase": "THINK BIGGER",
+    "route": "central Taylor jet",
+    "proof": "  intro E hE\n  have hj : \u2203 L : \u2102 \u2192 \u2102, HasseWeil.HasAnalyticContinuation E L \u2227\n      (\u2200 j : \u2115, j < Module.finrank \u2124 E.Point \u2192 iteratedDeriv j L 1 = 0) \u2227\n      iteratedDeriv (Module.finrank \u2124 E.Point) L 1 \u2260 0 := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,hL,hl,hn\u27e9 := hj\n  exact GPTWeakBSD.close_from_jet E L hL hl hn",
+    "refs": [
+      "GPTWeakBSD.close_from_jet"
+    ],
+    "file": "Round14.lean",
+    "round": 14
+  },
+  {
+    "step": 13,
+    "phase": "KBK 1/3",
+    "route": "continuation separated from central vanishing",
+    "proof": "  intro E hE\n  have hc : \u2203 L : \u2102 \u2192 \u2102, HasseWeil.HasAnalyticContinuation E L := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,hL\u27e9 := hc\n  apply GPTWeakBSD.close_from_jet E L hL\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidatedFinal.continuation_from_matching_forms",
+      "GPTWeakBSD.close_from_jet"
+    ],
+    "file": "Round15.lean",
+    "round": 15
+  },
+  {
+    "step": 13,
+    "phase": "KBK 2/3",
+    "route": "direct central order via modular forms",
+    "proof": "  have hm : GPTConsolidatedAnalytic.ModularityBridge := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  intro E hE\n  obtain \u27e8L,hL\u27e9 := GPTConsolidatedFinal.continuation_from_matching_forms hm E\n  refine \u27e8L,hL.hasMeromorphicContinuation,?_\u27e9\n  have hr : analyticOrderAt L 1 = Module.finrank \u2124 E.Point := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  rw [(hL.1 1).meromorphicOrderAt_eq,hr]\n  rfl",
+    "refs": [
+      "GPTConsolidatedAnalytic.hecke_eq_dirichlet_of_two_lt",
+      "GPTConsolidatedAnalytic.eq_LSeries_of_summable",
+      "GPTConsolidatedFinal.continuation_from_matching_forms"
+    ],
+    "file": "Round16.lean",
+    "round": 16
+  },
+  {
+    "step": 13,
+    "phase": "KBK 3/3",
+    "route": "direct one-level descent with finite generation",
+    "proof": "  intro E hE\n  haveI := GPTConsolidatedDirect.finite_generation_all E\n  have h : \u2203 (L : \u2102 \u2192 \u2102) (a : \u2115), HasseWeil.HasMeromorphicContinuation E L \u2227\n      meromorphicOrderAt L 1 = a \u2227 GPTConsolidatedDirect.freeDescent E.Point 2 = 2^a := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,a,hL,ha,hd\u27e9 := h\n  exact GPTConsolidatedDirect.weakBSD_of_direct_descent E L hL a ha hd",
+    "refs": [
+      "GPTConsolidatedDirect.free_descent_card",
+      "GPTConsolidatedDirect.weakBSD_of_direct_descent"
+    ],
+    "file": "Round17.lean",
+    "round": 17
+  },
+  {
+    "step": 14,
+    "phase": "THINK BIGGER",
+    "route": "meromorphic comparison independent of choice",
+    "proof": "  intro E hE\n  have hc : \u2203 L : \u2102 \u2192 \u2102, HasseWeil.HasMeromorphicContinuation E L := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,hL\u27e9 := hc\n  refine \u27e8L,hL,?_\u27e9\n  first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidatedDirect.weakBSD_iff_direct_descent",
+      "GPTConsolidatedEquiv.stabilization_from_weakBSD"
+    ],
+    "file": "Round18.lean",
+    "round": 18
+  },
+  {
+    "step": 15,
+    "phase": "JSPACE",
+    "route": "analytic order finite; then arithmetic comparison",
+    "proof": "  intro E hE\n  have hc : \u2203 (L : \u2102 \u2192 \u2102) (a : \u2115), HasseWeil.HasMeromorphicContinuation E L \u2227\n      meromorphicOrderAt L 1 = a := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,a,hL,ha\u27e9 := hc\n  haveI := GPTConsolidatedDirect.finite_generation_all E\n  have h : GPTConsolidatedDirect.freeDescent E.Point 2 = 2^a := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  exact GPTConsolidatedDirect.weakBSD_of_direct_descent E L hL a ha h",
+    "refs": [
+      "GPTConsolidatedFinal.absolute_convergence_all",
+      "GPTConsolidatedDirect.weakBSD_iff_direct_descent",
+      "GPTWeakBSD.inverse_completion_recover_regular",
+      "GPTWeakBSD.no_strong_fe_pair_pointwise"
+    ],
+    "file": "Round19.lean",
+    "round": 19
+  },
+  {
+    "step": 16,
+    "phase": "THINK BIGGER",
+    "route": "rank lower and upper inequalities",
+    "proof": "  intro E hE\n  have h : \u2203 (L : \u2102 \u2192 \u2102) (a : \u2115), HasseWeil.HasMeromorphicContinuation E L \u2227\n      meromorphicOrderAt L 1 = a \u2227 Module.finrank \u2124 E.Point \u2264 a \u2227\n      a \u2264 Module.finrank \u2124 E.Point := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,a,hL,ha,h1,h2\u27e9 := h\n  exact \u27e8L,hL,ha.trans (by rw [le_antisymm h1 h2])\u27e9",
+    "refs": [
+      "GPTConsolidated.growth_rank_le",
+      "GPTConsolidated.finite_index_basis_rank"
+    ],
+    "file": "Round20.lean",
+    "round": 20
+  },
+  {
+    "step": 17,
+    "phase": "JSPACE",
+    "route": "central germ, regularized Gamma and rank",
+    "proof": "  intro E hE\n  have h : \u2203 (\u039b U : \u2102 \u2192 \u2102), HasseWeil.HasAnalyticContinuation E (U * \u039b) \u2227\n      AnalyticAt \u2102 \u039b 1 \u2227 AnalyticAt \u2102 U 1 \u2227 U 1 \u2260 0 \u2227\n      analyticOrderAt \u039b 1 = Module.finrank \u2124 E.Point := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8\u039b,U,hL,h\u039b,hU,hu,hr\u27e9 := h\n  refine \u27e8U*\u039b,hL.hasMeromorphicContinuation,?_\u27e9\n  rw [(hL.1 1).meromorphicOrderAt_eq,analyticOrderAt_mul hU h\u039b,\n    hU.analyticOrderAt_eq_zero.mpr hu,zero_add,hr]\n  rfl",
+    "refs": [
+      "GPTWeakBSD.inverse_completion_entire",
+      "GPTWeakBSD.inverse_completion_recover_regular",
+      "GPTWeakBSD.pointwise_completion_forces_zero_nat",
+      "GPTWeakBSD.no_pointwise_completion_of_dirichlet"
+    ],
+    "file": "Round21.lean",
+    "round": 21
+  },
+  {
+    "step": 18,
+    "phase": "THINK BIGGER",
+    "route": "rank zero/one/high split without Sha",
+    "proof": "  intro E hE\n  have h : \u2203 (L : \u2102 \u2192 \u2102) (a : \u2115), HasseWeil.HasMeromorphicContinuation E L \u2227\n      meromorphicOrderAt L 1 = a := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,a,hL,ha\u27e9 := h\n  have hr : Module.finrank \u2124 E.Point = a := by\n    by_cases h0 : a = 0\n    \u00b7 subst a\n      first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n    \u00b7 by_cases h1 : a = 1\n      \u00b7 subst a\n        first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n      \u00b7 have hh : 2 \u2264 a := by omega\n        first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  exact \u27e8L,hL,ha.trans (by rw [hr])\u27e9",
+    "refs": [
+      "GPTConsolidatedDirect.finite_generation_all",
+      "GPTConsolidatedFinal.absolute_convergence_all"
+    ],
+    "file": "Round22.lean",
+    "round": 22
+  },
+  {
+    "step": 19,
+    "phase": "KBK 1/5",
+    "route": "complete direct route using matching forms",
+    "proof": "  apply GPTConsolidatedAnalytic.whole_from_modularity_and_rank GPTConsolidatedFinal.absolute_convergence_all\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidatedAnalytic.whole_from_modularity_and_rank",
+      "GPTConsolidatedFinal.absolute_convergence_all"
+    ],
+    "file": "Round23.lean",
+    "round": 23
+  },
+  {
+    "step": 19,
+    "phase": "KBK 2/5",
+    "route": "arithmetic rank certificate from finite span quotient",
+    "proof": "  intro E hE\n  have h : \u2203 (L : \u2102 \u2192 \u2102) (r : \u2115) (v : Fin r \u2192 E.Point),\n      HasseWeil.HasMeromorphicContinuation E L \u2227 meromorphicOrderAt L 1 = r \u2227\n      LinearIndependent \u2124 v \u2227 Finite (E.Point \u29f8 Submodule.span \u2124 (Set.range v)) := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,r,v,hL,ha,hv,hf\u27e9 := h\n  exact \u27e8L,hL,ha.trans (by rw [GPTConsolidated.finite_index_basis_rank E.Point r v hv hf])\u27e9",
+    "refs": [
+      "GPTConsolidated.finite_index_basis_rank",
+      "GPTConsolidated.finite_quotient_rank_span"
+    ],
+    "file": "Round24.lean",
+    "round": 24
+  },
+  {
+    "step": 19,
+    "phase": "KBK 3/5",
+    "route": "parity + two bounds, meromorphic version",
+    "proof": "  intro E hE\n  have h : \u2203 (L : \u2102 \u2192 \u2102) (a : \u2115), HasseWeil.HasMeromorphicContinuation E L \u2227\n      meromorphicOrderAt L 1 = a \u2227 Module.finrank \u2124 E.Point % 2 = a % 2 \u2227\n      Module.finrank \u2124 E.Point \u2264 a+1 \u2227 a \u2264 Module.finrank \u2124 E.Point+1 := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8L,a,hL,ha,hp,h1,h2\u27e9 := h\n  have he := GPTConsolidated.parity_squeeze hp h1 h2\n  exact \u27e8L,hL,ha.trans (by rw [he])\u27e9",
+    "refs": [
+      "GPTConsolidated.parity_squeeze",
+      "GPTConsolidated.no_parity_only_upper_bound"
+    ],
+    "file": "Round25.lean",
+    "round": 25
+  },
+  {
+    "step": 19,
+    "phase": "KBK 4/5",
+    "route": "compare at one finite-level descent count",
+    "proof": "  intro E hE\n  haveI := GPTConsolidatedDirect.finite_generation_all E\n  have h : \u2203 L : \u2102 \u2192 \u2102, HasseWeil.HasMeromorphicContinuation E L \u2227\n      meromorphicOrderAt L 1 = Module.finrank \u2124 E.Point := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  exact h",
+    "refs": [
+      "GPTConsolidatedDirect.whole_iff_direct_descent_law",
+      "GPTConsolidatedDirect.free_descent_card"
+    ],
+    "file": "Round26.lean",
+    "round": 26
+  },
+  {
+    "step": 19,
+    "phase": "KBK 5/5",
+    "route": "joint modularity and direct descent",
+    "proof": "  have hm : GPTConsolidatedAnalytic.ModularityBridge := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  intro E hE\n  haveI := GPTConsolidatedDirect.finite_generation_all E\n  obtain \u27e8L,hL\u27e9 := GPTConsolidatedFinal.continuation_from_matching_forms hm E\n  have h : \u2203 a : \u2115, meromorphicOrderAt L 1 = a \u2227 GPTConsolidatedDirect.freeDescent E.Point 2 = 2^a := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  obtain \u27e8a,ha,hd\u27e9 := h\n  exact GPTConsolidatedDirect.weakBSD_of_direct_descent E L hL.hasMeromorphicContinuation a ha hd",
+    "refs": [
+      "GPTConsolidatedFinal.continuation_from_matching_forms",
+      "GPTConsolidatedDirect.weakBSD_of_direct_descent"
+    ],
+    "file": "Round27.lean",
+    "round": 27
+  },
+  {
+    "step": 20,
+    "phase": "THINK BIGGER",
+    "route": "direct vanishing and nonvanishing split",
+    "proof": "  have hm : GPTConsolidatedAnalytic.ModularityBridge := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  intro E hE\n  obtain \u27e8L,hL\u27e9 := GPTConsolidatedFinal.continuation_from_matching_forms hm E\n  apply GPTWeakBSD.close_from_jet E L hL\n  all_goals first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")",
+    "refs": [
+      "GPTConsolidatedFinal.absolute_convergence_all",
+      "GPTWeakBSD.close_from_jet"
+    ],
+    "file": "Round28.lean",
+    "round": 28
+  },
+  {
+    "step": 21,
+    "phase": "WINNER",
+    "route": "final exact target, audited strongest direct route",
+    "proof": "  have hm : GPTConsolidatedAnalytic.ModularityBridge := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  have hr : GPTConsolidatedAnalytic.CentralRankLaw := by\n    first | solve_by_elim | exact? | aesop | (trace_state; fail \"unclosed obligation\")\n  exact GPTConsolidatedFinal.whole_from_modularity_rank hm hr",
+    "refs": [
+      "GPTConsolidatedDirect.finite_generation_all",
+      "GPTConsolidatedFinal.absolute_convergence_all",
+      "GPTConsolidatedFinal.whole_from_modularity_rank",
+      "GPTConsolidatedDirect.whole_iff_direct_descent_law"
+    ],
+    "file": "Round29.lean",
+    "round": 29
+  }
+]

@@ -1,0 +1,15 @@
+import FormalConjectures.Millennium.BSD
+import Mathlib
+#check Filter.Tendsto.eventually_ne
+#check Filter.eventually_ne_nhds
+#check Filter.eventually_ne_nhdsWithin
+#check Filter.Eventually.exists
+#check AnalyticAt.analyticOrderAt_eq_zero
+#check AnalyticAt.meromorphicOrderAt_eq
+#check meromorphicOrderAt_ne_top_iff
+#check AnalyticAt.meromorphicAt
+#check HasFPowerSeriesAt.analyticAt
+#check meromorphicOrderAt_eq_zero_iff
+#check Meromorphic.exists_meromorphicOrderAt_ne_top_iff_forall
+#check MeromorphicAt.isHolomorphicAt
+#check Complex.isOpen_re_gt

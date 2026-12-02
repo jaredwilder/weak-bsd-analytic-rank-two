@@ -1,0 +1,16 @@
+import Mathlib
+#check Array.getD
+#check Array.getElem?_eq_getElem
+#check Array.getElem?_eq_some_getElem
+#check Array.getElem?_eq_some
+#check Array.size_replicate
+#check Array.getElem_setIfInBounds
+#check Array.size_setIfInBounds
+#check Finset.sum_toList
+#check Finset.sum_toList_eq
+#check List.sum_cons
+#check List.sum_map
+#check List.foldl_cons
+#check List.foldl_append
+#check List.foldl_reverse
+#check List.toFinset_sum_count_eq

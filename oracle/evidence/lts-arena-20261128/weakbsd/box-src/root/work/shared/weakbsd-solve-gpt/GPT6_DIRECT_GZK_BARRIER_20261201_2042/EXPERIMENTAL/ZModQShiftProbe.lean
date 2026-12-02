@@ -1,0 +1,17 @@
+import E2605ActualEichlerLog
+import Mathlib
+#check ZMod.stdAddChar_apply
+#check ZMod.stdAddChar
+#check Function.Periodic.qParam
+#check Function.Periodic.qParam_add
+#check Function.Periodic.qParam_apply
+#check Complex.exp_add
+#check Complex.exp_two_pi_mul_I
+#check ZMod.val_natCast
+#check ZMod.val_natCast_of_lt
+#check ZMod.val_lt
+#check ZMod.natCast_zmod_val
+#check ZMod.val_cast
+#check ZMod.natCast_val
+#check ZMod.stdAddChar_apply
+#check Complex.exp_mul_I

@@ -1,0 +1,10 @@
+/root/work/shared/weakbsd-solve-gpt/GPT6_HORNER_20261201_1405/FixedPointKernel.lean:14:35: warning: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GPT6FixedPoint.floor_natural' depends on axioms: [propext]
+'GPT6FixedPoint.upper_natural' depends on axioms: [propext, Quot.sound]
+'GPT6FixedPoint.floor_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPT6FixedPoint.upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]

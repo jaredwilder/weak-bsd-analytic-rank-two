@@ -1,0 +1,236 @@
+import FormalConjectures.Millennium.BSD
+/-! /solve#2 step 17 (/jspace): the Hecke coefficient c(n) = Σ_{a²+b²=n, a odd, b even, a+b ≡ 1 (4)} a of y² = x³ - x:
+c(even) = 0 in general (matches the peer's a(2^k) = 0), c(1) = 1, multiplicativity and p≡3 prime-square checks. -/
+
+def hc (n : ℕ) : ℤ :=
+  ((Finset.Icc (-(n : ℤ)) n ×ˢ Finset.Icc (-(n : ℤ)) n).filter (fun ab =>
+      ab.1 ^ 2 + ab.2 ^ 2 = (n : ℤ) ∧ ab.1 % 2 = 1 ∧ ab.2 % 2 = 0 ∧ (ab.1 + ab.2) % 4 = 1)).sum (fun ab => ab.1)
+
+theorem hc_even {n : ℕ} (hn : Even n) : hc n = 0 := by
+  unfold hc
+  rw [Finset.sum_eq_zero]
+  intro ab hab
+  rw [Finset.mem_filter] at hab
+  obtain ⟨-, hsq, ha, hb, -⟩ := hab
+  exfalso
+  have hao : Odd ab.1 := Int.odd_iff.mpr ha
+  have hbe : Even ab.2 := Int.even_iff.mpr hb
+  have hodd : Odd (ab.1 ^ 2 + ab.2 ^ 2) := (hao.pow).add_even (hbe.pow_of_ne_zero (by norm_num))
+  rw [hsq] at hodd
+  exact (Int.not_even_iff_odd.mpr hodd) (by exact_mod_cast hn)
+
+theorem hc_one : hc 1 = 1 := by decide
+
+set_option maxRecDepth 400000 in
+theorem hc_checks : hc 9 = -3 ∧ hc 3 = 0 ∧ hc 5 = -2 ∧ hc 15 = hc 3 * hc 5 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
+/-! /solve#2 step 18 (/thinkbigger): the NORMALIZATION ENGINE for the Hecke character of y² = x³ - x.
+For a + bi with odd norm (a + b odd), EXACTLY ONE of its four unit rotations
+a+bi, i(a+bi) = -b+ai, -(a+bi), -i(a+bi) = b-ai is normalized (≡ 1 mod 2+2i: x odd, y even, x+y ≡ 1 mod 4). -/
+
+def Normd (x y : ℤ) : Prop := x % 2 = 1 ∧ y % 2 = 0 ∧ (x + y) % 4 = 1
+
+instance (x y : ℤ) : Decidable (Normd x y) := by unfold Normd; infer_instance
+
+theorem exists_normalized_rotation (a b : ℤ) (h : (a + b) % 2 = 1) :
+    Normd a b ∨ Normd (-b) a ∨ Normd (-a) (-b) ∨ Normd b (-a) := by
+  unfold Normd; omega
+
+theorem normalized_rotation_unique (a b : ℤ) :
+    ¬ (Normd a b ∧ Normd (-b) a) ∧ ¬ (Normd a b ∧ Normd (-a) (-b)) ∧ ¬ (Normd a b ∧ Normd b (-a)) ∧
+    ¬ (Normd (-b) a ∧ Normd (-a) (-b)) ∧ ¬ (Normd (-b) a ∧ Normd b (-a)) ∧
+    ¬ (Normd (-a) (-b) ∧ Normd b (-a)) := by
+  unfold Normd; omega
+
+/-- closure: the product of two normalized Gaussian integers is normalized
+((a+bi)(c+di) = (ac - bd) + (ad + bc) i). -/
+def NormdZ (x y : ZMod 4) : Prop := (x = 1 ∧ y = 0) ∨ (x = 3 ∧ y = 2)
+
+instance (x y : ZMod 4) : Decidable (NormdZ x y) := by unfold NormdZ; infer_instance
+
+lemma cast4 (x : ℤ) : (x : ZMod 4) = ((x % 4 : ℤ) : ZMod 4) := by
+  have h := ZMod.intCast_mod x 4
+  push_cast at h
+  exact h.symm
+
+lemma normd_iff (x y : ℤ) : Normd x y ↔ NormdZ (x : ZMod 4) (y : ZMod 4) := by
+  have e1 : Normd x y ↔ (x % 4 = 1 ∧ y % 4 = 0) ∨ (x % 4 = 3 ∧ y % 4 = 2) := by unfold Normd; omega
+  rw [e1, cast4 x, cast4 y]
+  have hx : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega
+  have hy : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega
+  rcases hx with hx | hx | hx | hx <;> rcases hy with hy | hy | hy | hy <;> rw [hx, hy] <;> decide
+
+lemma normdZ_mul : ∀ a b c d : ZMod 4, NormdZ a b → NormdZ c d → NormdZ (a * c - b * d) (a * d + b * c) := by
+  decide
+
+theorem normalized_mul {a b c d : ℤ} (h1 : Normd a b) (h2 : Normd c d) : Normd (a * c - b * d) (a * d + b * c) := by
+  rw [normd_iff] at *
+  push_cast
+  exact normdZ_mul _ _ _ _ h1 h2
+/-! /solve#2 step 20 (/thinkbigger): INERT PRIMES. For a prime p ≡ 3 mod 4, p ∣ a² + b² forces p ∣ a and p ∣ b
+(−1 is a non-square mod p). So every Gaussian norm p^k is p^(k/2)·unit, and the Hecke coefficient at p^k is
+forced, with no ideal theory. -/
+
+theorem inert_dvd {p : ℕ} [hp : Fact p.Prime] (h3 : p % 4 = 3) {a b : ℤ} (h : (p : ℤ) ∣ a ^ 2 + b ^ 2) :
+    (p : ℤ) ∣ a ∧ (p : ℤ) ∣ b := by
+  have hz : ((a : ZMod p)) ^ 2 + ((b : ZMod p)) ^ 2 = 0 := by
+    have := (ZMod.intCast_zmod_eq_zero_iff_dvd (a ^ 2 + b ^ 2) p).mpr h
+    push_cast at this; exact this
+  have hns : ¬ IsSquare (-1 : ZMod p) := by
+    rw [ZMod.exists_sq_eq_neg_one_iff]; omega
+  have hb : (b : ZMod p) = 0 := by
+    by_contra hb
+    apply hns
+    refine ⟨(a : ZMod p) / (b : ZMod p), ?_⟩
+    field_simp
+    linear_combination -hz
+  have ha : (a : ZMod p) = 0 := by
+    rw [hb] at hz; simpa using hz
+  exact ⟨(ZMod.intCast_zmod_eq_zero_iff_dvd a p).mp ha, (ZMod.intCast_zmod_eq_zero_iff_dvd b p).mp hb⟩
+
+/-! KBK round 1: INERT-PRIME RECURSION for the Hecke coefficient of y² = x³ - x.
+p ≡ 3 mod 4: hc(p^(k+2)) = -p · hc(p^k), hc(p) = 0, hence hc(p^(2j)) = (-p)^j, hc(p^(2j+1)) = 0
+(= the Euler recursion x(p^(k+2)) = a_p x(p^(k+1)) - p x(p^k) with a_p = 0). -/
+
+def hcS (n : ℕ) : Finset (ℤ × ℤ) :=
+  (Finset.Icc (-(n : ℤ)) n ×ˢ Finset.Icc (-(n : ℤ)) n).filter (fun ab =>
+      ab.1 ^ 2 + ab.2 ^ 2 = (n : ℤ) ∧ ab.1 % 2 = 1 ∧ ab.2 % 2 = 0 ∧ (ab.1 + ab.2) % 4 = 1)
+
+lemma hc_def (n : ℕ) : hc n = (hcS n).sum (fun ab => ab.1) := rfl
+
+lemma bound_of_sq {a b n : ℤ} (h : a ^ 2 + b ^ 2 = n) : -n ≤ a ∧ a ≤ n := by
+  have hb := sq_nonneg b
+  constructor
+  · rcases le_or_gt 0 a with ha | ha
+    · nlinarith
+    · nlinarith [mul_nonneg (by omega : (0:ℤ) ≤ -a) (by omega : (0:ℤ) ≤ -a - 1)]
+  · rcases le_or_gt a 0 with ha | ha
+    · nlinarith
+    · nlinarith [mul_nonneg (by omega : (0:ℤ) ≤ a) (by omega : (0:ℤ) ≤ a - 1)]
+
+lemma mem_hcS (n : ℕ) (ab : ℤ × ℤ) :
+    ab ∈ hcS n ↔ ab.1 ^ 2 + ab.2 ^ 2 = (n : ℤ) ∧ Normd ab.1 ab.2 := by
+  unfold hcS Normd
+  rw [Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc]
+  constructor
+  · rintro ⟨-, h⟩; exact h
+  · rintro ⟨h, hn⟩
+    have h1 := bound_of_sq h
+    have h2 := bound_of_sq (show ab.2 ^ 2 + ab.1 ^ 2 = (n:ℤ) by linarith)
+    exact ⟨⟨h1, h2⟩, h, hn⟩
+
+lemma normd_neg_mul {P a b : ℤ} (hP : P % 4 = 3) : Normd (P * a) (P * b) ↔ Normd (-a) (-b) := by
+  rw [normd_iff, normd_iff]
+  have hc4 : (P : ZMod 4) = -1 := by rw [cast4 P, hP]; decide
+  push_cast
+  rw [hc4, neg_one_mul, neg_one_mul]
+
+lemma inert_split {p : ℕ} [hp : Fact p.Prime] (h3 : p % 4 = 3) (k : ℕ) {a b : ℤ}
+    (h : a ^ 2 + b ^ 2 = (p:ℤ) ^ (k + 2)) :
+    ∃ a' b', a = p * a' ∧ b = p * b' ∧ a' ^ 2 + b' ^ 2 = (p:ℤ) ^ k := by
+  have hd : (p:ℤ) ∣ a ^ 2 + b ^ 2 := by rw [h]; exact dvd_pow_self _ (by omega)
+  obtain ⟨⟨a', rfl⟩, ⟨b', rfl⟩⟩ := inert_dvd h3 hd
+  refine ⟨a', b', rfl, rfl, ?_⟩
+  have hp2 : (p:ℤ) ^ 2 ≠ 0 := pow_ne_zero _ (by exact_mod_cast hp.out.ne_zero)
+  apply mul_left_cancel₀ hp2
+  rw [pow_add] at h
+  linear_combination h
+
+theorem hc_inert_step {p : ℕ} [hp : Fact p.Prime] (h3 : p % 4 = 3) (k : ℕ) :
+    hc (p ^ (k + 2)) = -(p : ℤ) * hc (p ^ k) := by
+  have hP : (p : ℤ) % 4 = 3 := by omega
+  have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
+  rw [hc_def, hc_def, Finset.mul_sum]
+  apply Finset.sum_nbij' (fun ab : ℤ × ℤ => (-(ab.1 / (p:ℤ)), -(ab.2 / (p:ℤ)))) (fun ab : ℤ × ℤ => (-(p:ℤ) * ab.1, -(p:ℤ) * ab.2))
+  · rintro ⟨a, b⟩ hab
+    rw [mem_hcS] at hab
+    rw [mem_hcS]
+    obtain ⟨h, hn⟩ := hab
+    push_cast at h
+    obtain ⟨a', b', rfl, rfl, h'⟩ := inert_split h3 k h
+    dsimp only at hn ⊢
+    rw [Int.mul_ediv_cancel_left _ hp0, Int.mul_ediv_cancel_left _ hp0]
+    push_cast
+    exact ⟨by linear_combination h', (normd_neg_mul hP).mp hn⟩
+  · rintro ⟨a, b⟩ hab
+    rw [mem_hcS] at hab
+    rw [mem_hcS]
+    obtain ⟨h, hn⟩ := hab
+    push_cast at h ⊢
+    dsimp only at hn ⊢
+    refine ⟨by linear_combination (p:ℤ) ^ 2 * h, ?_⟩
+    have e1 : -(p:ℤ) * a = p * (-a) := by ring
+    have e2 : -(p:ℤ) * b = p * (-b) := by ring
+    rw [e1, e2, normd_neg_mul hP, neg_neg, neg_neg]
+    exact hn
+  · rintro ⟨a, b⟩ hab
+    rw [mem_hcS] at hab
+    obtain ⟨h, hn⟩ := hab
+    push_cast at h
+    obtain ⟨a', b', rfl, rfl, h'⟩ := inert_split h3 k h
+    simp only [Int.mul_ediv_cancel_left _ hp0, Prod.mk.injEq]
+    constructor <;> ring
+  · rintro ⟨a, b⟩ hab
+    have e1 : -(p:ℤ) * a = p * (-a) := by ring
+    have e2 : -(p:ℤ) * b = p * (-b) := by ring
+    simp only [e1, e2, Int.mul_ediv_cancel_left _ hp0, neg_neg]
+  · rintro ⟨a, b⟩ hab
+    rw [mem_hcS] at hab
+    obtain ⟨h, hn⟩ := hab
+    push_cast at h
+    obtain ⟨a', b', rfl, rfl, h'⟩ := inert_split h3 k h
+    simp only [Int.mul_ediv_cancel_left _ hp0]
+    ring
+
+theorem hc_inert_prime {p : ℕ} [hp : Fact p.Prime] (h3 : p % 4 = 3) : hc p = 0 := by
+  rw [hc_def]
+  apply Finset.sum_eq_zero
+  rintro ⟨a, b⟩ hab
+  exfalso
+  rw [mem_hcS] at hab
+  obtain ⟨h, -⟩ := hab
+  obtain ⟨⟨a', rfl⟩, ⟨b', rfl⟩⟩ := inert_dvd h3 (a := a) (b := b) (by rw [h])
+  have h2 : (p:ℤ) * (p * (a' ^ 2 + b' ^ 2)) = p * 1 := by dsimp only at h; linear_combination h
+  have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
+  have h3' : (p:ℤ) * (a' ^ 2 + b' ^ 2) = 1 := mul_left_cancel₀ hp0 h2
+  have : (p:ℤ) ∣ 1 := ⟨_, h3'.symm⟩
+  have hp1 : (p:ℤ) ≤ 1 := Int.le_of_dvd one_pos this
+  have := hp.out.two_le
+  omega
+
+theorem hc_inert_pow {p : ℕ} [hp : Fact p.Prime] (h3 : p % 4 = 3) (j : ℕ) :
+    hc (p ^ (2 * j)) = (-(p:ℤ)) ^ j ∧ hc (p ^ (2 * j + 1)) = 0 := by
+  induction j with
+  | zero => exact ⟨by simpa using hc_one, by simpa using hc_inert_prime h3⟩
+  | succ j ih =>
+    have e1 : 2 * (j + 1) = 2 * j + 2 := by ring
+    have e2 : 2 * j + 2 + 1 = (2 * j + 1) + 2 := by ring
+    rw [e1, e2, hc_inert_step h3, hc_inert_step h3, ih.1, ih.2]
+    constructor <;> ring
+
+#print axioms hc_inert_step
+#print axioms hc_inert_pow
+
+/- /solve#3 step 16 (/thinkbigger): hc AS AN ArithmeticFunction in the PEER'S E32_wallA form, with hrec
+   discharged at p = 2 and every inert prime. -/
+lemma hc_zero : hc 0 = 0 := hc_even (by decide)
+
+def hcA : ArithmeticFunction ℤ := ⟨fun n => hc n, hc_zero⟩
+
+lemma hcA_apply (n : ℕ) : hcA n = hc n := rfl
+
+theorem hcA_rec_two (k : ℕ) :
+    hcA (2 ^ (k + 2)) = hcA 2 * hcA (2 ^ (k + 1)) - (if (2 : ℕ) = 2 then 0 else 2) * hcA (2 ^ k) := by
+  simp only [hcA_apply, if_pos rfl, zero_mul, sub_zero]
+  rw [hc_even ⟨2 ^ (k + 1), by ring⟩, hc_even (by decide : Even 2), zero_mul]
+  simp
+
+theorem hcA_rec_inert {p : ℕ} [hp : Fact p.Prime] (h3 : p % 4 = 3) (k : ℕ) :
+    hcA (p ^ (k + 2)) = hcA p * hcA (p ^ (k + 1)) - (if p = 2 then 0 else (p : ℤ)) * hcA (p ^ k) := by
+  have hp2 : p ≠ 2 := by omega
+  simp only [hcA_apply, if_neg hp2]
+  rw [hc_inert_step h3, hc_inert_prime h3]
+  ring
+
+#print axioms hcA_rec_two
+#print axioms hcA_rec_inert

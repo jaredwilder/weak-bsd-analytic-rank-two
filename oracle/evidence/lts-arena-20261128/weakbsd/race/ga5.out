@@ -1,0 +1,11 @@
+/root/arena/race2/ga5.lean:76:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ga5.lean:100:32: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'piece_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RESULT ga5.lean CLEAN

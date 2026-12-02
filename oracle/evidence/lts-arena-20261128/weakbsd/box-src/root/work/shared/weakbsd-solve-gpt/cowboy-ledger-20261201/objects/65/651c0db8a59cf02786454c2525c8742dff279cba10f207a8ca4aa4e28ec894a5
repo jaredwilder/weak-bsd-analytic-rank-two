@@ -1,0 +1,96 @@
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:13:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+hsum : ∀ (s : ℂ), 3 / 2 < s.re → LSeriesSummable (⇑(Campaign3Inverse.Mangoldt E)) s
+hprime : ∀ (s : ℂ), 3 / 2 < s.re → LSeries (⇑(Campaign3Inverse.Mangoldt E)) s = -logDeriv (WeierstrassCurve.LSeries E) s
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun z => (z - 1) * logDeriv L z) (𝓝[≠] 1) (𝓝 ↑(Module.finrank ℤ E.Point))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+hsum : ∀ (s : ℂ), 3 / 2 < s.re → LSeriesSummable (⇑(Campaign3Inverse.Mangoldt E)) s
+hprime : ∀ (s : ℂ), 3 / 2 < s.re → LSeries (⇑(Campaign3Inverse.Mangoldt E)) s = -logDeriv (WeierstrassCurve.LSeries E) s
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun z => (z - 1) * logDeriv L z) (𝓝[≠] 1) (𝓝 ↑(Module.finrank ℤ E.Point))
+'Campaign3Round08.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:23:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+hz : Tendsto (fun s => (s - 1) * Campaign3Inverse.HigherPart E s) (𝓝[{s | 1 ≤ s.re}] 1) (𝓝 0)
+hd :
+  ∀ (s : ℂ),
+    3 / 2 < s.re →
+      -logDeriv (WeierstrassCurve.LSeries E) s =
+        Campaign3Inverse.PrimePart E s + Campaign3Inverse.SquarePart E s + Campaign3Inverse.HigherPart E s
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Module.finrank ℤ E.Point)))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+hz : Tendsto (fun s => (s - 1) * Campaign3Inverse.HigherPart E s) (𝓝[{s | 1 ≤ s.re}] 1) (𝓝 0)
+hd :
+  ∀ (s : ℂ),
+    3 / 2 < s.re →
+      -logDeriv (WeierstrassCurve.LSeries E) s =
+        Campaign3Inverse.PrimePart E s + Campaign3Inverse.SquarePart E s + Campaign3Inverse.HigherPart E s
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Module.finrank ℤ E.Point)))
+'Campaign3Round09.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:30:43: error: unclosed mathematical obligation
+case h3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:30:43: error: unclosed mathematical obligation
+case hp
+⊢ GPTConsolidated.ArithmeticParity
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:30:20: error: (deterministic) timeout at `transform`, maximum number of heartbeats (24000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+case h3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+case hp
+⊢ GPTConsolidated.ArithmeticParity
+'Campaign3Round10.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:37:35: error: unclosed mathematical obligation
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:39:33: error: unclosed mathematical obligation
+h3 : OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H2
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+h3 : OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H2
+'Campaign3Round11.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:46:35: error: unclosed mathematical obligation
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:44:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (24000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+'Campaign3Round12.whole_target' does not depend on any axioms
+Try this:
+  [apply] exact WeierstrassCurve.Affine.Rat.strongBSD E
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:59:21: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:59:21: warning: Unused tactic linter: `(trace_state; fail "unclosed mathematical obligation")` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Campaign3Round13.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Try this:
+  [apply] exact HasseWeil.exists_hasMeromorphicContinuation E
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch08.lean:65:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (24000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Campaign3Round14.whole_target' does not depend on any axioms

@@ -1,0 +1,35 @@
+/root/arena/race2/z14.lean:27:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/z14.lean:70:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/z14.lean:91:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'hc_inert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hc_inert_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/arena/race2/z14.lean:224:24: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcA_apply, zero_mul, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/race2/z14.lean:224:36: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcA_apply, if_pos rfl, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/race2/z14.lean:224:46: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcA_apply, if_pos rfl, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'hcA_rec_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hcA_rec_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RESULT z14.lean CLEAN

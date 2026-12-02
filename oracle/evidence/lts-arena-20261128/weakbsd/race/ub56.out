@@ -1,0 +1,148 @@
+/root/arena/race2/ub56.lean:16:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub56.lean:130:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/arena/race2/ub56.lean:3417:64: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/race2/ub56.lean:3444:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub56.lean:3446:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/race2/ub56.lean:3457:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub56.lean:3469:8: warning: declaration uses `sorry`
+/root/arena/race2/ub56.lean:3477:8: warning: declaration uses `sorry`
+/root/arena/race2/ub56.lean:3488:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub56.lean:3492:8: warning: declaration uses `sorry`
+/root/arena/race2/ub56.lean:3532:8: warning: declaration uses `sorry`
+/root/arena/race2/ub56.lean:3537:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub56.lean:3543:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/race2/ub56.lean:3556:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub56.lean:3598:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/race2/ub56.lean:3600:81: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/race2/ub56.lean:3598:41: warning: Unused tactic linter: `linear_combination -h2 - h3` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/race2/ub56.lean:3600:81: warning: Unused tactic linter: `linear_combination (r1 + r2 + r3) * h2 + (r1 + r2 + r3) * h3` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/race2/ub56.lean:3620:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub56.lean:3650:45: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self, mul_zero, zero_mul] at hA hB
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/race2/ub56.lean:3668:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub56.lean:3690:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub56.lean:3715:8: warning: declaration uses `sorry`
+/root/arena/race2/ub56.lean:3775:8: warning: declaration uses `sorry`
+/root/arena/race2/ub56.lean:3791:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub56.lean:3846:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub56.lean:3847:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub56.lean:3828:25: warning: This simp argument is unused:
+  CharTwo.add_self_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [two_zsmul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/race2/ub56.lean:3911:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub56.lean:3909:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub56.lean:3913:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub56.lean:3948:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub56.lean:3954:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'E5_rank_le_one_close' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'E5_weakBSD_close' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+LEAN_RESULT ub56.lean CLEAN

@@ -1,0 +1,21 @@
+def WeierstrassCurve.localPolynomial.{u_1, u_2} : (R : Type u_1) →
+  [inst : CommRing R] →
+    [inst_1 : IsDomain R] →
+      [IsDiscreteValuationRing R] →
+        {K : Type u_2} →
+          [inst_3 : Field K] → [inst_4 : Algebra R K] → [IsFractionRing R K] → WeierstrassCurve K → Polynomial ℤ :=
+fun R [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K} [Field K] [Algebra R K] [IsFractionRing R K] W =>
+  if WeierstrassCurve.HasGoodReduction R (WeierstrassCurve.minimal R W) then
+    1 -
+        Polynomial.C
+            (↑(Nat.card (IsLocalRing.ResidueField R)) + 1 -
+              ↑(Nat.card (WeierstrassCurve.reduction R (WeierstrassCurve.minimal R W)).toAffine.Point)) *
+          Polynomial.X +
+      Polynomial.C ↑(Nat.card (IsLocalRing.ResidueField R)) * Polynomial.X ^ 2
+  else
+    if WeierstrassCurve.HasSplitMultiplicativeReduction R (WeierstrassCurve.minimal R W) then 1 - Polynomial.X
+    else if WeierstrassCurve.HasMultiplicativeReduction R (WeierstrassCurve.minimal R W) then 1 + Polynomial.X else 1
+/root/arena/race2/z3.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+LEAN_RESULT z3.lean CLEAN

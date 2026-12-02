@@ -1,0 +1,12 @@
+import E2605FastOneDimAllCoefficients
+import FearlessSquarefreeCoeff
+import Mathlib
+#check WeierstrassCurve.LFunction_isMultiplicative
+#check ArithmeticFunction.IsMultiplicative.map_mul_of_coprime
+#check ArithmeticFunction.IsMultiplicative.map_mul
+#check ArithmeticFunction.IsMultiplicative.mul_of_coprime
+#check hc_mul
+#check Nat.Coprime
+#check Nat.Coprime.mul_self
+#check Nat.Coprime.pow_left
+#check Nat.Coprime.pow_right

@@ -1,0 +1,16 @@
+import E2605HeightGap
+import TunnellExactSolutionCard
+/-! Final transitive dependency receipt, with latest peer endpoints. -/
+#print axioms FearlessHeight.exists_canonical
+#print axioms FearlessHeight.canonical_nsmul
+#print axioms FearlessHeight.finite_logHeight_le
+#print axioms FearlessHeight.effective_canonical_comparison
+#print axioms FearlessHeight.E2605_height_quantized
+#print axioms FearlessHeight.E2605_BSD_of_height_gap
+#print axioms GPT6GZKFullStrike.cmOrder31_quotient_by_conductor_split
+#print axioms GPT6CMClass31.primeClass3_order_eq_three
+#print axioms GPT6CMClass31.primeClass3_three_orbit_equiv
+#print axioms GPT6GZKFullStrike.E80755_actual_integer_triples_cardinalities
+#print axioms GPT6GZKFullStrike.E80755_actual_integer_solution_discrepancy_nonzero
+#print axioms GPT6ComplexZeroFree.actual_elliptic_complex_time_heat_zero_free_ct_two
+#print axioms GPT6HardClose.E2605_explicit_third_half_moment_positive

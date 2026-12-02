@@ -1,0 +1,6 @@
+import BSDLogBridge
+import PrimeLog
+#check Campaign2.elliptic_log_coefficient_agreement
+#check Campaign2.elliptic_inverse_exists
+#check Campaign2.log_derivative_from_inverse
+#check GPT6MiracleLog.full_weakBSD_iff_logarithmic_residue

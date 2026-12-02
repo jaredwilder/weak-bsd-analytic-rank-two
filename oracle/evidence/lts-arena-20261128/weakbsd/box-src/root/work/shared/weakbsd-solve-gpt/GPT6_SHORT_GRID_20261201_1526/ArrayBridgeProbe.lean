@@ -1,0 +1,13 @@
+import Mathlib
+#check Array.getElem_setIfInBounds
+#check Array.getElem_setIfInBounds_self
+#check Array.getElem_setIfInBounds_ne
+#check Array.getElem_set
+#check Array.getElem_set_ne
+#check Array.getD_setIfInBounds
+#check Array.getD_set
+#check Array.getElem_setIfInBounds'
+#check Array.getElem_setIfInBounds_of_ne
+#check Array.setIfInBounds_eq_set
+#check Array.setIfInBounds
+#check Array.setIfInBounds_eq

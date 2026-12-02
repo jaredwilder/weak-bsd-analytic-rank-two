@@ -1,0 +1,92 @@
+
+theorem T36_one_mod3 (p : ℕ) [Fact p.Prime] (γ : ZMod p) (hγ1 : γ ^ (p - 1) = 1)
+    (hsum : ∀ f : ZMod p → ℤ, ∑ s, f s = f 0 + ∑ k ∈ range (p - 1), f (γ ^ k))
+    (m : ℕ) (hm : p - 1 = 3 * m) : ∃ X : ℤ, T36 p 1 = 1 + 3 * X := by
+  unfold T36
+  rw [hsum, hm]
+  have hper : ∀ k, quadraticChar (ZMod p) ((γ ^ (k + m)) ^ 3 + 1) = quadraticChar (ZMod p) ((γ ^ k) ^ 3 + 1) := by
+    intro k
+    have : (γ ^ (k + m)) ^ 3 = (γ ^ k) ^ 3 * γ ^ (3 * m) := by ring
+    rw [this, ← hm, hγ1, mul_one]
+  rw [c36_sum_periodm (fun k => quadraticChar (ZMod p) ((γ ^ k) ^ 3 + 1)) m hper]
+  refine ⟨∑ k ∈ range m, quadraticChar (ZMod p) ((γ ^ k) ^ 3 + 1), ?_⟩
+  simp
+
+theorem c36_prime_split (p : ℕ) [hp : Fact p.Prime] (hp5 : 5 ≤ p) (h3 : p % 3 = 1) :
+    c36 p = (p : ℤ) - ((Finset.univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + 1).card : ℤ) := by
+  obtain ⟨γ, hγ1, hinj, hsum⟩ := c36_exists_gen p
+  have hp2 : p ≠ 2 := by omega
+  set m := (p - 1) / 3 with hmdef
+  have hm : p - 1 = 3 * m := by omega
+  have hm0 : 0 < m := by omega
+  have hγ0 : γ ≠ 0 := by
+    rintro rfl
+    rw [zero_pow (by omega)] at hγ1
+    exact zero_ne_one hγ1
+  have hω3 : (γ ^ m) ^ 3 = 1 := by rw [← pow_mul, mul_comm, ← hm, hγ1]
+  have hω1 : γ ^ m ≠ 1 := by
+    intro h
+    have := hinj m 0 (by omega) (by omega) (by rw [pow_zero]; exact h)
+    omega
+  set U : ℕ → ℤ := fun k => T36 p ((γ ^ k) ^ 2) with hU
+  have hper : ∀ k, U (k + 3) = U k := by
+    intro k
+    simp only [hU]
+    rw [show (γ ^ (k + 3)) ^ 2 = γ ^ 6 * (γ ^ k) ^ 2 by ring, T36_twist6 p _ γ hγ0]
+  have hper2 : ∀ k, U (k + 3) ^ 2 = U k ^ 2 := fun k => by rw [hper]
+  have e1 := hsum (fun s => T36 p (s ^ 2))
+  rw [U36_sum p hp2, hm] at e1
+  have e1' := c36_sum_period3 U hper m
+  simp only [hU] at e1'
+  rw [e1'] at e1
+  have e2 := hsum (fun s => T36 p (s ^ 2) ^ 2)
+  rw [U36_sq_sum p hp2 hω3 hω1, hm] at e2
+  have e2' := c36_sum_period3 (fun k => U k ^ 2) hper2 m
+  simp only [hU] at e2'
+  rw [e2'] at e2
+  have h00 : T36 p ((0 : ZMod p) ^ 2) = 0 := by
+    rw [show (0 : ZMod p) ^ 2 = 0 by ring]; exact T36_zero p hp2
+  simp only [h00, zero_add, pow_zero, one_pow, pow_one] at e1 e2
+  set A := T36 p 1
+  set B := T36 p (γ ^ 2)
+  set C := T36 p ((γ ^ 2) ^ 2)
+  have hpm : (p : ℤ) - 1 = 3 * m := by
+    have : ((p - 1 : ℕ) : ℤ) = ((3 * m : ℕ) : ℤ) := by rw [hm]
+    push_cast [Nat.cast_sub hp.out.one_le] at this; linarith
+  have hmz : (m : ℤ) ≠ 0 := by exact_mod_cast hm0.ne'
+  have s1 : A + B + C = 0 := by
+    have : (m : ℤ) * (A + B + C) = m * 0 := by linarith
+    exact mul_left_cancel₀ hmz this
+  have s2 : A ^ 2 + B ^ 2 + C ^ 2 = 6 * p := by
+    have : (m : ℤ) * (A ^ 2 + B ^ 2 + C ^ 2) = m * (6 * p) := by rw [hpm] at e2; linarith
+    exact mul_left_cancel₀ hmz this
+  have hC : C = -A - B := by linarith
+  rw [hC] at s2
+  have hq : A ^ 2 + A * B + B ^ 2 = 3 * p := by nlinarith
+  have hA2 : A % 2 = 0 := T36_one_even p hp2 hω3 hω1
+  obtain ⟨X, hX⟩ := T36_one_mod3 p γ hγ1 hsum m hm
+  set a := -(A / 2) with ha
+  have hAa : A = -2 * a := by omega
+  have hkey : (B - a) ^ 2 + 3 * a ^ 2 = 3 * p := by rw [hAa] at hq; linear_combination hq
+  have h3d : (3 : ℤ) ∣ (B - a) := Int.prime_three.dvd_of_dvd_pow (n := 2) ⟨(p : ℤ) - a ^ 2, by linear_combination hkey⟩
+  obtain ⟨b, hb⟩ := h3d
+  have hab : a ^ 2 + 3 * b ^ 2 = p := by
+    rw [hb] at hkey
+    have : (3 : ℤ) * (a ^ 2 + 3 * b ^ 2) = 3 * p := by linear_combination hkey
+    exact mul_left_cancel₀ (by norm_num) this
+  have ha3 : a % 3 = 1 := by omega
+  rw [c36_split_eval p hp.out hp5 hab ha3, card_affine_36 p hp2]
+  linarith
+
+theorem c36_prime (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) :
+    c36 p = (p : ℤ) - ((Finset.univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + 1).card : ℤ) := by
+  have h : p % 3 = 1 ∨ p % 3 = 2 := by
+    have : ¬ 3 ∣ p := by
+      intro h3
+      rcases (Fact.out : p.Prime).eq_one_or_self_of_dvd 3 h3 with h | h <;> omega
+    omega
+  rcases h with h | h
+  · exact c36_prime_split p hp5 h
+  · exact c36_prime_inert p h
+
+#print axioms c36_prime

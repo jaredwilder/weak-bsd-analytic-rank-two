@@ -1,0 +1,4 @@
+print("FORM ",qfbred(Qfb(217152800,-26390863,801829)));
+print("FORM ",qfbred(Qfb(1520069600,-26390863,114547)));
+print("FORM ",qfbred(Qfb(1520069600,1710831537,481383311)));
+quit;

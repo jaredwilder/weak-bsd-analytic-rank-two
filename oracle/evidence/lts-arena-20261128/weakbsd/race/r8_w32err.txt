@@ -1,0 +1,92 @@
+1367:EXIT=1
+46
+/root/arena/race2/w32.lean:8265:36: error: unsolved goals
+⊢ False
+/root/arena/race2/w32.lean:8269:38: error: unsolved goals
+⊢ False
+/root/arena/race2/w32.lean:8281:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/w32.lean:8318:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+--
+/root/arena/race2/w32.lean:8350:32: error(lean.unknownIdentifier): Unknown identifier `v.asIdeal`
+/root/arena/race2/w32.lean:8351:33: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8352:23: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletionIntegers`
+/root/arena/race2/w32.lean:8354:33: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8355:23: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletionIntegers`
+/root/arena/race2/w32.lean:8352:72: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8355:72: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8357:41: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8358:21: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletionIntegers`
+/root/arena/race2/w32.lean:8359:25: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8361:43: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8366:36: error(lean.unknownIdentifier): Unknown identifier `v.asIdeal`
+/root/arena/race2/w32.lean:8367:27: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8369:56: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8371:36: error(lean.unknownIdentifier): Unknown identifier `v.asIdeal`
+/root/arena/race2/w32.lean:8372:27: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8374:66: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8374:93: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8378:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/w32.lean:8410:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/w32.lean:8411:41: error(lean.unknownIdentifier): Unknown identifier `v.asIdeal`
+/root/arena/race2/w32.lean:8412:50: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletionIntegers`
+/root/arena/race2/w32.lean:8413:24: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8415:82: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8416:27: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8416:65: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8420:40: error: typeclass instance problem is stuck
+  IsFractionRing ?m.19 ℚ
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, and fifth type arguments to `IsFractionRing` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/root/arena/race2/w32.lean:8428:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+--
+/root/arena/race2/w32.lean:8430:42: error(lean.unknownIdentifier): Unknown identifier `v.asIdeal`
+/root/arena/race2/w32.lean:8432:24: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:8434:29: error(lean.unknownIdentifier): Unknown identifier `v`
+/root/arena/race2/w32.lean:8435:8: error(lean.unknownIdentifier): Unknown identifier `card_residueField_adicCompletionIntegers_rat_w`
+/root/arena/race2/w32.lean:8434:35: error: unsolved goals
+hv : sorry = Ideal.span {↑2}
+k : ℕ
+hk : 1 ≤ k
+⊢ ℕ
+/root/arena/race2/w32.lean:8440:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+--
+/root/arena/race2/w32.lean:8685:4: error(lean.unknownIdentifier): Unknown identifier `card_residueField_adicCompletionIntegers_rat_w`
+/root/arena/race2/w32.lean:8683:36: error: unsolved goals
+v : HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hv : v.asIdeal = Ideal.span {↑2}
+hp2 : ↑(Rat.HeightOneSpectrum.primesEquiv v) = 2
+k : ℕ
+hk : 1 ≤ k
+⊢ E32Q_w.LFunction (2 ^ k) = 0
+--
+/root/arena/race2/w32.lean:9126:33: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletionIntegers`
+/root/arena/race2/w32.lean:9126:81: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:9130:75: error(lean.unknownIdentifier): Unknown identifier `v.asIdeal`
+/root/arena/race2/w32.lean:9131:25: error(lean.unknownIdentifier): Unknown identifier `v.adicCompletion`
+/root/arena/race2/w32.lean:9133:57: error(lean.unknownIdentifier): Unknown identifier `v.asIdeal`
+/root/arena/race2/w32.lean:9132:38: error: unsolved goals
+hv : ↑2 ∉ sorry
+⊢ sorry
+/root/arena/race2/w32.lean:9148:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/w32.lean:9174:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+--
+/root/arena/race2/w32.lean:9202:4: error(lean.unknownIdentifier): Unknown identifier `card_residueField_adicCompletionIntegers_rat_w`
+/root/arena/race2/w32.lean:9200:82: error: unsolved goals
+E : WeierstrassCurve ℚ
+v : HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+n : ℕ
+⊢ E.LFunction (↑(Rat.HeightOneSpectrum.primesEquiv v) ^ n) =
+    (localEulerFactor (↥(HeightOneSpectrum.adicCompletionIntegers ℚ v)) E⁄(HeightOneSpectrum.adicCompletion ℚ v))
+      (Nat.card (IsLocalRing.ResidueField ↥(HeightOneSpectrum.adicCompletionIntegers ℚ v)) ^ n)

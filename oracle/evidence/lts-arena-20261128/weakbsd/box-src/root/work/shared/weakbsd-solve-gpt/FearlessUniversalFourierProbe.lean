@@ -1,0 +1,36 @@
+import FearlessUniversalCuspHeat
+open Complex UpperHalfPlane Filter Set Asymptotics MeasureTheory
+open scoped Topology Manifold ModularForm
+#check FormalMultilinearSeries.ofScalars
+#check FormalMultilinearSeries.ofScalars_apply
+#check FormalMultilinearSeries.ofScalars_apply_eq
+#check FormalMultilinearSeries.norm_ofScalars
+#check FormalMultilinearSeries.ofScalars_norm
+#check FormalMultilinearSeries.le_radius_of_summable
+#check FormalMultilinearSeries.hasFPowerSeriesOnBall
+#check FormalMultilinearSeries.hasFPowerSeriesOnBall_sum
+#check HasFPowerSeriesOnBall.differentiableOn
+#check HasFPowerSeriesOnBall.analyticOnNhd
+#check FormalMultilinearSeries.sum
+#check FormalMultilinearSeries.sum_ofScalars
+#check FormalMultilinearSeries.ofScalars_sum
+#check Metric.eball
+#check ENNReal.coe_one
+#check Metric.eball_coe
+#check Metric.mem_ball
+#check Metric.mem_eball
+#check Function.Periodic.norm_qParam_lt_one
+#check Function.Periodic.qParam_tendsto
+#check UpperHalfPlane.qParam_tendsto_atImInfty
+#check UpperHalfPlane.hasFPowerSeriesOnBall_cuspFunction
+#check HasFPowerSeriesAt.eq_formalMultilinearSeries
+#check HasFPowerSeriesAt.eq_formalMultilinearSeries_of_scalars
+#check HasFPowerSeriesAt.eq_ofScalars
+#check HasSum.tsum_eq
+#check Summable.tsum_eq_zero_add
+#check Complex.norm_intCast
+#check Real.norm_eq_abs
+#check NormedSpace.exp
+#check Complex.differentiable_exp
+#check OnePoint.isZeroAt_infty_iff
+#check UpperHalfPlane.IsZeroAtImInfty

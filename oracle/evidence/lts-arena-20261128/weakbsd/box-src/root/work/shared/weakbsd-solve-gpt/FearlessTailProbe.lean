@@ -1,0 +1,13 @@
+import Mathlib
+#check Summable.of_nonneg_of_le
+#check summable_of_nonneg_of_le
+#check Summable.tsum_le_tsum
+#check norm_tsum_le_tsum_norm
+#check summable_geometric_of_lt_one
+#check Summable.mul_left
+#check Summable.of_norm
+#check Summable.tsum_mul_left
+#check Real.norm_eq_abs
+#check Summable.sum_add_tsum_nat_add
+#check tsum_geometric_of_lt_one
+#check intermediate_value_Icc'

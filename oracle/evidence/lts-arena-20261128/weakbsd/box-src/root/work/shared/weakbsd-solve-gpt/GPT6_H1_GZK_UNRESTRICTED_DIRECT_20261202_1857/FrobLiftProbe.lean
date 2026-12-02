@@ -1,0 +1,21 @@
+import ActualKummerFrobeniusCosetRigidity
+import K71TrueAffineField
+import K71TrueArithmeticFrobSeed
+open GPT62GeneralFrob GPT62Morning GPT6HardDescent IntermediateField
+#check IntermediateField.fixingSubgroup
+#check AlgEquiv.restrictNormalHom
+#check AlgEquiv.restrictNormalHom_apply
+#check Subgroup.mem_ker
+#check IntermediateField.mem_fixingSubgroup
+#check InfiniteGalois.fixingSubgroup_fixedField
+#check K71AffineField_fixes_exactly
+#check AlgEquiv.restrictNormalHom_ker
+#check Subgroup.mem_map
+#check MonoidHom.mem_ker
+#check AlgEquiv.restrictNormalHom_apply
+#print IntermediateField.fixingSubgroup
+#check IntermediateField.fixingSubgroup_eq_ker
+#check IntermediateField.fixingSubgroup_le
+#check AlgEquiv.restrictNormalHom_ker
+#check mem_fixingSubgroup_iff
+#check fixingSubgroup

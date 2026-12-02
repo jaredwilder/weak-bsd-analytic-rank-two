@@ -1,0 +1,26 @@
+c 0.0270907496229168673598529328662 S2_head 303.259395622649647511314506736 pos 403.128655057356084446167411579 neg -99.8692594347064369348529048427 L''(1)/2c-check 303.259234770316150318637332366
+300 tail27 14607.4628579330097113652484326 head 303.259400446135617358416876807
+400 tail27 972.833424280522046450118517036 head 303.259395852195533938647335284
+450 tail27 251.055840956097595272282073163 head 303.259395523977699832608223499
+500 tail27 64.7891341981673012575757996069 head 303.259395619140150201066706707
+550 tail27 16.719913363346826549043346657 head 303.259395622632612928981390607
+600 tail27 4.31485165433390855026661363755 head 303.259395622649647511314506736
+Traceback (most recent call last):
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\evidence\lts-arena-20261128\weakbsd\solve\gapiso\bridge41\plan.py", line 36, in <module>
+    json.dump({"a": a, "c": str(c)}, open("coef41.json", "w"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type Integer is not JSON serializable

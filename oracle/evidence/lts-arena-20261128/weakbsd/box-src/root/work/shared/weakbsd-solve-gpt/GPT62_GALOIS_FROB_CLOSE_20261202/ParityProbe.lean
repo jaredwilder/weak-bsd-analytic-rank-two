@@ -1,0 +1,25 @@
+import K71ActualNatPrime
+open groupCohomology GPT62Morning
+#check Submodule.mem_span_singleton
+#check Submodule.mem_span_singleton_iff
+#check Submodule.mem_span_singleton_self
+#check Submodule.mem_span_singleton_iff
+#check smul_eq_zero
+#check mul_inv_cancel
+#check inv_smul_smul₀
+#check inv_smul_smul
+#check inv_smul_smul₀
+#check inv_smul_smul
+#check smul_smul
+#check eq_smul_iff_eq_inv_smul
+#check smul_eq_zero
+#check Submodule.mem_span_singleton
+#check Submodule.span_singleton_eq_range
+#check Submodule.mem_span_singleton_iff
+#check smul_ne_zero
+#check smul_ne_zero
+#check GroupWithZero.isUnit_iff_ne_zero
+#check smul_eq_zero
+#check Submodule.span_singleton_eq_bot
+#check Submodule.span_singleton_eq_bot
+#check Submodule.mem_span_singleton_self

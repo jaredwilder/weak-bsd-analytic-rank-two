@@ -1,0 +1,117 @@
+/root/arena/solve/c36x_mulpeek.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36x_mulpeek.lean:90:38: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+/root/arena/solve/c36x_mulpeek.lean:113:4: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c36x_mulpeek.lean:644:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36x_mulpeek.lean:663:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36x_mulpeek.lean:774:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36x_mulpeek.lean:849:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/solve/c36x_mulpeek.lean:850:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/solve/c36x_mulpeek.lean:851:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/solve/c36x_mulpeek.lean:849:6: warning: Unused tactic linter: `(exfalso; norm_num at hw; done)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c36x_mulpeek.lean:850:6: warning: Unused tactic linter: `(exfalso; ring_nf at huw; omega)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c36x_mulpeek.lean:851:6: warning: Unused tactic linter: `(exfalso;
+  simp only [mul_neg, mul_one, mul_zero, neg_mul, one_mul, zero_mul, add_zero, zero_add, sub_zero, neg_zero,
+    neg_neg] at huw;
+  omega)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c36x_mulpeek.lean:870:39: warning: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/arena/solve/c36x_mulpeek.lean:908:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36x_mulpeek.lean:910:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c36x_mulpeek.lean:969:24: warning: This simp argument is unused:
+  Zsqrtd.re_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/c36x_mulpeek.lean:970:24: warning: This simp argument is unused:
+  Zsqrtd.im_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/c36x_mulpeek.lean:1182:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/arena/solve/c36x_mulpeek.lean:1256:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c36x_mulpeek.lean:1305:77: warning: This simp argument is unused:
+  Finset.sum_const_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum, him, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/c36x_mulpeek.lean:1398:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c36x_mulpeek.lean:1426:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36x_mulpeek.lean:1434:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36x_mulpeek.lean:1446:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/c36x_mulpeek.lean:1458:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'c36A_isMultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'c36_rec' depends on axioms: [propext, Classical.choice, Quot.sound]

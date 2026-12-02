@@ -1,0 +1,25 @@
+/root/arena/race2/ub45.lean:57:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub45.lean:58:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub45.lean:39:25: warning: This simp argument is unused:
+  CharTwo.add_self_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [two_zsmul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'two_pow_mul_card_le_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RESULT ub45.lean CLEAN

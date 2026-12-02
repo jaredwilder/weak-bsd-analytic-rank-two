@@ -1,0 +1,8 @@
+{
+  "statement": "WeierstrassCurve.Affine.NumberField.WeakBSD for y^2 = x^3 - n^2 x, n in {11, 19, 43, 59, 67}, kernel-checked in Lean with axioms exactly [propext, Classical.choice, Quot.sound]",
+  "definition_source": "FormalConjectures/Millennium/BSD.lean (WeakBSD, the arena's frozen statement); Birch and Swinnerton-Dyer 1965",
+  "asked_question": "Close weak BSD for the next rank-0 congruent-number curves y^2 = x^3 - n^2 x: n = 11 first, then 19, 43, 59, 67.",
+  "narrower_than_asked": false,
+  "proxy_reason": "none - the background compiles are the asked pieces (rank-0 descent, rank 0) on the asked curves",
+  "novel_if": "a CLEAN WeakBSD theorem for these curves would be new to the estate; the rank-0 / L(1) != 0 facts themselves are classical (Genocchi/Tunnell; PARI)"
+}

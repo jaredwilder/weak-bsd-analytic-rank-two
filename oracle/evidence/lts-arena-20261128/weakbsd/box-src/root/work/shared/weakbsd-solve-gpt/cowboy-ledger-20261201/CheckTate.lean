@@ -1,0 +1,19 @@
+import GoodCofinite
+open Filter Complex
+#check Function.Injective.tsum_eq
+#check Summable.indicator
+#check tsum_eq_sum
+#check Set.Finite.mem_toFinset
+#check Set.indicator_of_mem
+#check Complex.cpow_natCast
+#check Complex.cpow_mul
+#check Complex.cpow_sub
+#check Complex.natCast_log
+#check Complex.cpow_ne_zero
+#check Complex.continuous_cpow_const
+#check Complex.continuousAt_cpow
+#check Complex.continuous_const_cpow
+#check Finset.continuousAt_sum
+#check continuousAt_finset_sum
+#check ContinuousAt.tendsto
+#check Complex.ofReal_cpow

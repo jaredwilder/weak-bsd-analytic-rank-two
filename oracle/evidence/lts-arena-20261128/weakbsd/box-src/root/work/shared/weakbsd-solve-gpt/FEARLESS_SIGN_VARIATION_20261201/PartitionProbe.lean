@@ -1,0 +1,23 @@
+import FiniteHeatZeros
+open Set Filter
+#check intermediate_value_Icc
+#check intermediate_value_Icc'
+#check Set.OrdConnected.out
+#check Finset.strongInductionOn
+#check Finset.erase_ssubset
+#check Finset.min'_mem
+#check Finset.min'_le
+#check Finset.min'_lt_of_mem_erase_min'
+#check Finset.mem_erase
+#check Finset.prod_insert
+#check Finset.prod_ne_zero_iff
+#check ContinuousOn.finset_prod
+#check ContinuousOn.finsetProd
+#check continuousOn_log
+#check Real.continuousOn_log
+#check Finset.image_subset_image
+#check Finset.card_image_le
+#check Finset.prod_image
+#check Finset.prod_image_of_injOn
+#check Set.Finite.toFinset
+#check Set.Finite.mem_toFinset

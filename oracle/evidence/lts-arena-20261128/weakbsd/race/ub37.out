@@ -1,0 +1,4 @@
+@EllipticCurveRank.mordell_weil : ∀ {K : Type u_1} [inst : Field K] [NumberField K] [inst_2 : DecidableEq K]
+  (E : WeierstrassCurve.Affine K) [WeierstrassCurve.IsElliptic E], Module.Finite ℤ E.Point
+'EllipticCurveRank.mordell_weil' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+LEAN_RESULT ub37.lean CLEAN

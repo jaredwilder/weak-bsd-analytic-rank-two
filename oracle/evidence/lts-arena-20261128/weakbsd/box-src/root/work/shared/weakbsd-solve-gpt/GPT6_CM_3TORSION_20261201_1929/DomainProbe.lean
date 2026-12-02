@@ -1,0 +1,25 @@
+import PrimeCRT2
+import Mathlib
+open GPT6GZKFullStrike GPT6CMClass31
+#check NoZeroDivisors
+#check IsDomain
+#check IsDomain.of_noZeroDivisors
+#check isDomain_iff_noZeroDivisors
+#check mul_eq_zero
+#check mul_eq_zero.mp
+#check isDomain_iff_noZeroDivisors
+#check noZeroDivisors_of_mul_eq_zero
+#check NoZeroDivisors.eq_zero_or_eq_zero_of_mul_eq_zero
+#check isUnit_iff_exists_inv
+#check Ideal.IsPrime
+#check Submodule.IsPrincipal
+#check Ideal.span_singleton_generator
+#check Ideal.isPrincipal_iff
+#check Ideal.mem_nonZeroDivisors_of_ne_zero
+#check ClassGroup.mk0_eq_one_iff
+#check ClassGroup.mk0_orderOf_eq
+#check ClassGroup.mk0_orderOf
+#check ClassGroup.mk0_eq_one_iff
+#check ClassGroup.mk0_eq_one_iff
+#check Submodule.IsPrincipal
+#check isDomain_of_nontrivial

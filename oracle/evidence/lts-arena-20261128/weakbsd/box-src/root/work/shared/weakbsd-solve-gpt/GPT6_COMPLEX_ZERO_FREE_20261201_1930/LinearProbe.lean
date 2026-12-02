@@ -1,0 +1,3 @@
+import ZeroFreeQuadratic
+import LinearCoefficient
+#check FearlessLinearHasse.all_curves_linear_coefficient

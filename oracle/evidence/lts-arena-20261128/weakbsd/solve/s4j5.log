@@ -1,0 +1,28 @@
+/root/arena/solve/s4j5.lean:35:35: warning: This simp argument is unused:
+  PowerSeries.coeff_C_mul_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hf, PowerSeries.coeff_one] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/s4j5.lean:150:10: warning: This simp argument is unused:
+  ArithmeticFunction.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show n ≠ 1 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/s4j5.lean:161:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/arena/solve/s4j5.lean:181:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/s4j5.lean:230:13: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'WeierstrassCurve.LFunction_isMultiplicative' depends on axioms: [propext, choice, Quot.sound]
+LEAN_RESULT s4j5.lean CLEAN

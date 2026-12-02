@@ -1,0 +1,5 @@
+/root/arena/slots/fable-bsd/.oma/formal-conjectures/.lake/packages/mathlib/Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean /root/arena/slots/fable-bsd/.oma/formal-conjectures/.lake/packages/mathlib/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean
+59:class IsIntegral (W : WeierstrassCurve K) : Prop where
+257:noncomputable def minimal (W : WeierstrassCurve K) : WeierstrassCurve K :=
+281:class HasGoodReduction (W : WeierstrassCurve K) : Prop extends IsMinimal R W where
+282:  goodReduction : valuation K (maximalIdeal R) W.Δ = 1

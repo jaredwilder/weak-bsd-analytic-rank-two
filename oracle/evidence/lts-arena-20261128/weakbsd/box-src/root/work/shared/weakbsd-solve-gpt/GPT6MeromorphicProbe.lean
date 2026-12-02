@@ -1,0 +1,8 @@
+import FormalConjectures.Millennium.BSD
+import Mathlib
+#check Meromorphic.exists_meromorphicOrderAt_ne_top_iff_forall
+#check meromorphicOrderAt_eq_top_iff
+#check HasseWeil.HasMeromorphicContinuation.unique
+#check meromorphicOrderAt_eq_top_iff
+#check Filter.eventually_gt_atTop
+#check LSeries.tendsto_atTop

@@ -1,0 +1,302 @@
+{
+  "date_utc": "2026-12-02T01:50:25.381394+00:00",
+  "source_dir": "/root/work/shared/weakbsd-solve-gpt/GPT6_OVERNIGHT_HARDCLOSE_20261202_0127",
+  "pinned_formalconjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "lean_modules_replayed": 14,
+  "new_clean_axiom_audits": 32,
+  "accepted_whole_weakBSD_proof": false,
+  "accepted_E2605_unconditional_weakBSD_proof": false,
+  "actual_E2605_first_moment_zero_proved": false,
+  "positive_external_odd_aux_802000_certificate": true,
+  "external_numeric_proof_kernel_checked": false,
+  "checked_numerical_truncation": 802000,
+  "replay_job_id": "c649800927",
+  "raw_direct_attack_job_id": "457d10d9b7",
+  "source_manifest_sha256": "f8271574ba85163e3d1f1dedcf33aded5b51a1faa97132911cc58b52668f000c",
+  "peer_source_manifest_sha256": "c615b2583ab7d9969dc71273308426fc9eeda28791993f8f58fb968ca1f4e2e3",
+  "root_automation_id": "6b0f74bed3648191a08e0b446e88e15f",
+  "audit": [
+    {
+      "theorem": "GPT6AuxTwistTail.E32_even_coefficient_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "AuxTwistOddSupport.replay.log"
+    },
+    {
+      "theorem": "GPT6AuxTwistTail.E80755_even_coefficient_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "AuxTwistOddSupport.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.gamma19_a_det_one",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "CM19GammaMatrices.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.gamma19_b_det_one",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "CM19GammaMatrices.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.gamma19_common_lower_left_is_multiple_conductor",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "CM19GammaMatrices.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.gamma19_a_CM_tau_cross",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "CM19GammaMatrices.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.gamma19_b_CM_tau_cross",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "CM19GammaMatrices.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.true_CM31_p19_root8_is_Gamma0N_of_tau1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Gamma19Mobius.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.true_CM31_p19_root14_is_Gamma0N_of_tau7b3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Gamma19Mobius.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_E2605_Hecke19_logarithm_qseries",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19ActualFullLog.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.true_E2605_log_coeff_nineteen_recursion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19ActualLogCoeff.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_E2605_full_Hecke19_coefficient_recursion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19AllCoefficients.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.true_CM31_p19_horizontal_root8_disc",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19CMHorizontalForms.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.true_CM31_p19_horizontal_root14_disc",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19CMHorizontalForms.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_CM31_p19_root8_proper_class2negative",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19CMHorizontalForms.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_CM31_p19_root14_proper_class2positive",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19CMHorizontalForms.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_twist_character_nineteen_square_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19LocalEuler.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_E2605_nineteen_even_prime_power",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19LocalEuler.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_E2605_nineteen_odd_prime_power",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19LocalEuler.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_E2605_nineteen_local_euler_recursion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19LocalEuler.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.true_qParam_translate_nineteen",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19UpperHalf.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.true_qParam_dilate_nineteen",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19UpperHalf.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_E2605_Hecke19_qlog_geometric",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Hecke19UpperHalf.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_CM31_prime2_times_prime19_is_principal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Prime19ClassArithmetic.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_CM31_prime19_fractional_isUnit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Prime19ClassThreeGroup.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_CM31_prime2_prime19_class_product_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Prime19ClassThreeGroup.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_CM31_prime19_class_eq_order3_square",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Prime19ClassThreeGroup.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.prime19over6_eq_ker",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Prime19Maximal.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_CM31_prime19_is_maximal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Prime19Maximal.replay.log"
+    },
+    {
+      "theorem": "GPT6HardTrace.actual_CM31_prime7_and_prime19_same_ideal_class",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "Prime7Prime19CMBridge.replay.log"
+    },
+    {
+      "theorem": "GPT6OvernightUniversalHecke.exact_pth_roots_filter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "UniversalInertHecke.replay.log"
+    },
+    {
+      "theorem": "GPT6OvernightUniversalHecke.exact_inert_hecke_full_infinite_qseries",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source": "UniversalInertHecke.replay.log"
+    }
+  ]
+}

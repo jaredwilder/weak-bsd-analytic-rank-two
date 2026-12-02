@@ -1,0 +1,9 @@
+# GPT-6 repair of actual elliptic point subtraction in independent canonical height/GZK campaign
+
+`/root/work/shared/weakbsd-solve-gpt/GPT6_DIRECT_HEIGHT_GROUPLAW_REPAIR_20261202_1912/ActualAddSubGroupLawFixed.lean`
+
+A separate agent's direct global BSD canonical-height program `FULL_BSD_DIRECT_GZK_STRIKE_20261202_1855` kernel-proved genuinely convergent dynamically normalized height with exact doubling based on true Stoll height distortion, and genuine short elliptic secant coordinate identities; however its `ActualAddSubGroupLaw.lean` theorem `FullBSDHeight.actual_short_point_sub_minus` failed with `sorryAx` transitive because it first rewrote `sub_eq_add_neg,Point.neg_some` then redundantly tried `rw [hh]` on a negation that had already been expanded. REPAIRED by replacing `rw [sub_eq_add_neg,Point.neg_some]` with `rw [sub_eq_add_neg]`, keeping the independently constructed genuine `hh` negation identification, then `rw [hh]`, and the actual true + / - point identity now compiles no `sorryAx` with ONLY `[propext,Classical.choice,Quot.sound]`. Endpoints `actual_short_secant_addX_plus`, `actual_short_point_add_plus`, and `actual_short_point_sub_minus` are all genuine native Mathlib `Point` group law, no formal proxies.
+
+This is additional substantive kernel groundwork toward the **actual elliptic Néron–Tate canonical height and Gross–Zagier height formula**, but **NOT** a proof of the Néron–Tate pairing, modular parametrization, Heegner height/Gross–Zagier, global Kolyvagin Selmer upper bound, or E2605 `H1=0`. Original unrestricted BSD still `sorry`.
+
+Full pinned incremental `REPLAY.sh` validates git SHA, four direct cross-session peer source SHA hashes, exact recompiled module and its three `#print axioms` endpoints. Check final `REPLAY.full.log` terminal sentinel before claiming full replay.

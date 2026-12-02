@@ -1,0 +1,9 @@
+import E34LocalChiBridge
+import FearlessSquarefreeCoeff
+#print axioms FearlessSquarefreeCoeff.En_count_twist
+#check FearlessSquarefreeCoeff.En_count_twist
+#check FearlessSquarefreeCoeff.En_red_count_all
+#check FearlessSquarefreeCoeff.En_coeff_match_v2
+#check FearlessSquarefreeCoeff.En_LFunction_ppow_odd
+#check FearlessSquarefreeCoeff.EnQ
+#check FearlessSquarefreeCoeff.E32Q

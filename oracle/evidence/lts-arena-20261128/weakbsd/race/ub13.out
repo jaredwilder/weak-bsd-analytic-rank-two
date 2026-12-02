@@ -1,0 +1,22 @@
+'finrank_point_eq_of_addEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Affine.Point.map : {R : Type u_1} →
+  {S : Type u_2} →
+    {F : Type u_3} →
+      {K : Type u_4} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : Field F] →
+              [inst_3 : Field K] →
+                {W' : Affine R} →
+                  [inst_4 : DecidableEq F] →
+                    [inst_5 : DecidableEq K] →
+                      [inst_6 : Algebra R S] →
+                        [inst_7 : Algebra R F] →
+                          [inst_8 : Algebra S F] →
+                            [IsScalarTower R S F] →
+                              [inst_10 : Algebra R K] →
+                                [inst_11 : Algebra S K] →
+                                  [IsScalarTower R S K] →
+                                    (F →ₐ[S] K) → (W'.baseChange F).Point →+ (W'.baseChange K).Point
+WeierstrassCurve.VariableChange : (R : Type u_1) → [CommRing R] → Type u_1
+LEAN_RESULT ub13.lean CLEAN

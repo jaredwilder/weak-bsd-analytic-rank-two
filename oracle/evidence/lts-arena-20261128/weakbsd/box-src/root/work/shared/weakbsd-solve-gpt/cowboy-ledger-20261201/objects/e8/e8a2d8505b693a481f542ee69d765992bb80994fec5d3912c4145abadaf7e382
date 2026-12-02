@@ -1,0 +1,12 @@
+HasseWeil.exists_hasMeromorphicContinuation.{u_1} {K : Type u_1} [Field K] [NumberField K] (E : WeierstrassCurve K)
+  [E.IsElliptic] : ∃ L, HasseWeil.HasMeromorphicContinuation E L
+'HasseWeil.exists_hasMeromorphicContinuation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+theorem HasseWeil.exists_hasMeromorphicContinuation.{u_1} : ∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K]
+  (E : WeierstrassCurve K) [E.IsElliptic], ∃ L, HasseWeil.HasMeromorphicContinuation E L :=
+fun {K} [Field K] [NumberField K] E [E.IsElliptic] => sorry
+HasseWeil.exists_hasAnalyticContinuation_rat (E : WeierstrassCurve ℚ) [E.IsElliptic] :
+  ∃ L, HasseWeil.HasAnalyticContinuation E L
+'HasseWeil.exists_hasAnalyticContinuation_rat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/CheckContinuation.lean:7:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`

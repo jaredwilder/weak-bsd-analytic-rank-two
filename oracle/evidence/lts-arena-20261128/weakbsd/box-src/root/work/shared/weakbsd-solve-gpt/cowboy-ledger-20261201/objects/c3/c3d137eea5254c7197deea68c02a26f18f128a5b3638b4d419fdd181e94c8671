@@ -1,0 +1,17 @@
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch29.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch29.lean:11:35: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Campaign2.dyadicRank E)))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Campaign2.dyadicRank E)))
+'Campaign3Round29.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

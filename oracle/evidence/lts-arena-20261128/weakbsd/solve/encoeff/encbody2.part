@@ -1,0 +1,138 @@
+
+section EnRedAll
+open IsDedekindDomain NumberField WeierstrassCurve IsLocalRing
+
+theorem En_red_count_all (n : ℕ) (hn : n.Prime) (p : ℕ) [hpF : Fact p.Prime] (hp2 : p ≠ 2) (hpn : p ≠ n) :
+    let w := (Rat.HeightOneSpectrum.primesEquiv (R := NumberField.RingOfIntegers ℚ)).symm ⟨p, hpF.out⟩
+    Nat.card ((((EnQ n).baseChange (w.adicCompletion ℚ)).minimal (w.adicCompletionIntegers ℚ)).reduction
+        (w.adicCompletionIntegers ℚ)).toAffine.Point =
+      (Finset.univ.filter fun xy : ZMod p × ZMod p =>
+        xy.2 ^ 2 = xy.1 ^ 3 + (-((n : ℕ) : ZMod p) ^ 2) * xy.1).card + 1 := by
+  intro w
+  have hpv : (Rat.HeightOneSpectrum.primesEquiv w : ℕ) = p :=
+    congrArg Subtype.val (Equiv.apply_symm_apply _ _)
+  have hnot : ∀ q : ℕ, q.Prime → q ≠ p → ((q : ℤ) : NumberField.RingOfIntegers ℚ) ∉ w.asIdeal := by
+    intro q hq hqp hd
+    rw [int_mem_place_iff, hpv] at hd
+    exact hqp ((Nat.prime_dvd_prime_iff_eq hpF.out hq).1 (by exact_mod_cast hd)).symm
+  have h2n := hnot 2 Nat.prime_two (Ne.symm hp2)
+  have hnn := hnot n hn (Ne.symm hpn)
+  have hgood := En_good_at n w (by exact_mod_cast h2n) hnn
+  have hD := En_D_notin n w (by exact_mod_cast h2n) hnn
+  let R := w.adicCompletionIntegers ℚ
+  let K := w.adicCompletion ℚ
+  let W' : WeierstrassCurve R := ⟨0, 0, 0, ((-((n : ℤ) ^ 2) : ℤ) : R), 0⟩
+  have hEq : W'.baseChange K = (EnQ n).baseChange K := by
+    ext <;> simp [W', EnQ, WeierstrassCurve.baseChange, WeierstrassCurve.map]
+  have hcardR : Nat.card (IsLocalRing.ResidueField R) = p := by
+    rw [card_residueField_adicCompletionIntegers_rat, hpv]
+  haveI : Finite (IsLocalRing.ResidueField R) := Nat.finite_of_card_ne_zero (by rw [hcardR]; exact hpF.out.ne_zero)
+  letI : Fintype (IsLocalRing.ResidueField R) := Fintype.ofFinite _
+  classical
+  have hK : Fintype.card (IsLocalRing.ResidueField R) = p := by rw [← Nat.card_eq_fintype_card, hcardR]
+  let iso := ringEquivZModOfCard hK
+  let E : WeierstrassCurve (ZMod p) := ⟨0, 0, 0, ((-((n : ℤ) ^ 2) : ℤ) : ZMod p), 0⟩
+  have hmapE : (W'.map (IsLocalRing.residue R)).map (iso : IsLocalRing.ResidueField R →+* ZMod p) = E := by
+    ext <;> simp only [W', E, WeierstrassCurve.map, map_zero, map_intCast]
+  have h2z := zmod_natCast_prime_ne_zero p 2 Nat.prime_two (Ne.symm hp2)
+  have hnz := zmod_natCast_prime_ne_zero p n hn (Ne.symm hpn)
+  have hDp : (64 * ((n : ℕ) : ZMod p) ^ 6 : ZMod p) ≠ 0 := by
+    rw [show (64 : ZMod p) = ((2 : ℕ) : ZMod p) ^ 6 by push_cast; norm_num]
+    exact mul_ne_zero (pow_ne_zero _ h2z) (pow_ne_zero _ hnz)
+  have hEΔ : E.Δ = 64 * ((n : ℕ) : ZMod p) ^ 6 := by
+    simp [E, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+      WeierstrassCurve.b₆, WeierstrassCurve.b₈]; ring
+  haveI hEell : E.IsElliptic := (E.isElliptic_iff).2 (by rw [hEΔ]; exact Ne.isUnit hDp)
+  haveI hW'ell : (W'.map (IsLocalRing.residue R)).IsElliptic := by
+    refine ((W'.map (IsLocalRing.residue R)).isElliptic_iff).2 (Ne.isUnit ?_)
+    intro h0
+    have := congrArg (iso : IsLocalRing.ResidueField R →+* ZMod p) h0
+    rw [map_zero, ← WeierstrassCurve.map_Δ, hmapE, hEΔ] at this
+    exact hDp this
+  haveI hmapell : ((W'.map (IsLocalRing.residue R)).map (iso : IsLocalRing.ResidueField R →+* ZMod p)).IsElliptic := by
+    rw [hmapE]; exact hEell
+  haveI : ((((EnQ n).baseChange K).minimal R).reduction R).IsElliptic :=
+    (hasGoodReduction_iff_isElliptic_reduction R).1 hgood
+  haveI : IsIntegral R (W'.baseChange K) := by rw [hEq]; infer_instance
+  haveI : (((W'.baseChange K).minimal R).reduction R).IsElliptic := by
+    have := hgood; rw [← hEq] at this; exact (hasGoodReduction_iff_isElliptic_reduction R).1 this
+  have hW : HeightOneSpectrum.valuation K (IsDiscreteValuationRing.maximalIdeal R) (W'.baseChange K).Δ = 1 := by
+    rw [hEq]
+    simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ, EnQ_Δ, map_intCast]
+    exact dvr_val_unit w hD
+  have hv2 : HeightOneSpectrum.valuation K (IsDiscreteValuationRing.maximalIdeal R) (2 : K) = 1 := by
+    simpa using dvr_val_unit w h2n
+  have hc1 : (W'.baseChange K).a₁ = 0 := by simp [W', WeierstrassCurve.baseChange, WeierstrassCurve.map]
+  have hc2 : (W'.baseChange K).a₂ = 0 := by simp [W', WeierstrassCurve.baseChange, WeierstrassCurve.map]
+  have hc3 : (W'.baseChange K).a₃ = 0 := by simp [W', WeierstrassCurve.baseChange, WeierstrassCurve.map]
+  have hc6 : (W'.baseChange K).a₆ = 0 := by simp [W', WeierstrassCurve.baseChange, WeierstrassCurve.map]
+  have J := card_point_minimal_reduction_A4 R W' hc1 hc2 hc3 hc6 hW hv2
+  have T := card_point_eq_zmod hK (W'.map (IsLocalRing.residue R))
+  have L : Nat.card ((((EnQ n).baseChange K).minimal R).reduction R).toAffine.Point =
+      Nat.card (((W'.baseChange K).minimal R).reduction R).toAffine.Point := by rw [hEq]
+  have M : Nat.card ((W'.map (IsLocalRing.residue R)).map
+      (iso : IsLocalRing.ResidueField R →+* ZMod p)).toAffine.Point = Nat.card E.toAffine.Point := by
+    rw [hmapE]
+  refine L.trans ((J.trans T).trans (M.trans ?_))
+  rw [card_point_eq_equation_succ E, Nat.card_eq_fintype_card, Fintype.card_subtype]
+  congr 2
+  apply Finset.filter_congr
+  intro xy _
+  simp [E, WeierstrassCurve.Affine.equation_iff]
+end EnRedAll
+
+section EnFinal
+open Finset
+
+theorem En_count_twist_final (n : ℕ) [hF : Fact n.Prime] (h8 : n % 8 = 5) (p : ℕ) (hp : p.Prime)
+    (hp2 : p ≠ 2) (hpn : p ≠ n) :
+    let v := (Rat.HeightOneSpectrum.primesEquiv (R := NumberField.RingOfIntegers ℚ)).symm ⟨p, hp⟩
+    (p : ℤ) + 1 - Nat.card ((((EnQ n).baseChange (v.adicCompletion ℚ)).minimal (v.adicCompletionIntegers ℚ)).reduction
+        (v.adicCompletionIntegers ℚ)).toAffine.Point =
+      χn n p * ((p : ℤ) + 1 - Nat.card (((E32Q.baseChange (v.adicCompletion ℚ)).minimal
+        (v.adicCompletionIntegers ℚ)).reduction (v.adicCompletionIntegers ℚ)).toAffine.Point) := by
+  haveI hpF : Fact p.Prime := ⟨hp⟩
+  intro v
+  have hn' := En_red_count_all n hF.out p hp2 hpn
+  have h1 := E32_red_count_odd p hp2
+  simp only at hn' h1
+  rw [hn', h1]
+  have hnz := zmod_natCast_prime_ne_zero p n hF.out (Ne.symm hpn)
+  have ht := affine_count_twist p hp2 ((n : ℕ) : ZMod p) hnz
+  rw [← chin_reciprocity n h8 p hp2 hpn]
+  have hfil : (univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 - xy.1) =
+      (univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + (-1) * xy.1) := by
+    apply Finset.filter_congr; intro xy _; constructor <;> intro h <;> linear_combination h
+  rw [hfil]
+  push_cast
+  linear_combination -ht
+
+theorem En_ap_twist_final (n : ℕ) [hF : Fact n.Prime] (h8 : n % 8 = 5) (p : ℕ) (hp : p.Prime)
+    (h2 : p ≠ 2) (hpn : p ≠ n) :
+    (EnQ n).LFunction p = χn n p * E32Q.LFunction p := by
+  rw [En_ap_formula n hF.out p hp h2 hpn, E32_ap_formula p hp h2]
+  exact En_count_twist_final n h8 p hp h2 hpn
+
+theorem En_coeff_match_chi (n : ℕ) [hF : Fact n.Prime] (h8 : n % 8 = 5) (m : ℕ) (hm : m ≠ 0) :
+    (EnQ n).LFunction m = χn n m * E32Q.LFunction m :=
+  LFunction_twist (EnQ n) E32Q (χn n) (fun p => p ≠ 2 ∧ p ≠ n) (fun p => (p : ℤ))
+    (fun p hp hg => χn_sq n p hg.2 hp)
+    (fun p k hp hg => by simpa [if_neg hg.1] using E32_LFunction_rec p hp k)
+    (fun p k hp hg => En_LFunction_rec n hF.out p hp hg.1 hg.2 k)
+    (fun p hp hg => En_ap_twist_final n h8 p hp hg.1 hg.2)
+    (fun p k hp hb => En_bad_twist_full n h8 p k hp hb) m hm
+end EnFinal
+
+/-- **GENERAL E_n COEFFICIENT TWIST**: for every prime n ≡ 5 mod 8, every Dirichlet coefficient of
+L(y² = x³ - n²x) is the Jacobi symbol (m/n) times that of L(32a) (E32Q : y² = x³ - x). -/
+theorem En_coeff_match (n : ℕ) (hn : n.Prime) (h8 : n % 8 = 5) (m : ℕ) (hm : m ≠ 0) :
+    (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).LFunction m =
+      jacobiSym (m : ℤ) n * E32Q.LFunction m := by
+  haveI : Fact n.Prime := ⟨hn⟩
+  rw [← χn_eq_jacobiSym n m]
+  exact En_coeff_match_chi n h8 m hm
+
+end EnT
+
+#print axioms EnT.En_coeff_match
+#print axioms EnT.En_coeff_match_chi

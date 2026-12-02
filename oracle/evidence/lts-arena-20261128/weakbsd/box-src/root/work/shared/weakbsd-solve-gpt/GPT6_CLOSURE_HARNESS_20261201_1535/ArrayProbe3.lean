@@ -1,0 +1,17 @@
+import Mathlib
+#check Array.getD
+#check Array.getD_eq_getElem
+#check Array.getD_eq_getElem?
+#check Array.getD_eq_getElem!
+#check Array.getElem?_eq_getElem
+#check Array.getElem!_eq_getElem
+#check Array.getElem?_getD
+#check List.sum_toFinset
+#check List.sum_toFinset_eq
+#check List.sum_toFinset_mul_card
+#check Finset.sum_toList
+#check Finset.sum_attach
+#check List.Nodup.toFinset_sum
+#check Multiset.sum_toList
+#check Multiset.sum_map
+#check List.sum_map

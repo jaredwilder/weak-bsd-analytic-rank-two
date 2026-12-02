@@ -1,0 +1,6 @@
+8636:def E32Q_w : WeierstrassCurve ℚ := ⟨0, 0, 0, 4, 0⟩
+10031:theorem W32_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD E32Q_w.toAffine :=
+10032-  weakBSD_of_isogenous_to_E32 E32Q_w W32_LFunction_eq
+10033-    (by show Module.finrank ℤ W32a1R.E.Point = _; rw [W32a1R.rank_zero, E32R.rank_zero])
+10034-
+10fd21486bf60ba3b0debd1553ade226814f23fbce24733cb53f651ffb6b3246  w32full.lean

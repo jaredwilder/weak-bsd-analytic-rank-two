@@ -1,0 +1,39 @@
+
+/-! ## KBK r1: the quarter-translation symmetry of f32 (normaliser of Γ0(32)), toward ζ = 1. -/
+
+theorem eta_add_nat (w : ℂ) (k : ℕ) : η (w + k) = cexp (2 * π * I * k / 24) * η w := by
+  have hq1 : Function.Periodic.qParam 1 (w + k) = Function.Periodic.qParam 1 w := by
+    simp only [Function.Periodic.qParam]
+    rw [show 2 * π * I * (w + k) / ((1 : ℝ) : ℂ) = 2 * π * I * w / ((1 : ℝ) : ℂ)
+      + k * (2 * π * I) by push_cast; ring, Complex.exp_add, Complex.exp_nat_mul_two_pi_mul_I, mul_one]
+  have hq24 : Function.Periodic.qParam 24 (w + k) =
+      cexp (2 * π * I * k / 24) * Function.Periodic.qParam 24 w := by
+    simp only [Function.Periodic.qParam]
+    rw [← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  simp only [ModularForm.eta, ModularForm.eta_q, hq1, hq24]
+  ring
+
+/-- **f32(z + 1/4) = i·f32(z)** (q-expansion supported on n ≡ 1 mod 4). -/
+theorem f32_quarter (z : ℂ) : f32 (z + 1 / 4) = I * f32 z := by
+  have e4 : η (4 * (z + 1 / 4)) = cexp (2 * π * I * ((1 : ℕ) : ℂ) / 24) * η (4 * z) := by
+    rw [show 4 * (z + 1 / 4) = 4 * z + ((1 : ℕ) : ℂ) by push_cast; ring]
+    exact eta_add_nat _ 1
+  have e8 : η (8 * (z + 1 / 4)) = cexp (2 * π * I * ((2 : ℕ) : ℂ) / 24) * η (8 * z) := by
+    rw [show 8 * (z + 1 / 4) = 8 * z + ((2 : ℕ) : ℂ) by push_cast; ring]
+    exact eta_add_nat _ 2
+  have hI : cexp (2 * π * I * ((1 : ℕ) : ℂ) / 24) ^ 2 * cexp (2 * π * I * ((2 : ℕ) : ℂ) / 24) ^ 2 = I := by
+    rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [show ((2 : ℕ) : ℂ) * (2 * π * I * ((1 : ℕ) : ℂ) / 24) + ((2 : ℕ) : ℂ) * (2 * π * I * ((2 : ℕ) : ℂ) / 24)
+      = (π / 2 : ℂ) * I by push_cast; ring]
+    rw [Complex.exp_mul_I, Complex.cos_pi_div_two, Complex.sin_pi_div_two]
+    simp
+  unfold f32
+  rw [e4, e8]
+  calc _ = (cexp (2 * π * I * ((1 : ℕ) : ℂ) / 24) ^ 2 * cexp (2 * π * I * ((2 : ℕ) : ℂ) / 24) ^ 2) *
+      (η (4 * z) ^ 2 * η (8 * z) ^ 2) := by ring
+    _ = _ := by rw [hI]
+
+#print axioms f32_quarter

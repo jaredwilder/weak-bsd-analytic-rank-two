@@ -1,0 +1,27 @@
+import FormalConjectures.Millennium.BSD
+import Mathlib
+open Filter
+open scoped Topology
+#check logDeriv_congr_nhdsNE
+#check logDeriv_fun_zpow
+#check logDeriv_mul
+#check AnalyticAt.deriv
+#check AnalyticAt.eventually_analyticAt
+#check AnalyticAt.eventually_ne_zero
+#check AnalyticAt.analyticOrderAt_eq_natCast
+#check meromorphicOrderAt_eq_int_iff
+#check MeromorphicAt.exists_meromorphicOrderAt_ne_top_iff_forall
+#check Filter.Tendsto.const_mul
+#check ContinuousAt.div
+#check ContinuousAt.mul
+#check ContinuousAt.tendsto
+#check Filter.EventuallyEq.filter_mono
+#check Filter.Tendsto.congr'
+#check Filter.Tendsto.congr'
+#check Filter.Tendsto.add
+#check Filter.Tendsto.mul
+#check Filter.tendsto_const_nhds
+#check deriv_sub_const
+#check deriv_id
+#check logDeriv_apply
+#check logDeriv_zpow

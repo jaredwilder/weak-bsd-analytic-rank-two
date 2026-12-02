@@ -1,0 +1,18 @@
+
+
+theorem cnt32g_3 : (Finset.univ.filter fun xy : ZMod 3 × ZMod 3 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 3 := by decide
+theorem cnt32g_5 : (Finset.univ.filter fun xy : ZMod 5 × ZMod 5 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 7 := by decide
+theorem cnt32g_7 : (Finset.univ.filter fun xy : ZMod 7 × ZMod 7 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 7 := by decide
+theorem cnt32g_11 : (Finset.univ.filter fun xy : ZMod 11 × ZMod 11 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 11 := by
+  decide
+theorem cnt32g_13 : (Finset.univ.filter fun xy : ZMod 13 × ZMod 13 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 7 := by
+  decide
+theorem cnt32g_17 : (Finset.univ.filter fun xy : ZMod 17 × ZMod 17 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 15 := by
+  decide +kernel
+theorem cnt32g_19 : (Finset.univ.filter fun xy : ZMod 19 × ZMod 19 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 19 := by
+  decide +kernel
+theorem cnt32g_23 : (Finset.univ.filter fun xy : ZMod 23 × ZMod 23 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 23 := by
+  decide +kernel
+theorem cnt32g_29 : (Finset.univ.filter fun xy : ZMod 29 × ZMod 29 => xy.2 ^ 2 = xy.1 ^ 3 - xy.1).card = 39 := by
+  decide +kernel
+

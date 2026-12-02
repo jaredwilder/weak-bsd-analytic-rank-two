@@ -1,0 +1,375 @@
+
+/-! ### The second-moment weights w2(b) = ∫_(1,∞) log² t · e^{-bt}: integrability, upper and lower bounds. -/
+namespace B41
+
+theorem logsq_integrable (b : ℝ) (hb : 0 < b) :
+    IntegrableOn (fun t => Real.log t ^ 2 * Real.exp (-(b * t))) (Ioi 1) := by
+  have hg : IntegrableOn (fun t : ℝ => t ^ (2 : ℝ) * Real.exp (-b * t ^ (1 : ℝ))) (Ioi 0) :=
+    integrableOn_rpow_mul_exp_neg_mul_rpow (by norm_num) (by norm_num) hb
+  have hg1 := hg.mono_set (Ioi_subset_Ioi zero_le_one)
+  refine hg1.mono' ?_ ?_
+  · exact (((Real.continuousOn_log.mono (fun x hx => (lt_trans one_pos hx).ne')).pow 2).mul
+      (Real.continuous_exp.comp (continuous_const.mul continuous_id).neg).continuousOn).aestronglyMeasurable
+      measurableSet_Ioi
+  · refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun t ht => ?_)
+    have ht1 : 1 < t := ht
+    have hl0 : 0 ≤ Real.log t := Real.log_nonneg ht1.le
+    have hlt : Real.log t ≤ t := le_trans (Real.log_le_sub_one_of_pos (by linarith)) (by linarith)
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg _), abs_of_pos (Real.exp_pos _), Real.rpow_one,
+      show -(b * t) = -b * t by ring, Real.rpow_two]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hl0 hlt 2) (Real.exp_pos _).le
+
+theorem int_exp_Ioi1 (a : ℝ) (ha : a < 0) : ∫ t in Ioi (1 : ℝ), Real.exp (a * t) = Real.exp a / (-a) := by
+  rw [integral_exp_mul_Ioi ha 1, mul_one, neg_div, div_neg]
+
+/-- tangent-at-s upper envelope: log t ≤ A + (t-1)/s, A = log s − 1 + 1/s, squared, each power of (t−1)
+    dominated by one exponential. -/
+theorem w2_upper (b s : ℝ) (hb : 0 < b) (hs : 1 ≤ s) :
+    ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(b * t)) ≤
+      Real.exp (-b) * ((Real.log s - 1 + 1 / s) ^ 2 / b +
+        8 * (Real.log s - 1 + 1 / s) * Real.exp (-1) / (s * b ^ 2) + 27 * Real.exp (-2) / (s ^ 2 * b ^ 3)) := by
+  have hs0 : 0 < s := by linarith
+  set A := Real.log s - 1 + 1 / s with hA
+  have hA0 : 0 ≤ A := by
+    have := Real.one_sub_inv_le_log_of_pos hs0
+    rw [hA, one_div]; linarith
+  set C2 := (4 * A / (s * b)) * Real.exp (-1) * Real.exp (-(b / 2)) with hC2
+  set C3 := (9 / (s ^ 2 * b ^ 2)) * Real.exp (-2) * Real.exp (-(2 * b / 3)) with hC3
+  set g : ℝ → ℝ := fun t => A ^ 2 * Real.exp ((-b) * t) + C2 * Real.exp ((-(b / 2)) * t)
+      + C3 * Real.exp ((-(b / 3)) * t) with hg
+  have hdom : ∀ t ∈ Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(b * t)) ≤ g t := by
+    intro t ht
+    have ht1 : 1 < t := ht
+    have ht0 : 0 < t := by linarith
+    have hx0 : 0 ≤ t - 1 := by linarith
+    have hl0 : 0 ≤ Real.log t := Real.log_nonneg ht1.le
+    have hl : Real.log t ≤ A + (t - 1) / s := by
+      have h1 := Real.log_le_sub_one_of_pos (div_pos ht0 hs0)
+      rw [Real.log_div ht0.ne' hs0.ne'] at h1
+      have e : t / s - 1 = (t - 1) / s - 1 + 1 / s := by field_simp; ring
+      rw [hA]; linarith
+    have hl2 : Real.log t ^ 2 ≤ A ^ 2 + 2 * A * ((t - 1) / s) + ((t - 1) / s) ^ 2 := by
+      have := pow_le_pow_left₀ hl0 hl 2
+      nlinarith [this]
+    have hy1 : t - 1 ≤ (2 / b) * Real.exp ((b / 2) * (t - 1) - 1) := by
+      have h := Real.add_one_le_exp ((b / 2) * (t - 1) - 1)
+      calc t - 1 = (2 / b) * ((b / 2) * (t - 1)) := by field_simp
+        _ ≤ (2 / b) * Real.exp ((b / 2) * (t - 1) - 1) :=
+          mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    have hy2 : (t - 1) ^ 2 ≤ (9 / b ^ 2) * Real.exp ((2 * b / 3) * (t - 1) - 2) := by
+      have h := Real.add_one_le_exp ((b / 3) * (t - 1) - 1)
+      have h3 : (b / 3) * (t - 1) ≤ Real.exp ((b / 3) * (t - 1) - 1) := by linarith
+      have h3' := pow_le_pow_left₀ (by positivity) h3 2
+      have e : Real.exp ((b / 3) * (t - 1) - 1) ^ 2 = Real.exp ((2 * b / 3) * (t - 1) - 2) := by
+        rw [sq, ← Real.exp_add]; ring_nf
+      rw [e] at h3'
+      calc (t - 1) ^ 2 = (9 / b ^ 2) * ((b / 3) * (t - 1)) ^ 2 := by field_simp; ring
+        _ ≤ (9 / b ^ 2) * Real.exp ((2 * b / 3) * (t - 1) - 2) :=
+          mul_le_mul_of_nonneg_left h3' (by positivity)
+    have hE : 0 < Real.exp (-(b * t)) := Real.exp_pos _
+    have E0 : Real.exp ((-b) * t) = Real.exp (-(b * t)) := by ring_nf
+    have E1 : Real.exp ((b / 2) * (t - 1) - 1) * Real.exp (-(b * t)) =
+        Real.exp (-1) * Real.exp (-(b / 2)) * Real.exp ((-(b / 2)) * t) := by
+      rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
+    have E2 : Real.exp ((2 * b / 3) * (t - 1) - 2) * Real.exp (-(b * t)) =
+        Real.exp (-2) * Real.exp (-(2 * b / 3)) * Real.exp ((-(b / 3)) * t) := by
+      rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
+    have t1 : 2 * A * ((t - 1) / s) ≤ 2 * A * ((2 / b) * Real.exp ((b / 2) * (t - 1) - 1) / s) :=
+      mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hy1 hs0.le) (by positivity)
+    have t2 : ((t - 1) / s) ^ 2 ≤ (9 / b ^ 2) * Real.exp ((2 * b / 3) * (t - 1) - 2) / s ^ 2 := by
+      rw [div_pow]; exact div_le_div_of_nonneg_right hy2 (by positivity)
+    calc Real.log t ^ 2 * Real.exp (-(b * t))
+        ≤ (A ^ 2 + 2 * A * ((t - 1) / s) + ((t - 1) / s) ^ 2) * Real.exp (-(b * t)) :=
+          mul_le_mul_of_nonneg_right hl2 hE.le
+      _ ≤ (A ^ 2 + 2 * A * ((2 / b) * Real.exp ((b / 2) * (t - 1) - 1) / s) +
+            (9 / b ^ 2) * Real.exp ((2 * b / 3) * (t - 1) - 2) / s ^ 2) * Real.exp (-(b * t)) :=
+          mul_le_mul_of_nonneg_right (by linarith) hE.le
+      _ = g t := by
+          simp only [hg, hC2, hC3]
+          rw [E0]
+          linear_combination (4 * A / (s * b)) * E1 + (9 / (s ^ 2 * b ^ 2)) * E2
+  have hI1 : IntegrableOn (fun t : ℝ => A ^ 2 * Real.exp ((-b) * t)) (Ioi 1) :=
+    (integrableOn_exp_mul_Ioi (a := -b) (by linarith) 1).const_mul _
+  have hI2 : IntegrableOn (fun t : ℝ => C2 * Real.exp ((-(b / 2)) * t)) (Ioi 1) :=
+    (integrableOn_exp_mul_Ioi (a := -(b / 2)) (by linarith) 1).const_mul _
+  have hI3 : IntegrableOn (fun t : ℝ => C3 * Real.exp ((-(b / 3)) * t)) (Ioi 1) :=
+    (integrableOn_exp_mul_Ioi (a := -(b / 3)) (by linarith) 1).const_mul _
+  have hgI : IntegrableOn g (Ioi 1) := (hI1.add hI2).add hI3
+  refine le_trans (setIntegral_mono_on (logsq_integrable b hb) hgI measurableSet_Ioi hdom) (le_of_eq ?_)
+  simp only [hg]
+  have h12 : IntegrableOn (fun t : ℝ => A ^ 2 * Real.exp ((-b) * t) + C2 * Real.exp ((-(b / 2)) * t)) (Ioi 1) :=
+    hI1.add hI2
+  rw [integral_add h12 hI3, integral_add hI1 hI2, integral_const_mul, integral_const_mul,
+    integral_const_mul, int_exp_Ioi1 _ (by linarith), int_exp_Ioi1 _ (by linarith), int_exp_Ioi1 _ (by linarith)]
+  have H1 : Real.exp (-(b / 2)) * Real.exp (-(b / 2)) = Real.exp (-b) := by rw [← Real.exp_add]; ring_nf
+  have H2 : Real.exp (-(2 * b / 3)) * Real.exp (-(b / 3)) = Real.exp (-b) := by rw [← Real.exp_add]; ring_nf
+  have e2 : C2 * (Real.exp (-(b / 2)) / -(-(b / 2))) =
+      (8 * A * Real.exp (-1) / (s * b ^ 2)) * (Real.exp (-(b / 2)) * Real.exp (-(b / 2))) := by
+    rw [hC2]; field_simp; ring
+  have e3 : C3 * (Real.exp (-(b / 3)) / -(-(b / 3))) =
+      (27 * Real.exp (-2) / (s ^ 2 * b ^ 3)) * (Real.exp (-(2 * b / 3)) * Real.exp (-(b / 3))) := by
+    rw [hC3]; field_simp; ring
+  rw [e2, e3, H1, H2, neg_neg]
+  field_simp
+
+theorem exp_neg_one_le_38 : Real.exp (-1) ≤ 3 / 8 := by
+  have h := Real.exp_one_gt_d9
+  rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos 1) (by norm_num)]
+  linarith
+
+theorem exp_neg_two_le : 27 * Real.exp (-2) ≤ 4 := by
+  have h : Real.exp (-2) = Real.exp (-1) * Real.exp (-1) := by rw [← Real.exp_add]; norm_num
+  have h1 := exp_neg_one_le_38
+  have h0 := (Real.exp_pos (-1)).le
+  rw [h]; nlinarith
+
+/-- tail envelope: w2(b) ≤ 4 e^{-b} / b³ (s = 1). -/
+theorem w2_env (b : ℝ) (hb : 0 < b) :
+    ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(b * t)) ≤ 4 * Real.exp (-b) / b ^ 3 := by
+  have h := w2_upper b 1 hb le_rfl
+  simp only [Real.log_one, div_one, one_pow, mul_one, one_mul] at h
+  norm_num at h
+  refine le_trans h ?_
+  have h4 := exp_neg_two_le
+  rw [mul_div_assoc', div_le_div_iff_of_pos_right (by positivity)]
+  have := Real.exp_pos (-b)
+  nlinarith
+
+/-- numeric upper bound at b ≥ u > 0, s = 2^j. -/
+theorem w2_U (b u : ℝ) (j : ℕ) (hu : 0 < u) (h : u ≤ b) :
+    ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(b * t)) ≤
+      (1 / (1 + u + u ^ 2 / 2)) * ((((j : ℝ) * (6931471808 / 10 ^ 10) - 1 + 1 / 2 ^ j)) ^ 2 / u +
+        3 * ((j : ℝ) * (6931471808 / 10 ^ 10) - 1 + 1 / 2 ^ j) / (2 ^ j * u ^ 2) + 4 / ((2 ^ j) ^ 2 * u ^ 3)) := by
+  have hb : 0 < b := lt_of_lt_of_le hu h
+  have hs : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ (by norm_num)
+  have hs0 : (0 : ℝ) < 2 ^ j := by positivity
+  have hW := w2_upper b (2 ^ j) hb hs
+  set A := Real.log (2 ^ j) - 1 + 1 / 2 ^ j with hA
+  set Aj := (j : ℝ) * (6931471808 / 10 ^ 10) - 1 + 1 / 2 ^ j with hAj
+  have hA0 : 0 ≤ A := by
+    have := Real.one_sub_inv_le_log_of_pos hs0
+    rw [hA, one_div]; linarith
+  have hAA : A ≤ Aj := by
+    rw [hA, hAj, Real.log_pow]
+    have := Real.log_two_lt_d9
+    norm_num at this
+    have : (j : ℝ) * Real.log 2 ≤ (j : ℝ) * (6931471808 / 10 ^ 10) :=
+      mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg j)
+    linarith
+  have hq : Real.exp (-b) ≤ 1 / (1 + u + u ^ 2 / 2) :=
+    le_trans (Real.exp_le_exp.2 (by linarith)) (expneg_le_quad u hu.le)
+  have he1 := exp_neg_one_le_38
+  have he10 := (Real.exp_pos (-1)).le
+  have he2 := exp_neg_two_le
+  have t1 : A ^ 2 / b ≤ Aj ^ 2 / u :=
+    div_le_div₀ (sq_nonneg _) (pow_le_pow_left₀ hA0 hAA 2) hu h
+  have t2 : 8 * A * Real.exp (-1) / (2 ^ j * b ^ 2) ≤ 3 * Aj / (2 ^ j * u ^ 2) := by
+    apply div_le_div₀ (by nlinarith) (by nlinarith [mul_le_mul hAA he1 he10 (le_trans hA0 hAA)])
+      (by positivity)
+    gcongr
+  have t3 : 27 * Real.exp (-2) / ((2 ^ j) ^ 2 * b ^ 3) ≤ 4 / ((2 ^ j) ^ 2 * u ^ 3) := by
+    apply div_le_div₀ (by norm_num) he2 (by positivity)
+    gcongr
+  have hS0 : 0 ≤ A ^ 2 / b + 8 * A * Real.exp (-1) / (2 ^ j * b ^ 2) + 27 * Real.exp (-2) / ((2 ^ j) ^ 2 * b ^ 3) := by
+    positivity
+  refine le_trans hW ?_
+  exact mul_le_mul hq (by linarith) hS0 (by positivity)
+
+/-! staircase lower bound: log² t ≥ Σ_{j<J} ℓ²(2j+1)·[2^{j+1} < t] for 0 ≤ ℓ ≤ log 2. -/
+
+noncomputable def stair (ℓ : ℝ) (J : ℕ) (t : ℝ) : ℝ :=
+  ∑ j ∈ Finset.range J, (Ioi ((2 : ℝ) ^ (j + 1))).indicator (fun _ => ℓ ^ 2 * (2 * (j : ℝ) + 1)) t
+
+theorem stair_le (ℓ : ℝ) (hℓ0 : 0 ≤ ℓ) (hℓ : ℓ ≤ Real.log 2) (t : ℝ) (ht : 0 < t) :
+    ∀ J : ℕ, stair ℓ J t ≤ Real.log t ^ 2 ∧ ((2 : ℝ) ^ J < t → stair ℓ J t = ((J : ℝ) * ℓ) ^ 2) := by
+  intro J
+  induction J with
+  | zero => exact ⟨by simp [stair]; positivity, fun _ => by simp [stair]⟩
+  | succ J ih =>
+    have hs : stair ℓ (J + 1) t = stair ℓ J t +
+        (Ioi ((2 : ℝ) ^ (J + 1))).indicator (fun _ => ℓ ^ 2 * (2 * (J : ℝ) + 1)) t := by
+      simp only [stair, Finset.sum_range_succ]
+    by_cases h : (2 : ℝ) ^ (J + 1) < t
+    · have hJ : (2 : ℝ) ^ J < t := lt_of_le_of_lt (pow_le_pow_right₀ (by norm_num) (Nat.le_succ J)) h
+      have heq : stair ℓ (J + 1) t = (((J + 1 : ℕ) : ℝ) * ℓ) ^ 2 := by
+        rw [hs, ih.2 hJ, indicator_of_mem (show t ∈ Ioi ((2 : ℝ) ^ (J + 1)) from h)]
+        push_cast; ring
+      refine ⟨?_, fun _ => heq⟩
+      rw [heq]
+      have h1 : ((J + 1 : ℕ) : ℝ) * ℓ ≤ Real.log ((2 : ℝ) ^ (J + 1)) := by
+        rw [Real.log_pow]; exact mul_le_mul_of_nonneg_left hℓ (Nat.cast_nonneg _)
+      have h2 : Real.log ((2 : ℝ) ^ (J + 1)) < Real.log t := Real.log_lt_log (by positivity) h
+      exact pow_le_pow_left₀ (by positivity) (by linarith) 2
+    · rw [hs, indicator_of_notMem (show t ∉ Ioi ((2 : ℝ) ^ (J + 1)) from h), add_zero]
+      exact ⟨ih.1, fun h' => absurd h' h⟩
+
+theorem w2_stair (b ℓ : ℝ) (J : ℕ) (hb : 0 < b) (hℓ0 : 0 ≤ ℓ) (hℓ : ℓ ≤ Real.log 2) :
+    (∑ j ∈ Finset.range J, ℓ ^ 2 * (2 * (j : ℝ) + 1) * Real.exp (-b * 2 ^ (j + 1))) / b ≤
+      ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(b * t)) := by
+  have hI : ∀ j ∈ Finset.range J, IntegrableOn
+      ((Ioi ((2 : ℝ) ^ (j + 1))).indicator (fun t => ℓ ^ 2 * (2 * (j : ℝ) + 1) * Real.exp (-b * t))) (Ioi 1) :=
+    fun j _ => ((integrableOn_exp_mul_Ioi (a := -b) (by linarith) 1).const_mul _).indicator measurableSet_Ioi
+  have hfun : ∀ t, stair ℓ J t * Real.exp (-(b * t)) = ∑ j ∈ Finset.range J,
+      (Ioi ((2 : ℝ) ^ (j + 1))).indicator (fun t => ℓ ^ 2 * (2 * (j : ℝ) + 1) * Real.exp (-b * t)) t := by
+    intro t
+    rw [stair, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    by_cases hm : t ∈ Ioi ((2 : ℝ) ^ (j + 1))
+    · rw [indicator_of_mem hm, indicator_of_mem hm, neg_mul]
+    · rw [indicator_of_notMem hm, indicator_of_notMem hm, zero_mul]
+  have hsI : IntegrableOn (fun t => ∑ j ∈ Finset.range J,
+      (Ioi ((2 : ℝ) ^ (j + 1))).indicator (fun t => ℓ ^ 2 * (2 * (j : ℝ) + 1) * Real.exp (-b * t)) t) (Ioi 1) :=
+    integrable_finset_sum _ hI
+  have hval : ∫ t in Ioi (1 : ℝ), stair ℓ J t * Real.exp (-(b * t)) =
+      (∑ j ∈ Finset.range J, ℓ ^ 2 * (2 * (j : ℝ) + 1) * Real.exp (-b * 2 ^ (j + 1))) / b := by
+    rw [setIntegral_congr_fun measurableSet_Ioi (fun t _ => hfun t), integral_finset_sum _ hI, Finset.sum_div]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [setIntegral_indicator measurableSet_Ioi, Ioi_inter_Ioi,
+      max_eq_right (one_le_pow₀ (by norm_num) : (1 : ℝ) ≤ 2 ^ (j + 1)), integral_const_mul,
+      integral_exp_mul_Ioi (by linarith : -b < 0)]
+    field_simp
+  rw [← hval]
+  refine setIntegral_mono_on ?_ (logsq_integrable b hb) measurableSet_Ioi fun t ht => ?_
+  · exact hsI.congr_fun (fun t _ => (hfun t).symm) measurableSet_Ioi
+  · have ht0 : (0 : ℝ) < t := lt_trans one_pos ht
+    exact mul_le_mul_of_nonneg_right (stair_le ℓ hℓ0 hℓ t ht0 J).1 (Real.exp_pos _).le
+
+/-- numeric staircase lower bound for b ≤ v, v·2^J ≤ 8, ℓ = 0.6931471803. -/
+theorem w2_L (b v : ℝ) (J : ℕ) (hb : 0 < b) (h : b ≤ v) (hv8 : v * 2 ^ J ≤ 8) :
+    (∑ j ∈ Finset.range J, (6931471803 / 10 ^ 10 : ℝ) ^ 2 * (2 * (j : ℝ) + 1) * (1 - v * 2 ^ (j + 1) / 8) ^ 8) / v ≤
+      ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(b * t)) := by
+  have hv : 0 < v := lt_of_lt_of_le hb h
+  have hℓ : (6931471803 / 10 ^ 10 : ℝ) ≤ Real.log 2 := by
+    have := Real.log_two_gt_d9; norm_num at this ⊢; linarith
+  refine le_trans ?_ (w2_stair b _ J hb (by norm_num) hℓ)
+  have hterm : ∀ j ∈ Finset.range J, (6931471803 / 10 ^ 10 : ℝ) ^ 2 * (2 * (j : ℝ) + 1) * (1 - v * 2 ^ (j + 1) / 8) ^ 8
+      ≤ (6931471803 / 10 ^ 10 : ℝ) ^ 2 * (2 * (j : ℝ) + 1) * Real.exp (-b * 2 ^ (j + 1)) := by
+    intro j hj
+    have hjJ : j + 1 ≤ J := Finset.mem_range.mp hj
+    have hX0 : (0 : ℝ) < 2 ^ (j + 1) := by positivity
+    have hXJ : v * 2 ^ (j + 1) ≤ 8 :=
+      le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hjJ) hv.le) hv8
+    have hP0 : 0 ≤ 1 - v * 2 ^ (j + 1) / 8 := by linarith
+    have e : Real.exp (-b * 2 ^ (j + 1)) = Real.exp (-(b * 2 ^ (j + 1)) / 8) ^ 8 := by
+      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    have h1 : 1 - v * 2 ^ (j + 1) / 8 ≤ Real.exp (-(b * 2 ^ (j + 1)) / 8) := by
+      have := Real.add_one_le_exp (-(b * 2 ^ (j + 1)) / 8)
+      have : b * 2 ^ (j + 1) ≤ v * 2 ^ (j + 1) := mul_le_mul_of_nonneg_right h hX0.le
+      linarith
+    rw [e]
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hP0 h1 8) (by positivity)
+  have hS := Finset.sum_le_sum hterm
+  have hS0 : 0 ≤ ∑ j ∈ Finset.range J, (6931471803 / 10 ^ 10 : ℝ) ^ 2 * (2 * (j : ℝ) + 1) * Real.exp (-b * 2 ^ (j + 1)) :=
+    Finset.sum_nonneg fun j _ => by positivity
+  calc (∑ j ∈ Finset.range J, (6931471803 / 10 ^ 10 : ℝ) ^ 2 * (2 * (j : ℝ) + 1) * (1 - v * 2 ^ (j + 1) / 8) ^ 8) / v
+      ≤ (∑ j ∈ Finset.range J, (6931471803 / 10 ^ 10 : ℝ) ^ 2 * (2 * (j : ℝ) + 1) * Real.exp (-b * 2 ^ (j + 1))) / v :=
+        div_le_div_of_nonneg_right hS hv.le
+    _ ≤ _ := div_le_div_of_nonneg_left hS0 hb h
+
+/-! ### Series swap, envelope, head + tail ⇒ positive second moment. -/
+
+theorem w2_env_k (a : ℕ → ℝ) (c : ℝ) (hc : 0 < c) (ha : ∀ k, |a k| ≤ ((k : ℝ) + 1) ^ 2) (k : ℕ) :
+    |a k| * (∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t)))
+      ≤ (4 / (c ^ 3 * ((k : ℝ) + 1))) * Real.exp (-c) ^ (k + 1) := by
+  have hk : (0 : ℝ) < (k : ℝ) + 1 := by positivity
+  have hb : 0 < c * ((k : ℝ) + 1) := by positivity
+  have hw := w2_env (c * (k + 1)) hb
+  have hw0 : 0 ≤ ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t)) :=
+    setIntegral_nonneg measurableSet_Ioi fun t _ => mul_nonneg (sq_nonneg _) (Real.exp_pos _).le
+  have hpow : Real.exp (-c) ^ (k + 1) = Real.exp (-(c * (k + 1))) := by
+    rw [← Real.exp_nat_mul]; push_cast; ring_nf
+  rw [hpow]
+  calc |a k| * (∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t)))
+      ≤ ((k : ℝ) + 1) ^ 2 * (4 * Real.exp (-(c * (k + 1))) / (c * (k + 1)) ^ 3) :=
+        mul_le_mul (ha k) hw hw0 (by positivity)
+    _ = (4 / (c ^ 3 * ((k : ℝ) + 1))) * Real.exp (-(c * (k + 1))) := by field_simp
+
+theorem logsq_tsum (F : ℝ → ℝ) (a : ℕ → ℝ) (c : ℝ) (hc : 0 < c) (ha : ∀ k, |a k| ≤ ((k : ℝ) + 1) ^ 2)
+    (hser : ∀ t : ℝ, 1 < t → F t = ∑' k : ℕ, a k * Real.exp (-(c * (k + 1) * t))) :
+    Summable (fun k => a k * ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t))) ∧
+    ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * F t =
+      ∑' k, a k * ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t)) := by
+  set w : ℕ → ℝ := fun k => ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t)) with hwdef
+  have hw0 : ∀ k, 0 ≤ w k := fun k =>
+    setIntegral_nonneg measurableSet_Ioi fun t _ => mul_nonneg (sq_nonneg _) (Real.exp_pos _).le
+  have hgeo : Summable (fun k : ℕ => (4 / c ^ 3) * Real.exp (-c) ^ (k + 1)) := by
+    have h1 : Real.exp (-c) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+    have := (summable_geometric_of_lt_one (Real.exp_pos _).le h1).mul_left (4 / c ^ 3 * Real.exp (-c))
+    refine this.congr fun k => ?_
+    ring
+  have hle : ∀ k, |a k| * w k ≤ (4 / c ^ 3) * Real.exp (-c) ^ (k + 1) := by
+    intro k
+    refine le_trans (w2_env_k a c hc ha k) ?_
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+    have : (1 : ℝ) ≤ (k : ℝ) + 1 := by have := (Nat.cast_nonneg k : (0 : ℝ) ≤ k); linarith
+    nlinarith [pow_pos hc 3]
+  have habs : Summable (fun k => |a k| * w k) :=
+    Summable.of_nonneg_of_le (fun k => mul_nonneg (abs_nonneg _) (hw0 k)) hle hgeo
+  have hs : Summable (fun k => a k * w k) := by
+    refine Summable.of_norm ?_
+    refine habs.congr fun k => ?_
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hw0 k)]
+  set f : ℕ → ℝ → ℝ := fun k t => a k * (Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t))) with hfdef
+  have hi : ∀ k, IntegrableOn (f k) (Ioi 1) := fun k =>
+    (logsq_integrable (c * (k + 1)) (by positivity)).const_mul (a k)
+  have hnorm : ∀ k, ∫ t in Ioi (1 : ℝ), ‖f k t‖ = |a k| * w k := by
+    intro k
+    rw [← integral_const_mul]
+    refine setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
+    simp only [hfdef, Real.norm_eq_abs, abs_mul]
+    rw [abs_of_nonneg (sq_nonneg (Real.log t)), abs_of_pos (Real.exp_pos _)]
+  have hsn : Summable fun k => ∫ t in Ioi (1 : ℝ), ‖f k t‖ := by
+    simp_rw [hnorm]; exact habs
+  have hswap := logmoment_swap f hi hsn
+  refine ⟨hs, ?_⟩
+  have e1 : ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * F t = ∫ t in Ioi (1 : ℝ), ∑' k, f k t := by
+    refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
+    simp only [hfdef]
+    rw [hser t ht, ← tsum_mul_left]
+    congr 1; funext k; ring
+  rw [e1, hswap]
+  congr 1; funext k
+  simp only [hfdef]
+  rw [integral_const_mul]
+
+/-- head lower bound + closed-form tail ⇒ ∫_(1,∞) log² t · F t > 0. -/
+theorem logsq_pos_of_cert (F : ℝ → ℝ) (a : ℕ → ℝ) (c : ℝ) (hc : 0 < c) (ha : ∀ k, |a k| ≤ ((k : ℝ) + 1) ^ 2)
+    (hser : ∀ t : ℝ, 1 < t → F t = ∑' k : ℕ, a k * Real.exp (-(c * (k + 1) * t)))
+    (K : ℕ) (lo : ℝ)
+    (hhead : lo ≤ ∑ k ∈ Finset.range K,
+      a k * ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t)))
+    (hlt : (4 / (c ^ 3 * ((K : ℝ) + 1))) * Real.exp (-c) ^ (K + 1) * (1 - Real.exp (-c))⁻¹ < lo) :
+    0 < ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * F t := by
+  obtain ⟨hs, heq⟩ := logsq_tsum F a c hc ha hser
+  rw [heq]
+  set w : ℕ → ℝ := fun k => ∫ t in Ioi (1 : ℝ), Real.log t ^ 2 * Real.exp (-(c * (k + 1) * t)) with hwdef
+  have hw0 : ∀ k, 0 ≤ w k := fun k =>
+    setIntegral_nonneg measurableSet_Ioi fun t _ => mul_nonneg (sq_nonneg _) (Real.exp_pos _).le
+  set r := Real.exp (-c) with hr
+  have hr0 : 0 ≤ r := (Real.exp_pos _).le
+  have hr1 : r < 1 := by rw [hr]; exact Real.exp_lt_one_iff.mpr (by linarith)
+  have hK1 : (0 : ℝ) < (K : ℝ) + 1 := by positivity
+  refine tsum_pos_of_head_and_tail a w hw0 hs K lo _ hhead (fun m => ?_) hlt
+  calc ∑ n ∈ Finset.range m, |a (n + K)| * w (n + K)
+      ≤ ∑ n ∈ Finset.range m, (4 / (c ^ 3 * ((K : ℝ) + 1))) * r ^ (K + 1) * r ^ n := by
+        refine Finset.sum_le_sum fun n _ => ?_
+        refine le_trans (w2_env_k a c hc ha (n + K)) ?_
+        have hpow : r ^ (n + K + 1) = r ^ (K + 1) * r ^ n := by rw [← pow_add]; ring_nf
+        rw [hpow, ← mul_assoc]
+        apply mul_le_mul_of_nonneg_right _ (by positivity)
+        apply mul_le_mul_of_nonneg_right _ (by positivity)
+        apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+        have : ((K : ℝ) + 1) ≤ ((n + K : ℕ) : ℝ) + 1 := by push_cast; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
+        exact mul_le_mul_of_nonneg_left this (by positivity)
+    _ = (4 / (c ^ 3 * ((K : ℝ) + 1))) * r ^ (K + 1) * ∑ n ∈ Finset.range m, r ^ n := by rw [Finset.mul_sum]
+    _ ≤ (4 / (c ^ 3 * ((K : ℝ) + 1))) * r ^ (K + 1) * (1 - r)⁻¹ := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        rw [← tsum_geometric_of_lt_one hr0 hr1]
+        exact (summable_geometric_of_lt_one hr0 hr1).sum_le_tsum _ (fun n _ => pow_nonneg hr0 n)
+
+end B41
+
+#print axioms B41.w2_U
+#print axioms B41.w2_L
+#print axioms B41.logsq_pos_of_cert

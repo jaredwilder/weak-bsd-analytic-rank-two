@@ -1,0 +1,30 @@
+import CMHornerData
+import CoarseWitness21
+import RealNodePair_000
+import RealNodePair_006
+/-! Pairing TRUE real q bounds from first and 52nd ORIGINAL grid
+nodes with the generated coarse-panel 0 input q integers. -/
+namespace GPT6ShortGrid
+open GPT6WitnessBridge GPT6Adaptive21
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 20000
+
+theorem coarse0_first_true_q_brackets :
+    ((99957371058716215658864876725519763:ℕ):ℝ)/CertificateS ≥
+        FearlessSeriesBracket.q FearlessExplicit2605.C (node 0) ∧
+    ((99880670748856874521497234295391326:ℕ):ℝ)/CertificateS ≤
+        FearlessSeriesBracket.q FearlessExplicit2605.C (node 1) := by
+  constructor
+  · have hIndex : idx 0=0 := by decide
+    change FearlessSeriesBracket.q FearlessExplicit2605.C (gridNode (idx 0)) ≤ _
+    rw [hIndex]
+    have h := (GPT6WitnessBridge.real_node_pair_000).2.2.2
+    simpa [CertificateS] using h
+  · have hIndex : idx 1=52 := by decide
+    change _ ≤ FearlessSeriesBracket.q FearlessExplicit2605.C (gridNode (idx 1))
+    rw [hIndex]
+    have h := (GPT6WitnessBridge.real_node_pair_052).2.2.1
+    simpa [CertificateS] using h
+
+#print axioms coarse0_first_true_q_brackets
+end GPT6ShortGrid

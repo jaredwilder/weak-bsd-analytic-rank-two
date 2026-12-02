@@ -1,0 +1,8 @@
+import Mathlib
+/-! link41 / Link41B (Claude Opus 5.5, 2026-12-02): Mathlib-only half of the E41 central link.
+Part 1 (namespace L41): verbatim copy of gapiso/prim32/Per32.lean lines 2-910 (f32 = η(4z)²η(8z)² and
+f32_ray_integrable, CLEAN there), wrapped in a namespace so it can sit next to the E41 estate.
+Part 2: Birch on rays for the quadratic character mod 41 (input (b)), and Glue.mellin_one_symbol
+restated with GapP.φ (input (a) glue). -/
+
+namespace L41

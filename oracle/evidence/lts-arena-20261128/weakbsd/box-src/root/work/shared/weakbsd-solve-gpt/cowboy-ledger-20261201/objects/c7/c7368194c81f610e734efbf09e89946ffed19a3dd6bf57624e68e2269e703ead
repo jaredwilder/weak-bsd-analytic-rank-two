@@ -1,0 +1,12 @@
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/LogProbe.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/LogProbe.lean:9:24: warning: This simp argument is unused:
+  deriv_sub_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [logDeriv_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'GPT6MiracleLog.logDeriv_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPT6MiracleLog.logDeriv_zpow_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

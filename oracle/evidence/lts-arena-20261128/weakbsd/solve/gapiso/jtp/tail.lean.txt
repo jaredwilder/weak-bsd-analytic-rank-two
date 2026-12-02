@@ -1,0 +1,20 @@
+
+namespace JTP
+open Complex ModularForm
+open scoped Real
+
+/-- (J), exactly the hypothesis hJ of ThetaEta.f32_eq_theta. -/
+theorem hJ_final : ∀ w : ℂ, 0 < w.im → η w ^ 3 =
+    ∑' m : ℕ, ((-1 : ℂ) ^ m * (2 * m + 1)) *
+      cexp (2 * π * I * w * (((2 * m + 1 : ℕ) : ℂ) ^ 2 / 8)) :=
+  hJ_of J1
+
+/-- (G), exactly the hypothesis hG of ThetaEta.f32_eq_theta. -/
+theorem hG_final : ∀ w : ℂ, 0 < w.im → η (2 * w) ^ 2 / η w =
+    ∑' k : ℕ, cexp (2 * π * I * w * (((2 * k + 1 : ℕ) : ℂ) ^ 2 / 8)) :=
+  hG_of G1
+
+end JTP
+
+#print axioms JTP.hJ_final
+#print axioms JTP.hG_final

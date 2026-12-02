@@ -1,0 +1,2 @@
+import GPT6Step02FullAnalyticBridge
+#check HasseWeilR1H1.LSeriesSummable_of_gt_three_halves

@@ -1,0 +1,29 @@
+
+/-- **ζ(γ) = 1 from ONE point**: if the weight-2 law holds at a single z0 in ℍ, it holds on all of ℍ
+(f32_zeta_const). Reduces the open lemma to one exact evaluation per generator. -/
+theorem f32_law_of_one_point (a b c d : ℤ) (hdet : a * d - b * c = 1) (h8 : 8 ∣ c) (z0 : ℂ)
+    (hz0 : 0 < z0.im) (h0 : f32 ((a * z0 + b) / (c * z0 + d)) = (c * z0 + d) ^ 2 * f32 z0)
+    (z : ℂ) (hz : 0 < z.im) :
+    f32 ((a * z + b) / (c * z + d)) = (c * z + d) ^ 2 * f32 z := by
+  obtain ⟨ζ, -, hζ⟩ := f32_zeta_const a b c d hdet h8
+  have hne : ((c : ℂ) * z0 + d) ^ 2 * f32 z0 ≠ 0 :=
+    mul_ne_zero (pow_ne_zero 2 (den_ne a b c d hdet z0 hz0)) (f32_ne_zero z0 hz0)
+  have hζ1 : ζ = 1 := by
+    have := hζ z0 hz0
+    rw [h0] at this
+    have h2 : (1 - ζ) * (((c : ℂ) * z0 + d) ^ 2 * f32 z0) = 0 := by linear_combination this
+    have := (mul_eq_zero.mp h2).resolve_right hne
+    linear_combination -this
+  rw [hζ z hz, hζ1, one_mul]
+
+/-- THE OPEN LEMMA, refired: OPEN at exactly one point-evaluation per generator of Γ0(32)/±1. -/
+theorem f32_Gamma0_32 (a b c d : ℤ) (hdet : a * d - b * c = 1) (h32 : 32 ∣ c) (z : ℂ)
+    (hz : 0 < z.im) :
+    f32 ((a * z + b) / (c * z + d)) = (c * z + d) ^ 2 * f32 z := by
+  have h8 : (8 : ℤ) ∣ c := dvd_trans (by norm_num) h32
+  have hpt : f32 ((a * I + b) / (c * I + d)) = (c * I + d) ^ 2 * f32 I := by
+    sorry
+  exact f32_law_of_one_point a b c d hdet h8 I (by simp) hpt z hz
+
+#print axioms f32_law_of_one_point
+#print axioms f32_Gamma0_32

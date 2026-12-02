@@ -1,0 +1,77 @@
+r35_close_of_count.lean
+s7i1.lean
+s7i1_tail.lean
+s6t20.lean
+s6t20_tail.lean
+r34_close_of_hprime.lean
+s6k19.lean
+s6k19_tail.lean
+r33_hm_hrec.lean
+s6t18.lean
+s6t18_tail.lean
+s6j17.lean
+s6j17_tail.lean
+s6t16_nodup.lean
+s6t16.lean
+s6j15.lean
+s6t14.lean
+s6t14_tail.lean
+s6k13.lean
+s6t12.lean
+EllipticLFunctionAp.lean
+k19.lean
+s4j5.lean
+s6t20.lean
+s6t20_tail.lean
+s7i1.lean
+s7i1_tail.lean
+FILE=EllipticLFunctionAp.lean
+188:theorem WeierstrassCurve.LFunction_apply_prime_of_good (E : WeierstrassCurve ℚ)
+189-    (v : HeightOneSpectrum (𝓞 ℚ))
+190-    (hgood : ((E.baseChange (v.adicCompletion ℚ)).minimal (v.adicCompletionIntegers ℚ)).HasGoodReduction
+191-      (v.adicCompletionIntegers ℚ)) :
+192-    E.LFunction (Rat.HeightOneSpectrum.primesEquiv v : ℕ) =
+193-      ((Rat.HeightOneSpectrum.primesEquiv v : ℕ) : ℤ) + 1 -
+194-        Nat.card (((E.baseChange (v.adicCompletion ℚ)).minimal
+195-          (v.adicCompletionIntegers ℚ)).reduction (v.adicCompletionIntegers ℚ)).toAffine.Point := by
+196-  have hcard := fun w : HeightOneSpectrum (𝓞 ℚ) => card_residueField_adicCompletionIntegers_rat w
+join4.lean:373:theorem card_point_reduction_minimal_eq (W' : WeierstrassCurve R) [IsIntegral R (W'⁄K)]
+join4.lean-374-    (C : VariableChange K) [IsIntegral R (C • (W'⁄K))] [IsMinimal R (C • (W'⁄K))]
+join4.lean-375-    [Fintype (IsLocalRing.ResidueField R)] [DecidableEq (IsLocalRing.ResidueField R)]
+join4.lean-376-    [((C • (W'⁄K)).reduction R).IsElliptic] [(W'.map (IsLocalRing.residue R)).IsElliptic]
+join4.lean-377-    (hW : HeightOneSpectrum.valuation K (maximalIdeal R) (W'⁄K).Δ = 1)
+join4.lean-378-    (hCW : HeightOneSpectrum.valuation K (maximalIdeal R) (C • (W'⁄K)).Δ = 1)
+join4.lean-379-    (h2 : HeightOneSpectrum.valuation K (maximalIdeal R) (2 : K) = 1)
+--
+join5.lean:373:theorem card_point_reduction_minimal_eq (W' : WeierstrassCurve R) [IsIntegral R (W'⁄K)]
+join5.lean-374-    (C : VariableChange K) [IsIntegral R (C • (W'⁄K))] [IsMinimal R (C • (W'⁄K))]
+join5.lean-375-    [Fintype (IsLocalRing.ResidueField R)] [DecidableEq (IsLocalRing.ResidueField R)]
+join5.lean-376-    [((C • (W'⁄K)).reduction R).IsElliptic] [(W'.map (IsLocalRing.residue R)).IsElliptic]
+join5.lean-377-    (hW : HeightOneSpectrum.valuation K (maximalIdeal R) (W'⁄K).Δ = 1)
+join5.lean-378-    (hCW : HeightOneSpectrum.valuation K (maximalIdeal R) (C • (W'⁄K)).Δ = 1)
+join5.lean-379-    (h2 : HeightOneSpectrum.valuation K (maximalIdeal R) (2 : K) = 1)
+--
+r34_close_of_hprime.lean:1805:theorem card_point_reduction_minimal_eq (W' : WeierstrassCurve R) [IsIntegral R (W'⁄K)]
+r34_close_of_hprime.lean-1806-    (C : VariableChange K) [IsIntegral R (C • (W'⁄K))] [IsMinimal R (C • (W'⁄K))]
+r34_close_of_hprime.lean-1807-    [Fintype (IsLocalRing.ResidueField R)] [DecidableEq (IsLocalRing.ResidueField R)]
+r34_close_of_hprime.lean-1808-    [((C • (W'⁄K)).reduction R).IsElliptic] [(W'.map (IsLocalRing.residue R)).IsElliptic]
+r34_close_of_hprime.lean-1809-    (hW : HeightOneSpectrum.valuation K (maximalIdeal R) (W'⁄K).Δ = 1)
+r34_close_of_hprime.lean-1810-    (hCW : HeightOneSpectrum.valuation K (maximalIdeal R) (C • (W'⁄K)).Δ = 1)
+r34_close_of_hprime.lean-1811-    (h2 : HeightOneSpectrum.valuation K (maximalIdeal R) (2 : K) = 1)
+--
+r34_close_of_hprime.lean:1845:theorem E32_good_at_odd (hv : ((2 : ℤ) : NumberField.RingOfIntegers ℚ) ∉ v.asIdeal) :
+r34_close_of_hprime.lean-1846-    ((E32Q.baseChange (v.adicCompletion ℚ)).minimal (v.adicCompletionIntegers ℚ)).HasGoodReduction
+r34_close_of_hprime.lean-1847-      (v.adicCompletionIntegers ℚ) := by
+r34_close_of_hprime.lean-1848-  have h64 : ((64 : ℤ) : NumberField.RingOfIntegers ℚ) ∉ v.asIdeal := by
+r34_close_of_hprime.lean-1849-    intro h
+r34_close_of_hprime.lean-1850-    apply hv
+r34_close_of_hprime.lean-1851-    have : ((2 : ℤ) : NumberField.RingOfIntegers ℚ) ^ 6 ∈ v.asIdeal := by push_cast at h ⊢; norm_num at h ⊢; exact h
+--
+r35_close_of_count.lean:1805:theorem card_point_reduction_minimal_eq (W' : WeierstrassCurve R) [IsIntegral R (W'⁄K)]
+r35_close_of_count.lean-1806-    (C : VariableChange K) [IsIntegral R (C • (W'⁄K))] [IsMinimal R (C • (W'⁄K))]
+r35_close_of_count.lean-1807-    [Fintype (IsLocalRing.ResidueField R)] [DecidableEq (IsLocalRing.ResidueField R)]
+r35_close_of_count.lean-1808-    [((C • (W'⁄K)).reduction R).IsElliptic] [(W'.map (IsLocalRing.residue R)).IsElliptic]
+r35_close_of_count.lean-1809-    (hW : HeightOneSpectrum.valuation K (maximalIdeal R) (W'⁄K).Δ = 1)
+r35_close_of_count.lean-1810-    (hCW : HeightOneSpectrum.valuation K (maximalIdeal R) (C • (W'⁄K)).Δ = 1)
+r35_close_of_count.lean-1811-    (h2 : HeightOneSpectrum.valuation K (maximalIdeal R) (2 : K) = 1)
+--

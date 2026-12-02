@@ -1,0 +1,21 @@
+/root/work/shared/weakbsd-solve-gpt/GPTConsolidated10.lean:20:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/GPTConsolidated10.lean:136:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/GPTConsolidated10.lean:161:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'GPTConsolidatedEquiv.stabilization_from_weakBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPTConsolidatedEquiv.weakBSD_iff_stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]

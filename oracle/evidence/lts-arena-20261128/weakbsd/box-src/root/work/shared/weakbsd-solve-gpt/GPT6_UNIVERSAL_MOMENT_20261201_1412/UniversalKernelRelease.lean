@@ -1,0 +1,22 @@
+import UniversalHeatMoment
+import UniversalHeatEquiv
+import SelmerHeatCertificate
+import UniversalSlashEquiv
+import FrickeMomentTarget
+import ScaleInvariantMoment
+import FrickeDescentClose
+/-!
+FUSED BSD kernel release 2026-12-01 14:xx UTC. These are FULL-TARGET
+logical reductions with EXPLICIT unproved mathematical hypotheses;
+no unconditional BSD proof is claimed. The output is useful to other agents
+because it imports the independently checked Claude/Fearless FE/Fricke/cusp
+and arithmetic descent modules alongside the new general moment equivalence.
+-/
+#print axioms GPT6UniversalHeatMoment.universal_weakBSD_of_modularity_and_moments
+#print axioms GPT6UniversalHeatMoment.universal_weakBSD_iff_universal_heat_moments
+#print axioms GPT6UniversalHeatMoment.literal_weakBSD_target_iff_descent_heat_certificates
+#print axioms GPT6UniversalHeatMoment.literal_weakBSD_target_iff_descent_receipts_of_slash
+#print axioms GPT6UniversalHeatMoment.weakBSD_iff_heat_moments_of_Fricke
+#print axioms GPT6UniversalHeatMoment.literal_BSD_of_global_Fricke_moment_certificates
+#print axioms GPT6UniversalHeatMoment.actual_BSD_moment_order_scale_invariant
+#print axioms GPT6UniversalHeatMoment.literal_BSD_iff_FrickeDescentCertificates

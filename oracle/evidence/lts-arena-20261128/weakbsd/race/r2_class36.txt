@@ -1,0 +1,74 @@
+   8121 class36.lean
+   9056 class36_close.lean
+   9076 c36class.lean
+  26253 total
+7:lemma exp_neg_isBigO_one' {p : ℝ} (hp : 0 < p) :
+11:lemma bounded_of_sub_exp {h : ℝ → ℝ} {c p : ℝ} (hp : 0 < p)
+16:lemma decay_mul {u v : ℝ → ℝ} (hu : u =O[atTop] (fun _ => (1 : ℝ))) {q : ℝ} (hq : 0 < q)
+66:theorem cmFEPair_differentiable (a b : UnitAddCircle) (s : ℂ) :
+71:theorem cmFEPair_feq (a b : UnitAddCircle) (s : ℂ) :
+78:lemma exp_pi_half_gt_three : (3 : ℝ) < Real.exp (Real.pi / 2) := by
+85:theorem pair_domination (j : ℕ) {y : ℝ} (hy : 1 / 16 ≤ y) :
+117:theorem sinKernel_quarter_hasSum {t : ℝ} (ht : 0 < t) :
+138:lemma sin_quarter (k : ℕ) (r : ℕ) : Real.sin (Real.pi * ((4 * k + r : ℕ) : ℝ) / 2) = Real.sin (Real.pi * r / 2) := by
+142:lemma gq0 (t : ℝ) (k : ℕ) : gq t (4 * k) = 0 := by
+147:lemma gq2 (t : ℝ) (k : ℕ) : gq t (4 * k + 2) = 0 := by
+150:lemma gq1 (t : ℝ) (k : ℕ) : gq t (4 * k + 1) = ((4 * k + 1 : ℕ) : ℝ) * Real.exp (-Real.pi * ((4 * k + 1 : ℕ) : ℝ) ^ 2 * t) := by
+153:lemma gq3 (t : ℝ) (k : ℕ) : gq t (4 * k + 3) = -(((4 * k + 3 : ℕ) : ℝ) * Real.exp (-Real.pi * ((4 * k + 3 : ℕ) : ℝ) ^ 2 * t)) := by
+158:lemma blk {t : ℝ} (ht : 1 / 16 ≤ t) (i : ℕ) :
+167:theorem sinKernel_quarter_pos {t : ℝ} (ht : 1 / 16 ≤ t) : 0 < sinKernel ((1 / 4 : ℝ) : UnitAddCircle) t := by
+212:theorem oddKernel_quarter_pos {x : ℝ} (hx : 1 ≤ x) : 0 < oddKernel ((1 / 4 : ℝ) : UnitAddCircle) x := by
+240:lemma phase_half (n : ℤ) :
+246:theorem cos_diff_hasSum {y : ℝ} (hy : 0 < y) :
+262:theorem cos_diff_pos {y : ℝ} (hy : 0 < y) :
+278:theorem even_diff_pos {x : ℝ} (hx : 0 < x) :
+284:theorem oddKernel_neg_quarter (x : ℝ) :
+291:theorem oddKernel_quarter_pos_all {x : ℝ} (hx : 0 < x) : 0 < oddKernel ((1 / 4 : ℝ) : UnitAddCircle) x := by
+299:theorem E32_kernel_pos {x : ℝ} (hx : 0 < x) :
+310:lemma cmFEPair_strong (a b : UnitAddCircle) : IsStrongFEPair (cmFEPair a b) := ⟨rfl, rfl⟩
+317:theorem Lambda_E32_one :
+357:theorem meromorphicOrderAt_eq_zero_of_analytic {L : ℂ → ℂ} {z : ℂ} (hL : AnalyticAt ℂ L z) (hz : L z ≠ 0) :
+368:theorem LambdaE32_differentiable : Differentiable ℂ LambdaE32 := fun s =>
+371:theorem LambdaE32_one_ne_zero : LambdaE32 1 ≠ 0 := by
+377:theorem LambdaE32_order_one : meromorphicOrderAt LambdaE32 1 = 0 :=
+381:theorem normalized_order_one {G : ℂ → ℂ} (hG : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) :
+395:theorem FermatMinus.exists_minimal {x y z : ℤ} (h : FermatMinus x y z) :
+406:theorem not_fermatMinus_of_no_minimal (hno : ∀ x y z, ¬ FermatMinus.Minimal x y z)
+412:theorem FermatMinus.coprime_of_minimal {x y z : ℤ} (hm : FermatMinus.Minimal x y z) :
+442:theorem minus_fermat_primitive {x y z : ℤ} (hc : Int.gcd x y = 1) (h : x ^ 4 - y ^ 4 = z ^ 2) :
+455:theorem minus_fermat_descend_y_odd {x y z : ℤ} (hc : Int.gcd (y ^ 2) z = 1)
+471:theorem descent_size {x m n : ℤ} (h3 : x ^ 2 = m ^ 2 + n ^ 2) (hn : n ≠ 0) :
+483:theorem descent_n_ne_zero {x y z m n : ℤ} (hz : z ≠ 0) (h : x ^ 4 - y ^ 4 = z ^ 2)
+493:theorem FermatMinus.minimal_y_even {x y z : ℤ} (hm : FermatMinus.Minimal x y z) : y % 2 = 0 := by
+515:theorem minus_fermat_classify_y_even {x y z : ℤ} (hc : Int.gcd z (y ^ 2) = 1) (hz : z % 2 = 1)
+528:theorem sq_of_coprime_nonneg {k n w : ℤ} (hg : Int.gcd k n = 1) (h : k * n = w ^ 2) (hk : 0 ≤ k) :
+    refine LambdaC36'_differentiable.mul ?_
+    unfold GnormC36
+    exact ((differentiable_const _).mul ((differentiable_id.const_mul _).cexp)).mul
+      Complex.differentiable_one_div_Gamma
+  have hG1 : GnormC36 1 ≠ 0 := by
+    unfold GnormC36
+    rw [Complex.Gamma_one, inv_one, mul_one]
+    exact mul_ne_zero (by norm_num) (Complex.exp_ne_zero _)
+  refine ⟨fun s => LambdaC36' s * GnormC36 s, ⟨fun z => (hd.analyticAt z).meromorphicAt, ?_⟩, ?_⟩
+  · intro s hs
+    show LambdaC36' s * GnormC36 s = C135R.E.LSeries s
+    rw [C36_hB hs]
+    unfold WeierstrassCurve.LSeries
+    congr 1
+    funext n
+    show ((c36 n : ℤ) : ℂ) = ((C135Q.LFunction n : ℤ) : ℂ)
+    rw [hL n, C36_LFunction_eq_c36 n]
+  · have h0 : meromorphicOrderAt (fun s => LambdaC36' s * GnormC36 s) 1 = 0 :=
+      meromorphicOrderAt_eq_zero_of_analytic (L := fun s => LambdaC36' s * GnormC36 s)
+        (hd.analyticAt 1) (mul_ne_zero LambdaC36'_one_ne_zero hG1)
+    rw [h0, hrank]; rfl
+
+/-- THE CLOSE: weak BSD for every curve in the isogeny class of y^2 = x^3 + 1 (36a). -/
+theorem class36_weakBSD :
+    WeierstrassCurve.Affine.NumberField.WeakBSD C36R.E ∧ WeierstrassCurve.Affine.NumberField.WeakBSD C27R.E ∧
+    WeierstrassCurve.Affine.NumberField.WeakBSD C15R.E ∧ WeierstrassCurve.Affine.NumberField.WeakBSD C135R.E :=
+  ⟨C36_weakBSD, C27_weakBSD, C15_weakBSD_of C15R.rank_zero C15_LFunction_eq,
+    C135_weakBSD_of C135R.rank_zero C135_LFunction_eq⟩
+
+#print axioms class36_weakBSD

@@ -1,0 +1,3 @@
+import FormalConjectures.Millennium.BSD
+#print WeierstrassCurve.localPowerSeries
+#print ArithmeticFunction.ofPowerSeries

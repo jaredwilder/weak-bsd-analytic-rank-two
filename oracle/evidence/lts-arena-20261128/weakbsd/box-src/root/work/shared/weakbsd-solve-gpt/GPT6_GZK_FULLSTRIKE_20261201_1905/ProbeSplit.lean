@@ -1,0 +1,9 @@
+import SplitCMConductor31
+#check RingHom.prod
+#check RingHom.prodMap
+#check RingHom.quotientKerEquivOfSurjective
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check Ideal.mem_span_singleton
+#check Ideal.quotientKerAlgEquivOfSurjective
+#check RingHom.ker
+#check ZMod.intCast_surjective

@@ -1,0 +1,13 @@
+import Mathlib
+#check Complex.analyticAt_log
+#check Complex.differentiableAt_log
+#check Complex.hasDerivAt_log
+#check Complex.mem_slitPlane_iff
+#check Complex.slitPlane
+#check Complex.re_pos_iff_mem_slitPlane
+#check Complex.log_eq_zero_iff
+#check AnalyticAt.comp
+#check LSeries_analyticOnNhd
+#check LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable
+#check Complex.re_le_norm
+#check Complex.notMem_slitPlane_iff

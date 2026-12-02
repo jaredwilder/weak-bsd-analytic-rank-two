@@ -1,0 +1,184 @@
+FearlessLimit.lean: OK
+FearlessLimit.log: OK
+FearlessDet.lean: OK
+FearlessDet.log: OK
+FearlessSparse.lean: OK
+FearlessSparse.log: OK
+FearlessScale.lean: OK
+FearlessScale.log: OK
+FearlessDual.lean: OK
+FearlessDual.log: OK
+FearlessDistortion.lean: OK
+FearlessDistortion.log: OK
+FearlessSparseBand.lean: OK
+FearlessSparseBand.log: OK
+FearlessMeromorphic.lean: OK
+FearlessMeromorphic.log: OK
+FearlessFinal.lean: OK
+FearlessFinal.log: OK
+FearlessTransfer.lean: OK
+FearlessTransfer.log: OK
+FearlessWholeBatch.lean: OK
+FearlessWholeBatch.log: OK
+FearlessScaleExperiment.py: OK
+FearlessScaleExperiment.jsonl: OK
+FEARLESS_BATCH_HANDOFF.md: OK
+GPTConsolidated05.lean: OK
+GPTMordellWeilAudit.lean: OK
+fearless_batch_replay.sh: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+/root/work/shared/weakbsd-solve-gpt/GPTConsolidated05.lean:20:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/GPTConsolidated05.lean:136:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'GPTConsolidated.sha_step_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPTConsolidated.sha_growth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPTConsolidated.rank_le_of_monotone_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPTConsolidated.rank_eq_of_shifted_dyadic_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPTConsolidated.dyadic_test_of_bounded' depends on axioms: [propext, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPTConsolidated05.lean:228:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/GPTConsolidated05.lean:243:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'GPTConsolidated.torsion_card_mono_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPTConsolidated.whole_from_dyadic_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPTMordellWeilAudit.lean:16:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/GPTMordellWeilAudit.lean:130:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessLimit.order_of_nonzero_quotient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessLimit.whole_from_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDet.block_det_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDet.whole_from_local_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessSparse.lean:77:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/root/work/shared/weakbsd-solve-gpt/FearlessSparse.lean:87:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessSparse.order_of_sparse_nonzero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessSparse.sparse_certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessSparse.whole_from_sparse_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessSparse.positive_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessSparse.negative_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessScale.lean:56:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'FearlessScale.dyadic_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessScale.dyadic_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessScale.whole_from_dyadic_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessDual.lean:50:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessDual.count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDual.arithmetic_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDual.power_gap' depends on axioms: [propext, Quot.sound]
+'FearlessDual.whole_from_dual_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessDistortion.lean:43:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/root/work/shared/weakbsd-solve-gpt/FearlessDistortion.lean:59:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessDistortion.dyadic_order_of_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDistortion.whole_from_dual_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessSparseBand.lean:44:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/root/work/shared/weakbsd-solve-gpt/FearlessSparseBand.lean:80:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/FearlessSparseBand.lean:83:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessSparseBand.order_of_sparse_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessSparseBand.sparse_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessSparseBand.whole_from_sparse_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessSparseBand.positive_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessSparseBand.negative_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessMeromorphic.dyadic_meromorphic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessMeromorphic.meromorphic_band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessFinal.lean:23:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/FearlessFinal.lean:26:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/FearlessFinal.lean:37:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessFinal.dual_band_iff_weakBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessTransfer.rank_le_of_torsion_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessTransfer.rank_invariant_of_dual_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessTransfer.product_order_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessWholeBatch.lean:12:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/FearlessWholeBatch.lean:22:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+'FearlessFinalShot.whole_attempt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Whole target exit: 1 (expected failure; not a certificate)

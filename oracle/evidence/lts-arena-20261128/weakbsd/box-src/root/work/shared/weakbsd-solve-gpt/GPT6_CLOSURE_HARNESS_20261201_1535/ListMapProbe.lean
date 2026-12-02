@@ -1,0 +1,15 @@
+import Mathlib
+#check List.filterMap_map
+#check List.filterMap_map_filterMap
+#check List.filterMap_append
+#check List.map_append
+#check List.filterMap_congr
+#check List.append_assoc
+#check List.map_eq_map_iff
+#check List.map_filterMap
+#check List.Nodup.filter
+#check List.nodup_filter
+#check List.mem_filter
+#check Finset.mem_image
+#check Finset.mem_filter
+#check Nat.dvd_iff_mod_eq_zero

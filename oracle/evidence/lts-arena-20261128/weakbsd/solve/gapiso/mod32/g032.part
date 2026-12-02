@@ -1,0 +1,14 @@
+
+/-- **THE OPEN LEMMA behind input (b) (periods) of the E41 close**: f32 is weight-2 invariant under every
+γ ∈ Γ0(32). Proof: ζ(γ) is a constant 12th root of unity (f32_zeta_const, CLEAN); the honest remaining gap
+is exactly ζ(γ) = 1 (character trivial: cocycle + the 7 remaining free generators of Γ0(32)/±1). -/
+theorem f32_Gamma0_32 (a b c d : ℤ) (hdet : a * d - b * c = 1) (h32 : 32 ∣ c) (z : ℂ)
+    (hz : 0 < z.im) :
+    f32 ((a * z + b) / (c * z + d)) = (c * z + d) ^ 2 * f32 z := by
+  have h8 : (8 : ℤ) ∣ c := dvd_trans (by norm_num) h32
+  obtain ⟨ζ, hζ12, hζ⟩ := f32_zeta_const a b c d hdet h8
+  have hζ1 : ζ = 1 := by
+    sorry
+  rw [hζ z hz, hζ1, one_mul]
+
+#print axioms f32_Gamma0_32

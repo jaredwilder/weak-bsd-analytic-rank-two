@@ -1,0 +1,68 @@
+import GenuineCM31LevelTrace
+import Mathlib
+/-!
+The first ACTUAL arithmetic-to-geometric interface for the three
+level-N Heegner SL2 reductions: the transformed complex root of
+Aτ²+Bτ+C is precisely the Möbius image of the corresponding SMALL
+CM reduced root. The peer had proved only integer-form equivalence.
+-/
+namespace GPT6HardTrace
+open Complex GPT6GZKFullStrike
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 20000
+
+noncomputable def r31 : ℂ := (Real.sqrt 31:ℂ)*I
+
+theorem r31_sq : r31^2= -31 := by
+  unfold r31
+  rw [mul_pow,←Complex.ofReal_pow,Real.sq_sqrt (by norm_num),Complex.I_sq]
+  norm_num
+
+noncomputable def reducedTau : Fin 3 → ℂ :=
+  ![(-1+r31)/2,(1+r31)/4,(-1+r31)/4]
+
+def α : Fin 3→ℤ := ![300,61,9937]
+def β : Fin 3→ℤ := ![-173,-239,9511]
+def γ : Fin 3→ℤ := ![4937,7027,-17658]
+def δ : Fin 3→ℤ := ![-2847,-27532,-16901]
+
+/-- The actual matrix determinant 1, corresponding to the three
+integer quadratic form reductions already certified independently. -/
+theorem actual_CM31_three_SL2_determinants (i:Fin 3) :
+  α i*δ i - β i*γ i = 1 := by
+  fin_cases i <;> norm_num [α,β,γ,δ]
+
+/-- The EXACT full-conductor CM root τ_i belongs to the SL2 orbit of
+one of the three reduced form roots. This cross-domain identity was
+missing in the purely arithmetic peer code. Cross-multiplied here to
+avoid hiding a pole in a complex denominator. -/
+theorem actual_CM31_tau_SL2_cross_identity (i:Fin 3) :
+  ((γ i:ℂ)*reducedTau i+(δ i:ℂ))*tau i =
+   (α i:ℂ)*reducedTau i+(β i:ℂ) := by
+  fin_cases i
+  · change ((4937:ℂ)*((-1+r31)/2)-2847)*((26390863+r31)/(434305600:ℂ)) =
+         (300:ℂ)*((-1+r31)/2)-173
+    have he := r31_sq
+    calc
+      _ = ((4937:ℂ)*(r31^2+31)/868611200) +
+          ((300:ℂ)*((-1+r31)/2)-173) := by ring
+      _ = _ := by rw [he]; ring
+  · change ((7027:ℂ)*((1+r31)/4)-27532)*((26390863+r31)/(3040139200:ℂ)) =
+         (61:ℂ)*((1+r31)/4)-239
+    have he := r31_sq
+    calc
+      _ = ((7027:ℂ)*(r31^2+31)/12160556800) +
+          ((61:ℂ)*((1+r31)/4)-239) := by ring
+      _ = _ := by rw [he]; ring
+  · change ((-17658:ℂ)*((-1+r31)/4)-16901)*((-1710831537+r31)/(3040139200:ℂ)) =
+         (9937:ℂ)*((-1+r31)/4)+9511
+    have he := r31_sq
+    calc
+      _ = ((-17658:ℂ)*(r31^2+31)/12160556800) +
+          ((9937:ℂ)*((-1+r31)/4)+9511) := by ring
+      _ = _ := by rw [he]; ring
+
+#print axioms r31_sq
+#print axioms actual_CM31_three_SL2_determinants
+#print axioms actual_CM31_tau_SL2_cross_identity
+end GPT6HardTrace

@@ -1,0 +1,10 @@
+import FormalConjectures.Millennium.BSD
+import Mathlib
+#check ArithmeticFunction.isMultiplicative_ofPowerSeries_of_isPrimePow
+#check FiniteField.isPrimePow_card
+#check Nat.card_eq_fintype_card
+#check WeierstrassCurve.localEulerFactor
+#check WeierstrassCurve.localPowerSeries
+#check IsLocalRing.ResidueField
+#check IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers
+#check NumberField.Rat.HeightOneSpectrum.primesEquiv

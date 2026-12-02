@@ -1,0 +1,15 @@
+EXIT=1
+2
+'W33_weakBSD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/arena/race2/w33full.lean:10062:27: error: Function expected at
+  rat_points_32a3 x y ?m.57
+but this term has type
+  x = -2 ∧ y = 0
+
+Note: Expected a function because this term is being applied to the argument
+  simp
+/root/arena/race2/w33full.lean:10062:13: error: Tactic `rcases` failed: `x✝ : ?m.59` is not an inductive datatype
+/root/arena/race2/w33full.lean:10069:54: warning: declaration uses `sorry`
+/root/arena/race2/w33full.lean:10065:8: warning: declaration uses `sorry`
+'W33_weakBSD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT=1

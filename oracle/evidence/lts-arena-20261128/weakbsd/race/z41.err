@@ -1,0 +1,15 @@
+663:/root/arena/race2/z41.lean:4338:8: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+664-'E32_weakBSD_of_p3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+665-/root/arena/race2/z41.lean:4371:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+666-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+667-```
+668-open Lean.Parser.Tactic in
+669-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+670-  `(tactic| push $cfg:optConfig Not $[$loc]?)
+671-```
+672-/root/arena/race2/z41.lean:4417:36: warning: `zero_le'` has been deprecated: Use `zero_le` instead
+673-'WeierstrassCurve.valuation_r_le_one_E32' depends on axioms: [propext, Classical.choice, Quot.sound]
+674-/root/arena/race2/z41.lean:4423:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+675-
+676-Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+677-/root/arena/race2/z41.lean:4491:2: warning: Try this: 

@@ -1,0 +1,10 @@
+def WeierstrassCurve.LFunction.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → WeierstrassCurve K → ArithmeticFunction ℤ :=
+fun {K} [Field K] [NumberField K] W =>
+  ArithmeticFunction.eulerProduct fun p =>
+    WeierstrassCurve.localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers K p))
+      (W.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion K p))
+protected def WeierstrassCurve.LSeries.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → WeierstrassCurve K → ℂ → ℂ :=
+fun {K} [Field K] [NumberField K] W s => LSeries (Int.cast ∘ ⇑W.LFunction) s
+LEAN_RESULT ub8.lean CLEAN

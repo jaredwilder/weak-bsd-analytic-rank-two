@@ -1,0 +1,12 @@
+import Mathlib
+#check List.sum_ofFn
+#check List.sum_map
+#check List.sum_attach
+#check List.sum_get
+#check List.sum_getElem
+#check List.sum_eq_sum_range
+#check List.sum_eq_sum_range'
+#check List.sum_cons
+#check Finset.sum_range_succ
+#check List.ofFn_get
+#check List.ofFn_getElem

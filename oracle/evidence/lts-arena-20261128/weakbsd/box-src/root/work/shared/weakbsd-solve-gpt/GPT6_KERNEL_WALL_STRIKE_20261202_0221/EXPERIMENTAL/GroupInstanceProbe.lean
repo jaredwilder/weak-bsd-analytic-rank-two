@@ -1,0 +1,9 @@
+import InfiniteTrueKolyvaginLocalGroup
+#check WeierstrassCurve.Affine.Point.instAddCommGroup
+#check WeierstrassCurve.Affine.Point.instAddCommSemigroup
+#check WeierstrassCurve.Affine.Point
+#check IsLocalRing.ResidueField
+#check IsLocalRing.ResidueField.instField
+#check IsLocalRing.ResidueField.instField
+#check WeierstrassCurve.reduction
+#print WeierstrassCurve.Affine.Point.instAddCommGroup

@@ -1,0 +1,69 @@
+
+/-- A Weierstrass equation over the fraction field `K` is integral if
+it has coefficients in the ring `R`. -/
+@[mk_iff]
+class IsIntegral (W : WeierstrassCurve K) : Prop where
+  integral : ∃ W_int : WeierstrassCurve R, W = W_int⁄K
+
+/-- An integral model of an integral Weierstrass curve. -/
+noncomputable def integralModel (W : WeierstrassCurve K) [hW : IsIntegral R W] :
+    WeierstrassCurve R :=
+  hW.integral.choose
+
+variable (W : WeierstrassCurve K) [hW : IsIntegral R W]
+
+lemma baseChange_integralModel_eq (W : WeierstrassCurve K) [hW : IsIntegral R W] :
+    (integralModel R W)⁄K = W :=
+  hW.integral.choose_spec.symm
+
+lemma isIntegral_of_exists_lift {W : WeierstrassCurve K}
+    (h₁ : ∃ r₁, (algebraMap R K) r₁ = W.a₁)
+    (h₂ : ∃ r₂, (algebraMap R K) r₂ = W.a₂)
+    (h₃ : ∃ r₃, (algebraMap R K) r₃ = W.a₃)
+    (h₄ : ∃ r₄, (algebraMap R K) r₄ = W.a₄)
+    (h₆ : ∃ r₆, (algebraMap R K) r₆ = W.a₆) :
+    IsIntegral R W := by
+  use ⟨h₁.choose, h₂.choose, h₃.choose, h₄.choose, h₆.choose⟩
+instance {W : WeierstrassCurve K} [IsMinimal R W] :
+    IsIntegral R W := by simpa using IsMinimal.val_Δ_maximal.1
+
+theorem exists_isMinimal (W : WeierstrassCurve K) :
+    ∃ C : VariableChange K, IsMinimal R (C • W) := by
+  obtain ⟨C, hC⟩ := exists_maximalFor_of_wellFoundedGT
+    (fun (C : VariableChange K) ↦ IsIntegral R (C • W))
+    (fun (C : VariableChange K) ↦ valuation_Δ_aux R (C • W))
+    (exists_isIntegral R W)
+  refine ⟨C, ⟨⟨by simp only [one_smul, hC.1], ?_⟩⟩⟩
+  intro j hj; rw [← smul_assoc] at hj
+  let h := hC.2 hj
+  simp_all only [one_smul]
+  rw [← smul_assoc]
+  exact h
+
+/-- A minimal Weierstrass equation for a given Weierstrass curve over `K`. -/
+noncomputable def minimal (W : WeierstrassCurve K) : WeierstrassCurve K :=
+  (W.exists_isMinimal R).choose • W
+
+instance {W : WeierstrassCurve K} :
+    IsMinimal R (W.minimal R) := (W.exists_isMinimal R).choose_spec
+
+end Minimal
+
+section Reduction
+
+variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+
+open IsDiscreteValuationRing IsLocalRing IsDedekindDomain.HeightOneSpectrum
+
+/-- The reduction of a Weierstrass curve over `K` given by a minimal Weierstrass equation,
+which is a Weierstrass curve over the residue field of `R`. -/
+noncomputable def reduction (W : WeierstrassCurve K) [IsMinimal R W] :
+    WeierstrassCurve (ResidueField R) :=
+  (integralModel R W).map (residue R)
+
+/-- A minimal Weierstrass equation has good reduction if and only if
+the valuation of its discriminant is 1. -/
+@[mk_iff]
+class HasGoodReduction (W : WeierstrassCurve K) : Prop extends IsMinimal R W where
+  goodReduction : valuation K (maximalIdeal R) W.Δ = 1

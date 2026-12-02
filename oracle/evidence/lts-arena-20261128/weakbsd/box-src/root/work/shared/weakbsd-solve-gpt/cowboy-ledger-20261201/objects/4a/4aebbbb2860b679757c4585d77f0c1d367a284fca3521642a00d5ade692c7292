@@ -1,0 +1,25 @@
+PROJECT=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+CLEAN_LEAN_BEGIN
+CLEAN: MeshProof
+CLEAN: PrimePowerRecurrence
+CLEAN: EigenformBridge
+CLEAN: DiscreteBSD
+CLEAN: LocalToContinuation
+CLEAN: MeshControls
+CLEAN: FiniteMeshCounterexample
+ARCHIVED_FAILURE_RECEIPTS_BEGIN
+ARCHIVED_ERROR: HardRankAttack (verified previous kernel failure, not replayed)
+ARCHIVED_ERROR: FullTargetAttack (verified previous kernel failure, not replayed)
+SOURCE_RECEIPTS
+bd20369f9ede2d3c835c5df73520b39d3cb07ccdaab69b9720400cf2cf0da00d  MeshProof.lean
+139804f20d22ede53b5cf975b1c8a9796b9a7f6aea17ea20968e6d7844b760cf  DiscreteBSD.lean
+8e6f9660f39cdd47734f226e1495ae9dc4ee96c76482cbf2b990387b96cab904  PrimePowerRecurrence.lean
+036bc7bb4f80c67b277e4e7363d823f3d669bbae166819633bcc447afc69ca5b  EigenformBridge.lean
+d52f12a8b83c15f65e4a6ffb9e197b38e1d8ea3e436af5761c471af1f920a66f  LocalToContinuation.lean
+ec077c7c1d58b2df466350a0ee6f14a9f5b1c077dbc803c42fcc78fb8906b8d7  MeshControls.lean
+10b0c2142fe361f78e8f67ec72e72f5bb2d58ec456273c1fa7c889d5bba2d412  FiniteMeshCounterexample.lean
+dc4274c3233e5e08645e449a4699dcfe36cc6a36616f80b18ea869fa61fa277b  HardRankAttack.lean
+e82682ee3f2b3cd4aaf51305d9036aa2bc48254bdba983cf27803995e338d913  FullTargetAttack.lean
+a09c6579116d01f2cb86988bc7e715c815a3b8505735190583bc7657d3acfeee  REPLAY.sh
+COMPLETE: 7 clean sources replayed, 2 archived earlier kernel failures validated; NO SOLUTION CLAIMED

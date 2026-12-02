@@ -1,0 +1,22 @@
+import SquareUniformization
+open Complex WeierstrassCurve WeierstrassCurve.Affine
+#check IsAlgClosed.exists_pow_nat_eq
+#check IsAlgClosed.exists_pow_eq
+#check IsAlgClosed.exists_root
+#check Polynomial.natDegree_X_pow_sub_C
+#check Complex.cpow_nat_mul
+#check Complex.cpow_natCast
+#check Complex.cpow_mul
+#check Complex.cpow_one
+#check Complex.cpow_ne_zero
+#check WeierstrassCurve.baseChange_isElliptic
+#check WeierstrassCurve.IsElliptic.baseChange
+#check WeierstrassCurve.Affine.equation_iff_nonsingular
+#check WeierstrassCurve.Affine.Point.some
+#check WeierstrassCurve.Affine.Point.neg_some
+#check PeriodPair.deriv_weierstrassP
+#check PeriodPair.differentiableOn_weierstrassP
+#check Complex.hasDerivAt_exp
+#check HasDerivAt.div_const
+#check hasDerivAt_tsum_of_isOpen
+#check hasDerivAt_tsum_fun

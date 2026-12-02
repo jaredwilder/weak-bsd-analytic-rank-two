@@ -1,0 +1,17 @@
+/root/arena/solve/c36r_1.lean:3:8: warning: declaration uses `sorry`
+/root/arena/solve/c36r_1.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36r_1.lean:31:2: error: unsolved goals
+case zero.some
+x' y' : ℚ
+h' : E.Nonsingular x' y'
+hPQ : ⟨none, g._proof_1⟩ = ⟨some (x', y'), ⋯⟩
+⊢ Point.zero = Point.some x' y' h'
+/root/arena/solve/c36r_1.lean:32:2: error: unsolved goals
+case some.zero
+x y : ℚ
+h : E.Nonsingular x y
+hPQ : ⟨some (x, y), ⋯⟩ = ⟨none, g._proof_1⟩
+⊢ Point.some x y h = Point.zero
+'C36R.rank_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

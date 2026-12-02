@@ -1,0 +1,26 @@
+import UniqueFrickeControl
+import K5000FirstMomentOnly
+import E2605SingleRealMomentWall
+import SharpHeat2
+open Filter Set
+open scoped Topology
+#check AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
+#check AnalyticOnNhd.eq_of_eventuallyEq
+#check AnalyticAt.analyticOrderAt_eq_top
+#check analyticOrderAt_eq_top
+#check natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero
+#check AnalyticAt.congr
+#check AnalyticAt.comp
+#check Filter.EventuallyEq.filter_mono
+#check Real.analyticAt_exp
+#check AnalyticAt.inv
+#check AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
+#check AnalyticAt.analyticOrderAt_eq_top_iff
+#check AnalyticAt.eventually_eq_zero_of_analyticOrderAt_eq_top
+#check Real.exp_log
+#check Real.exp_neg
+#check GPT6HardClose.E2605_explicit_third_half_moment_positive
+#print axioms GPT6HardClose.E2605_explicit_third_half_moment_positive
+#print axioms GPT6HardClose.E2605_explicit_meromorphic_order_one_or_three
+#print axioms GPT6HardClose.E2605_weakBSD_iff_exact_first_half_Mellin_moment_zero
+#print axioms GPT6MomentOne.E2605_weakBSD_of_exact_first_REAL_half_moment_zero

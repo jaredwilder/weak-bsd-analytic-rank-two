@@ -1,0 +1,4 @@
+S=/root/work/shared/weakbsd-solve-gpt
+source "$S/GPT6_DEC2_SEED_SATURATION_20261202_1638/ENV.sh"
+N=$S/CROSS_CLOSE_CUBIC_CHEBOTAREV_20261202
+export LEAN_PATH="$N:$LEAN_PATH"

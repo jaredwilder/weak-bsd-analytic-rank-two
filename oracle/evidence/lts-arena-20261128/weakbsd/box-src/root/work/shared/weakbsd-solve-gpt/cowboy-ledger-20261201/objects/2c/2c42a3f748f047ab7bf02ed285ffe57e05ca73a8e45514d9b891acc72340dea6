@@ -1,0 +1,18 @@
+Campaign2.elliptic_log_coefficient_agreement (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E] (M : ℂ → ℂ)
+  (hM : HasseWeil.HasMeromorphicContinuation E M) (I : ArithmeticFunction ℂ)
+  (hI : ↑(WeierstrassCurve.LFunction E) * I = 1) (z : ℂ) (hz : 3 / 2 < z.re) (hsI : LSeriesSummable (⇑I) z) :
+  LSeries (fun n => (Campaign2.logCoefficients ↑(WeierstrassCurve.LFunction E) * I) n) z = -logDeriv M z
+Campaign2.elliptic_inverse_exists (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E] :
+  ∃ I, ↑(WeierstrassCurve.LFunction E) * I = 1
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/PrimeImport.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Campaign2.log_derivative_from_inverse (A I : ArithmeticFunction ℂ) (hI : A * I = 1) (z : ℂ)
+  (hA : LSeries.abscissaOfAbsConv ⇑A < ↑z.re) (hsI : LSeriesSummable (⇑I) z) :
+  LSeries (fun n => (Campaign2.logCoefficients A * I) n) z = -logDeriv (LSeries ⇑A) z
+GPT6MiracleLog.full_weakBSD_iff_logarithmic_residue :
+  (∀ (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E], WeierstrassCurve.Affine.NumberField.WeakBSD E) ↔
+    ∀ (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E],
+      ∃ L,
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          Filter.Tendsto (fun z => (z - 1) * logDeriv L z) (nhdsWithin 1 {1}ᶜ) (nhds ↑(Module.finrank ℤ E.Point))

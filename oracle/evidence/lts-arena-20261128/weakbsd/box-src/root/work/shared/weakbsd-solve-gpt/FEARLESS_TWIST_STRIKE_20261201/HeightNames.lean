@@ -1,0 +1,10 @@
+import SameParity
+#check WeierstrassCurve.Affine.approx_parallelogram_law
+#check WeierstrassCurve.Affine.Point.xRep
+#check Height.logHeight_nonneg
+#check WeierstrassCurve.Affine.mordell_weil_Q
+#check AddCommGroup.finite_torsion
+#check Height.logHeight₁_eq_logHeight
+#check WeierstrassCurve.Affine.Point.xRep_ne_zero
+#check Northcott.finite_le
+#check Set.Finite.preimage'

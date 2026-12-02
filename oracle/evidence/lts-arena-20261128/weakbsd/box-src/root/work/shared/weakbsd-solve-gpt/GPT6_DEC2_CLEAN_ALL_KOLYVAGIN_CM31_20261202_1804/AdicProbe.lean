@@ -1,0 +1,15 @@
+import TrueCM31HeightOneResidueField
+import Mathlib
+#check NumberField.FinitePlace.norm_eq_one_iff_notMem
+#check NumberField.FinitePlace.norm_lt_one_iff_mem
+#check NumberField.FinitePlace.embedding
+#check NumberField.FinitePlace.norm_embedding
+#check NumberField.FinitePlace.embedding_apply
+#check IsDedekindDomain.HeightOneSpectrum.adicCompletion
+#check IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers
+#check Ideal.Quotient.eq_zero_iff_mem
+#check WeierstrassCurve.map_Δ
+#check WeierstrassCurve.baseChange
+#check WeierstrassCurve.baseChange_Δ
+#check IsDedekindDomain.HeightOneSpectrum.valuation_eq_one_iff_notMem
+#check NormedRing

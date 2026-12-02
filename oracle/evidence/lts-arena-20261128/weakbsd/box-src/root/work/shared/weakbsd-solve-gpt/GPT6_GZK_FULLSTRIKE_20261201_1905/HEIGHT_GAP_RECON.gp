@@ -1,0 +1,20 @@
+\p 48
+E=ellinit([0,0,0,-2605^2,0]);
+P0=[-1805,79800];
+P1=[1357205/361,1140052200/6859];
+P2=[-208400/441,-515737900/9261];
+ps=[P0,P1,P2];
+print("P0oncurve=",ellisoncurve(E,P0));
+print("P1oncurve=",ellisoncurve(E,P1));
+print("P2oncurve=",ellisoncurve(E,P2));
+print("HEIGHTS");
+for(i=1,#ps,print(i,"=",ellheight(E,ps[i])));
+for(i=1,#ps,for(j=i,#ps,print("pair ",i," ",j," ",ellheight(E,ps[i],ps[j]))));
+print("MATRIX=",matrix(3,3,i,j,ellheight(E,ps[i],ps[j])));
+M=matrix(3,3,i,j,ellheight(E,ps[i],ps[j]));
+print("DET=",matdet(M));
+print("HEIGHT ENUM");
+v=1e50;arg=[0,0,0];counter=0;
+for(i=-6,6,for(j=-6,6,for(k=-6,6,if(i||j||k,vec=[i,j,k]~;h=(vec~*M*vec)[1,1];counter++;if(h<v,v=h;arg=[i,j,k])))));
+print("minimum coeff cube6 = ",v," vec=",arg," checked=",counter);
+quit;

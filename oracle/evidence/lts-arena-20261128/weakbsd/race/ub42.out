@@ -1,0 +1,30 @@
+/root/arena/race2/ub42.lean:16:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub42.lean:130:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/arena/race2/ub42.lean:3417:64: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/race2/ub42.lean:3444:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/race2/ub42.lean:3446:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/race2/ub42.lean:3457:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ub42.lean:3469:8: warning: declaration uses `sorry`
+/root/arena/race2/ub42.lean:3477:8: warning: declaration uses `sorry`
+'E5R.rank_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5_weakBSD'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+LEAN_RESULT ub42.lean CLEAN

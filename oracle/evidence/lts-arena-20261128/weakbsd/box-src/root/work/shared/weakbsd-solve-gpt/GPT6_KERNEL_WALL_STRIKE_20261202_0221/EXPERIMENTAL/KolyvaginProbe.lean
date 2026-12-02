@@ -1,0 +1,15 @@
+import Mathlib
+import Mathlib.NumberTheory.LSeries.PrimesInAP
+#check Nat.infinite_setOfPred_prime_and_modEq
+#check Nat.forall_exists_prime_gt_and_modEq
+#check jacobiSym.mod_right
+#check jacobiSym.mod_right'
+#check jacobiSym.neg
+#check jacobiSym.quadratic_reciprocity_three_mod_four
+#check jacobiSym.quadratic_reciprocity_one_mod_four
+#check Nat.modEq_iff_dvd
+#check Nat.ModEq
+#check Nat.Prime.coprime_iff_not_dvd
+#check Nat.Prime.dvd_mul
+#check Nat.prime_dvd_prime_iff_eq
+#check E32_LFunction_eq_hc

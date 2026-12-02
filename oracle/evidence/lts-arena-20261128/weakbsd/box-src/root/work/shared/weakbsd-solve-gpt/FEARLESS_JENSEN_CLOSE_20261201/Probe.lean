@@ -1,0 +1,26 @@
+import LocalClosing
+import Mathlib.Analysis.Complex.JensenFormula
+open Set Filter Complex
+#check AnalyticOnNhd.sum_divisor_le
+#check AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
+#check AnalyticAt.analyticOrderAt_eq_zero
+#check analyticOrderAt_eq_top
+#check MeromorphicOn.divisor
+#check Function.locallyFinsuppWithin.finiteSupport
+#check finsum_eq_sum_of_support_subset
+#check Finset.sum_le_sum_of_subset_of_nonneg
+#check Finset.card_image_of_injective
+#check WithTop.ne_top_iff_exists
+#check norm_tsum_le_tsum_norm
+#check FormalMultilinearSeries.le_radius_of_summable
+#check Complex.norm_intCast
+#check Real.exp_lt_exp
+#check Complex.ofReal_injective
+#check Real.exp_injective
+#check Real.log_pos
+#check Real.log_exp
+#check Real.exp_neg
+#check Metric.convex_closedBall
+#check convex_closedBall
+#check Finset.sum_le_sum
+#check Set.Finite.coe_toFinset

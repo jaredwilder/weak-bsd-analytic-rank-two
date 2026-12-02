@@ -1,0 +1,14 @@
+import E34No2ScaleArithmetic
+import Mathlib.NumberTheory.Padics.RingHoms
+#check @PadicInt.toZModPow
+#check @PadicInt.cast
+#check ZMod.castHom
+#check @PadicInt.toZModPow_comp
+#check @PadicInt.zmod_cast_comp_toZModPow
+#check @PadicInt.toZModPow_apply
+#check @PadicInt.toZModPow_eq_iff_ext
+#check @PadicInt.toZModPow_ofNat
+#check @PadicInt.toZModPow_natCast
+#check @PadicInt.toZModPow_intCast
+#check @PadicInt.intCast
+#check @PadicInt.toZModPow

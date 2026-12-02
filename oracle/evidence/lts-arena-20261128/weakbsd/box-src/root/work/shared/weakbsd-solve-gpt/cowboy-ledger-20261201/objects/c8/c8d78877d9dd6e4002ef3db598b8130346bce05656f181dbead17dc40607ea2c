@@ -1,0 +1,17 @@
+ArithmeticFunction.isMultiplicative_ofPowerSeries_of_isPrimePow.{u_1} {R : Type u_1} [CommRing R] (q : ℕ)
+  (hq : IsPrimePow q) (f : PowerSeries R) (hf : PowerSeries.constantCoeff f = 1) :
+  ((ArithmeticFunction.ofPowerSeries q) f).IsMultiplicative
+FiniteField.isPrimePow_card.{u_1} (K : Type u_1) [Field K] [Fintype K] : IsPrimePow (Fintype.card K)
+Nat.card_eq_fintype_card.{u_1} {α : Type u_1} [Fintype α] : Nat.card α = Fintype.card α
+WeierstrassCurve.localEulerFactor.{u_1, u_2} (R : Type u_1) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+  {K : Type u_2} [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) : ArithmeticFunction ℤ
+WeierstrassCurve.localPowerSeries.{u_1, u_2} (R : Type u_1) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+  {K : Type u_2} [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) : PowerSeries ℤ
+IsLocalRing.ResidueField.{u_1} (R : Type u_1) [CommRing R] [IsLocalRing R] : Type u_1
+IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.{u_1, u_2} {R : Type u_1} [CommRing R] [IsDedekindDomain R]
+  (K : Type u_2) [Field K] [Algebra R K] [IsFractionRing R K] (v : IsDedekindDomain.HeightOneSpectrum R) :
+  ValuationSubring (IsDedekindDomain.HeightOneSpectrum.adicCompletion K v)
+/root/work/shared/weakbsd-solve-gpt/GPT62MultProbe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `NumberField.Rat.HeightOneSpectrum.primesEquiv`
+/root/work/shared/weakbsd-solve-gpt/GPT62MultProbe.lean:10:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`

@@ -1,0 +1,6 @@
+theorem tsum_pair_pos (u v : ℕ → ℝ) (hv : ∀ n, 0 ≤ v n) (huv : ∀ n, 2 * v n < u n)
+    (hu : Summable u) (hvs : Summable v) :
+    0 < ∑' n, (u n - 2 * v n) := by
+  have hs : Summable (fun n => u n - 2 * v n) := hu.sub (hvs.mul_left 2)
+  have hpos : ∀ n, 0 < u n - 2 * v n := fun n => by linarith [huv n]
+  exact hs.tsum_pos (fun n => (hpos n).le) 0 (hpos 0)

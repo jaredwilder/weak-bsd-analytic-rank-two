@@ -1,0 +1,19 @@
+import SignPolynomial
+open Finset Polynomial
+#check Finset.single_le_sum
+#check Finset.prod_pos
+#check Real.log_exp
+#check Real.exp_lt_exp
+#check Real.log_lt_log
+#check Polynomial.natDegree_X_sub_C
+#check Nat.even_or_odd
+#check Even.neg_pow
+#check Odd.neg_pow
+#check Nat.mod_add_div
+#check Nat.mod_lt
+#check Nat.pow_mod
+#check Finset.sum_nonneg
+#check Real.le_exp
+#check Real.add_one_le_exp
+#check Real.exp_pos
+#check Finset.prod_nonneg

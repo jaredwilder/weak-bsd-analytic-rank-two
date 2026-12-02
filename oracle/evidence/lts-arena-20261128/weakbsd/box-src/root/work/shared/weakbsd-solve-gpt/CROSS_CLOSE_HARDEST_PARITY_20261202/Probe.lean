@@ -1,0 +1,25 @@
+import KummerParity
+import ActualK71PairContinuous
+import K71RationalAction
+import CM71Kummer
+open GPT62Morning CrossCloseMorning CrossCloseElliptic CrossCloseKummerFp CrossCloseSah groupCohomology
+#check CrossCloseElliptic.rationalFixedHom
+#check CrossCloseMorning.geo71_divisible
+#check CrossCloseMorning.pointEquiv71
+#check CrossCloseMorning.E0_base_eq
+#check GPT62Morning.pointEquiv71
+#check GPT62Morning.torsionEquiv71
+#check GPT62Morning.plus_kummer_parity
+#check GPT62Morning.plus_parity_class
+#check GPT62Morning.EQ71
+#check GPT62Morning.GQ71
+#check GPT62Morning.EK71
+#check GPT62Morning.AQ71
+#check GPT62Morning.VQ71
+#check GPT62Morning.curve_eq71
+#check CrossCloseElliptic.rationalFixed_surjective
+#check CrossCloseElliptic.rationalFixed_injective
+#check CrossCloseElliptic.rationalFixedHom
+#check GPT62Morning.complexConj71
+#check CrossCloseMorning.EK
+#check CrossCloseMorning.E0

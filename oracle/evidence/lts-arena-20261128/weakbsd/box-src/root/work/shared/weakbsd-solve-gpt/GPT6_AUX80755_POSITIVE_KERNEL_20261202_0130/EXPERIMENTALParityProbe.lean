@@ -1,0 +1,14 @@
+import Mathlib
+#check tsum_even_add_odd
+#check tsum_even
+#check tsum_odd
+#check tsum_eq_tsum_of_ne_zero_bij
+#check tsum_eq_tsum_of_ne_zero
+#check tsum_eq_tsum_of_inj
+#check Equiv.sum_comp
+#check Nat.even_or_odd
+#check Nat.even_iff
+#check Nat.odd_iff
+#check Nat.mod_two_eq_zero_or_one
+#check tsum_eq_tsum_of_ne_zero_bij
+#check Summable.tsum_even_add_odd

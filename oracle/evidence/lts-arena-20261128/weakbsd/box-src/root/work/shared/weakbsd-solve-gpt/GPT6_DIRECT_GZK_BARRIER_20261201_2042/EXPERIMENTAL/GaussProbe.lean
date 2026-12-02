@@ -1,0 +1,27 @@
+import Mathlib
+import Mathlib.Analysis.Fourier.ZMod
+import Mathlib.NumberTheory.DirichletCharacter.GaussSum
+open AddChar DirichletCharacter
+#check ZMod.dft
+#check ZMod.dft_apply
+#check stdAddChar
+#check stdAddChar_apply
+#check AddChar.map_nsmul
+#check AddChar.map_zsmul
+#check AddChar.mulShift_apply
+#check gaussSum
+#check gaussSum_mulShift_of_isPrimitive
+#check IsPrimitive.fourierTransform_eq_inv_mul_gaussSum
+#check ZMod.dft_apply
+#check Fintype.sum_prod_type
+#check Finset.sum_comm
+#check sum_mul
+#check mul_sum
+#check pow_mul
+#check mul_pow
+#check Complex.norm_exp_ofReal_mul_I
+#check Complex.abs_exp_ofReal_mul_I
+#check Complex.norm_exp_mul_I
+#check AddChar.IsPrimitive
+#check DirichletCharacter.IsPrimitive
+#check ZMod.natCast_zmod_val

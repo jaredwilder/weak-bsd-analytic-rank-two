@@ -1,0 +1,27 @@
+K 300 head_lb -0.4844043252225045 T 7.1998957621353155 lo 100.0 OK False
+nU 29 nL 3
+0 true 397.92186758949197 Ub 607.2182403878495 Lb 181.63355825421675
+4 true 25.103398708232334 Ub 43.59844250961983 Lb 9.955753081414224
+8 true 7.65904711201608 Ub 14.024591603317786 Lb 2.783896536267573
+20 true 1.022837893286313 Ub 2.0477784672004384 Lb 0.24731296538740827
+100 true 0.0031513657910086177 Ub 0.013525094794877138 Lb 1.7331335622218237e-05
+200 true 3.52530004535954e-05 Ub 0.0010727596061269411 Lb 0.0
+Traceback (most recent call last):
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\evidence\lts-arena-20261128\weakbsd\solve\gapiso\bridge41\plan2.py", line 61, in <module>
+    json.dump({"K": K, "lo": str(lo), "a": a[:K+2], "plan": [(k, ak, t, j, str(v)) for k, ak, t, j, v in plan]}, open("plan2.json", "w"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+  File "C:\Users\jared\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type Zero is not JSON serializable

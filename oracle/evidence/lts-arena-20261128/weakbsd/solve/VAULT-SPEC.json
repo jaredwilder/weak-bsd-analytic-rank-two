@@ -1,0 +1,64 @@
+{
+ "name": "weak-bsd-analytic-rank-two",
+ "notes": "Jared Wilder 2026-11-28..2026-12-02: the estate's whole weak BSD record. Weak BSD (FormalConjectures WeakBSD) kernel-checked for E41 and E137 (analytic rank 2), the E5 family (E5, E13, E29, E37, E53, E61; rank 1), the 36a and E32 classes (rank 0), general every-rank descent, rank-2 bridge and modular-route theorems, the frozen Rat.weakBSD OPEN at one sorry, the Farey certificate engine (403/403, Tunnell 62/62), every race/repo/solve round, and the GPT-6 peer box sources (box-src/; binaries, venvs, .git and zips left out; the full 55 MB tarball is fingerprinted in RESCUE-TARBALL.sha256). No patient data.",
+ "include": [
+  "oracle/evidence/lts-arena-20261128/weakbsd/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/box-rescue/listing.txt",
+  "oracle/evidence/lts-arena-20261128/weakbsd/race/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/repo/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/lintroot/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/box-src/**/*",
+  "oracle/evidence/bsd-positive-rank-20261130/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/E5_CLOSED/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/c15/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/c27ap/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/c27rank/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/c36ap/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/c36hb/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/c36mr/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/c36pos/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/c36rank/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/close2937/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/close5361/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/descn/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e13close/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e13desc/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e13kern/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e5final/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e5hser/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e5pair/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e9l/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/e9r/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/encoeff/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/headn/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/process/**/*",
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/twistn/**/*"
+ ],
+ "aggregate_ok": [],
+ "data_inputs": [
+  "oracle/evidence/lts-arena-20261128/weakbsd/solve/box-rescue/weakbsd-src.tgz",
+  "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/GPT6_AUDIT_20261201_1320/E2605_coefficients_100k_nonzero.csv"
+ ],
+ "root_files": {
+  "README.md": "oracle/evidence/lts-arena-20261128/weakbsd/solve/VAULT-README.md",
+  "DISCLOSURE-2026-12-02.md": "oracle/library/patents/drafts/WEAKBSD-RANK-TWO-DISCLOSURE-2026-12-02.md"
+ },
+ "vault_dirs": {
+  "tools": "oracle/tools/vault_pdf/tools",
+  ".github": "oracle/tools/vault_pdf/github"
+ },
+ "remote": "https://github.com/jaredwilder/weak-bsd-analytic-rank-two.git",
+ "local": "C:/Users/jared/Local Sites/weak-bsd-analytic-rank-two",
+ "human_docs": [
+  "README.md"
+ ],
+ "front_doors": [
+  "README.md"
+ ],
+ "figure_sources": [],
+ "superseded": [],
+ "pdf_workflow": "export-research-pdfs.yml"
+}

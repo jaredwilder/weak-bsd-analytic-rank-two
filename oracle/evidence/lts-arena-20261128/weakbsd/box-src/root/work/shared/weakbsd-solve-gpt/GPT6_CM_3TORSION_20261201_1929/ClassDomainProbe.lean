@@ -1,0 +1,24 @@
+import PrimeCRT2
+import Mathlib
+open GPT6GZKFullStrike GPT6CMClass31
+#print IsDomain
+#print NoZeroDivisors
+#check IsDomain.toNoZeroDivisors
+#check IsDomain.toNontrivial
+#check NoZeroDivisors.toIsDomain
+#check IsDomain.mk
+#check isDomain_iff
+#check QuadraticAlgebra.ext
+#check QuadraticAlgebra.ext_iff
+#check QuadraticAlgebra.re_zero
+#check QuadraticAlgebra.im_zero
+#check cmNorm_square
+#check cmNorm_mul
+#check cmNorm_nonnegative
+#check IsDomain.of_mul_eq_zero
+#check IsDomain.of_isDomain
+#check NoZeroDivisors.toIsDomain
+#check isDomain_of_nontrivial
+#check isDomain_iff_noZeroDivisors
+#check isDomain_of_noZeroDivisors
+#check NoZeroDivisors.mk

@@ -1,0 +1,14 @@
+import FormalConjectures.Millennium.BSD
+import Mathlib
+#check ArithmeticFunction.mul_apply_one
+#check ArithmeticFunction.mul_apply
+#check ArithmeticFunction.eulerProduct
+#check WeierstrassCurve.LFunction
+#check PowerSeries.constantCoeff_invOfUnit
+#check ArithmeticFunction.tendsTo_eulerProduct_of_tendsTo
+#check ArithmeticFunction.isMultiplicative_eulerProduct
+#check ArithmeticFunction.ofPowerSeries_apply_one
+#check tendsto_iff
+#check tprod_eq_one_of_not_multipliable
+#check Filter.eventually_const
+#check ArithmeticFunction.IsMultiplicative

@@ -1,0 +1,4 @@
+import ZeroFreeSharper
+import PrimePowerHasse
+#check FearlessLinearHasse.prime_power_hasse
+#check FearlessGlobal.elliptic_coefficient_bound

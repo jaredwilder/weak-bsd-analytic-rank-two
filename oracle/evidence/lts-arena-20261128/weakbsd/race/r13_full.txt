@@ -1,0 +1,90 @@
+EXIT=1
+9
+'W34_weakBSD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/arena/race2/w34full.lean:8468:8: error: ring failed, ring expressions not equal
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+hp2 : p ≠ 2
+a b : ZMod p
+hb : b ≠ 0
+hF : ringChar (ZMod p) ≠ 2
+h2 : 2 ≠ 0
+χ : MulChar (ZMod p) ℤ := ⋯
+hχ : χ = quadraticChar (ZMod p)
+T : ZMod p → ZMod p := ⋯
+hT : T = fun x => x + a + b * x⁻¹
+S : Finset (ZMod p) := ⋯
+--
+/root/arena/race2/w34full.lean:8469:6: error: Not a comparison: 2 * x + (a - X) ∈ Finset.univ ∧ (2 * x + (a - X)) ^ 2 = (a - X) ^ 2 - 4 * b
+/root/arena/race2/w34full.lean:8476:29: error: Ambiguous term
+  mem_univ
+Possible interpretations:
+  Set.mem_univ : ∀ (x : ?m.696), x ∈ Set.univ
+  
+  Finset.mem_univ : ∀ (x : ?m.696), x ∈ Finset.univ
+/root/arena/race2/w34full.lean:8483:75: warning: this constant has no effect on the linear combination; it can be dropped from the term
+/root/arena/race2/w34full.lean:8483:10: error: ring failed, ring expressions not equal
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+hp2 : p ≠ 2
+a b : ZMod p
+hb : b ≠ 0
+hF : ringChar (ZMod p) ≠ 2
+h2 : 2 ≠ 0
+χ : MulChar (ZMod p) ℤ := ⋯
+hχ : χ = quadraticChar (ZMod p)
+T : ZMod p → ZMod p := ⋯
+hT : T = fun x => x + a + b * x⁻¹
+S : Finset (ZMod p) := ⋯
+--
+/root/arena/race2/w34full.lean:8490:35: error: Ambiguous term
+  mem_univ
+Possible interpretations:
+  Set.mem_univ : ∀ (x : ?m.942), x ∈ Set.univ
+  
+  Finset.mem_univ : ∀ (x : ?m.942), x ∈ Finset.univ
+/root/arena/race2/w34full.lean:8491:16: error: Application type mismatch: The argument
+  hx0
+has type
+  x ≠ 0
+but is expected to have type
+  x ∈ Finset.univ ∧ x ≠ 0
+in the application
+  And.intro hx0
+/root/arena/race2/w34full.lean:8463:33: warning: This simp argument is unused:
+  mem_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hS, mem_filter, true_and, hT] at hx ⊢
+--
+/root/arena/race2/w34full.lean:8674:4: error: Type mismatch: After simplification, term
+  Ne.symm exp_ne_zero
+ has type
+  ¬0 = exp 6
+but is expected to have type
+  ¬0 = exp 9
+
+
+/root/arena/race2/w34full.lean:8744:168: warning: This simp argument is unused:
+--
+/root/arena/race2/w34full.lean:9763:47: error: `simp` made no progress
+
+/root/arena/race2/w34full.lean:9836:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+/root/arena/race2/w34full.lean:9838:2: warning: Try this: 
+--
+/root/arena/race2/w34full.lean:10024:2: error: `simp` made no progress
+/root/arena/race2/w34full.lean:10041:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+'W34_weakBSD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT=1

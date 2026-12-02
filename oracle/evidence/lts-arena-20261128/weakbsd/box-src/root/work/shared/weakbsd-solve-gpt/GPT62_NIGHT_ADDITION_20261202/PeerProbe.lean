@@ -1,0 +1,8 @@
+import CMTraceMap
+import UniformizationHom
+import Hecke7TrueHeegnerTrace
+#check FearlessGeometry.point
+#check FearlessGeometry.cmSum
+#check GPT6HardTrace.actual_E2605_Hecke7_qlog_geometric
+#check GPT6HardTrace.actual_E2605_CM31_Hecke7_horizontal_vertical_trace
+#print axioms FearlessGeometry.XY_equation

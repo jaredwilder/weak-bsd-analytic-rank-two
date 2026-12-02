@@ -1,0 +1,17 @@
+import GridBounds
+#check MeasureTheory.setIntegral_mono_on
+#check MeasureTheory.integral_const
+#check MeasureTheory.integrableOn_const
+#check MeasureTheory.volume_Ioc
+#check Real.volume_Ioc
+#check MeasureTheory.integral_Ioc_eq_integral_Ioo
+#check MeasureTheory.integral_const'
+#check MeasureTheory.integral_const
+#check MeasureTheory.Measure.restrict_apply
+#check MeasureTheory.MeasureTheory.volume_Ioc
+#check MeasureTheory.integrableOn_iff
+#check MeasureTheory.integral_const_mul
+#check MeasureTheory.integral_const_smul
+#check MeasureTheory.integrableOn_const
+#check MeasureTheory.measureReal_Ioc
+#check MeasureTheory.volume_Ioc

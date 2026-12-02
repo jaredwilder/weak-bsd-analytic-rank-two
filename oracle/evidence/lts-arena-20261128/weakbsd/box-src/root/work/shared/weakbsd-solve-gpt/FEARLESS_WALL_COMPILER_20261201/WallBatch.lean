@@ -1,0 +1,7 @@
+import WallCompiler
+set_option maxHeartbeats 0
+set_option maxRecDepth 10000
+compile_wall_route compiled_R4 via OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R4.main
+compile_wall_route compiled_fricke via FearlessWallRoutes.fricke_route
+#print axioms compiled_R4
+#print axioms compiled_fricke

@@ -1,0 +1,16 @@
+import Mathlib
+#check invOf_eq_inv
+#check invOf_eq
+#check invOf_eq_one
+#check invOf_mul_self
+#check mul_invOf_self
+#check invertibleOfNonzero
+#check Nat.div_mul_cancel
+#check Nat.one_lt_div_of_mem_properDivisors
+#check Finset.mul_sum
+#check Finset.sum_mul
+#check norm_sum_le
+#check mul_le_mul
+#check Nat.mem_properDivisors
+#check Finset.sum_congr
+#check Nat.strong_induction_on

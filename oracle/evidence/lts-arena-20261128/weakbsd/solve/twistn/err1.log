@@ -1,0 +1,31 @@
+/root/arena/solve/twistn/tw13.lean:10361:36: error: unsolved goals
+⊢ False
+/root/arena/solve/twistn/tw13.lean:10387:8: error: unsolved goals
+v : HeightOneSpectrum (𝓞 ℚ)
+hv : v.asIdeal = Ideal.span {↑2}
+hu :
+  ∀ (s : ℤ),
+    ¬2 ∣ s →
+      (HeightOneSpectrum.valuation (HeightOneSpectrum.adicCompletion ℚ v)
+            (IsDiscreteValuationRing.maximalIdeal ↥(HeightOneSpectrum.adicCompletionIntegers ℚ v)))
+          ↑s =
+        1
+h2 :
+  (HeightOneSpectrum.valuation (HeightOneSpectrum.adicCompletion ℚ v)
+        (IsDiscreteValuationRing.maximalIdeal ↥(HeightOneSpectrum.adicCompletionIntegers ℚ v)))
+      2 =
+    exp (-1)
+h13 :
+  (HeightOneSpectrum.valuation (HeightOneSpectrum.adicCompletion ℚ v)
+        (IsDiscreteValuationRing.maximalIdeal ↥(HeightOneSpectrum.adicCompletionIntegers ℚ v)))
+      ↑15625 =
+    1
+h713 :
+  (HeightOneSpectrum.valuation (HeightOneSpectrum.adicCompletion ℚ v)
+        (IsDiscreteValuationRing.maximalIdeal ↥(HeightOneSpectrum.adicCompletionIntegers ℚ v)))
+      ↑75 =
+    1
+⊢ 308915776 = 1000000
+/root/arena/solve/twistn/tw13.lean:10449:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`

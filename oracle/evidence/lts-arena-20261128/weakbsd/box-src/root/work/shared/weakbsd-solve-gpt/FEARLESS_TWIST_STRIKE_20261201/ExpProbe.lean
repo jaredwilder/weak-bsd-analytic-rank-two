@@ -1,0 +1,13 @@
+import EffectiveCanonicalHeight
+#check Real.exp_one_gt_d9
+#check Real.exp_one_lt_d9
+#check Real.exp_one_gt_d2
+#check Real.exp_one_lt_d2
+#check Real.exp_nat_mul
+#check Real.log_le_iff_le_exp
+#check Real.log_le_sub_one_of_pos
+#check Real.exp_le_exp
+#check Real.log_exp
+#check Real.log_le_iff_le_exp
+#check FearlessE2605.E2605R.E
+#check FearlessClose2605Final.rank_exact

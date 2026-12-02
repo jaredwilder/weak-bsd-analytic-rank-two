@@ -1,0 +1,14 @@
+@Submodule.rank_quotient_add_rank : ∀ {R : Type u_2} {M : Type u_1} [inst : Ring R] [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] [HasRankNullity.{u_1, u_2} R] (N : Submodule R M),
+  Module.rank R (M ⧸ N) + Module.rank R ↥N = Module.rank R M
+@rank_quotient_add_rank_of_isDomain : ∀ {R : Type u_1} {M : Type u_2} [inst : CommRing R] [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] [IsDomain R] (M' : Submodule R M), Module.rank R (M ⧸ M') + Module.rank R ↥M' = Module.rank R M
+/root/arena/race2/ub47.lean:5:8: error(lean.unknownIdentifier): Unknown constant `Submodule.rank_quotient_add_rank_of_divisionRing`
+@rank_eq_zero_iff : ∀ {R : Type u_1} {M : Type u_2} [inst : Ring R] [inst_1 : AddCommGroup M] [inst_2 : Module R M],
+  Module.rank R M = 0 ↔ ∀ (x : M), ∃ a, a ≠ 0 ∧ a • x = 0
+@LinearMap.rank_range_add_rank_ker : ∀ {R : Type u_2} {M M₁ : Type u_1} [inst : Ring R] [inst_1 : AddCommGroup M]
+  [inst_2 : AddCommGroup M₁] [inst_3 : Module R M] [inst_4 : Module R M₁] [HasRankNullity.{u_1, u_2} R]
+  (f : M →ₗ[R] M₁), Module.rank R ↥f.range + Module.rank R ↥f.ker = Module.rank R M
+/root/arena/race2/ub47.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `rank_prod_le`
+/root/arena/race2/ub47.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `rank_add_rank_le`
+LEAN_RESULT ub47.lean ERROR rc=1

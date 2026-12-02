@@ -1,0 +1,50 @@
+7525:namespace C27R
+7616:end C27R
+7620:/- ===================== C27: y^2 = x^3 - 27 has the same L-coefficients as 36a1 ===================== -/
+7694:def C27Q : WeierstrassCurve ℚ := ⟨0, 0, 0, 0, -27⟩
+7696:theorem C27Q_Δ : C27Q.Δ = -314928 := by
+7309:theorem exists_eS_split {p : ℕ} (hp : p.Prime) (h1 : p % 3 = 1) : ∃ z, z ∈ eS p := by
+7322:theorem sum_im_eS (n : ℕ) : ∑ w ∈ eS n, w.im = 0 := by
+7333:theorem c36_mul_of_split {m n : ℕ} (hmn : Nat.Coprime m n)
+7362:lemma ne_norm {w : ZE} (hD : NE w) : Zsqrtd.norm w % 2 = 1 ∧ Zsqrtd.norm w % 3 = 1 := by
+7376:theorem eS_split : ∀ m n : ℕ, Nat.Coprime m n → ∀ w ∈ eS (m * n),
+7477:theorem c36_mul {m n : ℕ} (hmn : Nat.Coprime m n) : c36 (m * n) = c36 m * c36 n :=
+7481:def c36A : ArithmeticFunction ℤ := ⟨fun n => c36 n, c36_two_dvd (dvd_zero 2)⟩
+7483:theorem c36A_isMultiplicative : c36A.IsMultiplicative := by
+7489:theorem c36_rec (p : ℕ) (hp : p.Prime) (k : ℕ) :
+7518:theorem C36_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD C36R.E :=
+7522:instance C36R_E_isElliptic : WeierstrassCurve.IsElliptic C36R.E := by
+7524:theorem C36_arena_instance : (fun (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E] => WeierstrassCurve.Affine.NumberField.WeakBSD E) C36R.E := C36_weakBSD
+7525:namespace C27R
+7528:theorem int_root (q : ℚ) (a c : ℤ) (h : q ^ 3 + a * q ^ 2 + c = 0) : ∃ n : ℤ, (n : ℚ) = q := by
+7544:theorem no108 (x : ℚ) (h : x ^ 3 - 108 = 0) : False := by
+7551:theorem no18 (x : ℚ) (h : x ^ 3 - 18 * x ^ 2 - 108 = 0) : False := by
+7559:theorem rat_points (x y : ℚ) (h : y ^ 2 = x ^ 3 - 27) : x = 3 ∧ y = 0 := by
+7585:def E : WeierstrassCurve.Affine ℚ := (⟨0, 0, 0, 0, -27⟩ : WeierstrassCurve ℚ).toAffine
+7587:def S : Finset (Option (ℚ × ℚ)) := {none, some (3, 0)}
+7589:def g : E.Point → {o : Option (ℚ × ℚ) // o ∈ S}
+7597:theorem g_inj : Function.Injective g := by
+7607:instance : Finite E.Point := Finite.of_injective g g_inj
+7609:theorem rank_zero : Module.finrank ℤ E.Point = 0 := by
+7616:end C27R
+7623:theorem c27_neg3_ne (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) : (-3 : ZMod p) ≠ 0 := by
+7630:theorem c27_chi_neg3 (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (h3 : p % 3 = 1) :
+7650:theorem c27_cnt (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (b : ZMod p) :
+7661:theorem c27_sum (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) :
+7671:theorem c27_count_eq (p : ℕ) [hp : Fact p.Prime] (hp5 : 5 ≤ p) :
+7694:def C27Q : WeierstrassCurve ℚ := ⟨0, 0, 0, 0, -27⟩
+7696:theorem C27Q_Δ : C27Q.Δ = -314928 := by
+7700:theorem C27Q_c₄ : C27Q.c₄ = 0 := by
+7703:instance C27_isIntegral (w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ)) :
+7708:theorem C27_hm (w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ))
+7720:theorem C27_good (w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ))
+7734:theorem C27_red_count_ge5 (p : ℕ) [hpF : Fact p.Prime] (hp2 : p ≠ 2) (hp3 : p ≠ 3) :
+7813:theorem C27_hprime (p : ℕ) [hpF : Fact p.Prime] (hp5 : 5 ≤ p) :
+7834:theorem C27_Δval_two (v : HeightOneSpectrum (NumberField.RingOfIntegers ℚ))
+7849:theorem C27_Δval_three (v : HeightOneSpectrum (NumberField.RingOfIntegers ℚ))
+7864:theorem C27_c4_bc (v : HeightOneSpectrum (NumberField.RingOfIntegers ℚ)) :
+7868:theorem C27_local_of_val (v : HeightOneSpectrum (NumberField.RingOfIntegers ℚ)) (n : ℤ)
+7881:theorem C27_LFunction_ppow_of_local (p : ℕ) (hp : p.Prime)
+7923:theorem C27_LFunction_bad (p : ℕ) (hp : p = 2 ∨ p = 3) (k : ℕ) (hk : 1 ≤ k) :
+7943:theorem C27_LFunction_rec (p : ℕ) (hp : p.Prime) (k : ℕ) :
+7962:theorem C27_LFunction_eq (n : ℕ) : C27Q.LFunction n = C36Q.LFunction n := by

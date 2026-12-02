@@ -1,0 +1,17 @@
+import Mathlib
+#check List.nodup_range
+#check List.Nodup.map
+#check List.Nodup.product
+#check List.nodup_product
+#check List.Nodup.flatMap
+#check List.mem_product
+#check List.toFinset_product
+#check List.Nodup.toFinset
+#check List.mem_map
+#check List.mem_range
+#check List.mem_flatMap
+#check Finset.mem_product
+#check Finset.mem_Icc
+#check Finset.Icc_eq_filter
+#check List.mem_toFinset
+#check List.product

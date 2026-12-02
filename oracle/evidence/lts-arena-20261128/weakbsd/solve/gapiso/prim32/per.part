@@ -1,0 +1,289 @@
+
+/-! ## The cusp ∞ and the PeriodLaw consumed by the Farey link. -/
+
+theorem f32_bound_large (w : ℂ) (hw : 1 ≤ w.im) :
+    ‖f32 w‖ ≤ Real.exp 8 * Real.exp (-w.im) := by
+  have a4 := eta24_le (4 * w) (by simp; linarith)
+  have a8 := eta24_le (8 * w) (by simp; linarith)
+  have i4 : (4 * w).im = 4 * w.im := by simp
+  have i8 : (8 * w).im = 8 * w.im := by simp
+  rw [i4] at a4; rw [i8] at a8
+  have h12 : ‖f32 w‖ ^ 12 ≤ (Real.exp 8 * Real.exp (-w.im)) ^ 12 := by
+    unfold f32
+    rw [norm_mul, norm_pow, norm_pow, mul_pow, ← pow_mul, ← pow_mul]
+    calc _ ≤ (Real.exp 48 * Real.exp (-(4 * w.im))) * (Real.exp 48 * Real.exp (-(8 * w.im))) :=
+          mul_le_mul a4 a8 (by positivity) (by positivity)
+      _ = (Real.exp 8 * Real.exp (-w.im)) ^ 12 := by
+          rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add, ← Real.exp_add, ← Real.exp_nat_mul]
+          congr 1; push_cast; ring
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) (by norm_num)).mp h12
+
+/-- The value of F32 at the cusp ∞. -/
+noncomputable def Binf32 : ℂ :=
+  F32 (0 + I * ((1 : ℝ) : ℂ)) + ∫ u in Set.Ioi (1 : ℝ), f32 (0 + I * u) * I
+
+theorem inf_tendsto_zero :
+    Tendsto (fun Y : ℝ => F32 (0 + I * Y)) atTop (𝓝 Binf32) := by
+  set g : ℝ → ℂ := fun u => f32 (0 + I * u) * I
+  have hcont : ContinuousOn g (Set.Ioi 0) := by
+    intro t ht
+    have hc : ContinuousAt (fun t : ℝ => (0 : ℂ) + I * t) t := by fun_prop
+    have him : 0 < ((0 : ℂ) + I * t).im := by simpa using ht
+    exact ((ContinuousAt.comp (f := fun t : ℝ => (0 : ℂ) + I * t) (f32_contAt _ him) hc).mul
+      continuousAt_const).continuousWithinAt
+  have hgi : IntegrableOn g (Set.Ioi 1) := by
+    have hb : IntegrableOn (fun t : ℝ => Real.exp 8 * Real.exp (-1 * t)) (Set.Ioi 1) :=
+      (exp_neg_integrableOn_Ioi 1 one_pos).const_mul _
+    refine Integrable.mono' hb
+      ((hcont.mono (fun x (hx : 1 < x) => lt_trans one_pos hx)).aestronglyMeasurable
+        measurableSet_Ioi) ?_
+    refine (ae_restrict_iff' measurableSet_Ioi).mpr (Filter.Eventually.of_forall ?_)
+    intro t ht
+    have := f32_bound_large ((0 : ℂ) + I * t) (by simp; exact (le_of_lt ht))
+    simp only [g, norm_mul, Complex.norm_I, mul_one]
+    simpa using this
+  have hlim := intervalIntegral_tendsto_integral_Ioi 1 hgi tendsto_id
+  have heq : ∀ Y : ℝ, 1 ≤ Y →
+      F32 (0 + I * ((1 : ℝ) : ℂ)) + ∫ u in (1 : ℝ)..Y, g u = F32 (0 + I * Y) := by
+    intro Y hY
+    have hpos : ∀ x ∈ Set.uIcc (1 : ℝ) Y, 0 < x := by
+      intro x hx
+      rw [Set.uIcc_of_le hY] at hx
+      linarith [hx.1]
+    have hd : ∀ x ∈ Set.uIcc (1 : ℝ) Y,
+        HasDerivAt (fun u : ℝ => F32 (0 + I * u)) (g x) x := by
+      intro x hx
+      exact F32_line 0 I x (by simpa using hpos x hx)
+    have hint : IntervalIntegrable g volume 1 Y := by
+      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hY]
+      exact hgi.mono_set Set.Ioc_subset_Ioi_self
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hint]
+    ring
+  have h := (tendsto_const_nhds (x := F32 (0 + I * ((1 : ℝ) : ℂ)))).add hlim
+  refine h.congr' ?_
+  filter_upwards [eventually_ge_atTop (1 : ℝ)] with Y hY using heq Y hY
+
+/-- F32 tends to Binf32 straight up any vertical line. -/
+theorem inf_tendsto (x0 : ℝ) :
+    Tendsto (fun Y : ℝ => F32 (I * Y + x0)) atTop (𝓝 Binf32) := by
+  have herr : Tendsto (fun Y : ℝ => F32 (I * Y + x0) - F32 (0 + I * Y)) atTop (𝓝 0) := by
+    have hb : Tendsto (fun Y : ℝ => Real.exp 8 * Real.exp (-Y) * |x0|) atTop (𝓝 0) := by
+      have := (Real.tendsto_exp_neg_atTop_nhds_zero.const_mul (Real.exp 8)).mul_const |x0|
+      simpa using this
+    refine squeeze_zero_norm' ?_ hb
+    filter_upwards [eventually_ge_atTop (1 : ℝ)] with Y hY
+    set z0 : ℂ := I * Y
+    have hder : ∀ y ∈ Set.uIcc 0 x0,
+        HasDerivWithinAt (fun u : ℝ => F32 (z0 + 1 * u)) (f32 (z0 + 1 * y) * 1) (Set.uIcc 0 x0) y := by
+      intro y _
+      exact (F32_line z0 1 y (by simp [z0]; linarith)).hasDerivWithinAt
+    have hbd : ∀ y ∈ Set.uIcc 0 x0, ‖f32 (z0 + 1 * y) * 1‖ ≤ Real.exp 8 * Real.exp (-Y) := by
+      intro y _
+      have := f32_bound_large (z0 + 1 * y) (by simp [z0]; linarith)
+      simpa [z0] using this
+    have := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hder hbd (convex_uIcc _ _)
+      Set.left_mem_uIcc Set.right_mem_uIcc
+    simpa [z0, Real.norm_eq_abs] using this
+  have := inf_tendsto_zero.add herr
+  simpa using this
+
+/-- Local copy (verbatim shape) of the Farey-link objects. -/
+structure M4 where
+  a : ℤ
+  b : ℤ
+  c : ℤ
+  d : ℤ
+
+def act (g : M4) (x : ℤ × ℤ) : ℤ × ℤ := (g.a * x.1 + g.b * x.2, g.c * x.1 + g.d * x.2)
+
+noncomputable def Bh (B : ℚ → ℂ) (Binf : ℂ) (x : ℤ × ℤ) : ℂ :=
+  if x.2 = 0 then Binf else B ((x.1 : ℚ) / (x.2 : ℚ))
+
+/-- The PeriodLaw restricted to nonzero cusp vectors (the vector (0,0) is not a cusp). -/
+def PeriodLawNZ (B : ℚ → ℂ) (Binf : ℂ) : Prop :=
+  ∀ γ : M4, γ.a * γ.d - γ.b * γ.c = 1 → 32 ∣ γ.c →
+    ∀ x y : ℤ × ℤ, x ≠ (0, 0) → y ≠ (0, 0) →
+      Bh B Binf (act γ x) - Bh B Binf (act γ y) = Bh B Binf x - Bh B Binf y
+
+/-- Pointwise form: B̂(γx) = B̂(x) + P(γ) at every cusp vector x ≠ 0. -/
+theorem Bh_shift (a b c d : ℤ) (hdet : a * d - b * c = 1) (P : ℂ)
+    (hP : ∀ z : ℂ, 0 < z.im → F32 ((a * z + b) / (c * z + d)) = F32 z + P)
+    (x : ℤ × ℤ) (hx : x ≠ (0, 0)) :
+    Bh bv Binf32 (act ⟨a, b, c, d⟩ x) = Bh bv Binf32 x + P := by
+  obtain ⟨p, q⟩ := x
+  simp only [act, Bh]
+  have hdet' : (a : ℂ) * d - b * c = 1 := by exact_mod_cast hdet
+  by_cases hq : q = 0
+  · -- x = ∞
+    subst hq
+    have hp : p ≠ 0 := by rintro rfl; exact hx rfl
+    simp only [mul_zero, add_zero, if_true]
+    by_cases hc : c = 0
+    · subst hc
+      simp only [zero_mul, if_true]
+      -- translation: P = 0
+      have had : a * d = 1 := by linarith
+      have hd2 : (d : ℂ) * d = 1 := by
+        rcases Int.eq_one_or_neg_one_of_mul_eq_one' had with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> subst h2 <;> norm_num
+      have ha : (a : ℂ) = d := by
+        rcases Int.eq_one_or_neg_one_of_mul_eq_one' had with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> subst h1 <;>
+          subst h2 <;> norm_num
+      have hlim1 := inf_tendsto ((b : ℝ) * d)
+      have hlim2 : Tendsto (fun Y : ℝ => F32 (I * Y + ((b : ℝ) * d : ℝ))) atTop (𝓝 (Binf32 + P)) := by
+        refine (inf_tendsto_zero.add_const P).congr' ?_
+        filter_upwards [eventually_gt_atTop (0 : ℝ)] with Y hY
+        have hz : 0 < ((0 : ℂ) + I * Y).im := by simpa using hY
+        rw [← hP _ hz]
+        congr 1
+        have hd0 : (d : ℂ) ≠ 0 := by intro h; rw [h, mul_zero] at hd2; exact zero_ne_one hd2
+        simp only [Int.cast_zero, zero_mul, zero_add]
+        rw [div_eq_iff hd0]
+        push_cast
+        linear_combination (I * (Y : ℂ)) * ha - (b : ℂ) * hd2
+      have := tendsto_nhds_unique hlim1 hlim2
+      linear_combination this
+    · have hcp : c * p ≠ 0 := mul_ne_zero hc hp
+      simp only [hcp, if_false]
+      have hrat : ((a * p : ℤ) : ℚ) / ((c * p : ℤ) : ℚ) = ((a : ℚ) / c) := by
+        push_cast; field_simp
+      rw [hrat]
+      -- γ(iY) → a/c inside a cone, Y → ∞
+      have hcR : (c : ℝ) ≠ 0 := by exact_mod_cast hc
+      set s : ℝ → ℝ := fun Y => Y / ((d : ℝ) ^ 2 + (c : ℝ) ^ 2 * Y ^ 2)
+      set k : ℝ → ℝ := fun Y => (-(d : ℝ) / c) * Y⁻¹
+      set xx : ℝ → ℝ := fun Y => s Y * k Y
+      have hid : ∀ Y : ℝ, 0 < Y →
+          ((a : ℂ) * (0 + I * Y) + b) / ((c : ℂ) * (0 + I * Y) + d) =
+          (((a : ℚ) / c : ℚ) : ℂ) + I * (s Y) + (xx Y) := by
+        intro Y hY
+        have hz : 0 < ((0 : ℂ) + I * Y).im := by simpa using hY
+        have hden := den_ne a b c d hdet _ hz
+        have hcC : (c : ℂ) ≠ 0 := by exact_mod_cast hc
+        have hYC : (Y : ℂ) ≠ 0 := by exact_mod_cast hY.ne'
+        have hNe : ((d : ℂ) ^ 2 + (c : ℂ) ^ 2 * (Y : ℂ) ^ 2) ≠ 0 := by
+          have : (0 : ℝ) < (d : ℝ) ^ 2 + (c : ℝ) ^ 2 * Y ^ 2 := by positivity
+          exact_mod_cast this.ne'
+        have hmain : ((a : ℂ) * (0 + I * Y) + b) / ((c : ℂ) * (0 + I * Y) + d) - (a : ℂ) / c =
+            -1 / ((c : ℂ) * ((c : ℂ) * (0 + I * Y) + d)) := by
+          rw [div_sub_div _ _ hden hcC, div_eq_div_iff (mul_ne_zero hden hcC) (mul_ne_zero hcC hden)]
+          linear_combination (-((c : ℂ) * ((c : ℂ) * (0 + I * Y) + d))) * hdet'
+        have hB : -1 / ((c : ℂ) * ((c : ℂ) * (0 + I * Y) + d)) =
+            (Y : ℂ) / ((d : ℂ) ^ 2 + (c : ℂ) ^ 2 * (Y : ℂ) ^ 2) * ((-(d : ℂ) / c) * (Y : ℂ)⁻¹)
+            + I * ((Y : ℂ) / ((d : ℂ) ^ 2 + (c : ℂ) ^ 2 * (Y : ℂ) ^ 2)) := by
+          rw [div_eq_iff (mul_ne_zero hcC hden)]
+          have h1 : ((Y : ℂ) / ((d : ℂ) ^ 2 + (c : ℂ) ^ 2 * (Y : ℂ) ^ 2) * ((-(d : ℂ) / c) * (Y : ℂ)⁻¹)
+              + I * ((Y : ℂ) / ((d : ℂ) ^ 2 + (c : ℂ) ^ 2 * (Y : ℂ) ^ 2))) *
+              ((c : ℂ) * ((c : ℂ) * (0 + I * Y) + d)) =
+              (-(d : ℂ) + I * c * Y) * ((d : ℂ) + I * c * Y) /
+                ((d : ℂ) ^ 2 + (c : ℂ) ^ 2 * (Y : ℂ) ^ 2) := by
+            field_simp
+            ring
+          rw [h1, eq_div_iff hNe]
+          linear_combination (-((c : ℂ) ^ 2 * (Y : ℂ) ^ 2)) * Complex.I_sq
+        simp only [s, k, xx]
+        push_cast
+        linear_combination hmain + hB
+      have hsl : Tendsto s atTop (𝓝[>] 0) := by
+        refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
+        · have hu : Tendsto (fun Y : ℝ => ((c : ℝ) ^ 2)⁻¹ * Y⁻¹) atTop (𝓝 0) := by
+            simpa using tendsto_inv_atTop_zero.const_mul (((c : ℝ) ^ 2)⁻¹)
+          refine squeeze_zero' ?_ ?_ hu
+          · filter_upwards [eventually_gt_atTop (0 : ℝ)] with Y hY
+            exact (div_pos hY (by positivity)).le
+          · filter_upwards [eventually_gt_atTop (0 : ℝ)] with Y hY
+            have hc2 : 0 < (c : ℝ) ^ 2 := by positivity
+            have hN : (c : ℝ) ^ 2 * Y ^ 2 ≤ (d : ℝ) ^ 2 + (c : ℝ) ^ 2 * Y ^ 2 := by
+              nlinarith [sq_nonneg (d : ℝ)]
+            calc s Y = Y / ((d : ℝ) ^ 2 + (c : ℝ) ^ 2 * Y ^ 2) := rfl
+              _ ≤ Y / ((c : ℝ) ^ 2 * Y ^ 2) := div_le_div_of_nonneg_left hY.le (by positivity) hN
+              _ = ((c : ℝ) ^ 2)⁻¹ * Y⁻¹ := by field_simp <;> ring
+        · filter_upwards [eventually_gt_atTop (0 : ℝ)] with Y hY
+          show 0 < s Y
+          exact div_pos hY (by positivity)
+      have hk0 : Tendsto k atTop (𝓝 0) := by
+        simpa using tendsto_inv_atTop_zero.const_mul (-(d : ℝ) / c)
+      have hcone : ∀ᶠ Y in atTop, |xx Y| ≤ s Y := by
+        have h1 : ∀ᶠ Y in atTop, |k Y| < 1 := by
+          have := Metric.tendsto_nhds.mp hk0 1 one_pos
+          filter_upwards [this] with Y hY
+          simpa [Real.dist_eq] using hY
+        filter_upwards [h1, eventually_gt_atTop (0 : ℝ)] with Y hY hYp
+        have hsp : 0 ≤ s Y := (div_pos hYp (by positivity)).le
+        simp only [xx]
+        rw [abs_mul, abs_of_nonneg hsp]
+        nlinarith [abs_nonneg (k Y)]
+      have hlim1 := F32_cone_limit ((a : ℚ) / c) xx s hsl hcone
+      have hlim2 : Tendsto (fun Y : ℝ => F32 ((((a : ℚ) / c : ℚ) : ℂ) + I * (s Y) + (xx Y)))
+          atTop (𝓝 (Binf32 + P)) := by
+        refine (inf_tendsto_zero.add_const P).congr' ?_
+        filter_upwards [eventually_gt_atTop (0 : ℝ)] with Y hY
+        rw [← hid Y hY]
+        exact (hP _ (by simpa using hY)).symm
+      exact tendsto_nhds_unique hlim1 hlim2
+  · -- x = p/q finite
+    simp only [hq, if_false]
+    have hqQ : (q : ℚ) ≠ 0 := by exact_mod_cast hq
+    by_cases he : c * p + d * q = 0
+    · -- γ x = ∞
+      simp only [he, if_true]
+      have hc : c ≠ 0 := by
+        rintro rfl
+        have : d * q = 0 := by linarith
+        rcases mul_eq_zero.mp this with h | h
+        · rw [h] at hdet; simp at hdet
+        · exact hq h
+      have hcR : (c : ℝ) ≠ 0 := by exact_mod_cast hc
+      set r : ℚ := (p : ℚ) / q
+      have hrC : (c : ℂ) * (r : ℂ) + d = 0 := by
+        have : ((c : ℚ) * r + d) = 0 := by
+          have h1 : (c : ℚ) * r + d = ((c * p + d * q : ℤ) : ℚ) / q := by
+            simp only [r]; push_cast; field_simp <;> ring
+          rw [h1, he]; simp
+        exact_mod_cast this
+      set Yf : ℝ → ℝ := fun t => ((c : ℝ) ^ 2)⁻¹ * t⁻¹
+      have hid : ∀ t : ℝ, 0 < t →
+          ((a : ℂ) * ((r : ℂ) + I * t) + b) / ((c : ℂ) * ((r : ℂ) + I * t) + d) =
+          I * (Yf t) + (((a : ℝ) / c : ℝ) : ℂ) := by
+        intro t ht
+        have hcC : (c : ℂ) ≠ 0 := by exact_mod_cast hc
+        have htC : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
+        have hden : (c : ℂ) * ((r : ℂ) + I * t) + d = c * I * t := by
+          linear_combination hrC
+        rw [hden, div_eq_iff (by simp [hcC, htC, I_ne_zero])]
+        simp only [Yf]
+        push_cast
+        field_simp
+        linear_combination (a : ℂ) * hrC - hdet' - Complex.I_sq
+      have hYf : Tendsto Yf (𝓝[>] 0) atTop :=
+        tendsto_inv_nhdsGT_zero.const_mul_atTop (inv_pos.mpr (by positivity))
+      have hlim1 := (inf_tendsto ((a : ℝ) / c)).comp hYf
+      have hlim2 : Tendsto (fun t : ℝ => F32 (I * (Yf t) + (((a : ℝ) / c : ℝ) : ℂ)))
+          (𝓝[>] 0) (𝓝 (bv r + P)) := by
+        refine ((bv_tendsto r).add_const P).congr' ?_
+        filter_upwards [self_mem_nhdsWithin] with t ht
+        rw [← hid t ht]
+        exact (hP _ (by simpa using ht)).symm
+      exact tendsto_nhds_unique hlim1 hlim2
+    · simp only [he, if_false]
+      have hr : (c : ℚ) * ((p : ℚ) / q) + d ≠ 0 := by
+        intro h0; apply he
+        have : ((c * p + d * q : ℤ) : ℚ) = 0 := by
+          push_cast; field_simp at h0; linear_combination h0
+        exact_mod_cast this
+      have := F32_symbol_P a b c d hdet P hP ((p : ℚ) / q) hr
+      have hrat : ((a * p + b * q : ℤ) : ℚ) / ((c * p + d * q : ℤ) : ℚ) =
+          ((a : ℚ) * ((p : ℚ) / q) + b) / ((c : ℚ) * ((p : ℚ) / q) + d) := by
+        push_cast; field_simp
+      rw [hrat]; exact this
+
+/-- **The PeriodLaw for F32's boundary values** (on nonzero cusp vectors). -/
+theorem f32_PeriodLawNZ : PeriodLawNZ bv Binf32 := by
+  intro γ hdet h32 x y hx hy
+  obtain ⟨a, b, c, d⟩ := γ
+  obtain ⟨P, hP⟩ := F32_period a b c d hdet h32
+  rw [Bh_shift a b c d hdet P hP x hx, Bh_shift a b c d hdet P hP y hy]
+  ring
+
+#print axioms inf_tendsto
+#print axioms Bh_shift
+#print axioms f32_PeriodLawNZ

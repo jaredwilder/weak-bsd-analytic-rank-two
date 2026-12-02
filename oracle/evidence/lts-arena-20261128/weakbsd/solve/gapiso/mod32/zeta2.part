@@ -1,0 +1,51 @@
+
+/-- the candidate character: z ↦ f32(γz) / ((cz+d)² f32 z) -/
+noncomputable def zg (a b c d : ℤ) (z : ℂ) : ℂ :=
+  f32 ((a * z + b) / (c * z + d)) / (((c : ℂ) * z + d) ^ 2 * f32 z)
+
+theorem zg_contAt (a b c d : ℤ) (hdet : a * d - b * c = 1) (z : ℂ) (hz : 0 < z.im) :
+    ContinuousAt (zg a b c d) z := by
+  have hm : ContinuousAt (fun z : ℂ => ((a : ℂ) * z + b) / ((c : ℂ) * z + d)) z :=
+    ContinuousAt.div (by fun_prop) (by fun_prop) (den_ne a b c d hdet z hz)
+  have hf : ContinuousAt (fun z : ℂ => f32 (((a : ℂ) * z + b) / ((c : ℂ) * z + d))) z :=
+    ContinuousAt.comp (g := f32) (f := fun z : ℂ => ((a : ℂ) * z + b) / ((c : ℂ) * z + d))
+      (f32_contAt _ (mob_im_pos a b c d hdet z hz)) hm
+  have hq : ContinuousAt (fun z : ℂ => ((c : ℂ) * z + d) ^ 2 * f32 z) z :=
+    (by fun_prop : ContinuousAt (fun z : ℂ => ((c : ℂ) * z + d) ^ 2) z).mul (f32_contAt z hz)
+  have hne : ((c : ℂ) * z + d) ^ 2 * f32 z ≠ 0 :=
+    mul_ne_zero (pow_ne_zero 2 (den_ne a b c d hdet z hz)) (f32_ne_zero z hz)
+  exact hf.div hq hne
+
+theorem zg_pow12 (a b c d : ℤ) (hdet : a * d - b * c = 1) (h8 : 8 ∣ c) (z : ℂ) (hz : 0 < z.im) :
+    zg a b c d z ^ 12 = 1 := by
+  unfold zg
+  rw [div_pow, mul_pow, ← pow_mul, f32_pow12_Gamma0_8 a b c d hdet h8 z hz]
+  exact div_self (mul_ne_zero (pow_ne_zero _ (den_ne a b c d hdet z hz))
+    (pow_ne_zero _ (f32_ne_zero z hz)))
+
+/-- **ζ(γ) is a constant 12th root of unity** for every γ ∈ Γ0(8). -/
+theorem f32_zeta_const (a b c d : ℤ) (hdet : a * d - b * c = 1) (h8 : 8 ∣ c) :
+    ∃ ζ : ℂ, ζ ^ 12 = 1 ∧ ∀ z : ℂ, 0 < z.im →
+      f32 ((a * z + b) / (c * z + d)) = ζ * ((c * z + d) ^ 2 * f32 z) := by
+  have hconn : IsPreconnected {z : ℂ | 0 < z.im} := (convex_halfSpace_im_gt 0).isPreconnected
+  have hTfin : ({w : ℂ | w ^ 12 = 1} : Set ℂ).Finite := by
+    refine (Polynomial.nthRoots 12 (1 : ℂ)).toFinset.finite_toSet.subset ?_
+    intro w hw
+    simp only [Finset.mem_coe, Multiset.mem_toFinset]
+    exact (Polynomial.mem_nthRoots (by norm_num)).mpr hw
+  have hdisc : IsDiscrete ({w : ℂ | w ^ 12 = 1} : Set ℂ) := by
+    rw [isDiscrete_iff_discreteTopology]
+    haveI : Finite ({w : ℂ | w ^ 12 = 1} : Set ℂ) := hTfin.to_subtype
+    infer_instance
+  have hcont : ContinuousOn (zg a b c d) {z : ℂ | 0 < z.im} := fun z hz =>
+    (zg_contAt a b c d hdet z hz).continuousWithinAt
+  have hmaps : Set.MapsTo (zg a b c d) {z : ℂ | 0 < z.im} {w : ℂ | w ^ 12 = 1} :=
+    fun z hz => zg_pow12 a b c d hdet h8 z hz
+  have hI : (I : ℂ) ∈ {z : ℂ | 0 < z.im} := by show 0 < I.im; simp
+  refine ⟨zg a b c d I, zg_pow12 a b c d hdet h8 I (by simp), fun z hz => ?_⟩
+  have hconst : zg a b c d z = zg a b c d I := hconn.constant_of_mapsTo hdisc hcont hmaps hz hI
+  rw [← hconst]
+  unfold zg
+  rw [div_mul_cancel₀ _ (mul_ne_zero (pow_ne_zero 2 (den_ne a b c d hdet z hz)) (f32_ne_zero z hz))]
+
+#print axioms f32_zeta_const

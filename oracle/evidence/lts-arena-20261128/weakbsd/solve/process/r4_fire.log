@@ -1,0 +1,18 @@
+LEAN_RESULT ptgen2 rc=0 10s CLEAN
+LEAN_RESULT family6 rc=0 96s SORRY
+VOLLEY_SECONDS=96 files=2
+== ptgen2
+4:'EnR.infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+5:'EnR.En_point_conjunct' depends on axioms: [propext, Classical.choice, Quot.sound]
+6:'EnR.E13_point_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+14:'EnR.nontorsion_of_y_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+15:'EnR.En_point_of_y_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+== family6
+1010:'EnR.infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+1011:'EnR.En_point_conjunct' depends on axioms: [propext, Classical.choice, Quot.sound]
+1012:'EnR.E13_point_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+1023:'EnR.nontorsion_of_y_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+1024:'EnR.En_point_of_y_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+1025:/root/arena/solve/family6.lean:9192:8: warning: declaration uses `sorry`
+1026:'congruent_family_weakBSD6' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+1027:'E13_weakBSD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+import FearlessMomentCapControls
+import FastSearch
+audit_full_bsd WeierstrassCurve.Affine.Rat.weakBSD

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-02",
+  "pinned_repo_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "production_modules": [
+    "KummerTwoIndependentFromRank3",
+    "KummerThreeIndependentFromRank3",
+    "ActualRationalContinuousCocycles",
+    "ActualK71FiniteNormalSelection",
+    "RankTwoSelmerHardWall"
+  ],
+  "replay_job_id": "793e4e8d5d",
+  "replay_exit_code": 0,
+  "modules_clean": 5,
+  "named_theorem_axiom_audits": 12,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unconditional_E2605_H1_zero": false,
+  "unconditional_E2605_BSD": false,
+  "unconditional_universal_BSD": false,
+  "key_unconditional_theorem": "true_E2605_K71_rational_Kummer_image_not_two_generated",
+  "key_conditional_theorem": "true_E2605_weakBSD_of_ONLY_rank_two_global_control",
+  "remaining_exact_goal": "H1(E2605) != 0 -> exists u,v : H1(R71), forall x : E2605(Q)/3E(Q), K71RationalKummer x in F3-span{u,v}",
+  "transitive_peer_full_rebuild": false,
+  "negative_experimental_probes_excluded": true,
+  "hashes": {
+    "SHA256SUMS": "3103492f6420ec52aa1d5482b55b2c7bcdb7bf826fccb135940a89c804daacd4",
+    "PEER_SHA256SUMS": "434c3263f10270a64bb7b3cb953fa5be4058cbe17c126d7cc27e5b2fbe2bcefd",
+    "REPLAY.full.log": "b29204ce049a8514b8e54e24d7fd8d62617433476cbcb44cf34de1887c16809c",
+    "HANDOFF.md": "dac92689dea1a236d6fee9153a8b6b633c35d5c855bcd8159057c8101ba23095"
+  }
+}

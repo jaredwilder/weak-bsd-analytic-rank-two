@@ -1,0 +1,9 @@
+/root/work/shared/weakbsd-solve-gpt/GPT6Step02DisproveR2H1.lean:19:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'GPT6Step02Disproof.official_R2_H1_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]

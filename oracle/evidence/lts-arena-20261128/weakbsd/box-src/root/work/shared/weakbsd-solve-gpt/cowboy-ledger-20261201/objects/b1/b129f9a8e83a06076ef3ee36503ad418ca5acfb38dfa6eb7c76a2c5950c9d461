@@ -1,0 +1,55 @@
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/InverseConvergence.lean:13:36: warning: This simp argument is unused:
+  Polynomial.coe_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_sub, Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/InverseConvergence.lean:13:55: warning: This simp argument is unused:
+  Polynomial.coe_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_add, Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/InverseConvergence.lean:13:74: warning: This simp argument is unused:
+  Polynomial.coe_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_add, Polynomial.coe_sub, Polynomial.coe_pow, Polynomial.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/InverseConvergence.lean:13:93: warning: This simp argument is unused:
+  Polynomial.coe_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_add, Polynomial.coe_sub, Polynomial.coe_mul, Polynomial.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/InverseConvergence.lean:13:112: warning: This simp argument is unused:
+  Polynomial.coe_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_add, Polynomial.coe_sub, Polynomial.coe_mul, Polynomial.coe_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/InverseConvergence.lean:13:134: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/InverseConvergence.lean:13:134: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/InverseConvergence.lean:45:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Campaign3Inverse.pol_coeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.pol_coeff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.pol_coeff_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.pol_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.inverse_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.actual_inverse_summable' depends on axioms: [propext, Classical.choice, Quot.sound]

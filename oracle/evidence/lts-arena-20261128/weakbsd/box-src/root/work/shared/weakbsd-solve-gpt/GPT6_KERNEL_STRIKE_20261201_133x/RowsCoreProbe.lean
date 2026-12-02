@@ -1,0 +1,13 @@
+import CellRealSound
+#check List.sum_le_sum
+#check List.sum_map
+#check List.sum_cons
+#check List.map_append
+#check Int.cast_add
+#check List.sum_map_add
+#check List.sum_hom
+#check List.sum_toFinset
+#check FearlessGridWitness.head_margin
+#check FearlessGridWitness.total
+#print FearlessGridWitness.Cell
+#check FearlessGridWitness.rows

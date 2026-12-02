@@ -1,0 +1,319 @@
+[
+  {
+    "id": "P01",
+    "source": "GPT6CampaignAnalyticUnique.lean",
+    "sha256": "12dc55edb7407f1d9994c90e8ee20bf23901a8b36f6f08b1d4fd0c17baf42eb3",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPT6Campaign.elliptic_analytic_continuation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6Campaign.elliptic_analytic_continuation_iteratedDeriv_unique' depends on axioms: [propext,"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P01.log"
+  },
+  {
+    "id": "P02",
+    "source": "GPT6CampaignRealAxis.lean",
+    "sha256": "985a2928671b7ce61deff833453cfb1401d707e4f88e6e5664ad81fb4e9d7c89",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPT6Campaign.real_coeff_LSeries_real_axis' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P02.log"
+  },
+  {
+    "id": "P03",
+    "source": "GPT6CampaignPositiveTail.lean",
+    "sha256": "c5fc09ccfdba9a5ec6f9a5cbebed2bc8fefe36bbd59373b21bd3a8d973ad4512",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPT6Campaign.elliptic_LSeries_real_at_real' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6Campaign.elliptic_LSeries_positive_real_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6Campaign.elliptic_LSeries_nonzero_real_tail' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P03.log"
+  },
+  {
+    "id": "P04",
+    "source": "GPT6CampaignLocalRegularity.lean",
+    "sha256": "11eb8e803c436fec844f5572e98f8646d3333c7931e26343b703db551d65539c",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPT6Campaign.elliptic_center_natural_order_of_local_analytic' depends on axioms: [propext,",
+      "'GPT6Campaign.exact_R3_H1_from_central_regular_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P04.log"
+  },
+  {
+    "id": "P05",
+    "source": "GPT6Step02FullAnalyticBridge.lean",
+    "sha256": "ae2c5cf7c77a1321e29c40cfc4c7b721a0db626fa610eb778a74e4c2d29fbf89",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'HasseWeilR1H1.LSeriesSummable_of_gt_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6WeakBSD.eulerProduct_coeff_one_of_factors_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6WeakBSD.elliptic_finite_analytic_order' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6WeakBSD.elliptic_LFunction_coeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6WeakBSD.elliptic_finite_meromorphic_order' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6WeakBSD.rat_absolute_convergence_finite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6WeakBSD.rat_meromorphic_continuation_finite_central_order' depends on axioms: [propext,",
+      "'GPT6WeakBSD.rat_finite_analytic_order_of_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P05.log"
+  },
+  {
+    "id": "P06",
+    "source": "GPT6Step02Parity.lean",
+    "sha256": "4850ee64b5fc8d993f4b2b2ea6da690a07d750451dcbeec96148c866be9d0737",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPT6Step02.weakBSD_forces_root_number_rank_parity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPT6Step02.root_parity_mismatch_precludes_weakBSD' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P06.log"
+  },
+  {
+    "id": "P07",
+    "source": "GPT6Step02Unbounded.lean",
+    "sha256": "7fb9ac75a700bc87825600824ece1adeb76ec60761ebd2542e223c4634545375",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPT6Step02Unbounded.reflection_sign_allows_unbounded_vanishing' depends on axioms: [propext,"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P07.log"
+  },
+  {
+    "id": "P08",
+    "source": "GPT62PrimeToContinuationNoHM.lean",
+    "sha256": "a657a90dd8f366d612e9cbc74c0bbe50d49544c4df5757a4f885c30d0023cdc8",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPT62PrimeToContinuationNoHM.continuation_of_modular_prime_power_match' depends on axioms: [propext,"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P08.log"
+  },
+  {
+    "id": "P09",
+    "source": "GPTConsolidatedFinalCore.lean",
+    "sha256": "500edef916c33a275cb8cf9174a939a5aeb3780ba2f25f702b16f376701ef343",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPTConsolidatedFinal.absolute_convergence_all' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPTConsolidatedFinal.continuation_from_matching_forms' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GPTConsolidatedFinal.whole_from_modularity_rank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P09.log"
+  },
+  {
+    "id": "P10",
+    "source": "FearlessFinal.lean",
+    "sha256": "142d68fc2ddd64c169c6b27a63475ffb0eef40510c916e6170c1e3d47f3f6020",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'FearlessFinal.dual_band_iff_weakBSD' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P10.log"
+  },
+  {
+    "id": "P11",
+    "source": "GPT6Step02R2H1Obstruction.lean",
+    "sha256": "6a2c0c1a8ba93c1d900e740f598ae8f4d69ca1a4e289b376d53eee1aff98c495",
+    "exit_code": 0,
+    "expected_clean": true,
+    "error_lines": [],
+    "axiom_lines": [
+      "'GPT6Step02R2.no_pointwise_gamma_R2_anyE' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": false,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P11.log"
+  },
+  {
+    "id": "P12",
+    "source": "GPT6_CAMPAIGN_Whole_Modular.lean",
+    "sha256": "9b66a83194f782f291e7c05f9a4aa13450a6af1286a5a69d662c7adb0c355e40",
+    "exit_code": 1,
+    "expected_clean": false,
+    "error_lines": [
+      "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:17:35: error: UNSOLVED MODULAR FORM WITNESS",
+      "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:19:35: error: UNSOLVED HIGH-RANK BSD LAW",
+      "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:30:35: error: UNSOLVED ANALYTIC CONTINUATION/REGULARITY",
+      "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:35:35: error: UNSOLVED ORDER-RANK IDENTIFICATION",
+      "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:36:33: error: No goals to be solved"
+    ],
+    "axiom_lines": [
+      "'GPT6CampaignWhole.target_from_verified_analytic_bridges' depends on axioms: [propext,",
+      "'GPT6CampaignWhole.target_from_center_regular_meromorphic' depends on axioms: [propext,"
+    ],
+    "sorryAx_seen": true,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P12.log"
+  },
+  {
+    "id": "P13",
+    "source": "GPT6_CAMPAIGN_Whole_Dyadic.lean",
+    "sha256": "47b6da80e933fbd1703334b2507d498d041deca220c8da282b35d34773c14d79",
+    "exit_code": 1,
+    "expected_clean": false,
+    "error_lines": [
+      "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Dyadic.lean:13:35: error: UNSOLVED UNIVERSAL TWO-SIDED DYADIC BAND"
+    ],
+    "axiom_lines": [
+      "'GPT6CampaignDyadic.target_from_dyadic_amplitude_law' depends on axioms: [propext,"
+    ],
+    "sorryAx_seen": true,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P13.log"
+  },
+  {
+    "id": "P14",
+    "source": "GPTDoctrineRounds/Batch02.lean",
+    "sha256": "0b7ea73a434f0bdd2e625ea47dad1a9bcacc74e41b0cb29f2b620ca460e5b898",
+    "exit_code": 1,
+    "expected_clean": false,
+    "error_lines": [
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:14:33: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:25:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:35:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:35:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:43:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:43:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:51:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:51:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:63:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:77:35: error: unclosed obligation"
+    ],
+    "axiom_lines": [
+      "'GPTDoctrineRound02.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound03.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound04.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound05.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound06.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound07.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound08.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": true,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P14.log"
+  },
+  {
+    "id": "P15",
+    "source": "GPTDoctrineRounds/Batch09.lean",
+    "sha256": "0d63f38753f13dd1bbb3bd8c573dec252cc395a0c85e869313fac55ecdf513a4",
+    "exit_code": 1,
+    "expected_clean": false,
+    "error_lines": [
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:13:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:13:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:13:20: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (30000) has been reached",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:21:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:21:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:21:20: error: (deterministic) timeout at `transform`, maximum number of heartbeats (30000) has been reached",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:29:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:31:33: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:39:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:39:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:60:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:74:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch09.lean:74:43: error: unclosed obligation"
+    ],
+    "axiom_lines": [
+      "'GPTDoctrineRound09.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound10.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound11.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound12.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound13.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound14.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound15.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": true,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P15.log"
+  },
+  {
+    "id": "P16",
+    "source": "GPTDoctrineRounds/Batch16.lean",
+    "sha256": "426683f757955518b6b6a850eb49a518a6b7e6d4ed29d39ae4b9b5abbd58e346",
+    "exit_code": 1,
+    "expected_clean": false,
+    "error_lines": [
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:13:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:18:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:31:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:45:33: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:55:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:59:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:71:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:84:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:99:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:104:14: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (30000) has been reached",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:101:44: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (30000) has been reached",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch16.lean:95:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (30000) has been reached"
+    ],
+    "axiom_lines": [
+      "'GPTDoctrineRound16.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound17.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound18.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound19.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound20.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound21.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": true,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P16.log"
+  },
+  {
+    "id": "P17",
+    "source": "GPTDoctrineRounds/Batch23.lean",
+    "sha256": "eca7daffdeed92919a40c93404b22d3a33387b96293c4dd1c4b26f34688d92f8",
+    "exit_code": 1,
+    "expected_clean": false,
+    "error_lines": [
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:13:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:13:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:24:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:37:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:51:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:60:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:65:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:75:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:79:43: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:73:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (30000) has been reached",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:87:35: error: unclosed obligation",
+      "/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch23.lean:89:35: error: unclosed obligation"
+    ],
+    "axiom_lines": [
+      "'GPTDoctrineRound23.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound24.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound25.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound26.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound27.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'GPTDoctrineRound29.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ],
+    "sorryAx_seen": true,
+    "log_path": "/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/P17.log"
+  }
+]

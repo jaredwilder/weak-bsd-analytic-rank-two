@@ -1,0 +1,13 @@
+7544:theorem weakBSD_of_entire_ne (W : WeierstrassCurve ℚ) (L : ℂ → ℂ) (hd : Differentiable ℂ L)
+7545-    (hmatch : ∀ s : ℂ, 3 / 2 < s.re → L s = W.toAffine.LSeries s) (h1 : L 1 ≠ 0)
+7546-    (hr : Module.finrank ℤ W.toAffine.Point = 0) :
+7547-    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine := by
+7548-  refine ⟨L, ⟨fun z => (hd.analyticAt z).meromorphicAt, hmatch⟩, ?_⟩
+7549-  rw [meromorphicOrderAt_eq_zero_of_analytic (L := L) (hd.analyticAt 1) h1, hr]
+7550-  rfl
+7551-
+7552-def E9Q : WeierstrassCurve ℚ := ⟨0, 0, 0, -9, 0⟩
+7553-
+7554-/-- THE FROZEN TARGET: weak BSD for y^2 = x^3 - 9x (n = 3, rank 0). OPEN at exactly three GAPs. -/
+7555-theorem E9_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD E9Q.toAffine := by
+7556-  -- GAP-L: the twisted 32a completed L-function (blockLambda with χ_12 weights) and its normalization

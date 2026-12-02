@@ -1,0 +1,11 @@
+import ClaudeE34ManinActions
+import Mathlib
+#check Finset.sum_zsmul
+#check Finset.zsmul_sum
+#check Finset.sum_smul
+#check Finset.smul_sum
+#check mul_zsmul
+#check smul_eq_mul
+#check Finset.sum_comm
+#check smul_sum
+#check sum_zsmul

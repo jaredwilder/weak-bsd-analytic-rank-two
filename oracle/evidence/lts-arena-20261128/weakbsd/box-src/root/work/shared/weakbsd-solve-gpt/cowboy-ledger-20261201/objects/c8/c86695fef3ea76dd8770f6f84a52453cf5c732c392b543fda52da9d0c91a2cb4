@@ -1,0 +1,11 @@
+/root/work/shared/weakbsd-solve-gpt/campaign2/ResidueBand.lean:49:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Campaign2.integer_band_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign2.residue_band_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign2.weakBSD_iff_sparse_residue_band' depends on axioms: [propext, Classical.choice, Quot.sound]

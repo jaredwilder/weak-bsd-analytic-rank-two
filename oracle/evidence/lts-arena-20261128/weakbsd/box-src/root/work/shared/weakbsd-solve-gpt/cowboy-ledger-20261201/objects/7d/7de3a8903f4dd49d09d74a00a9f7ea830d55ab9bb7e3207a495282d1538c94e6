@@ -1,0 +1,10 @@
+import Mathlib
+#check Pi.pow_apply
+#check Pi.pow_def
+#check Pi.pow_apply
+#check Pi.pow_apply
+#check funext_iff
+#check Function.funext_iff
+#check congrArg
+#check analyticOrderAt_congr
+#check analyticOrderAt_congr_of_eventuallyEq

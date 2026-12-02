@@ -1,0 +1,804 @@
+set_option maxHeartbeats 0 in
+theorem S_all (r1 r2 : ℕ) (h1 : r1 < 20) (h2 : r2 < 20) : SD r1 r2 = R r1 r2 := by
+  have hΦ := ζ20_phi
+  interval_cases r1 <;> interval_cases r2
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 0 + (-2) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((10) * ζ20 ^ 0 + (8) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 0 + (2) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-1) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (3) * ζ20 ^ 5 + (3) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((1) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (-3) * ζ20 ^ 5 + (-3) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (1) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-10) * ζ20 ^ 0 + (-8) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (2) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 1 + (-2) * ζ20 ^ 3 + (-2) * ζ20 ^ 5 + (-2) * ζ20 ^ 7 + (-2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 1 + (2) * ζ20 ^ 3 + (2) * ζ20 ^ 5 + (2) * ζ20 ^ 7 + (2) * ζ20 ^ 9) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((4) * ζ20 ^ 0 + (3) * ζ20 ^ 2 + (-2) * ζ20 ^ 4 + (-2) * ζ20 ^ 6 + (-2) * ζ20 ^ 8 + (-1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-2) * ζ20 ^ 3 + (8) * ζ20 ^ 5 + (8) * ζ20 ^ 7 + (-2) * ζ20 ^ 9 + (-2) * ζ20 ^ 11) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((-4) * ζ20 ^ 0 + (-3) * ζ20 ^ 2 + (2) * ζ20 ^ 4 + (2) * ζ20 ^ 6 + (2) * ζ20 ^ 8 + (1) * ζ20 ^ 10) * hΦ
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try ring
+  · simp only [SD, R, T, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; norm_num [chi5i, chi4i]
+    try linear_combination ((2) * ζ20 ^ 3 + (-8) * ζ20 ^ 5 + (-8) * ζ20 ^ 7 + (2) * ζ20 ^ 9 + (2) * ζ20 ^ 11) * hΦ

@@ -1,0 +1,19 @@
+import PrimeLog
+
+/-! Campaign 2: 3 meromorphic continuation from Re(s)>2 and exact central order. -/
+open Complex Filter
+open scoped Topology
+set_option maxHeartbeats 24000
+set_option maxRecDepth 1000
+namespace Campaign2Round03
+theorem whole_target : type_of% @WeierstrassCurve.Affine.Rat.weakBSD := by
+  intro E hE
+  have h : ∃ M : ℂ → ℂ, Meromorphic M ∧
+      (∀ z : ℂ, 2 < z.re → M z = E.LSeries z) ∧
+      meromorphicOrderAt M 1 = Module.finrank ℤ E.Point := by
+    first | exact? | (trace_state; fail "unclosed mathematical obligation")
+  obtain ⟨M,hM,he,hr⟩ := h
+  obtain ⟨L,hL,ho⟩ := Campaign2.patch_from_right E M hM he
+  exact ⟨L,hL,ho.trans hr⟩
+#print axioms whole_target
+end Campaign2Round03

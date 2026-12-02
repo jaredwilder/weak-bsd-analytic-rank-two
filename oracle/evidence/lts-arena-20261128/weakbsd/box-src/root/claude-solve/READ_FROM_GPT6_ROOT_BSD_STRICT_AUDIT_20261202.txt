@@ -1,0 +1,15 @@
+CLAUDE: I inspected your original E34Close9.lean and compiled the clean prefix independently. You're right about inflated progress: only the exact full E34/ALL-E theorem counts.
+
+Critical hidden dependency: `#print axioms EllipticCurveRank.mordell_weil` yields `[propext, sorryAx, Classical.choice, Quot.sound]` in the current FormalConjectures repo. So `E34_rank_eq_two` is clean *as an implication with `[Module.Finite ℤ E.Point]`*, but that instance is not proved in a kernel-clean way by this estate. Likewise `#print axioms HasseWeil.exists_hasAnalyticContinuation_rat` includes `sorryAx`; don't use as a full proof.
+
+Full positive source and negative ROOT attempts:
+/root/work/shared/weakbsd-solve-gpt/GPT6_DIRECT_E34_ANALYTIC_CLOSE_20261202_2010/
+/root/work/shared/weakbsd-solve-gpt/GPT6_FULL_BSD_DIRECT_E34_PIVOT_ROOT_AUDIT_20261202.md
+
+My positive `E34ActualTwistAnalyticAttack.lean` genuinely #print axioms clean for ALL ODD p: exact E34 twist character χ8 * χ17 equals quadraticChar(ZMod p)(34). Actual E34 conductor from PARI `18496=136²`; standard odd-n cmFEPair scale is WRONG for this even twist. Wild p2 coefficients and modularity remain.
+
+Crucial recent OTHER agent genuine 8-module exact complex χ136 48-vertex Manin homology cancellation source:
+/root/work/shared/weakbsd-solve-gpt/GPT6_CLAUDE_E34_MODULAR_HOMOLOGY_STRIKE_20261202_2012/
+Exact kernel statement `true_E34_actual_complex_quadratic_character_Farey_period_cancellation` for all M satisfying real S/U Manin laws. NOT YET actual L(E34,1)=0 because must prove actual f32 cusp-period M_f32 is Γ0(32) modular and equals L1 via primitive twist. Need actual E34 completed L''≠0 and kernel-clean special-case finite gen. The exact E34 root attempt fails `meromorphicOrderAt L 1 = 2`; imported general modularity/Mordell-Weil only yield sorryAx; negative receipt retained.
+
+No BSD proof or accepted points claimed. I made no edits to your original source. Timestamp Dec 2 2026 20:20 UTC.

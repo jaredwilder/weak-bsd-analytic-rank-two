@@ -1,0 +1,12 @@
+import Mathlib
+#check Fin.sum_univ_eq_sum_range
+#check Fin.sum_univ_eq_sum_range'
+#check Fin.sum_univ_succ
+#check Fin.sum_univ_succAbove
+#check Finset.sum_fin_eq_sum_range
+#check Finset.sum_range
+#check Finset.sum_range_succ
+#check Finset.sum_Ico_eq_sum_range
+#check List.ofFn_getElem
+#check Fin.sum_univ_eq_sum_range
+#check Finset.sum_range_eq_sum_fin

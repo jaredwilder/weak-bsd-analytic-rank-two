@@ -1,0 +1,34 @@
+theorem triangle_ns (t : ℤ) (ht : 2 ≤ t) :
+    (EnQ (nT t)).toAffine.Nonsingular ((((t : ℚ) ^ 2 + 1) / 2) ^ 2)
+      (((t : ℚ) ^ 2 + 1) * ((t : ℚ) ^ 2 + 2 * t - 1) * ((t : ℚ) ^ 2 - 2 * t - 1) / 8) := by
+  haveI := EnR.isElliptic (nT t) (nT_ne_zero t ht)
+  rw [← WeierstrassCurve.Affine.equation_iff_nonsingular, WeierstrassCurve.Affine.equation_iff]
+  have h := triangle_point_on_curve t
+  simp only at h
+  simp only [EnQ]
+  linear_combination h
+
+theorem triangle_v2 (t : ℤ) (hte : Even t) : padicValRat 2 ((((t : ℚ) ^ 2 + 1) / 2) ^ 2) = -2 := by
+  obtain ⟨s, rfl⟩ := hte
+  have hodd : padicValRat 2 (((s + s : ℤ) : ℚ) ^ 2 + 1) = 0 := by
+    have : ((s + s : ℤ) : ℚ) ^ 2 + 1 = ((4 * s ^ 2 + 1 : ℤ) : ℚ) := by push_cast; ring
+    rw [this, padicValRat.of_int]
+    have : ¬ (2 : ℤ) ∣ 4 * s ^ 2 + 1 := by omega
+    simp [padicValInt.eq_zero_of_not_dvd this]
+  have hne : ((s + s : ℤ) : ℚ) ^ 2 + 1 ≠ 0 := by positivity
+  have h2 : padicValRat 2 (2 : ℚ) = 1 := by simpa using padicValRat.self (p := 2) (by norm_num)
+  rw [padicValRat.pow, padicValRat.div hne (by norm_num), hodd, h2]
+  · norm_num
+  all_goals first | exact div_ne_zero hne (by norm_num) | norm_num
+
+/-- **rank ≥ 1 for the triangle family, every even t ≥ 2** (unconditional, explicit point). -/
+theorem triangle_rank_ge_one_even (t : ℤ) (ht : 2 ≤ t) (hte : Even t) :
+    1 ≤ Module.finrank ℤ (EnQ (nT t)).toAffine.Point := by
+11491:def EnQ (n : ℤ) : WeierstrassCurve ℚ := ⟨0, 0, 0, ((-(n ^ 2) : ℤ) : ℚ), 0⟩
+11492-
+11493-theorem EnQ_Δ (n : ℤ) : (EnQ n).Δ = ((64 * n ^ 6 : ℤ) : ℚ) := by
+11494-  simp [EnQ, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+3303:theorem v2_four' : padicValRat 2 (4 : ℚ) = 2 := by
+3304-  have h2 : padicValRat 2 (2 : ℚ) = 1 := by simpa using padicValRat.self (p := 2) (by norm_num)
+3305-  rw [show (4 : ℚ) = 2 ^ 2 by norm_num, padicValRat.pow, h2]; norm_num
+3306-

@@ -1,0 +1,9 @@
+import Mathlib
+open Module
+#check @Submodule.rank_quotient_add_rank
+#check @rank_quotient_add_rank_of_isDomain
+#check @Submodule.rank_quotient_add_rank_of_divisionRing
+#check @rank_eq_zero_iff
+#check @LinearMap.rank_range_add_rank_ker
+#check @rank_prod_le
+#check @rank_add_rank_le

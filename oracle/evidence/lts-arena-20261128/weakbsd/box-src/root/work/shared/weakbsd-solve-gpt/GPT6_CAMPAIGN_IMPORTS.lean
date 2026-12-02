@@ -1,0 +1,5 @@
+import GPT6CampaignPositiveTail
+import GPT6CampaignLocalRegularity
+import GPT62PrimeToContinuationNoHM
+import GPTConsolidatedFinalCore
+#check GPTConsolidatedFinal.whole_from_modularity_rank

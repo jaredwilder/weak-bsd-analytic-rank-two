@@ -1,0 +1,27 @@
+import ActualAntiClassTwist
+import ActualQuadraticSplitting
+import Mathlib
+open WeierstrassCurve WeierstrassCurve.Affine CrossCloseOdd
+#check WeierstrassCurve.Affine.Point.add_some
+#check WeierstrassCurve.Affine.Point.add_of_Y_eq
+#check WeierstrassCurve.Affine.Point.add_of_X_ne
+#check WeierstrassCurve.Affine.slope_of_X_ne
+#check WeierstrassCurve.Affine.slope_of_Y_ne
+#check WeierstrassCurve.Affine.Point.some.injEq
+#check WeierstrassCurve.Affine.Point.zero
+#check WeierstrassCurve.Affine.Point.add_def
+#check WeierstrassCurve.Affine.addX
+#check WeierstrassCurve.Affine.addY
+#check WeierstrassCurve.Affine.nonsingular_add
+#check WeierstrassCurve.Affine.Point.map_injective
+#check mul_left_cancel₀
+#check pow_ne_zero
+#check sub_eq_zero
+#check mul_eq_zero
+#check mul_div_mul_left
+#check mul_div_mul_right
+#check mul_div_cancel_left
+#check mul_div_cancel_left₀
+#check div_mul_eq_mul_div
+#check div_mul_div_cancel_left
+#check div_mul_div_comm

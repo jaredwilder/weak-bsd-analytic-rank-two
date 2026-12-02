@@ -1,0 +1,31 @@
+/root/arena/race2/z15.lean:22:67: warning: Unused tactic linter: `push_cast at this ⊢` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/race2/z15.lean:23:65: warning: Unused tactic linter: `push_cast at this ⊢` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/race2/z15.lean:52:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/z15.lean:77:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/z15.lean:120:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/z15.lean:141:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'hc_inert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hc_inert_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fiber_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/arena/race2/z15.lean:317:47: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_apply, Prod.fst_swap, Prod.snd_swap, finTwoArrowEquiv_symm_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_one, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'latF_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RESULT z15.lean CLEAN

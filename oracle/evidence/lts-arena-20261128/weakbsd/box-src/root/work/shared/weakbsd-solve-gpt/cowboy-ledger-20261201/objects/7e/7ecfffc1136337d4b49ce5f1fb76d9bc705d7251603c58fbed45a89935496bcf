@@ -1,0 +1,59 @@
+logDeriv_congr_nhdsNE.{u_1, u_2} {𝕜 : Type u_1} {𝕜' : Type u_2} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {f g : 𝕜 → 𝕜'} {x : 𝕜} (h : f =ᶠ[𝓝[≠] x] g) : logDeriv f =ᶠ[𝓝[≠] x] logDeriv g
+logDeriv_fun_zpow.{u_1, u_2} {𝕜 : Type u_1} {𝕜' : Type u_2} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {f : 𝕜 → 𝕜'} {x : 𝕜} (hdf : DifferentiableAt 𝕜 f x) (n : ℤ) :
+  logDeriv (fun x => f x ^ n) x = ↑n * logDeriv f x
+logDeriv_mul.{u_1, u_2} {𝕜 : Type u_1} {𝕜' : Type u_2} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {f g : 𝕜 → 𝕜'} (x : 𝕜) (hf : f x ≠ 0) (hg : g x ≠ 0) (hdf : DifferentiableAt 𝕜 f x)
+  (hdg : DifferentiableAt 𝕜 g x) : logDeriv (fun z => f z * g z) x = logDeriv f x + logDeriv g x
+AnalyticAt.deriv.{v, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {x : 𝕜} [CompleteSpace F] (h : AnalyticAt 𝕜 f x) : AnalyticAt 𝕜 (deriv f) x
+AnalyticAt.eventually_analyticAt.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [CompleteSpace F] {f : E → F} {x : E} (h : AnalyticAt 𝕜 f x) : ∀ᶠ (y : E) in 𝓝 x, AnalyticAt 𝕜 f y
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/Probe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `AnalyticAt.eventually_ne_zero`
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/Probe.lean:10:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+AnalyticAt.analyticOrderAt_eq_natCast.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {n : ℕ} {z₀ : 𝕜} (hf : AnalyticAt 𝕜 f z₀) :
+  analyticOrderAt f z₀ = ↑n ↔ ∃ g, AnalyticAt 𝕜 g z₀ ∧ g z₀ ≠ 0 ∧ ∀ᶠ (z : 𝕜) in 𝓝 z₀, f z = (z - z₀) ^ n • g z
+meromorphicOrderAt_eq_int_iff.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {x : 𝕜} {n : ℤ} (hf : MeromorphicAt f x) :
+  meromorphicOrderAt f x = ↑n ↔ ∃ g, AnalyticAt 𝕜 g x ∧ g x ≠ 0 ∧ ∀ᶠ (z : 𝕜) in 𝓝[≠] x, f z = (z - x) ^ n • g z
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/Probe.lean:13:7: error(lean.unknownIdentifier): Unknown constant `MeromorphicAt.exists_meromorphicOrderAt_ne_top_iff_forall`
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/Probe.lean:13:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Filter.Tendsto.const_mul.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Mul M] [SeparatelyContinuousMul M]
+  {α : Type u_2} {f : α → M} {x : Filter α} {a : M} (b : M) (hf : Tendsto f x (𝓝 a)) :
+  Tendsto (fun x => b * f x) x (𝓝 (b * a))
+ContinuousAt.div.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [GroupWithZero G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
+  [ContinuousMul G₀] {f g : α → G₀} [TopologicalSpace α] {a : α} (hf : ContinuousAt f a) (hg : ContinuousAt g a)
+  (h₀ : g a ≠ 0) : ContinuousAt (f / g) a
+ContinuousAt.mul.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Mul M] [ContinuousMul M] {X : Type u_2}
+  [TopologicalSpace X] {f g : X → M} {x : X} (hf : ContinuousAt f x) (hg : ContinuousAt g x) : ContinuousAt (f * g) x
+ContinuousAt.tendsto.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  {x : X} (h : ContinuousAt f x) : Tendsto f (𝓝 x) (𝓝 (f x))
+Filter.EventuallyEq.filter_mono.{u, v} {α : Type u} {β : Type v} {l l' : Filter α} {f g : α → β} (h₁ : f =ᶠ[l] g)
+  (h₂ : l' ≤ l) : f =ᶠ[l'] g
+Filter.Tendsto.congr'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f₁ f₂ : α → β} {l₁ : Filter α} {l₂ : Filter β}
+  (hl : f₁ =ᶠ[l₁] f₂) (h : Tendsto f₁ l₁ l₂) : Tendsto f₂ l₁ l₂
+Filter.Tendsto.congr'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f₁ f₂ : α → β} {l₁ : Filter α} {l₂ : Filter β}
+  (hl : f₁ =ᶠ[l₁] f₂) (h : Tendsto f₁ l₁ l₂) : Tendsto f₂ l₁ l₂
+Filter.Tendsto.add.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Add M] [ContinuousAdd M] {α : Type u_2} {f g : α → M}
+  {x : Filter α} {a b : M} (hf : Tendsto f x (𝓝 a)) (hg : Tendsto g x (𝓝 b)) :
+  Tendsto (fun x => f x + g x) x (𝓝 (a + b))
+Filter.Tendsto.mul.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Mul M] [ContinuousMul M] {α : Type u_2} {f g : α → M}
+  {x : Filter α} {a b : M} (hf : Tendsto f x (𝓝 a)) (hg : Tendsto g x (𝓝 b)) :
+  Tendsto (fun x => f x * g x) x (𝓝 (a * b))
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/Probe.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Filter.tendsto_const_nhds`
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/Probe.lean:23:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+deriv_sub_const.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {f : 𝕜 → F} {x : 𝕜} (c : F) : deriv (fun y => f y - c) x = deriv f x
+deriv_id.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) : deriv id x = 1
+logDeriv_apply.{u_1, u_2} {𝕜 : Type u_1} {𝕜' : Type u_2} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] (f : 𝕜 → 𝕜') (x : 𝕜) : logDeriv f x = deriv f x / f x
+logDeriv_zpow.{u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] (x : 𝕜) (n : ℤ) : logDeriv (fun x => x ^ n) x = ↑n / x

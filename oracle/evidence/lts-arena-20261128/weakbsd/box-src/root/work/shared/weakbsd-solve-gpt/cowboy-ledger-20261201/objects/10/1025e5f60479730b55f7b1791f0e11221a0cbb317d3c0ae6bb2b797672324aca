@@ -1,0 +1,9 @@
+/root/work/shared/weakbsd-solve-gpt/campaign2/WholeEquivalent.lean:45:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Campaign2.whole_iff_corrected_prime_residue' depends on axioms: [propext, Classical.choice, Quot.sound]

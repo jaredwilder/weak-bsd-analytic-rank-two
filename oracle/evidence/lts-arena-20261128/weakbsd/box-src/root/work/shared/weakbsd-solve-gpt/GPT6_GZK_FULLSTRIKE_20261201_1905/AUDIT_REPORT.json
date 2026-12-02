@@ -1,0 +1,289 @@
+{
+  "summary": {
+    "pinned_git": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean": "4.33.1",
+    "compiled_clean_modules": 36,
+    "kernel_axiom_audits": 230,
+    "only_standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zero_sorryAx_in_accepted_receipts": true,
+    "E2605_conductor": 217152800,
+    "Heegner_K_discriminant": -31,
+    "heegner_quadratic_order_split_mod_N_verified": true,
+    "three_primitive_conductor_level_forms_verified": true,
+    "proper_ideal_class_equivalences_from_clean_peer": true,
+    "CM_prime_2_nonprincipal_and_cube_principal_verified": true,
+    "actual_oriented_level_N_ideals_comaximal_and_product_N": true,
+    "Tunnell_n": 80755,
+    "ternary_form_8_actual_integer_solution_count": 576,
+    "ternary_form_32_actual_integer_solution_count": 320,
+    "signed_A_minus_2B": -64,
+    "all_152_counting_rows_kernel_checked": true,
+    "semantic_count_all_integer_solutions_bijection_proved": true,
+    "Tunnell_Waldspurger_theorem_formalized": false,
+    "Heegner_points_modular_parametrization_formalized": false,
+    "Gross_Zagier_canonical_height_formalized": false,
+    "Kolyvagin_Euler_system_formalized": false,
+    "E2605_H1_zero_proved": false,
+    "E2605_weak_BSD_unconditionally_proved": false,
+    "unrestricted_weak_BSD_proved": false,
+    "LeftToSolve_points_from_this": 0
+  },
+  "modules": [
+    {
+      "module": "HeegnerReduced31",
+      "proofs_audited": 7,
+      "lean_source_sha256": "896f1b5ab95446e8edab06e139e18751cfba4defde0b4f5e5a7278f27045fc6e",
+      "olean_sha256": "36071c98e26d32086a2d2cbf953685882aec7ecd47f4613015a8695a5b8d9c5c",
+      "olean_size": 487504
+    },
+    {
+      "module": "SplitCMConductor31",
+      "proofs_audited": 6,
+      "lean_source_sha256": "5d57475687c17872f4a2da9222631c3a6aec742baac33ec0bd84010c3617b6fb",
+      "olean_sha256": "2f529f515385f0a66fbc04215d948fcbe46912148e7a24bd897b3deacce8e870",
+      "olean_size": 244208
+    },
+    {
+      "module": "HeegnerConductorCRT",
+      "proofs_audited": 5,
+      "lean_source_sha256": "6d391ebba6bf5c78dda4e2b55b3060d0d69dcd12bcac3826d438f8be45855a7e",
+      "olean_sha256": "a6161b07b8bd0a3c400b19dfd9049aceb9db6ffba66f3aebcb1eca2a0c876604",
+      "olean_size": 152496
+    },
+    {
+      "module": "CMArithmetic31",
+      "proofs_audited": 9,
+      "lean_source_sha256": "3628a645ead2450f1b12f23d2025fd2895998d92fe8007123f86260d7b86c5ae",
+      "olean_sha256": "973d6d8542ce0be6facecc04fc2f6feab621aa095853e24f557db45f6dd1a571",
+      "olean_size": 560504
+    },
+    {
+      "module": "HeegnerOrientedIdeals31",
+      "proofs_audited": 5,
+      "lean_source_sha256": "4b7e6e7840aaf5e4fa966b323ebeb81e4424a8a032e2f3ff4d8d7ead3be74fe8",
+      "olean_sha256": "e0655bd7894faf9a56ab0d295217ccdccf7e4206f1535432d5801dee408230b8",
+      "olean_size": 105752
+    },
+    {
+      "module": "HeegnerIdealGenerators31",
+      "proofs_audited": 3,
+      "lean_source_sha256": "6825cf8a025b58166325660d0a0d9d93710ac64e1ddb567514638dec8e6d25fb",
+      "olean_sha256": "016a66bea8e82c7c5df17eefe6ee1dddb566caa89836f7678543a3e8d2e9f496",
+      "olean_size": 148496
+    },
+    {
+      "module": "CMClassOrderThree31",
+      "proofs_audited": 5,
+      "lean_source_sha256": "d2fdeeb196a5414cb97dc11adb26a1679a9612361e6428875a19c74a3414b5d0",
+      "olean_sha256": "e90e465efeacc4cf2229b6eae477bd7033f4aa3e5286982ba4294b8a6001cf47",
+      "olean_size": 155376
+    },
+    {
+      "module": "CMNonprincipal31",
+      "proofs_audited": 2,
+      "lean_source_sha256": "c677041121b763267568628c84971a75b242b147684f832cdf80876e78658447",
+      "olean_sha256": "8b08931e02aece2dc070d6daf8cd39d0260071d5001874d9ff405283202344f1",
+      "olean_size": 474200
+    },
+    {
+      "module": "HeegnerFormsToCMIdeals31",
+      "proofs_audited": 4,
+      "lean_source_sha256": "fa489de326949577eca1766d1decb7a07c93ea36cdf672bacb982ad5e4f8a648",
+      "olean_sha256": "144ed0a118ce903ffc4cd0f14df2d3cf149d6ce1303ccf4a837532c93c88bbec",
+      "olean_size": 211912
+    },
+    {
+      "module": "Tunnell80755Core",
+      "proofs_audited": 3,
+      "lean_source_sha256": "d2dc8db44ee13c1e39f3ceca045f5fd6fde1a89dd14f9c12d49904931cca68bb",
+      "olean_sha256": "e6af924e3d1a921428017d7c4a5dd6ae6ce8c7df24b61562fd91ee5f5ffd1fea",
+      "olean_size": 46640
+    },
+    {
+      "module": "TunnellRepresentationSound",
+      "proofs_audited": 7,
+      "lean_source_sha256": "ec3fe2efdc8bf0ce52e0b7a0d24d0d7981a213332f3e79563caee0fd01c8f410",
+      "olean_sha256": "1d18be493b2a3dc603116ff6ef2d5fa7c5e69f0dbe67da080d2d67345308019c",
+      "olean_size": 262280
+    },
+    {
+      "module": "TunnellEnumerationComplete",
+      "proofs_audited": 7,
+      "lean_source_sha256": "3ca1410468fcd0e775d9c335c98dbea4dfbcdaaf34ae52a3ae9088138c9c934f",
+      "olean_sha256": "4f84e477b3471f55866d878c4812f7ceebebd7196550933282d1cfd3353af464",
+      "olean_size": 260520
+    },
+    {
+      "module": "TunnellAll_A",
+      "proofs_audited": 2,
+      "lean_source_sha256": "349d60dd718c91f37522f765d8251906c2f8447171ff75ba80694b85bd30c672",
+      "olean_sha256": "0c3832ae439672b2116e7aa9a8e3046b41c52c6b4e46f0421ee82bd9d10ce79a",
+      "olean_size": 548504
+    },
+    {
+      "module": "TunnellAll_B",
+      "proofs_audited": 2,
+      "lean_source_sha256": "b8e3c7ef2ad09b8f3c401fdd5d934a48bd19af7e4780fcd78ae1c537ce51b171",
+      "olean_sha256": "e23caa73832b1683442c02c85ecdef60cb52f419478973bf6228f342c38c1c6d",
+      "olean_size": 294800
+    },
+    {
+      "module": "Tunnell80755ExactDiscrepancy",
+      "proofs_audited": 4,
+      "lean_source_sha256": "b786b3e8720a3c6e568e0946ed328aabce16fab738fcd5e61f899f091338ac8b",
+      "olean_sha256": "5f749bd2293c4578030c53d969315650b00058efbf9be5d71f65bbdf5697f308",
+      "olean_size": 35384
+    },
+    {
+      "module": "TunnellExactSolutionCard",
+      "proofs_audited": 7,
+      "lean_source_sha256": "a52f322a082c6f08140d5e23fc73207c0b171ac09d1351d9bc1a553c6ae9b9bf",
+      "olean_sha256": "140f4919dfc71c24cf338d67b39c0818bd18d6e9d463320d4d68d99274297d77",
+      "olean_size": 371208
+    },
+    {
+      "module": "TunnellRows_A_00",
+      "proofs_audited": 8,
+      "lean_source_sha256": "34ad39a05e489c8caa7f0ec62d7bcf5f25749dd058bdf1d0886e10327e754eb9",
+      "olean_sha256": "cf93443ccec4db85b377b409be0d4cf4b1f46a6181802efc7b70ff04baec29e5",
+      "olean_size": 16992
+    },
+    {
+      "module": "TunnellRows_A_01",
+      "proofs_audited": 8,
+      "lean_source_sha256": "bcaef83f7ba9adecda1378a87c19018d5ab838404dc83925b579e39590c466b8",
+      "olean_sha256": "0b312c086c022176f8d6594707133700f6199628d8da1d6e8502e21fdc10db89",
+      "olean_size": 16856
+    },
+    {
+      "module": "TunnellRows_A_02",
+      "proofs_audited": 8,
+      "lean_source_sha256": "4000dcbbb7e1b762d34e59ad60552cb5d3414edc6d9440586c30073cf94db792",
+      "olean_sha256": "ae396217ac8ef4c8ab0a6c5cff82c542def8e52f43b85991ca3e5ab51158243a",
+      "olean_size": 16992
+    },
+    {
+      "module": "TunnellRows_A_03",
+      "proofs_audited": 8,
+      "lean_source_sha256": "b4f86e6ee77238ce72c1ee0b6e909e1adc7f35e528b4608d2d9e4294d29ed93d",
+      "olean_sha256": "8690d143f0c987b4823e1771e84db91eb57ed071172645eb83bb454be721b6d1",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_A_04",
+      "proofs_audited": 8,
+      "lean_source_sha256": "3d8081b673092ae0cd993ec6a3d01825de5cead14af77776be3be58938fbf6c0",
+      "olean_sha256": "7053b264f60f567699949a33870590f92d8ac1b87562f72354c834f64dd5f1bc",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_A_05",
+      "proofs_audited": 8,
+      "lean_source_sha256": "0ebac91b50dbcd180915340b710b74a8322a3a20512ba49ea4f8697b7f148a5a",
+      "olean_sha256": "ed04100c933fb88e7a7992a692cde711e9372784da492d4182c7fed01fd9a7db",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_A_06",
+      "proofs_audited": 8,
+      "lean_source_sha256": "8eba5c0338072421f819cde946f4091858541ba899f7e940eee535d081dea1d1",
+      "olean_sha256": "610a942c2ad8cfeb704aa525ba8d49e7725f3b3301f4e82533adc15f25a95662",
+      "olean_size": 16992
+    },
+    {
+      "module": "TunnellRows_A_07",
+      "proofs_audited": 8,
+      "lean_source_sha256": "85a493a7de9147242c278fecf3c03083c3e051d690d17ed11b2e632d703b89bd",
+      "olean_sha256": "5fc9ece9043895f76cef61b035516767c61ab149fc736cc97d5b7ead46077e6f",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_A_08",
+      "proofs_audited": 8,
+      "lean_source_sha256": "70a89c986ca1581130056a7612e63c88527c70c7b35bbd5063fb6738f2d2ea5f",
+      "olean_sha256": "eace985660e8f75a27a5b7d1b942721ca417e0258bc0da39452e73bad32ec9a8",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_A_09",
+      "proofs_audited": 8,
+      "lean_source_sha256": "a510b9541dc3c33c98a008fb7c0b84e550be6147b47ab3c1c4b6472955dec7f2",
+      "olean_sha256": "92f962e31ef89a293f99292dc87225af4b793053cb96bbfe04f30fde536513d8",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_A_10",
+      "proofs_audited": 8,
+      "lean_source_sha256": "03ca7ff7d200594edf86f3a25e895c79edd1b82bc9b05b7a35195a87688765f8",
+      "olean_sha256": "9f8abeecaba35cbab7cf1227cd80f1982a0febf94cca4822a1b44f8f85735907",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_A_11",
+      "proofs_audited": 8,
+      "lean_source_sha256": "ff79775de1a5ebfda3228d01d221488e6a66c0c9982f98931f484dd2fec2d040",
+      "olean_sha256": "6833260ff9f680eda41299484d80d51ed505ac6f156f9ed6aee4aefc2d10606d",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_A_12",
+      "proofs_audited": 5,
+      "lean_source_sha256": "be2b5a9e87c1c65d829910972cf7563f6b6dab1bafdd2c3d72ca5fc9464775df",
+      "olean_sha256": "c3a0e7b9f12c0985e7bf877c6bc06539663c62f97456b54d956f34a239d88e0d",
+      "olean_size": 13032
+    },
+    {
+      "module": "TunnellRows_B_00",
+      "proofs_audited": 8,
+      "lean_source_sha256": "7cf0794c3ae6ffff81a1d71e7a5331bec505d36f30c73b36d04edf24bc26cfbb",
+      "olean_sha256": "7d9c0dcd310a365ae8751f2669590c3b413ecd77d058b1a2b232a3a82db403ba",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_B_01",
+      "proofs_audited": 8,
+      "lean_source_sha256": "f66d3ee2a0c7db8959ef5b9681b4bb838808dd1a6e43dfb10d8a037baf48869c",
+      "olean_sha256": "6a3df520331ed0176deeb6319cbaa3223faed2c78aed6bd93fefbf2463f7d646",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_B_02",
+      "proofs_audited": 8,
+      "lean_source_sha256": "45628f1c003c3bbec8455d6d1c96504e53fabfc7bcbbe8f29e69f8254b245d10",
+      "olean_sha256": "ffa551bc6a178f83fd34a772d66991cb0d548e7d8f913685fe4dd5a6bded8738",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_B_03",
+      "proofs_audited": 8,
+      "lean_source_sha256": "815c0b87052ca12faff05bafedefd06cc8646ffae194fdbd28f18374e9a849c1",
+      "olean_sha256": "fbafc145ef6ddbdaedfbb7f086207bd9ba434e105c4e92920cde4ffe42b664d0",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_B_04",
+      "proofs_audited": 8,
+      "lean_source_sha256": "fcfe14385d17c1ed30a6a4b102abfb66fc02747497eda951b487dc86c55b5090",
+      "olean_sha256": "94f5d0178937448dfb3b73d450b936d11b2a4aafcd31f0a29fcef0227cf70abd",
+      "olean_size": 17128
+    },
+    {
+      "module": "TunnellRows_B_05",
+      "proofs_audited": 8,
+      "lean_source_sha256": "bccfe087ba0d546440775b229aa2d1cdeca5572988ca275cfdcca15871f213fd",
+      "olean_sha256": "e8db5ae056acbace2833ce61ac530bf158cc7eef1da89f50fb7152b4191d2205",
+      "olean_size": 17264
+    },
+    {
+      "module": "TunnellRows_B_06",
+      "proofs_audited": 3,
+      "lean_source_sha256": "6a9909e170e62c7906187722221ad0a21c62a9f663069f70a3acc3ab2e645689",
+      "olean_sha256": "74902fba08251c8f2e4d30cb0b18e855a9fe17508004fde115b8b7f2adf17dc2",
+      "olean_size": 10528
+    }
+  ]
+}

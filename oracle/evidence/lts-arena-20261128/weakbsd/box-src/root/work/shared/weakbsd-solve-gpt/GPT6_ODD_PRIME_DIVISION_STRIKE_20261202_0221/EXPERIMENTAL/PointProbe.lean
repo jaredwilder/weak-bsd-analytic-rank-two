@@ -1,0 +1,24 @@
+import TripleCoordinateIdentity
+import Mathlib
+open WeierstrassCurve WeierstrassCurve.Affine
+#check WeierstrassCurve.Affine.Point.some
+#check WeierstrassCurve.Affine.Point.add_of_Y_ne
+#check WeierstrassCurve.Affine.Point.add_of_X_ne
+#check WeierstrassCurve.Affine.Point.add_self_of_Y_ne
+#check WeierstrassCurve.Affine.Point.some.injEq
+#check WeierstrassCurve.Affine.Point.nonsingular_add
+#check WeierstrassCurve.Affine.addX
+#check WeierstrassCurve.Affine.addY
+#check WeierstrassCurve.Affine.negY
+#check WeierstrassCurve.Affine.slope_of_X_ne
+#check WeierstrassCurve.Affine.slope_of_Y_ne
+#check three_nsmul
+#check three_nsmul_eq
+#check nsmul_succ
+#check two_nsmul
+#check sq_eq_sq_iff_eq_or_eq_neg
+#check WeierstrassCurve.Affine.Point.neg_some
+#check WeierstrassCurve.Affine.Point.some.injEq
+#check WeierstrassCurve.Affine.Point.neg_def
+#check WeierstrassCurve.Affine.equation_iff
+#check WeierstrassCurve.Affine.equation_iff_nonsingular

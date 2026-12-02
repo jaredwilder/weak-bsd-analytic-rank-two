@@ -1,0 +1,12 @@
+EXIT=1
+1
+'W32_weakBSD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/arena/race2/w32full.lean:9748:77: error: `simp` made no progress
+/root/arena/race2/w32full.lean:9753:36: warning: `zero_le'` has been deprecated: Use `zero_le` instead
+
+/root/arena/race2/w32full.lean:9826:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.

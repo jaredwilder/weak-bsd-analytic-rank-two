@@ -1,0 +1,9 @@
+import E2605TrueThirdMomentFrom25K
+import GZKPositiveHalf
+import FearlessOddMomentHalf
+#check GPT6CloseRankThree.moment_three_eq_real_integral
+#check FearlessOddMomentHalf.odd_moment_half
+#check FearlessSemiprimeRank3.moment
+#check FearlessExplicitClose.moment_integrable
+#check GPT6Fast25K.E2605_true_positive_third_half_of_25k_table
+#check GPT6CloseRankThree.E2605_BSD_of_gzk_and_positive_half_two_inputs

@@ -1,0 +1,16 @@
+import Mathlib
+#check Complex.ofReal_tsum
+#check Complex.re_tsum
+#check Complex.reCLM
+#check Complex.reCLM_apply
+#check Real.exp_nat_mul
+#check Real.exp_mul_nat
+#check Complex.ofReal_mul
+#check Complex.ofReal_natCast
+#check Complex.re_ofReal
+#check Complex.re_ofReal_mul
+#check Complex.mul_re
+#check Real.exp_eq_exp_ℝ
+#check Summable.ofReal
+#check summable_nat_add_iff
+#check Filter.Tendsto.const_mul

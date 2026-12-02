@@ -1,0 +1,27 @@
+import E2605HeightGap
+import E2605HeegnerArithmeticRelease
+import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+open Complex PeriodPair
+#check Complex.basisOneI
+#check Complex.basisOneI_apply
+#check PeriodPair.derivWeierstrassP_sq
+#check PeriodPair.hasSum_sumInvPow
+#check PeriodPair.latticeEquivProd
+#check PeriodPair.latticeEquiv_symm_apply
+#check Equiv.tsum_eq
+#check Complex.I_sq
+#check Complex.I_pow_four
+#check Complex.I_mul_I
+#check Complex.sq_sqrt
+#check Complex.sqrt_sq
+#check Complex.exists_pow_nat_eq
+#check FormalMultilinearSeries.ofScalars
+#check FormalMultilinearSeries.deriv
+#check HasFPowerSeriesOnBall.hasFDerivAt
+#check HasFPowerSeriesOnBall.hasDerivAt
+#check HasFPowerSeriesOnBall.deriv
+#check hasDerivAt_tsum
+#check Complex.ofReal_cpow
+#check Complex.isUnit_I
+#check Complex.exp_ne_zero
+#check WeierstrassCurve.baseChange

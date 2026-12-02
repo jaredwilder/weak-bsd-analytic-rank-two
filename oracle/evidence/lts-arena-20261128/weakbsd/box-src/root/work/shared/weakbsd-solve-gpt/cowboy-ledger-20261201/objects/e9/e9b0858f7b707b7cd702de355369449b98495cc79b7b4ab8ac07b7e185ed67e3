@@ -1,0 +1,87 @@
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:14:33: error: unclosed obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      meromorphicOrderAt L 1 = ↑a ∧ GPTConsolidatedDirect.freeDescent E.Point 2 = 2 ^ a
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      meromorphicOrderAt L 1 = ↑a ∧ GPTConsolidatedDirect.freeDescent E.Point 2 = 2 ^ a
+'GPTDoctrineRound02.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:25:35: error: unclosed obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L r v,
+    HasseWeil.HasAnalyticContinuation E L ∧
+      LinearIndependent ℤ v ∧ Finite (E.Point ⧸ Submodule.span ℤ (Set.range v)) ∧ analyticOrderAt L 1 = ↑r
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L r v,
+    HasseWeil.HasAnalyticContinuation E L ∧
+      LinearIndependent ℤ v ∧ Finite (E.Point ⧸ Submodule.span ℤ (Set.range v)) ∧ analyticOrderAt L 1 = ↑r
+'GPTDoctrineRound03.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:35:43: error: unclosed obligation
+case a
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R4.H2
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:35:43: error: unclosed obligation
+case a
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R4.H3
+case a
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R4.H2
+case a
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R4.H3
+'GPTDoctrineRound04.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:43:43: error: unclosed obligation
+case a
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H2
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:43:43: error: unclosed obligation
+case a
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+case a
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H2
+case a
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+'GPTDoctrineRound05.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:51:43: error: unclosed obligation
+case h3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:51:43: error: unclosed obligation
+case hsmall
+⊢ GPTConsolidated.ShaDyadicTest
+case h3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+case hsmall
+⊢ GPTConsolidated.ShaDyadicTest
+'GPTDoctrineRound06.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:63:35: error: unclosed obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a C₀ D₀ N,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      meromorphicOrderAt L 1 = ↑a ∧
+        (∀ n ≥ N, 2 ^ (Module.finrank ℤ E.Point * n) ≤ C₀ * 2 ^ (a * n)) ∧
+          ∀ n ≥ N, 2 ^ (a * n) ≤ D₀ * 2 ^ (Module.finrank ℤ E.Point * n)
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a C₀ D₀ N,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      meromorphicOrderAt L 1 = ↑a ∧
+        (∀ n ≥ N, 2 ^ (Module.finrank ℤ E.Point * n) ≤ C₀ * 2 ^ (a * n)) ∧
+          ∀ n ≥ N, 2 ^ (a * n) ≤ D₀ * 2 ^ (Module.finrank ℤ E.Point * n)
+'GPTDoctrineRound07.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/GPTDoctrineRounds/Batch02.lean:77:35: error: unclosed obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a,
+    HasseWeil.HasAnalyticContinuation E L ∧
+      analyticOrderAt L 1 = ↑a ∧
+        Module.finrank ℤ E.Point % 2 = a % 2 ∧ Module.finrank ℤ E.Point ≤ a + 1 ∧ a ≤ Module.finrank ℤ E.Point + 1
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a,
+    HasseWeil.HasAnalyticContinuation E L ∧
+      analyticOrderAt L 1 = ↑a ∧
+        Module.finrank ℤ E.Point % 2 = a % 2 ∧ Module.finrank ℤ E.Point ≤ a + 1 ∧ a ≤ Module.finrank ℤ E.Point + 1
+'GPTDoctrineRound08.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

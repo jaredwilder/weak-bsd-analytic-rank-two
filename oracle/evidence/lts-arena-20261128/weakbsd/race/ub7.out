@@ -1,0 +1,6 @@
+fun E => @WeierstrassCurve.LSeries Rat Rat.instField Rat.numberField E : WeierstrassCurve.Affine Rat → Complex → Complex
+fun E =>
+  @WeierstrassCurve.LFunction Rat Rat.instField Rat.numberField
+    E : WeierstrassCurve.Affine Rat →
+  @ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))
+LEAN_RESULT ub7.lean CLEAN

@@ -1,0 +1,24 @@
+/root/arena/solve/c36h_2.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36h_2.lean:46:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/solve/c36h_2.lean:46:28: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c36h_2.lean:83:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?a * ?b)⁻¹
+in the target expression
+  ↑(x / 6) = 1 / 6 * (↑Real.pi ^ s)⁻¹
+
+case e_a
+x y : ℝ
+hx : 0 < x ^ 2 + 3 * y ^ 2
+s : ℂ
+hpi : 0 < Real.pi
+hrw : Real.pi * (36 * (x / 6) ^ 2 + 12 * (y / 2) ^ 2) = Real.pi * (x ^ 2 + 3 * y ^ 2)
+h1 : ↑Real.pi ^ s ≠ 0
+h2 : ↑(x ^ 2 + 3 * y ^ 2) ^ s ≠ 0
+⊢ ↑(x / 6) = 1 / 6 * (↑Real.pi ^ s)⁻¹
+'C36_hB' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

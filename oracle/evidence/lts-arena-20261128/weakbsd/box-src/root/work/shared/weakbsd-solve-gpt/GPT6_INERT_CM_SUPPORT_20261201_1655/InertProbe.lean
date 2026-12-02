@@ -1,0 +1,17 @@
+import E13D
+import Mathlib
+#check ArithmeticFunction.IsMultiplicative.multiplicative_factorization
+#check Finsupp.prod
+#check Finsupp.prod_apply
+#check Finsupp.mem_support_iff
+#check Finsupp.mem_support_iff
+#check Finset.prod_eq_zero
+#check Odd
+#check Odd.exists_bit1
+#check Nat.factorization
+#check Nat.factorization_eq_zero_iff
+#check Nat.Prime
+#check hc_inert_pow
+#check E13Cert.hc_inert_pow
+#check E13Cert.hcM_isMultiplicative
+#check E13Cert.hcM

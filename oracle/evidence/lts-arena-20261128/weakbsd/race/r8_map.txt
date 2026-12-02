@@ -1,0 +1,78 @@
+c15r.lean:8094:theorem weakBSD_transfer (W W' : WeierstrassCurve ℚ)
+c15via.lean:8094:theorem weakBSD_transfer (W W' : WeierstrassCurve ℚ)
+c15x.lean:8094:theorem weakBSD_transfer (W W' : WeierstrassCurve ℚ)
+8259
+theorem E32_localEulerFactor_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)})
+    (hq : 1 < Nat.card (IsLocalRing.ResidueField (v.adicCompletionIntegers ℚ))) (k : ℕ) (hk : 1 ≤ k) :
+    (E32Q.baseChange (v.adicCompletion ℚ)).localEulerFactor (v.adicCompletionIntegers ℚ)
+      (Nat.card (IsLocalRing.ResidueField (v.adicCompletionIntegers ℚ)) ^ k) = 0 :=
+  WeierstrassCurve.localEulerFactor_ppow_of_additive _ _ (E32_not_good_at_two v hv)
+    (E32_not_mult_at_two v hv) (fun h => E32_not_mult_at_two v hv h.toHasMultiplicativeReduction)
+    hq k hk
+
+theorem card_residueField_adicCompletionIntegers_rat :
+    Nat.card (IsLocalRing.ResidueField (v.adicCompletionIntegers ℚ)) =
+      (Rat.HeightOneSpectrum.primesEquiv v : ℕ) := by
+  let e := (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v).toRingEquiv
+  rw [Nat.card_congr (IsLocalRing.ResidueField.mapEquiv e).toEquiv]
+  haveI : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv v : ℕ)) :=
+    ⟨(Rat.HeightOneSpectrum.primesEquiv v).2⟩
+  rw [Nat.card_congr PadicInt.residueField.toEquiv, Nat.card_zmod]
+
+/-! /solve run 5 step 10 (/thinkbigger): no hypotheses left - E32's local factor at the 2-adic place,
+unconditionally, on 𝓞 ℚ. -/
+theorem E32_localEulerFactor_two' (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)})
+    (k : ℕ) (hk : 1 ≤ k) :
+    (E32Q.baseChange (v.adicCompletion ℚ)).localEulerFactor (v.adicCompletionIntegers ℚ)
+end lift
+
+/-! /solve run 5 step 11 (/impossible): THE GLOBAL BAD-PRIME COEFFICIENT. a(2^k) = 0 for E32, k ≥ 1,
+in Mathlib's own WeierstrassCurve.LFunction. -/
+theorem E32_LFunction_two_pow (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)})
+    (hp2 : (Rat.HeightOneSpectrum.primesEquiv v : ℕ) = 2) (k : ℕ) (hk : 1 ≤ k) :
+    E32Q.LFunction (2 ^ k) = 0 := by
+  have hcard := fun w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ) =>
+    card_residueField_adicCompletionIntegers_rat w
+  have hq : ∀ w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ),
+      1 < Nat.card (IsLocalRing.ResidueField (w.adicCompletionIntegers ℚ)) := fun w => by
+    rw [hcard w]; exact (Rat.HeightOneSpectrum.primesEquiv w).2.one_lt
+  unfold WeierstrassCurve.LFunction
+  rw [eulerProduct_apply_ppow_single _ ?hf ?h1 Nat.prime_two v ?ht k]
+  · have := E32_localEulerFactor_two' v hv k hk
+    rwa [hcard v, hp2] at this
+    exact ⟨c, by push_cast; ring⟩
+end place
+
+/-! /solve run 5 step 16 (/thinkbigger): E32's side of wall (A), EVERY PRIME. -/
+theorem E32_LFunction_ppow_zero (k : ℕ) (hk : 1 ≤ k) : E32Q.LFunction (2 ^ k) = 0 := by
+  set v := (Rat.HeightOneSpectrum.primesEquiv (R := NumberField.RingOfIntegers ℚ)).symm (⟨2, Nat.prime_two⟩ : Nat.Primes)
+  have hp2 : (Rat.HeightOneSpectrum.primesEquiv v : ℕ) = 2 := congrArg Subtype.val (Equiv.apply_symm_apply _ _)
+  have hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)} := by
+    rw [place_asIdeal_eq, hp2]; rfl
+  exact E32_LFunction_two_pow v hv hp2 k hk
+
+theorem E32_LFunction_rec (p : ℕ) (hp : p.Prime) (k : ℕ) :
+    E32Q.LFunction (p ^ (k + 2)) =
+      E32Q.LFunction p * E32Q.LFunction (p ^ (k + 1)) - (if p = 2 then 0 else (p : ℤ)) * E32Q.LFunction (p ^ k) := by
+  by_cases h2 : p = 2
+  · subst h2
+    have a := E32_LFunction_ppow_zero (k + 2) (by omega)
+    have b := E32_LFunction_ppow_zero (k + 1) (by omega)
+    rw [a, b]; simp
+  · rw [if_neg h2]
+    set v := (Rat.HeightOneSpectrum.primesEquiv (R := NumberField.RingOfIntegers ℚ)).symm (⟨p, hp⟩ : Nat.Primes)
+    have hpv : (Rat.HeightOneSpectrum.primesEquiv v : ℕ) = p := congrArg Subtype.val (Equiv.apply_symm_apply _ _)
+    have hodd : ((2 : ℤ) : NumberField.RingOfIntegers ℚ) ∉ v.asIdeal := by
+      rw [int_mem_place_iff, hpv]
+      intro hd
+      have := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).1 (by exact_mod_cast hd)
+      exact h2 this
+    have := WeierstrassCurve.LFunction_rec_of_good E32Q v (E32_good_at_odd v hodd) k
+    simpa only [hpv] using this
+
+section mult
+open ArithmeticFunction
+theorem isMultiplicative_finset_prod {ι : Type*} (s : Finset ι) (f : ι → ArithmeticFunction ℤ)
+    (hf : ∀ i, (f i).IsMultiplicative) : (∏ i ∈ s, f i).IsMultiplicative := by
+  classical
+  induction s using Finset.induction_on with

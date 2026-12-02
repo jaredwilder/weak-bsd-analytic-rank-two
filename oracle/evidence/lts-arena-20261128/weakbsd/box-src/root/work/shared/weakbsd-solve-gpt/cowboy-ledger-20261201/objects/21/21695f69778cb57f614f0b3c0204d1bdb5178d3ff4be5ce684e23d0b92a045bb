@@ -1,0 +1,18 @@
+GPT6WeakBSD.rat_meromorphic_continuation_finite_central_order (E : WeierstrassCurve.Affine ℚ)
+  [WeierstrassCurve.IsElliptic E] (L : ℂ → ℂ) (hL : HasseWeil.HasMeromorphicContinuation E L) :
+  meromorphicOrderAt L 1 ≠ ⊤
+HasseWeil.HasMeromorphicContinuation.unique.{u_1} {K : Type u_1} [Field K] [NumberField K] {E : WeierstrassCurve K}
+  {L L' : ℂ → ℂ} (hL : HasseWeil.HasMeromorphicContinuation E L) (hL' : HasseWeil.HasMeromorphicContinuation E L')
+  (x : ℂ) : L =ᶠ[nhdsWithin x {x}ᶜ] L'
+ENat.ne_top_iff_exists {n : ℕ∞} : n ≠ ⊤ ↔ ∃ m, ↑m = n
+WithTop.ne_top_iff_exists.{u_1} {α : Type u_1} {x : WithTop α} : x ≠ ⊤ ↔ ∃ a, ↑a = x
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/BridgeProbe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `WithTop.coe_untopD`
+Int.cast_injective.{u_3} {α : Type u_3} [AddGroupWithOne α] [CharZero α] : Function.Injective Int.cast
+congrArg.{u, v} {α : Sort u} {β : Sort v} {a₁ a₂ : α} (f : α → β) (h : a₁ = a₂) : f a₁ = f a₂
+tendsto_nhds_unique.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [T2Space X] {f : Y → X} {l : Filter Y}
+  {a b : X} [l.NeBot] (ha : Filter.Tendsto f l (nhds a)) (hb : Filter.Tendsto f l (nhds b)) : a = b
+Filter.Tendsto.congr'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f₁ f₂ : α → β} {l₁ : Filter α} {l₂ : Filter β}
+  (hl : f₁ =ᶠ[l₁] f₂) (h : Filter.Tendsto f₁ l₁ l₂) : Filter.Tendsto f₂ l₁ l₂
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/BridgeProbe.lean:13:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`

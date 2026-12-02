@@ -1,0 +1,53 @@
+c36a_6.log:/root/arena/solve/c36a_6.lean:529:80: error: linarith failed to find a contradiction
+c36a_6.log-case h1
+c36a_6.log-p : ℕ
+c36a_6.log-hp : Fact (Nat.Prime p)
+c36a_6.log-hp5 : 5 ≤ p
+c36a_6.log-h3 : p % 3 = 1
+c36a_6.log-γ : ZMod p
+c36a_6.log-hγ1 : γ ^ (p - 1) = 1
+c36a_6.log-hinj : ∀ (i j : ℕ), i < p - 1 → j < p - 1 → γ ^ i = γ ^ j → i = j
+c36a_6.log-hsum : ∀ (f : ZMod p → ℤ), ∑ s, f s = f 0 + ∑ k ∈ range (p - 1), f (γ ^ k)
+c36a_6.log-hp2 : p ≠ 2
+c36a_6.log-m : ℕ := (p - 1) / 3
+c36a_6.log-hmdef : m = (p - 1) / 3
+c36a_6.log-hm : p - 1 = 3 * m
+c36a_6.log-hm0 : 0 < m
+c36a_6.log-hγ0 : γ ≠ 0
+c36a_6.log-hω3 : (γ ^ m) ^ 3 = 1
+c36a_6.log-hω1 : γ ^ m ≠ 1
+c36a_6.log-U : ℕ → ℤ := fun k => T36 p ((γ ^ k) ^ 2)
+c36a_6.log-hU : U = fun k => T36 p ((γ ^ k) ^ 2)
+c36a_6.log-hper : ∀ (k : ℕ), U (k + 3) = U k
+c36a_6.log-hper2 : ∀ (k : ℕ), U (k + 3) ^ 2 = U k ^ 2
+c36a_6.log-h00 : T36 p (0 ^ 2) = 0
+c36a_6.log-A : ℤ := T36 p 1
+c36a_6.log-B : ℤ := T36 p (γ ^ 2)
+c36a_6.log-C : ℤ := T36 p ((γ ^ 2) ^ 2)
+--
+c36a_6.log:/root/arena/solve/c36a_6.lean:474:109: error: unsolved goals
+c36a_6.log-p : ℕ
+c36a_6.log-hp : Fact (Nat.Prime p)
+c36a_6.log-hp5 : 5 ≤ p
+c36a_6.log-h3 : p % 3 = 1
+c36a_6.log-γ : ZMod p
+c36a_6.log-hγ1 : γ ^ (p - 1) = 1
+c36a_6.log-hinj : ∀ (i j : ℕ), i < p - 1 → j < p - 1 → γ ^ i = γ ^ j → i = j
+c36a_6.log-hsum : ∀ (f : ZMod p → ℤ), ∑ s, f s = f 0 + ∑ k ∈ range (p - 1), f (γ ^ k)
+c36a_6.log-hp2 : p ≠ 2
+c36a_6.log-m : ℕ := (p - 1) / 3
+c36a_6.log-hmdef : m = (p - 1) / 3
+c36a_6.log-hm : p - 1 = 3 * m
+c36a_6.log-hm0 : 0 < m
+c36a_6.log-hγ0 : γ ≠ 0
+c36a_6.log-hω3 : (γ ^ m) ^ 3 = 1
+c36a_6.log-hω1 : γ ^ m ≠ 1
+c36a_6.log-U : ℕ → ℤ := fun k => T36 p ((γ ^ k) ^ 2)
+c36a_6.log-hU : U = fun k => T36 p ((γ ^ k) ^ 2)
+c36a_6.log-hper : ∀ (k : ℕ), U (k + 3) = U k
+c36a_6.log-hper2 : ∀ (k : ℕ), U (k + 3) ^ 2 = U k ^ 2
+c36a_6.log-h00 : T36 p (0 ^ 2) = 0
+c36a_6.log-A : ℤ := T36 p 1
+c36a_6.log-B : ℤ := T36 p (γ ^ 2)
+c36a_6.log-C : ℤ := T36 p ((γ ^ 2) ^ 2)
+c36a_6.log-e1' : ∑ k ∈ range (3 * m), T36 p ((γ ^ k) ^ 2) = ↑m * (T36 p ((γ ^ 0) ^ 2) + T36 p ((γ ^ 1) ^ 2) + C)

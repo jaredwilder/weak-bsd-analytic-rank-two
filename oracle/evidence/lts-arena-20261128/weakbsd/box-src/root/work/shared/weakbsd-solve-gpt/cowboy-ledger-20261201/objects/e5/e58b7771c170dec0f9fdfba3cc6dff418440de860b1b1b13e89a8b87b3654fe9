@@ -1,0 +1,44 @@
+/root/arena/solve/e9l_A.lean:51:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/solve/e9l_A.lean:51:28: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/e9l_A.lean:157:18: error(lean.unknownIdentifier): Unknown identifier `C36Q.c₄`
+/root/arena/solve/e9l_A.lean:158:8: error(lean.unknownIdentifier): Unknown identifier `C36Q`
+/root/arena/solve/e9l_A.lean:157:33: error: unsolved goals
+⊢ sorry () = 0
+/root/arena/solve/e9l_A.lean:158:14: warning: This simp argument is unused:
+  WeierstrassCurve.c₄
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C36Q, WeierstrassCurve.b₂, WeierstrassCurve.b₄]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/e9l_A.lean:158:35: warning: This simp argument is unused:
+  WeierstrassCurve.b₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C36Q, WeierstrassCurve.c₄, WeierstrassCurve.b₄]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/e9l_A.lean:158:56: warning: This simp argument is unused:
+  WeierstrassCurve.b₄
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C36Q, WeierstrassCurve.c₄, WeierstrassCurve.b₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/e9l_A.lean:225:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/e9l_A.lean:290:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/e9l_A.lean:375:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/e9l_A.lean:465:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'E9L.E9_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]

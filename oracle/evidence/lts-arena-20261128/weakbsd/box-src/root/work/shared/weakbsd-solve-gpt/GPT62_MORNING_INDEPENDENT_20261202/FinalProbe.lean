@@ -1,0 +1,9 @@
+import K71RationalFiniteLevel
+#check IsGalois.mk
+#check IsGalois.of_normal
+#check IsGalois.fixingSubgroup_normal_of_isGalois
+#check Subgroup.Normal.conj_mem
+#check Subgroup.Normal.conj_mem'
+#check Subgroup.mem_mk
+#check Subgroup.coe_mul
+#check Subgroup.coe_inv

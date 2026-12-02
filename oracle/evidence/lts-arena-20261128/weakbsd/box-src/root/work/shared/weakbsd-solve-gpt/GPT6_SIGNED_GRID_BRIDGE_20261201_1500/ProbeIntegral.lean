@@ -1,0 +1,15 @@
+import E2605FarHeatPositive
+#check MeasureTheory.setIntegral_nonneg
+#check MeasureTheory.integral_nonneg_of_ae
+#check MeasureTheory.integral_nonneg
+#check MeasureTheory.ae_restrict_mem
+#check MeasureTheory.integral_nonneg_of_ae
+#check MeasureTheory.IntegrableOn
+#check MeasureTheory.integral_mono_of_nonneg
+#check MeasureTheory.integral_nonneg_of_ae
+#check Real.log_nonneg
+#check MeasureTheory.integral_nonneg_ae
+#check MeasureTheory.setIntegral_mono_on
+#check Filter.Eventually
+#check MeasureTheory.ae_restrict_iff'
+#check MeasureTheory.ae_restrict_iff

@@ -1,0 +1,16 @@
+import Mathlib
+#check List.sum_toFinset
+#check Finset.nodup_toList
+#check Finset.toList_nodup
+#check Finset.toList_toFinset
+#check Finset.toList_toFinset
+#check List.toFinset_toList
+#check Finset.mem_toList
+#check Finset.sum_toList
+#check List.sum_toFinset
+#check Finset.sum_toList_eq
+#check Finset.sum_eq_sum_toList
+#check Finset.sum_attach
+#check List.Nodup.toFinset
+#check List.filterMap_congr
+#check List.filterMap_congr_left

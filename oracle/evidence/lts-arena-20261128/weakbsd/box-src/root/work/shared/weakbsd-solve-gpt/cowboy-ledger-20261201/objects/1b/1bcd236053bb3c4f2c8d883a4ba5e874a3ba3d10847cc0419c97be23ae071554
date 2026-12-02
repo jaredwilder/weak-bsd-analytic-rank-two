@@ -1,0 +1,13 @@
+/root/work/shared/weakbsd-solve-gpt/FearlessCorrectedModularity.lean:45:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessCorrectedModularity.corrected_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessCorrectedModularity.continuation_from_corrected_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FearlessCorrectedModularity.all_continuations' depends on axioms: [propext, Classical.choice, Quot.sound]

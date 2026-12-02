@@ -1,0 +1,12 @@
+# December 2 2026: one fixed Galois number field, infinite rational Frobenius primes
+
+The exact strongest theorem is CrossCloseFixedField.actual_E2605_one_fixed_field_all_bounds in OneFieldAllBounds.lean (Lean 4.33.1, pinned commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53). All axiom endpoints only [propext,Classical.choice,Quot.sound].
+
+The previous unconditional actual-E2605 theorem produced some true rational p>B for EVERY B, but existentially allowed the finite field and order-six Galois automorphism to vary with B. This new theorem chooses rational points P,R and their true canonical 3-Kummer cocycles c,d ONCE, then selects the true finite Galois number field E=K71AffineField c d and automorphism g in Gal(E/Q) of exact order 6 ONCE, and proves FOR ALL B there is an honest rational prime p>B and actual O_E prime ideal I over (p) whose arithmetic Frobenius equals g or g inverse. Thus infinitely many distinct rational primes for a single E and g. Actual rank3→independent Kummer cohom, all parity and eigenfunctional data, complex conjugation nonscalar, real prime existence, and finite Galois arithmetic field are all proved, not assumed in the theorem statement. Generated existence is noncomputable, not an explicit list of decimal primes. Reuses all 20 new CM3 and parity modules; the new module adds one further theorem endpoint.
+
+This absolutely does not imply unrestricted BSD or even the first Mellin moment H1(E2605)=0. True global Heegner Euler system, Gross–Zagier analytic height, Tate reciprocity, Selmer rank reduction must still be formalized. Never represent the unconditional prime selector as proof of the conjecture.
+
+Verify by running bash /root/work/shared/weakbsd-solve-gpt/CROSS_CLOSE_STRONG_FIXED_FIELD_20261202/REPLAY.sh, AFTER the parent 16-module CM3 replay terminates exit0. It verifies source SHA256, direct peer source SHA256, parent receipt, rebuilds this module and audits its axiom endpoint.
+
+## Stronger distinct-prime infinity endpoint
+InfiniteFixedRationalPrimes.lean adds CrossCloseFixedField.actual_E2605_one_field_infinitely_many_distinct_rational_primes: an actual Set.Infinite of *distinct natural rational primes* with genuine unramified arithmetic Frobenius g or g inverse in the SAME selected finite Galois field from rational E2605. This is stronger than unbounded prime witnesses quantified with a changing field. No additional hypotheses or unsupported assumptions. New fixed-field release now has two modules / two independent axiom endpoints, both manually compiled clean.

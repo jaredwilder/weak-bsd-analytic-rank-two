@@ -1,0 +1,738 @@
+import FormalConjectures.Millennium.BSD
+section E32Part
+/-! /solve step 5 (/jspace): the CM twist-family kernel assembled into a WeakFEPair of weight 2 (k = 2, eps = 1,
+f0 = g0 = 0), and its completed L-function entire. -/
+open HurwitzZeta Filter Asymptotics
+
+lemma exp_neg_isBigO_one' {p : ℝ} (hp : 0 < p) :
+    (fun x : ℝ => Real.exp (-p * x)) =O[atTop] (fun _ => (1 : ℝ)) :=
+  (Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr hp))).isBigO_one ℝ
+
+lemma bounded_of_sub_exp {h : ℝ → ℝ} {c p : ℝ} (hp : 0 < p)
+    (H : (fun x => h x - c) =O[atTop] fun x => Real.exp (-p * x)) : h =O[atTop] (fun _ => (1 : ℝ)) := by
+  have := (H.trans (exp_neg_isBigO_one' hp)).add (isBigO_const_const c one_ne_zero atTop)
+  simpa using this
+
+lemma decay_mul {u v : ℝ → ℝ} (hu : u =O[atTop] (fun _ => (1 : ℝ))) {q : ℝ} (hq : 0 < q)
+    (hv : v =O[atTop] fun x => Real.exp (-q * x)) (r : ℝ) :
+    (fun x => ((u x * v x : ℝ) : ℂ) - 0) =O[atTop] fun x => x ^ r := by
+  have huv : (fun x => u x * v x) =O[atTop] fun x => Real.exp (-q * x) := by simpa using hu.mul hv
+  have h := huv.trans (isLittleO_exp_neg_mul_rpow_atTop hq r).isBigO
+  simp only [sub_zero]
+  exact (isBigO_norm_left.mp (by simpa [Complex.norm_real] using h.norm_left))
+
+noncomputable def cmFEPair (a b : UnitAddCircle) : WeakFEPair ℂ where
+  f x := ((evenKernel a x * oddKernel b x : ℝ) : ℂ)
+  g x := ((cosKernel a x * sinKernel b x : ℝ) : ℂ)
+  k := 2
+  ε := 1
+  f₀ := 0
+  g₀ := 0
+  hf_int := (Complex.continuous_ofReal.comp_continuousOn
+    ((continuousOn_evenKernel a).mul (continuousOn_oddKernel b))).locallyIntegrableOn measurableSet_Ioi
+  hg_int := (Complex.continuous_ofReal.comp_continuousOn
+    ((continuousOn_cosKernel a).mul (continuousOn_sinKernel b))).locallyIntegrableOn measurableSet_Ioi
+  hk := by norm_num
+  hε := one_ne_zero
+  h_feq x hx := by
+    have hx' : (0 : ℝ) < x := hx
+    simp only [one_mul]
+    rw [evenKernel_functional_equation, oddKernel_functional_equation, one_div_one_div]
+    have h1 : (1 / x) ^ ((1 : ℝ) / 2) * (1 / x) ^ ((3 : ℝ) / 2) = (x ^ (2 : ℝ))⁻¹ := by
+      rw [← Real.rpow_add (by positivity), Real.div_rpow zero_le_one hx'.le, Real.one_rpow,
+        one_div]; norm_num
+    have h2 : (0 : ℝ) < (1 / x) ^ ((1 : ℝ) / 2) := by positivity
+    have h3 : (0 : ℝ) < (1 / x) ^ ((3 : ℝ) / 2) := by positivity
+    have h4 : (0 : ℝ) < x ^ (2 : ℝ) := by positivity
+    push_cast
+    have : (1 / (1 / x) ^ ((1 : ℝ) / 2) * cosKernel a x) * (1 / (1 / x) ^ ((3 : ℝ) / 2) * sinKernel b x)
+        = x ^ (2 : ℝ) * (cosKernel a x * sinKernel b x) := by
+      have e : 1 / (1 / x) ^ ((1 : ℝ) / 2) * (1 / (1 / x) ^ ((3 : ℝ) / 2)) = x ^ (2 : ℝ) := by
+        rw [div_mul_div_comm, one_mul, h1, one_div, inv_inv]
+      calc _ = (1 / (1 / x) ^ ((1 : ℝ) / 2) * (1 / (1 / x) ^ ((3 : ℝ) / 2))) * (cosKernel a x * sinKernel b x) := by ring
+        _ = _ := by rw [e]
+    rw [smul_eq_mul]
+    exact_mod_cast this
+  hf_top r := by
+    obtain ⟨p, hp, hE⟩ := isBigO_atTop_evenKernel_sub a
+    obtain ⟨q, hq, hO⟩ := isBigO_atTop_oddKernel b
+    exact decay_mul (bounded_of_sub_exp hp hE) hq hO r
+  hg_top r := by
+    obtain ⟨p, hp, hC⟩ := isBigO_atTop_cosKernel_sub a
+    obtain ⟨q, hq, hS⟩ := isBigO_atTop_sinKernel b
+    exact decay_mul (bounded_of_sub_exp hp hC) hq hS r
+
+/-- The completed CM L-function of the twist family is entire: no pole anywhere, s = 1 included. -/
+theorem cmFEPair_differentiable (a b : UnitAddCircle) (s : ℂ) :
+    DifferentiableAt ℂ (cmFEPair a b).Λ s :=
+  (cmFEPair a b).differentiableAt_Λ (Or.inr rfl) (Or.inr rfl)
+
+/-- Functional equation of the completed CM L-function: Λ(2 - s) = Λ_symm(s), root number +1. -/
+theorem cmFEPair_feq (a b : UnitAddCircle) (s : ℂ) :
+    (cmFEPair a b).Λ (2 - s) = (cmFEPair a b).symm.Λ s := by
+  have := (cmFEPair a b).functional_equation s
+  simpa [cmFEPair] using this
+/-! /solve#2 step 10 (/thinkbigger): the PAIR-DOMINATION lemma behind η³ > 0 (no triple product):
+for every j and every y ≥ 1/16, (4j+1) e^{-π(4j+1)² y} > (4j+3) e^{-π(4j+3)² y}. -/
+
+lemma exp_pi_half_gt_three : (3 : ℝ) < Real.exp (Real.pi / 2) := by
+  have h1 : (3 : ℝ) < 1 + Real.pi / 2 + (Real.pi / 2) ^ 2 / 2 := by nlinarith [Real.pi_gt_three]
+  have h2 : 1 + Real.pi / 2 + (Real.pi / 2) ^ 2 / 2 ≤ Real.exp (Real.pi / 2) := by
+    have := Real.quadratic_le_exp_of_nonneg (by positivity : (0 : ℝ) ≤ Real.pi / 2)
+    linarith
+  linarith
+
+theorem pair_domination (j : ℕ) {y : ℝ} (hy : 1 / 16 ≤ y) :
+    ((4 * j + 3 : ℕ) : ℝ) * Real.exp (-Real.pi * ((4 * j + 3 : ℕ) : ℝ) ^ 2 * y)
+      < ((4 * j + 1 : ℕ) : ℝ) * Real.exp (-Real.pi * ((4 * j + 1 : ℕ) : ℝ) ^ 2 * y) := by
+  push_cast
+  set a : ℝ := 4 * j + 1 with ha
+  have ha1 : 1 ≤ a := by rw [ha]; have : (0 : ℝ) ≤ j := Nat.cast_nonneg j; linarith
+  -- e^{-π(a+2)² y} = e^{-π a² y} · e^{-4π(a+1) y}
+  have hsplit : Real.exp (-Real.pi * (a + 2) ^ 2 * y)
+      = Real.exp (-Real.pi * a ^ 2 * y) * Real.exp (-(4 * Real.pi * (a + 1) * y)) := by
+    rw [← Real.exp_add]; congr 1; ring
+  have hE : Real.exp (Real.pi / 2) ≤ Real.exp (4 * Real.pi * (a + 1) * y) := by
+    apply Real.exp_le_exp.mpr
+    have h2 : (2 : ℝ) ≤ a + 1 := by linarith
+    have hp := Real.pi_pos
+    have h8 : 1 / 8 ≤ (a + 1) * y := by nlinarith
+    have h9 := mul_le_mul_of_nonneg_left h8 (le_of_lt (by positivity : (0 : ℝ) < 4 * Real.pi))
+    have e : 4 * Real.pi * (a + 1) * y = 4 * Real.pi * ((a + 1) * y) := by ring
+    rw [e]; linarith
+  have hratio : (a + 2) * Real.exp (-(4 * Real.pi * (a + 1) * y)) < a := by
+    rw [Real.exp_neg, ← div_eq_mul_inv, div_lt_iff₀ (Real.exp_pos _)]
+    have h3 := exp_pi_half_gt_three
+    have : a + 2 ≤ 3 * a := by linarith
+    nlinarith [Real.exp_pos (Real.pi / 2)]
+  have hpos := Real.exp_pos (-Real.pi * a ^ 2 * y)
+  rw [show (4 * (j : ℝ) + 3) = a + 2 by rw [ha]; ring, hsplit]
+  calc (a + 2) * (Real.exp (-Real.pi * a ^ 2 * y) * Real.exp (-(4 * Real.pi * (a + 1) * y)))
+      = ((a + 2) * Real.exp (-(4 * Real.pi * (a + 1) * y))) * Real.exp (-Real.pi * a ^ 2 * y) := by ring
+    _ < a * Real.exp (-Real.pi * a ^ 2 * y) := mul_lt_mul_of_pos_right hratio hpos
+/-! /solve#2 step 12 (/thinkbigger): REAL form of the dual odd kernel at a = 1/4:
+sinKernel (1/4) t = Σ_n n·sin(π n / 2)·e^{-π n² t}. -/
+open HurwitzZeta
+
+theorem sinKernel_quarter_hasSum {t : ℝ} (ht : 0 < t) :
+    HasSum (fun n : ℤ => (n : ℝ) * Real.sin (Real.pi * n / 2) * Real.exp (-Real.pi * n ^ 2 * t))
+      (sinKernel ((1 / 4 : ℝ) : UnitAddCircle) t) := by
+  have h := (hasSum_int_sinKernel (1 / 4) ht).mapL Complex.reCLM
+  simp only [Complex.reCLM_apply, Complex.ofReal_re] at h
+  convert h using 1
+  funext n
+  have e : 2 * ↑Real.pi * Complex.I * ((1 / 4 : ℝ) : ℂ) * (n : ℂ) = ((Real.pi * n / 2 : ℝ) : ℂ) * Complex.I := by
+    push_cast; ring
+  rw [e, Complex.exp_mul_I]
+  rw [← Complex.ofReal_cos, ← Complex.ofReal_sin]
+  simp only [Complex.mul_re, Complex.neg_re, Complex.I_re, Complex.I_im, Complex.neg_im,
+    Complex.intCast_re, Complex.intCast_im, Complex.ofReal_re, Complex.ofReal_im, Complex.add_re,
+    Complex.add_im, Complex.mul_im]
+  ring
+
+/-! /solve#2 step 13 (/kbk rapid r1): sinKernel (1/4) t > 0 for every t ≥ 1/16 (blocks of four = pair_domination). -/
+open HurwitzZeta Filter
+
+noncomputable def gq (t : ℝ) (m : ℕ) : ℝ := (m : ℝ) * Real.sin (Real.pi * m / 2) * Real.exp (-Real.pi * (m : ℝ) ^ 2 * t)
+
+lemma sin_quarter (k : ℕ) (r : ℕ) : Real.sin (Real.pi * ((4 * k + r : ℕ) : ℝ) / 2) = Real.sin (Real.pi * r / 2) := by
+  have : Real.pi * ((4 * k + r : ℕ) : ℝ) / 2 = Real.pi * r / 2 + (k : ℤ) * (2 * Real.pi) := by push_cast; ring
+  rw [this, Real.sin_add_int_mul_two_pi]
+
+lemma gq0 (t : ℝ) (k : ℕ) : gq t (4 * k) = 0 := by
+  unfold gq
+  have : Real.sin (Real.pi * ((4 * k : ℕ) : ℝ) / 2) = 0 := by
+    rw [show Real.pi * ((4 * k : ℕ) : ℝ) / 2 = ((2 * k : ℕ) : ℤ) * Real.pi by push_cast; ring, Real.sin_int_mul_pi]
+  rw [this]; ring
+lemma gq2 (t : ℝ) (k : ℕ) : gq t (4 * k + 2) = 0 := by
+  unfold gq; rw [sin_quarter k 2]
+  rw [show Real.pi * ((2 : ℕ) : ℝ) / 2 = Real.pi by push_cast; ring, Real.sin_pi]; ring
+lemma gq1 (t : ℝ) (k : ℕ) : gq t (4 * k + 1) = ((4 * k + 1 : ℕ) : ℝ) * Real.exp (-Real.pi * ((4 * k + 1 : ℕ) : ℝ) ^ 2 * t) := by
+  unfold gq; rw [sin_quarter k 1]
+  rw [show Real.pi * ((1 : ℕ) : ℝ) / 2 = Real.pi / 2 by push_cast; ring, Real.sin_pi_div_two]; ring
+lemma gq3 (t : ℝ) (k : ℕ) : gq t (4 * k + 3) = -(((4 * k + 3 : ℕ) : ℝ) * Real.exp (-Real.pi * ((4 * k + 3 : ℕ) : ℝ) ^ 2 * t)) := by
+  unfold gq; rw [sin_quarter k 3]
+  rw [show Real.pi * ((3 : ℕ) : ℝ) / 2 = Real.pi / 2 + Real.pi by push_cast; ring, Real.sin_add_pi,
+    Real.sin_pi_div_two]; ring
+
+lemma blk {t : ℝ} (ht : 1 / 16 ≤ t) (i : ℕ) :
+    0 < (gq t (4 * i + 3) + gq t (4 * i + 3 + 1)) + (gq t (4 * i + 2) + gq t (4 * i + 2 + 1))
+      + (gq t (4 * i + 1) + gq t (4 * i + 1 + 1)) + (gq t (4 * i) + gq t (4 * i + 1)) := by
+  rw [show 4 * i + 3 + 1 = 4 * (i + 1) by ring, show 4 * i + 2 + 1 = 4 * i + 3 by ring,
+    show 4 * i + 1 + 1 = 4 * i + 2 by ring, gq0, gq0, gq2, gq1, gq3]
+  have hd := pair_domination i ht
+  push_cast at hd ⊢
+  linarith
+
+theorem sinKernel_quarter_pos {t : ℝ} (ht : 1 / 16 ≤ t) : 0 < sinKernel ((1 / 4 : ℝ) : UnitAddCircle) t := by
+  have ht0 : 0 < t := by linarith
+  have h := (sinKernel_quarter_hasSum ht0).nat_add_neg_add_one
+  have hp : ∀ j : ℕ, ((j : ℤ) : ℝ) * Real.sin (Real.pi * ((j : ℤ) : ℝ) / 2) * Real.exp (-Real.pi * ((j : ℤ) : ℝ) ^ 2 * t)
+      + ((-((j : ℤ) + 1) : ℤ) : ℝ) * Real.sin (Real.pi * ((-((j : ℤ) + 1) : ℤ) : ℝ) / 2)
+          * Real.exp (-Real.pi * ((-((j : ℤ) + 1) : ℤ) : ℝ) ^ 2 * t) = gq t j + gq t (j + 1) := by
+    intro j; unfold gq; push_cast
+    rw [show Real.pi * -((j : ℝ) + 1) / 2 = -(Real.pi * ((j : ℝ) + 1) / 2) by ring, Real.sin_neg]; ring
+  simp_rw [hp] at h
+  have hpart : ∀ K : ℕ, (∑ n ∈ Finset.range 4, (gq t n + gq t (n + 1)))
+      ≤ ∑ n ∈ Finset.range (4 * (K + 1)), (gq t n + gq t (n + 1)) := by
+    intro K
+    induction K with
+    | zero => simp
+    | succ K ih =>
+      set f : ℕ → ℝ := fun n => gq t n + gq t (n + 1) with hf
+      set m := 4 * (K + 1) with hm
+      have e : ∑ n ∈ Finset.range (4 * (K + 1 + 1)), f n
+          = ∑ n ∈ Finset.range m, f n + (f m + f (m + 1) + f (m + 2) + f (m + 3)) := by
+        rw [show 4 * (K + 1 + 1) = m + 3 + 1 by omega, Finset.sum_range_succ _ (m + 3),
+          Finset.sum_range_succ _ (m + 2), Finset.sum_range_succ _ (m + 1), Finset.sum_range_succ _ m]
+        ring
+      rw [e]
+      have hb := blk ht (K + 1)
+      have : 0 < f m + f (m + 1) + f (m + 2) + f (m + 3) := by
+        simp only [hf, hm]
+        rw [show 4 * (K + 1) + 2 + 1 = 4 * (K + 1) + 3 by ring, show 4 * (K + 1) + 1 + 1 = 4 * (K + 1) + 2 by ring] at hb ⊢
+        linarith
+      linarith
+  have h0 : 0 < ∑ n ∈ Finset.range 4, (gq t n + gq t (n + 1)) := by
+    have := blk ht 0
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at *
+    norm_num at this ⊢
+    linarith
+  have hmono : Tendsto (fun K : ℕ => 4 * (K + 1)) atTop atTop :=
+    tendsto_atTop_mono (fun K => show id K ≤ 4 * (K + 1) by simp only [id]; omega) tendsto_id
+  have htend := h.tendsto_sum_nat.comp hmono
+  have hge : (∑ n ∈ Finset.range 4, (gq t n + gq t (n + 1))) ≤ sinKernel ((1 / 4 : ℝ) : UnitAddCircle) t :=
+    ge_of_tendsto htend (Eventually.of_forall (fun K => hpart K))
+  linarith
+
+/-! /solve#2 step 11 (/impossible): η³ half of Λ(1) > 0 for E32 - oddKernel (1/4) x > 0 for every x ≥ 1, by
+pairing n = j with n = -j-1 in the ℤ-sum and pair_domination at y = x/16. -/
+open HurwitzZeta
+
+theorem oddKernel_quarter_pos {x : ℝ} (hx : 1 ≤ x) : 0 < oddKernel ((1 / 4 : ℝ) : UnitAddCircle) x := by
+  have hx0 : 0 < x := by linarith
+  have h := hasSum_int_oddKernel (1 / 4) hx0
+  have hp := h.nat_add_neg_add_one
+  have hy : (1 : ℝ) / 16 ≤ x / 16 := by linarith
+  -- each paired term is positive
+  have hterm : ∀ j : ℕ, 0 < ((j : ℤ) + (1 / 4 : ℝ)) * Real.exp (-Real.pi * (((j : ℤ) : ℝ) + 1 / 4) ^ 2 * x)
+      + (((-(j + 1 : ℤ)) : ℝ) + 1 / 4) * Real.exp (-Real.pi * (((-(j + 1 : ℤ)) : ℤ) + (1 / 4 : ℝ)) ^ 2 * x) := by
+    intro j
+    have hd := pair_domination j hy
+    push_cast at hd ⊢
+    have e1 : ((j : ℝ) + 1 / 4) * Real.exp (-Real.pi * ((j : ℝ) + 1 / 4) ^ 2 * x)
+        = (4 * j + 1) / 4 * Real.exp (-Real.pi * (4 * j + 1) ^ 2 * (x / 16)) := by
+      congr 1 <;> [ring; (congr 1; ring)]
+    have e2 : (-((j : ℝ) + 1) + 1 / 4) * Real.exp (-Real.pi * (-((j : ℝ) + 1) + 1 / 4) ^ 2 * x)
+        = -((4 * j + 3) / 4 * Real.exp (-Real.pi * (4 * j + 3) ^ 2 * (x / 16))) := by
+      rw [show (-((j : ℝ) + 1) + 1 / 4) = -((4 * j + 3) / 4) by ring, neg_mul]
+      congr 2; congr 1; ring
+    rw [e1, e2]
+    linarith
+  rw [← hp.tsum_eq]
+  refine lt_of_lt_of_le ?_ (hp.summable.le_tsum 0 (fun j _ => ?_))
+  · have := hterm 0; push_cast at this ⊢; linarith
+  · have := (hterm j).le; push_cast at this ⊢; linarith
+/-! /solve#2 step 8 (/thinkbigger): two-regime positivity for L(E32,1) ≠ 0. Dual half:
+cosKernel 0 y - cosKernel (1/2) y = Σ_n (1 - (-1)^n) e^{-π n² y} > 0 for every y > 0. -/
+open HurwitzZeta
+
+lemma phase_half (n : ℤ) :
+    Complex.exp (2 * ↑Real.pi * Complex.I * ((1 / 2 : ℝ) : ℂ) * ↑n) = ((-1 : ℝ) ^ n : ℝ) := by
+  rw [show 2 * ↑Real.pi * Complex.I * ((1 / 2 : ℝ) : ℂ) * (n : ℂ) = n * (↑Real.pi * Complex.I) by push_cast; ring,
+    Complex.exp_int_mul, Complex.exp_pi_mul_I]
+  push_cast; rfl
+
+theorem cos_diff_hasSum {y : ℝ} (hy : 0 < y) :
+    HasSum (fun n : ℤ => (1 - (-1 : ℝ) ^ n) * Real.exp (-Real.pi * n ^ 2 * y))
+      (cosKernel ((0 : ℝ) : UnitAddCircle) y - cosKernel ((1 / 2 : ℝ) : UnitAddCircle) y) := by
+  rw [← Complex.hasSum_ofReal]
+  have := (hasSum_int_cosKernel 0 hy).sub (hasSum_int_cosKernel (1 / 2) hy)
+  have hf : (fun n : ℤ => (((1 - (-1 : ℝ) ^ n) * Real.exp (-Real.pi * n ^ 2 * y) : ℝ) : ℂ)) =
+      fun b : ℤ => Complex.exp (2 * ↑Real.pi * Complex.I * ((0 : ℝ) : ℂ) * ↑b) * ↑(Real.exp (-Real.pi * ↑b ^ 2 * y)) -
+        Complex.exp (2 * ↑Real.pi * Complex.I * ((1 / 2 : ℝ) : ℂ) * ↑b) * ↑(Real.exp (-Real.pi * ↑b ^ 2 * y)) := by
+    funext n
+    rw [phase_half]
+    simp only [Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero, one_mul]
+    push_cast; ring
+  have hv : (((cosKernel ((0 : ℝ) : UnitAddCircle) y - cosKernel ((1 / 2 : ℝ) : UnitAddCircle) y) : ℝ) : ℂ) =
+      ↑(cosKernel ((0 : ℝ) : UnitAddCircle) y) - ↑(cosKernel ((1 / 2 : ℝ) : UnitAddCircle) y) := by push_cast; rfl
+  rw [hf, hv]; exact this
+
+theorem cos_diff_pos {y : ℝ} (hy : 0 < y) :
+    0 < cosKernel ((0 : ℝ) : UnitAddCircle) y - cosKernel ((1 / 2 : ℝ) : UnitAddCircle) y := by
+  have h := cos_diff_hasSum hy
+  have hnn : ∀ n : ℤ, 0 ≤ (1 - (-1 : ℝ) ^ n) * Real.exp (-Real.pi * n ^ 2 * y) := by
+    intro n
+    apply mul_nonneg _ (Real.exp_pos _).le
+    rcases Int.even_or_odd n with he | ho
+    · rw [he.neg_one_zpow]; norm_num
+    · rw [ho.neg_one_zpow]; norm_num
+  have h1 : 0 < (1 - (-1 : ℝ) ^ (1 : ℤ)) * Real.exp (-Real.pi * ((1 : ℤ) : ℝ) ^ 2 * y) := by
+    apply mul_pos _ (Real.exp_pos _); norm_num
+  rw [← h.tsum_eq]
+  exact h1.trans_le (h.summable.le_tsum 1 (fun n _ => hnn n))
+
+/-! /solve#2 step 9 (/jspace): the θ₄ factor of the E32 kernel is positive for EVERY x > 0, via the even functional
+equation and cos_diff_pos (no triple product, no tail bound). -/
+theorem even_diff_pos {x : ℝ} (hx : 0 < x) :
+    0 < evenKernel ((0 : ℝ) : UnitAddCircle) x - evenKernel ((1 / 2 : ℝ) : UnitAddCircle) x := by
+  rw [evenKernel_functional_equation, evenKernel_functional_equation, ← mul_sub]
+  exact mul_pos (by positivity) (cos_diff_pos (by positivity))
+
+/-- odd symmetry: the second lattice's odd factor is minus the first's. -/
+theorem oddKernel_neg_quarter (x : ℝ) :
+    oddKernel ((-(1 / 4) : ℝ) : UnitAddCircle) x = - oddKernel ((1 / 4 : ℝ) : UnitAddCircle) x := by
+  have := oddKernel_neg ((1 / 4 : ℝ) : UnitAddCircle) x
+  simpa using this
+
+/-! /solve#2 step 14 (/thinkbigger): the FULL two-lattice kernel of y² = x³ - x is positive at every x > 0. -/
+
+theorem oddKernel_quarter_pos_all {x : ℝ} (hx : 0 < x) : 0 < oddKernel ((1 / 4 : ℝ) : UnitAddCircle) x := by
+  rcases le_or_gt 1 x with h | h
+  · exact oddKernel_quarter_pos h
+  · rw [oddKernel_functional_equation]
+    have h1 : 1 < 1 / x := by rw [lt_div_iff₀ hx]; linarith
+    exact mul_pos (by positivity) (sinKernel_quarter_pos (by linarith))
+
+/-- the E32 kernel (lattices (0, 1/4) and (1/2, -1/4)) is strictly positive for every x > 0. -/
+theorem E32_kernel_pos {x : ℝ} (hx : 0 < x) :
+    0 < evenKernel ((0 : ℝ) : UnitAddCircle) x * oddKernel ((1 / 4 : ℝ) : UnitAddCircle) x
+      + evenKernel ((1 / 2 : ℝ) : UnitAddCircle) x * oddKernel ((-(1 / 4) : ℝ) : UnitAddCircle) x := by
+  rw [oddKernel_neg_quarter]
+  have := mul_pos (oddKernel_quarter_pos_all hx) (even_diff_pos hx)
+  linarith
+
+/-! /solve#2 step 15 (/jspace): Λ_E32(1) > 0. Each cmFEPair is STRONG (f₀ = g₀ = 0), so Λ(s) = mellin f s for all s;
+at s = 1 the sum of the two lattice pairs is ∫₀^∞ (E32 kernel) > 0. -/
+open MeasureTheory Set
+
+lemma cmFEPair_strong (a b : UnitAddCircle) : IsStrongFEPair (cmFEPair a b) := ⟨rfl, rfl⟩
+
+/-- the real E32 kernel -/
+noncomputable def E32K (x : ℝ) : ℝ :=
+  evenKernel ((0 : ℝ) : UnitAddCircle) x * oddKernel ((1 / 4 : ℝ) : UnitAddCircle) x
+    + evenKernel ((1 / 2 : ℝ) : UnitAddCircle) x * oddKernel ((-(1 / 4) : ℝ) : UnitAddCircle) x
+
+theorem Lambda_E32_one :
+    (cmFEPair ((0 : ℝ) : UnitAddCircle) ((1 / 4 : ℝ) : UnitAddCircle)).Λ 1
+      + (cmFEPair ((1 / 2 : ℝ) : UnitAddCircle) ((-(1 / 4) : ℝ) : UnitAddCircle)).Λ 1
+      = ((∫ x in Ioi (0 : ℝ), E32K x : ℝ) : ℂ) ∧ 0 < ∫ x in Ioi (0 : ℝ), E32K x := by
+  have h1 := (cmFEPair_strong ((0 : ℝ) : UnitAddCircle) ((1 / 4 : ℝ) : UnitAddCircle)).hasMellin 1
+  have h2 := (cmFEPair_strong ((1 / 2 : ℝ) : UnitAddCircle) ((-(1 / 4) : ℝ) : UnitAddCircle)).hasMellin 1
+  -- at s = 1 the Mellin weight t^(s-1) is 1 on (0, ∞)
+  have hw : ∀ (F : ℝ → ℂ), mellin F 1 = ∫ x in Ioi (0 : ℝ), F x := by
+    intro F; unfold mellin
+    refine setIntegral_congr_fun measurableSet_Ioi (fun x hx => ?_)
+    simp
+  have hc1 : IntegrableOn (fun x => (cmFEPair ((0 : ℝ) : UnitAddCircle) ((1 / 4 : ℝ) : UnitAddCircle)).f x) (Ioi 0) := by
+    have := h1.1; unfold MellinConvergent at this
+    refine this.congr_fun (fun x hx => by simp) measurableSet_Ioi
+  have hc2 : IntegrableOn (fun x => (cmFEPair ((1 / 2 : ℝ) : UnitAddCircle) ((-(1 / 4) : ℝ) : UnitAddCircle)).f x) (Ioi 0) := by
+    have := h2.1; unfold MellinConvergent at this
+    refine this.congr_fun (fun x hx => by simp) measurableSet_Ioi
+  have hsum : (cmFEPair ((0 : ℝ) : UnitAddCircle) ((1 / 4 : ℝ) : UnitAddCircle)).Λ 1
+      + (cmFEPair ((1 / 2 : ℝ) : UnitAddCircle) ((-(1 / 4) : ℝ) : UnitAddCircle)).Λ 1
+      = ∫ x in Ioi (0 : ℝ), ((E32K x : ℝ) : ℂ) := by
+    rw [← h1.2, ← h2.2, hw, hw, ← integral_add hc1 hc2]
+    refine setIntegral_congr_fun measurableSet_Ioi (fun x hx => ?_)
+    simp only [cmFEPair, E32K]; push_cast; ring
+  have hint : IntegrableOn E32K (Ioi 0) := by
+    have : IntegrableOn (fun x => ((E32K x : ℝ) : ℂ)) (Ioi 0) := by
+      refine (hc1.add hc2).congr_fun (fun x hx => ?_) measurableSet_Ioi
+      simp only [Pi.add_apply, cmFEPair, E32K]; push_cast; ring
+    exact this.re
+  refine ⟨by rw [hsum, integral_complex_ofReal], ?_⟩
+  refine (setIntegral_pos_iff_support_of_nonneg_ae (f := E32K) (ae_restrict_of_forall_mem measurableSet_Ioi
+    (fun x hx => (E32_kernel_pos hx).le)) hint).mpr ?_
+  have : Function.support E32K ∩ Ioi 0 = Ioi 0 := by
+    ext x; simp only [mem_inter_iff, Function.mem_support, mem_Ioi]
+    exact ⟨fun h => h.2, fun h => ⟨(E32_kernel_pos h).ne', h⟩⟩
+  rw [this, Real.volume_Ioi]; exact ENNReal.zero_lt_top
+
+/-! /solve#2 step 16 (/thinkbigger): ORDER 0 AT s = 1 for the completed E32 L-function, and for any normalization
+L = Λ·G with G analytic and nonzero at 1. -/
+
+/-- order 0 for an analytic function that does not vanish at the point -/
+theorem meromorphicOrderAt_eq_zero_of_analytic {L : ℂ → ℂ} {z : ℂ} (hL : AnalyticAt ℂ L z) (hz : L z ≠ 0) :
+    meromorphicOrderAt L z = 0 := by
+  first
+  | exact (meromorphicOrderAt_eq_zero_iff hL.meromorphicAt).mpr hz
+  | (rw [hL.meromorphicOrderAt_eq]; simp [hL.analyticOrderAt_eq_zero.mpr hz])
+
+/-- the completed E32 L-function -/
+noncomputable def LambdaE32 (s : ℂ) : ℂ :=
+  (cmFEPair ((0 : ℝ) : UnitAddCircle) ((1 / 4 : ℝ) : UnitAddCircle)).Λ s
+    + (cmFEPair ((1 / 2 : ℝ) : UnitAddCircle) ((-(1 / 4) : ℝ) : UnitAddCircle)).Λ s
+
+theorem LambdaE32_differentiable : Differentiable ℂ LambdaE32 := fun s =>
+  (cmFEPair_differentiable _ _ s).add (cmFEPair_differentiable _ _ s)
+
+theorem LambdaE32_one_ne_zero : LambdaE32 1 ≠ 0 := by
+  obtain ⟨h, hpos⟩ := Lambda_E32_one
+  unfold LambdaE32; rw [h]
+  exact_mod_cast hpos.ne'
+
+/-- ORDER 0 at s = 1 for Λ_E32 -/
+theorem LambdaE32_order_one : meromorphicOrderAt LambdaE32 1 = 0 :=
+  meromorphicOrderAt_eq_zero_of_analytic (LambdaE32_differentiable.analyticAt 1) LambdaE32_one_ne_zero
+
+/-- ORDER 0 at s = 1 for every normalization L = Λ_E32 · G with G analytic and nonzero at 1 -/
+theorem normalized_order_one {G : ℂ → ℂ} (hG : AnalyticAt ℂ G 1) (hG1 : G 1 ≠ 0) :
+    meromorphicOrderAt (fun s => LambdaE32 s * G s) 1 = 0 :=
+  meromorphicOrderAt_eq_zero_of_analytic ((LambdaE32_differentiable.analyticAt 1).mul hG)
+    (mul_ne_zero LambdaE32_one_ne_zero hG1)
+
+/-! /solve run 3 step 4 (/thinkbigger): stop proving ring identities, build the DESCENT FRAME itself.
+A minus-Fermat solution exists ⇒ a minimal one (least |x|) exists. This is the induction spine every
+branch of the descent plugs into. -/
+
+def FermatMinus (x y z : ℤ) : Prop := x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ x ^ 4 - y ^ 4 = z ^ 2
+
+def FermatMinus.Minimal (x y z : ℤ) : Prop :=
+  FermatMinus x y z ∧ ∀ x1 y1 z1 : ℤ, FermatMinus x1 y1 z1 → x.natAbs ≤ x1.natAbs
+
+theorem FermatMinus.exists_minimal {x y z : ℤ} (h : FermatMinus x y z) :
+    ∃ x0 y0 z0, FermatMinus.Minimal x0 y0 z0 := by
+  classical
+  let S : Set ℕ := {n | ∃ x1 y1 z1 : ℤ, FermatMinus x1 y1 z1 ∧ x1.natAbs = n}
+  have hS : S.Nonempty := ⟨x.natAbs, x, y, z, h, rfl⟩
+  obtain ⟨x0, y0, z0, h0, hx0⟩ := Nat.sInf_mem hS
+  refine ⟨x0, y0, z0, h0, fun x1 y1 z1 h1 => ?_⟩
+  rw [hx0]
+  exact Nat.sInf_le ⟨x1, y1, z1, h1, rfl⟩
+
+/-- The close of the descent, stated: no minimal solution exists ⇒ no solution at all. -/
+theorem not_fermatMinus_of_no_minimal (hno : ∀ x y z, ¬ FermatMinus.Minimal x y z)
+    {x y z : ℤ} : ¬ FermatMinus x y z := fun h => by
+  obtain ⟨a, b, c, hm⟩ := FermatMinus.exists_minimal h
+  exact hno a b c hm
+
+/-! /solve run 3 step 5 (/jspace): descent rung 1 - a minimal solution is coprime. -/
+theorem FermatMinus.coprime_of_minimal {x y z : ℤ} (hm : FermatMinus.Minimal x y z) :
+    Int.gcd x y = 1 := by
+  obtain ⟨⟨hx, hy, hz, h⟩, hmin⟩ := hm
+  by_contra hne
+  have hp : 0 < Int.gcd x y := Int.gcd_pos_of_ne_zero_left y hx
+  have hn1 : 1 < Int.gcd x y := by omega
+  obtain ⟨a, hax⟩ := Int.gcd_dvd_left x y
+  obtain ⟨b, hby⟩ := Int.gcd_dvd_right x y
+  generalize hdef : ((Int.gcd x y : ℕ) : ℤ) = d at hax hby
+  have hd1 : 1 < d := by rw [← hdef]; exact_mod_cast hn1
+  have hd0 : 0 < d := by omega
+  subst hax hby
+  have h4 : (d ^ 2) ^ 2 ∣ z ^ 2 := ⟨a ^ 4 - b ^ 4, by rw [← h]; ring⟩
+  obtain ⟨c, rfl⟩ : d ^ 2 ∣ z := (Int.pow_dvd_pow_iff two_ne_zero).1 h4
+  have ha : a ≠ 0 := by rintro rfl; simp at hx
+  have hb : b ≠ 0 := by rintro rfl; simp at hy
+  have hc : c ≠ 0 := by rintro rfl; simp at hz
+  have hd4 : d ^ 4 ≠ 0 := pow_ne_zero _ hd0.ne'
+  have hsol : a ^ 4 - b ^ 4 = c ^ 2 := by
+    apply mul_left_cancel₀ hd4
+    linear_combination h
+  have hle := hmin a b c ⟨ha, hb, hc, hsol⟩
+  rw [Int.natAbs_mul] at hle
+  have hdn : 1 < d.natAbs := by omega
+  have han : 0 < a.natAbs := Int.natAbs_pos.2 ha
+  nlinarith
+
+/-! /solve run 3 step 7 kbk round 1: the triple (y², z, x²) of a coprime minus-Fermat solution is
+PRIMITIVE - gcd(y², z) = 1 - the exact hypothesis PythagoreanTriple.coprime_classification' needs. -/
+
+theorem minus_fermat_primitive {x y z : ℤ} (hc : Int.gcd x y = 1) (h : x ^ 4 - y ^ 4 = z ^ 2) :
+    Int.gcd (y ^ 2) z = 1 := by
+  rw [← Int.isCoprime_iff_gcd_eq_one] at hc ⊢
+  have h1 : IsCoprime (y ^ 2) (x ^ 4) := (hc.symm.pow (m := 2) (n := 4))
+  have h2 : IsCoprime (y ^ 2) (x ^ 4 + y ^ 2 * (-(y ^ 2))) := h1.add_mul_left_right _
+  have h3 : x ^ 4 + y ^ 2 * (-(y ^ 2)) = z ^ 2 := by linear_combination h
+  rw [h3] at h2
+  exact IsCoprime.of_mul_right_left (by simpa [sq] using h2)
+
+/-! /solve run 3 step 8 (/thinkbigger): the DESCENT STEP itself, branch y odd. Mathlib's coprime
+classification on the primitive triple (y², z, x²) gives m, n with y² = m² - n², x² = m² + n², and then
+(xy)² = m⁴ - n⁴: a NEW minus-Fermat solution (m, n, xy). -/
+
+theorem minus_fermat_descend_y_odd {x y z : ℤ} (hc : Int.gcd (y ^ 2) z = 1)
+    (hy : y ^ 2 % 2 = 1) (hx : x ≠ 0) (h : x ^ 4 - y ^ 4 = z ^ 2) :
+    ∃ m n : ℤ, y ^ 2 = m ^ 2 - n ^ 2 ∧ x ^ 2 = m ^ 2 + n ^ 2 ∧
+      m ^ 4 - n ^ 4 = (x * y) ^ 2 := by
+  have hp : PythagoreanTriple (y ^ 2) z (x ^ 2) := by
+    unfold PythagoreanTriple; linear_combination -h
+  have hpos : 0 < x ^ 2 := by positivity
+  obtain ⟨m, n, h1, -, h3, -⟩ := hp.coprime_classification' hc hy hpos
+  refine ⟨m, n, h1, h3, ?_⟩
+  have : (x * y) ^ 2 = x ^ 2 * y ^ 2 := by ring
+  rw [this, h1, h3]; ring
+
+/-! /solve run 3 step 9 (/jspace): the size measure question from step 8 RESOLVED - |x| works.
+x² = m² + n² with n ≠ 0 forces m² < x², hence |m| < |x|. And n = 0 is impossible because it gives
+z = 0. So the y-odd descent strictly shrinks |x|. -/
+
+theorem descent_size {x m n : ℤ} (h3 : x ^ 2 = m ^ 2 + n ^ 2) (hn : n ≠ 0) :
+    m.natAbs < x.natAbs := by
+  have hn2 : 0 < n ^ 2 := by positivity
+  have hlt : m ^ 2 < x ^ 2 := by linarith
+  by_contra hc
+  push_neg at hc
+  have hle : (x.natAbs : ℤ) ^ 2 ≤ (m.natAbs : ℤ) ^ 2 := by
+    have := Nat.pow_le_pow_left hc 2
+    exact_mod_cast this
+  rw [Int.natAbs_sq, Int.natAbs_sq] at hle
+  linarith
+
+theorem descent_n_ne_zero {x y z m n : ℤ} (hz : z ≠ 0) (h : x ^ 4 - y ^ 4 = z ^ 2)
+    (h1 : y ^ 2 = m ^ 2 - n ^ 2) (h3 : x ^ 2 = m ^ 2 + n ^ 2) : n ≠ 0 := by
+  rintro rfl
+  have hx : x ^ 4 = (m ^ 2) ^ 2 := by rw [show x ^ 4 = (x ^ 2) ^ 2 by ring, h3]; ring
+  have hy : y ^ 4 = (m ^ 2) ^ 2 := by rw [show y ^ 4 = (y ^ 2) ^ 2 by ring, h1]; ring
+  have : z ^ 2 = 0 := by rw [← h, hx, hy]; ring
+  exact hz (pow_eq_zero_iff two_ne_zero |>.1 this)
+
+/-! /solve run 3 step 10 (/thinkbigger): the y-odd branch ASSEMBLED - a minimal minus-Fermat solution
+cannot have y odd. -/
+theorem FermatMinus.minimal_y_even {x y z : ℤ} (hm : FermatMinus.Minimal x y z) : y % 2 = 0 := by
+  have hc := FermatMinus.coprime_of_minimal hm
+  obtain ⟨⟨hx, hy, hz, h⟩, hmin⟩ := hm
+  by_contra hodd
+  have hy1 : y % 2 = 1 := by omega
+  have hy2 : y ^ 2 % 2 = 1 := by
+    have : Odd y := Int.odd_iff.mpr hy1
+    exact Int.odd_iff.mp (this.pow)
+  obtain ⟨m, n, h1, h3, h4⟩ :=
+    minus_fermat_descend_y_odd (minus_fermat_primitive hc h) hy2 hx h
+  have hn := descent_n_ne_zero hz h h1 h3
+  have hm0 : m ≠ 0 := by
+    rintro rfl
+    have : 0 < y ^ 2 := by positivity
+    nlinarith [sq_nonneg n]
+  have hxy : x * y ≠ 0 := mul_ne_zero hx hy
+  have hle := hmin m n (x * y) ⟨hm0, hn, hxy, h4⟩
+  have hlt := descent_size h3 hn
+  omega
+
+/-! /solve run 3 step 11 (/impossible): the y-even wall. Rung: classify (z, y², x²) with z odd. -/
+
+theorem minus_fermat_classify_y_even {x y z : ℤ} (hc : Int.gcd z (y ^ 2) = 1) (hz : z % 2 = 1)
+    (hx : x ≠ 0) (h : x ^ 4 - y ^ 4 = z ^ 2) :
+    ∃ m n : ℤ, z = m ^ 2 - n ^ 2 ∧ y ^ 2 = 2 * m * n ∧ x ^ 2 = m ^ 2 + n ^ 2 ∧
+      Int.gcd m n = 1 ∧ ((m % 2 = 0 ∧ n % 2 = 1) ∨ (m % 2 = 1 ∧ n % 2 = 0)) ∧ 0 ≤ m := by
+  have hp : PythagoreanTriple z (y ^ 2) (x ^ 2) := by
+    unfold PythagoreanTriple; linear_combination -h
+  have hpos : 0 < x ^ 2 := by positivity
+  exact hp.coprime_classification' hc hz hpos
+
+
+/-! /solve run 3 step 13 kbk round 1: the FIRST square split of the y-even branch.
+y = 2w, m = 2k, y² = 2mn, gcd(m,n) = 1, k,n ≥ 0  ⟹  k = a², n = b². -/
+
+theorem sq_of_coprime_nonneg {k n w : ℤ} (hg : Int.gcd k n = 1) (h : k * n = w ^ 2) (hk : 0 ≤ k) :
+    ∃ a : ℤ, k = a ^ 2 := by
+  obtain ⟨a, ha | ha⟩ := Int.sq_of_gcd_eq_one hg h
+  · exact ⟨a, ha⟩
+  · refine ⟨0, ?_⟩
+    have : a ^ 2 = 0 := by nlinarith [sq_nonneg a]
+    rw [ha, this]; ring
+
+theorem first_split {w k n : ℤ} (h : (2 * w) ^ 2 = 2 * (2 * k) * n)
+    (hg : Int.gcd (2 * k) n = 1) (hk : 0 ≤ k) (hn : 0 ≤ n) :
+    (∃ a : ℤ, k = a ^ 2) ∧ ∃ b : ℤ, n = b ^ 2 := by
+  have hkn : k * n = w ^ 2 := by linarith [h]
+  have hg' : Int.gcd k n = 1 := by
+    rw [← Int.isCoprime_iff_gcd_eq_one] at hg ⊢
+    exact IsCoprime.of_mul_left_right hg
+  exact ⟨sq_of_coprime_nonneg hg' hkn hk,
+    sq_of_coprime_nonneg (by rw [Int.gcd_comm]; exact hg') (by rw [mul_comm]; exact hkn) hn⟩
+
+/-! /solve run 3 step 14 (/thinkbigger): the SECOND triple of the y-even branch, classified.
+x² = b⁴ + 4a⁴ with b odd, gcd(b², 2a²) = 1  ⟹  a² = pq, b² = p² - q², x = p² + q². -/
+
+theorem second_triple {a b x : ℤ} (h : x ^ 2 = b ^ 4 + 4 * a ^ 4)
+    (hc : Int.gcd (b ^ 2) (2 * a ^ 2) = 1) (hb : b ^ 2 % 2 = 1) (hx : 0 < x) :
+    ∃ p q : ℤ, b ^ 2 = p ^ 2 - q ^ 2 ∧ a ^ 2 = p * q ∧ x = p ^ 2 + q ^ 2 ∧
+      Int.gcd p q = 1 ∧ 0 ≤ p := by
+  have hp : PythagoreanTriple (b ^ 2) (2 * a ^ 2) x := by
+    unfold PythagoreanTriple; linear_combination -h
+  obtain ⟨p, q, h1, h2, h3, hg, -, hp0⟩ := hp.coprime_classification' hc hb hx
+  exact ⟨p, q, h1, by linarith, h3, hg, hp0⟩
+
+/-! /solve run 3 step 15 (/jspace): the y-even branch's final rungs. p·q = a², coprime, nonneg ⟹
+p = r², q = s²; then b² = r⁴ - s⁴ (a NEW minus-Fermat solution) and x = r⁴ + s⁴ forces |r| < |x|. -/
+
+theorem final_descent {a b x p q : ℤ} (h1 : b ^ 2 = p ^ 2 - q ^ 2) (h2 : a ^ 2 = p * q)
+    (h3 : x = p ^ 2 + q ^ 2) (hg : Int.gcd p q = 1) (hp : 0 ≤ p) (hq : 0 ≤ q) :
+    ∃ r s : ℤ, r ^ 4 - s ^ 4 = b ^ 2 ∧ x = r ^ 4 + s ^ 4 := by
+  obtain ⟨r, hr⟩ := sq_of_coprime_nonneg hg h2.symm hp
+  obtain ⟨s, hs⟩ := sq_of_coprime_nonneg (by rw [Int.gcd_comm]; exact hg)
+    (by rw [mul_comm]; exact h2.symm) hq
+  refine ⟨r, s, ?_, ?_⟩
+  · rw [h1, hr, hs]; ring
+  · rw [h3, hr, hs]; ring
+
+theorem final_size {r s x : ℤ} (hx : x = r ^ 4 + s ^ 4) (hs : s ≠ 0) :
+    r.natAbs < x.natAbs := by
+  have hs4 : 0 < s ^ 4 := by positivity
+  have hr : |r| ≤ r ^ 4 := by
+    rcases eq_or_ne r 0 with h | h
+    · simp [h]
+    · have h1 : 1 ≤ |r| := Int.one_le_abs h
+      have : |r| ^ 4 = r ^ 4 := by rw [pow_abs]; exact abs_of_nonneg (by positivity)
+      have h4 : |r| ^ 1 ≤ |r| ^ 4 := pow_le_pow_right₀ h1 (by norm_num)
+      rw [pow_one, this] at h4; exact h4
+  have : |r| < |x| := by
+    rw [abs_of_pos (by rw [hx]; positivity : (0:ℤ) < x)]; linarith
+  zify; exact this
+
+/-! /solve run 3 step 16 (/thinkbigger): the y-even branch ASSEMBLED, and the full theorem. -/
+
+theorem core_step {X a b : ℤ} (hX : 0 < X) (h : X ^ 2 = b ^ 4 + 4 * a ^ 4)
+    (hc : Int.gcd (b ^ 2) (2 * a ^ 2) = 1) (hb : b ^ 2 % 2 = 1) (ha : a ≠ 0) (hb0 : b ≠ 0) :
+    ∃ r s : ℤ, r ≠ 0 ∧ s ≠ 0 ∧ r ^ 4 - s ^ 4 = b ^ 2 ∧ r.natAbs < X.natAbs := by
+  obtain ⟨p, q, h1, h2, h3, hg, hp⟩ := second_triple h hc hb hX
+  have ha2 : 0 < a ^ 2 := by positivity
+  have hp0 : 0 < p := by
+    rcases eq_or_lt_of_le hp with hp' | hp'
+    · rw [← hp'] at h2; simp at h2; exact absurd h2 ha
+    · exact hp'
+  have hq : 0 ≤ q := by nlinarith
+  obtain ⟨r, s, hrs, hX'⟩ := final_descent h1 h2 h3 hg hp hq
+  have hs : s ≠ 0 := by
+    rintro rfl
+    have hb2 : X = b ^ 2 := by rw [hX', ← hrs]; ring
+    have : 4 * a ^ 4 = 0 := by rw [hb2] at h; linarith
+    have ha4 : a ^ 4 = 0 := by linarith
+    exact ha (pow_eq_zero_iff (n := 4) (by norm_num) |>.1 ha4)
+  have hr : r ≠ 0 := by
+    rintro rfl
+    have : b ^ 2 + s ^ 4 = 0 := by linarith
+    have : 0 < b ^ 2 := by positivity
+    nlinarith [pow_two_nonneg (s ^ 2)]
+  exact ⟨r, s, hr, hs, hrs, final_size hX' hs⟩
+
+theorem FermatMinus.no_minimal (x y z : ℤ) : ¬ FermatMinus.Minimal x y z := by
+  intro hm
+  have hye := FermatMinus.minimal_y_even hm
+  have hc := FermatMinus.coprime_of_minimal hm
+  obtain ⟨⟨hx, hy, hz, h⟩, hmin⟩ := hm
+  -- x odd
+  have hxo : x % 2 = 1 := by
+    by_contra hxe
+    have h2x : (2:ℤ) ∣ x := by omega
+    have h2y : (2:ℤ) ∣ y := by omega
+    have := Int.dvd_gcd h2x h2y
+    rw [hc] at this; norm_num at this
+  -- z odd
+  have hzo : z % 2 = 1 := by
+    obtain ⟨i, rfl⟩ : ∃ i, x = 2 * i + 1 := ⟨x / 2, by omega⟩
+    obtain ⟨j, rfl⟩ : ∃ j, y = 2 * j := ⟨y / 2, by omega⟩
+    by_contra hze
+    obtain ⟨k, rfl⟩ : ∃ k, z = 2 * k := ⟨z / 2, by omega⟩
+    have h2 := congrArg (Int.cast : ℤ → ZMod 2) h
+    push_cast at h2
+    generalize (i : ZMod 2) = a at h2
+    generalize (j : ZMod 2) = b at h2
+    generalize (k : ZMod 2) = c at h2
+    revert a b c; decide
+  have hcz : Int.gcd z (y ^ 2) = 1 := by
+    rw [Int.gcd_comm]; exact minus_fermat_primitive hc h
+  obtain ⟨m, n, -, hy2, hx2, hmn, hpar, hm0⟩ := minus_fermat_classify_y_even hcz hzo hx h
+  have hy2pos : 0 < y ^ 2 := by positivity
+  have hmpos : 0 < m := by
+    rcases eq_or_lt_of_le hm0 with h' | h'
+    · rw [← h'] at hy2; linarith
+    · exact h'
+  have hnpos : 0 < n := by nlinarith
+  obtain ⟨w, rfl⟩ : ∃ w, y = 2 * w := ⟨y / 2, by omega⟩
+  set X : ℤ := |x| with hXdef
+  have hXpos : 0 < X := abs_pos.mpr hx
+  have hXsq : X ^ 2 = x ^ 2 := sq_abs x
+  have hXabs : X.natAbs = x.natAbs := Int.natAbs_abs x
+  rcases hpar with ⟨hme, hno⟩ | ⟨hmo, hne⟩
+  · -- m even
+    obtain ⟨k, rfl⟩ : ∃ k, m = 2 * k := ⟨m / 2, by omega⟩
+    obtain ⟨⟨a, rfl⟩, ⟨b, rfl⟩⟩ := first_split hy2 hmn (by omega) hnpos.le
+    have ha : a ≠ 0 := by rintro rfl; simp at hmpos
+    have hb0 : b ≠ 0 := by rintro rfl; simp at hnpos
+    have hXe : X ^ 2 = b ^ 4 + 4 * a ^ 4 := by rw [hXsq, hx2]; ring
+    have hcc : Int.gcd (b ^ 2) (2 * a ^ 2) = 1 := by rw [Int.gcd_comm]; exact hmn
+    obtain ⟨r, s, hr, hs, hrs, hlt⟩ := core_step hXpos hXe hcc hno ha hb0
+    have := hmin r s b ⟨hr, hs, hb0, hrs⟩
+    omega
+  · -- n even
+    obtain ⟨k, rfl⟩ : ∃ k, n = 2 * k := ⟨n / 2, by omega⟩
+    have hy2' : (2 * w) ^ 2 = 2 * (2 * k) * m := by rw [hy2]; ring
+    have hg' : Int.gcd (2 * k) m = 1 := by rw [Int.gcd_comm]; exact hmn
+    obtain ⟨⟨a, rfl⟩, ⟨b, rfl⟩⟩ := first_split hy2' hg' (by omega) hmpos.le
+    have ha : a ≠ 0 := by rintro rfl; simp at hnpos
+    have hb0 : b ≠ 0 := by rintro rfl; simp at hmpos
+    have hXe : X ^ 2 = b ^ 4 + 4 * a ^ 4 := by rw [hXsq, hx2]; ring
+    obtain ⟨r, s, hr, hs, hrs, hlt⟩ := core_step hXpos hXe hmn hmo ha hb0
+    have := hmin r s b ⟨hr, hs, hb0, hrs⟩
+    omega
+
+/-- **Fermat's right-triangle theorem** (minus-sign Fermat): x⁴ - y⁴ = z² has no solution in
+nonzero integers. Mathlib has the plus sign (`not_fermat_42`); this is the minus sign. -/
+theorem not_fermat_42_minus {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+    x ^ 4 - y ^ 4 ≠ z ^ 2 := fun h =>
+  not_fermatMinus_of_no_minimal (fun a b c => FermatMinus.no_minimal a b c) ⟨hx, hy, hz, h⟩
+
+theorem rat_sq_int_is_int (r : ℚ) (n : ℤ) (h : r ^ 2 = n) : ∃ m : ℤ, (m : ℚ) = r := by
+  have h1 : (r ^ 2).den = 1 := by rw [h]; exact Rat.den_intCast n
+  rw [Rat.den_pow] at h1
+  have hden : r.den = 1 := by
+    rcases Nat.pow_eq_one.1 h1 with h2 | h2
+    · exact h2
+    · norm_num at h2
+  exact ⟨r.num, (Rat.den_eq_one_iff r).1 hden⟩
+
+/-! /solve run 3 step 18 (/thinkbigger): the RATIONAL minus-Fermat quartic has only c = 0.
+a⁴ - 1 = c² over ℚ  ⟹  c = 0. (Clear denominators with a = num/den, then not_fermat_42_minus.) -/
+theorem rat_quartic_minus (a c : ℚ) (h : a ^ 4 - 1 = c ^ 2) : c = 0 := by
+  by_contra hc
+  set A : ℤ := a.num
+  set D : ℤ := (a.den : ℤ)
+  have hD : (D : ℚ) ≠ 0 := by simp [D]
+  have ha : a = (A : ℚ) / D := (Rat.num_div_den a).symm
+  have hkey : ((A : ℚ) ^ 4 - (D : ℚ) ^ 4) = (c * (D : ℚ) ^ 2) ^ 2 := by
+    rw [ha] at h; field_simp at h; linear_combination h
+  obtain ⟨m, hm⟩ := rat_sq_int_is_int (c * (D : ℚ) ^ 2) (A ^ 4 - D ^ 4) (by rw [← hkey]; push_cast; ring)
+  have hint : A ^ 4 - D ^ 4 = m ^ 2 := by
+    have : ((A ^ 4 - D ^ 4 : ℤ) : ℚ) = ((m ^ 2 : ℤ) : ℚ) := by push_cast; rw [hm, ← hkey]
+    exact_mod_cast this
+  have hm0 : m ≠ 0 := by
+    intro h0; rw [h0] at hm; push_cast at hm
+    exact hc (by have := hm.symm; rcases mul_eq_zero.1 this with h1 | h1; exact h1; exact absurd (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h1) hD)
+  have hA0 : A ≠ 0 := by
+    intro h0; rw [h0] at hint
+    have : (0:ℤ) ≤ m ^ 2 := sq_nonneg m
+    have : 0 < D ^ 4 := by positivity
+    linarith
+  have hD0 : D ≠ 0 := by exact_mod_cast hD
+  exact not_fermat_42_minus hA0 hD0 hm0 hint
+
+
+theorem doubling_squares (x y : ℚ) (hy : y ≠ 0) (h : y ^ 2 = x ^ 3 - x) :
+    ((x ^ 2 + 1) / (2 * y)) ^ 4 - 1 =
+      ((x ^ 2 - 2 * x - 1) * (x ^ 2 + 2 * x - 1) / (4 * y ^ 2)) ^ 2 := by
+  have h2y : (2 * y) ≠ 0 := by positivity
+  field_simp
+  have : (2 * y) ^ 4 = 16 * (x ^ 3 - x) ^ 2 := by rw [mul_pow, show y ^ 4 = (y ^ 2) ^ 2 by ring, h]; ring
+  nlinarith [this, h, sq_nonneg y]
+
+/-! kbk round 1/5: no rational square equals 2, and every rational point of 32a has y = 0. -/
+theorem rat_sq_ne_two (r : ℚ) : r ^ 2 ≠ 2 := by
+  intro h
+  have hs : Real.sqrt 2 = ((|r| : ℚ) : ℝ) := by
+    rw [show (2:ℝ) = ((r ^ 2 : ℚ) : ℝ) by rw [h]; norm_num]
+    push_cast
+    rw [Real.sqrt_sq_eq_abs]
+  exact irrational_sqrt_two ⟨|r|, hs.symm⟩
+
+theorem E32_rat_point_y_eq_zero (x y : ℚ) (h : y ^ 2 = x ^ 3 - x) : y = 0 := by
+  by_contra hy
+  have hc := rat_quartic_minus _ _ (doubling_squares x y hy h)
+  have h4 : (4 * y ^ 2) ≠ 0 := by positivity
+  rw [div_eq_zero_iff] at hc
+  rcases hc with hc | hc
+  · rcases mul_eq_zero.1 hc with h1 | h1
+    · exact rat_sq_ne_two (x - 1) (by linear_combination h1)
+    · exact rat_sq_ne_two (x + 1) (by linear_combination h1)

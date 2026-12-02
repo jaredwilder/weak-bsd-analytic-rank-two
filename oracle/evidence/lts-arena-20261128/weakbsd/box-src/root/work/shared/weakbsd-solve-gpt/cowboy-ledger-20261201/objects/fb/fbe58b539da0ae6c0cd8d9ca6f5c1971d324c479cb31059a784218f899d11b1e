@@ -1,0 +1,26 @@
+/root/arena/solve/c36h_1.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36h_1.lean:46:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/solve/c36h_1.lean:46:28: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c36h_1.lean:451:68: error: unsolved goals
+s : ℂ
+hs : 3 / 2 < s.re
+H :
+  HasSum (latC s)
+    ((mellin (fun t => ↑(evenKernel (↑0) (12 * t) * oddKernel (↑(1 / 6)) (36 * t))) s +
+        mellin (fun t => ↑(evenKernel (↑(1 / 2)) (12 * t) * oddKernel (↑(2 / 3)) (36 * t))) s) /
+      (Complex.Gamma s * (1 / 6 * ↑Real.pi ^ (-s))))
+hΓ : Complex.Gamma s ≠ 0
+hq : ↑Real.pi ≠ 0
+hexp : Complex.exp (Complex.log ↑Real.pi * s) = ↑Real.pi ^ s
+hps : ↑Real.pi ^ s ≠ 0
+⊢ mellin (fun t => ↑(evenKernel (↑0) (12 * t) * oddKernel (↑(1 / 6)) (t * 36))) s +
+      mellin (fun t => ↑(evenKernel (↑(1 / 2)) (12 * t) * oddKernel (↑(2 / 3)) (36 * t))) s =
+    mellin (fun t => ↑(evenKernel (↑0) (12 * t) * oddKernel (↑(1 / 6)) (36 * t))) s +
+      mellin (fun t => ↑(evenKernel (↑(1 / 2)) (12 * t) * oddKernel (↑(2 / 3)) (36 * t))) s
+'C36_hB' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

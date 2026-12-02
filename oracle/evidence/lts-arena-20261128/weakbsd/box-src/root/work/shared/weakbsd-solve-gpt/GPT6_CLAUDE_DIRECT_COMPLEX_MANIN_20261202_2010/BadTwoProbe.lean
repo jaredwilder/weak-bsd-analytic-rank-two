@@ -1,0 +1,14 @@
+import FearlessSquarefreeCoeff
+import Mathlib
+open IsDedekindDomain NumberField WeierstrassCurve IsLocalRing WithZero IsDiscreteValuationRing
+#check @not_hasGoodReduction_minimal
+#check @not_hasMultiplicativeReduction_minimal
+#check @WeierstrassCurve.HasMultiplicativeReduction.multiplicativeReduction
+#check @WeierstrassCurve.HasMultiplicativeReduction.badReduction
+#check @WeierstrassCurve.localEulerFactor_ppow_of_additive
+#check @IsLocalRing.WithZero
+#check @WeierstrassCurve.IsMinimal
+#check @WeierstrassCurve.HasAdditiveReduction
+#check @WeierstrassCurve.isMinimal_iff
+#check @WeierstrassCurve.HasGoodReduction
+#print not_hasMultiplicativeReduction_minimal

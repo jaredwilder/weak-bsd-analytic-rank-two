@@ -1,0 +1,12 @@
+import GZKExplicit2605
+import FearlessOddMomentHalf
+#check MeasureTheory.integral_ofReal
+#check integral_ofReal
+#check MeasureTheory.integral_complex_ofReal
+#check integral_complex_ofReal
+#check MeasureTheory.integral_comp_comm
+#check MeasureTheory.integral_congr_ae
+#check MeasureTheory.integral_smul_const
+#check MeasureTheory.integral_const_mul
+#check MeasureTheory.integral_add
+#check MeasureTheory.integral_complex_ofReal

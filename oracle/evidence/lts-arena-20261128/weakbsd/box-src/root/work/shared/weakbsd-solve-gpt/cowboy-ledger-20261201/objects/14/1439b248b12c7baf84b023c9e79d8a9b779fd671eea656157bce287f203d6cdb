@@ -1,0 +1,20 @@
+/root/arena/solve/c36r_2.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36r_2.lean:4:34: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/arena/solve/c36r_2.lean:32:45: error: unsolved goals
+x' y' : ℚ
+h' : E.Nonsingular x' y'
+hPQ : g Point.zero = g (Point.some x' y' h')
+⊢ ¬g Point.zero = g (Point.some x' y' h')
+/root/arena/solve/c36r_2.lean:33:45: error: unsolved goals
+x y : ℚ
+h : E.Nonsingular x y
+hPQ : g (Point.some x y h) = g Point.zero
+⊢ ¬g (Point.some x y h) = g Point.zero
+'C36R.rank_zero' depends on axioms: [propext, sorryAx, sorryProof, Classical.choice, Quot.sound]

@@ -1,0 +1,69 @@
+/-
+Copyright (c) 2026 Weiyi Wang. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Weiyi Wang
+-/
+module
+
+public import Mathlib.Data.Int.SuccPred
+
+/-!
+# Pentagonal numbers
+
+This file introduces (generalized) pentagonal numbers $k(3k-1)/2$ for integer $k$.
+
+Some sources, such as A001318 in the OEIS, order generalized pentagonal numbers by indices
+$k = 0, 1, -1, 2, -2, \cdots$ to form a strictly monotone sequence. This file doesn't follow this
+convention, but implicitly shows the monotonicity in `pentagonal_lt_pentagonal_neg` and
+`pentagonal_neg_lt_pentagonal_add_one`.
+
+## Main definitions
+
+* `pentagonal`: pentagonal numbers as a function `ℤ → ℕ`.
+
+## References
+
+* https://en.wikipedia.org/wiki/Pentagonal_number
+-/
+
+public section
+
+/-- Pentagonal numbers $k(3k-1)/2$ for integer $k$. -/
+def pentagonal (k : ℤ) : ℕ := (k * (3 * k - 1) / 2).toNat
+
+theorem pentagonal_def (k : ℤ) : pentagonal k = (k * (3 * k - 1) / 2).toNat := by rfl
+
+theorem pentagonal_neg (k : ℤ) : pentagonal (-k) = (k * (3 * k + 1) / 2).toNat := by
+  grind [pentagonal_def]
+
+theorem natCast_pentagonal (k : ℤ) : (pentagonal k : ℤ) = k * (3 * k - 1) / 2 := by
+  rcases k with (_ | _) | _ <;> grind [pentagonal_def]
+Basic.lean:34:theorem pentagonal_def (k : ℤ) : pentagonal k = (k * (3 * k - 1) / 2).toNat := by rfl
+Basic.lean:36:theorem pentagonal_neg (k : ℤ) : pentagonal (-k) = (k * (3 * k + 1) / 2).toNat := by
+Basic.lean:39:theorem natCast_pentagonal (k : ℤ) : (pentagonal k : ℤ) = k * (3 * k - 1) / 2 := by
+Basic.lean:42:theorem two_mul_natCast_pentagonal (k : ℤ) : 2 * (pentagonal k : ℤ) = k * (3 * k - 1) := by
+Basic.lean:46:theorem two_mul_natCast_pentagonal_neg (k : ℤ) : 2 * (pentagonal (-k) : ℤ) = k * (3 * k + 1) := by
+Basic.lean:49:theorem pentagonal_injective : Function.Injective pentagonal := by
+Basic.lean:55:theorem pentagonal_inj {x y : ℤ} : pentagonal x = pentagonal y ↔ x = y :=
+Basic.lean:58:theorem pentagonal_lt_pentagonal_neg {k : ℤ} (h : 0 < k) : pentagonal k < pentagonal (-k) := by
+Basic.lean:61:theorem pentagonal_neg_lt_pentagonal_add_one {k : ℤ} (h : 0 ≤ k) :
+Basic.lean:65:theorem pentagonal_strictMonoOn : StrictMonoOn pentagonal (Set.Ici 0) := by
+Basic.lean:69:theorem pentagonal_strictAntiOn : StrictAntiOn pentagonal (Set.Iic 0) := by
+PowerSeries.lean:43:theorem tendsto_order_pow_mul_prod_one_sub_pow (k : ℕ) :
+PowerSeries.lean:54:theorem tendsto_order_neg_X_pow (k : ℕ) :
+PowerSeries.lean:62:theorem summable_pow_mul_prod_one_sub_pow (k : ℕ) :
+PowerSeries.lean:67:theorem multipliable_one_sub_X_pow (k : ℕ) : Multipliable fun n ↦ (1 : R⟦X⟧) - X ^ (n + k + 1) := by
+PowerSeries.lean:85:theorem coeff_pentagonalSeries_eq_zero {n : ℕ} (h : n ∉ Set.range pentagonal) :
+PowerSeries.lean:89:theorem coeff_pentagonalSeries_pentagonal (k : ℤ) :
+PowerSeries.lean:94:theorem coeff_pentagonalSeries_eq_zero_iff [Nontrivial R] {n : ℕ} :
+PowerSeries.lean:102:theorem hasSum_pentagonalSeries :
+PowerSeries.lean:111:theorem pentagonalSeries_eq_tsum [T2Space R] :
+PowerSeries.lean:118:theorem hasSum_pow_pentagonal_sub_pentagonalSeries :
+PowerSeries.lean:128:theorem pentagonalSeries_eq_tsum_pow_pentagonal_sub [T2Space R] :
+PowerSeries.lean:158:theorem coeff_prod_one_sub_X_pow_eventually_eq (n : ℕ) :
+PowerSeries.lean:172:theorem hasProd_one_sub_X_pow :
+PowerSeries.lean:179:theorem tprod_one_sub_X_pow [T2Space R] : ∏' n, (1 - X ^ (n + 1) : R⟦X⟧) = pentagonalSeries R :=
+Ring.lean:54:theorem aux_sub_aux (k n : ℕ) (x : R) :
+Ring.lean:67:theorem tsum_powMulProdOneSubPow (k : ℕ) {x : R} (hx : IsTopologicallyNilpotent x)
+Ring.lean:89:theorem tprod_one_sub_pow_eq_powMulProdOneSubPow_zero {x : R}
+Ring.lean:114:theorem tprod_one_sub_pow_eq_powMulProdOneSubPow (j : ℕ) {x : R} (hx : IsTopologicallyNilpotent x)

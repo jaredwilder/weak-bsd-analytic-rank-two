@@ -1,0 +1,22 @@
+import AllEllipticHeightParallelogram
+open Height WeierstrassCurve WeierstrassCurve.Affine CrossCloseOdd FullBSDHeight FullBSDDiagonal
+#check Height.logHeight_cons_zero
+#check Height.logHeight_swap
+#check Height.logHeight₁_zero
+#check Height.logHeight₁_eq_logHeight
+#check Height.logHeight_one
+#check Height.logHeight_eq_zero_of_subsingleton
+#check Height.logHeight_eq_zero_of_subsingleton
+#check Point.xRep_zero
+#check Height.logHeight_pow
+#check Height.logHeight₁_one
+#check Matrix.vecCons
+#check Height.logHeight_zero
+#check cauchySeq_of_le_geometric
+#check dist_le_of_le_geometric_of_tendsto₀
+#check Filter.tendsto_add_atTop_iff_nat
+#check hasSum_geometric_of_lt_one
+#check tendsto_pow_atTop_nhds_zero_of_lt_one
+#check tendsto_pow_atTop_nhds_zero_of_abs_lt_one
+#check tendsto_pow_atTop_nhds_zero_of_lt_one
+#check summable_geometric_of_lt_one

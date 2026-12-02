@@ -1,0 +1,14 @@
+import HeightGap
+#check WeierstrassCurve.Affine.Point.mwHeight_eq_logHeight
+#check WeierstrassCurve.Affine.Point.mwHeight_eq_logHeight₁
+#check WeierstrassCurve.Affine.Point.mwHeight
+#check Height.logHeight₁_nonneg
+#check Height.Rat.logHeight₁_eq
+#check Rat.num_den
+#check Rat.num_den_casesOn
+#check Rat.num_den_eq_iff
+#check Finite.of_fintype
+#check Set.ncard_pos
+#check Set.Finite.ncard_pos
+#check Real.exp_log
+#check Real.le_exp_of_log_le

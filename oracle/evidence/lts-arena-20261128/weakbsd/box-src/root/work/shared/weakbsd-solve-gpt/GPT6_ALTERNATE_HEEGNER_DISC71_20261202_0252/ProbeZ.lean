@@ -1,0 +1,11 @@
+import Mathlib
+#check ZMod.intCast_eq_intCast_iff
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check ZMod.natCast_zmod_eq_zero_iff_dvd
+#check Int.dvd_of_emod_eq_zero
+#check emod_eq_zero_iff_dvd
+#check Int.emod_eq_emod_iff_emod_sub_eq_zero
+#check ZMod.intCast_zmod_val
+#check ZMod.intCast_intCast
+#check Ideal.span_le
+#check RingHom.mem_ker

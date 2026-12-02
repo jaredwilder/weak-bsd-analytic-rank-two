@@ -1,0 +1,140 @@
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:14:35: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a, HasseWeil.HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = ↑a
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:19:37: error: unclosed mathematical obligation
+case pos
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+ha : meromorphicOrderAt L 1 = ↑0
+⊢ Module.finrank ℤ E.Point = 0
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:22:16: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (24000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:20:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (24000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:10:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (24000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a, HasseWeil.HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = ↑a
+case pos
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+ha : meromorphicOrderAt L 1 = ↑0
+⊢ Module.finrank ℤ E.Point = 0
+'Campaign2Round22.whole_target' does not depend on any axioms
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:32:35: error: unclosed mathematical obligation
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:37:33: error: unclosed mathematical obligation
+hm : GPTConsolidatedAnalytic.ModularityBridge
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasAnalyticContinuation E L
+⊢ ∀ᶠ (z : ℂ) in 𝓝[≠] 1, |((z - 1) * logDeriv L z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+hm : GPTConsolidatedAnalytic.ModularityBridge
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasAnalyticContinuation E L
+⊢ ∀ᶠ (z : ℂ) in 𝓝[≠] 1, |((z - 1) * logDeriv L z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+'Campaign2Round23.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:47:35: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L r v,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      meromorphicOrderAt L 1 = ↑r ∧ LinearIndependent ℤ v ∧ Finite (E.Point ⧸ Submodule.span ℤ (Set.range v))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L r v,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      meromorphicOrderAt L 1 = ↑r ∧ LinearIndependent ℤ v ∧ Finite (E.Point ⧸ Submodule.span ℤ (Set.range v))
+'Campaign2Round24.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:59:35: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      meromorphicOrderAt L 1 = ↑a ∧
+        Module.finrank ℤ E.Point % 2 = a % 2 ∧ Module.finrank ℤ E.Point ≤ a + 1 ∧ a ≤ Module.finrank ℤ E.Point + 1
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L a,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      meromorphicOrderAt L 1 = ↑a ∧
+        Module.finrank ℤ E.Point % 2 = a % 2 ∧ Module.finrank ℤ E.Point ≤ a + 1 ∧ a ≤ Module.finrank ℤ E.Point + 1
+'Campaign2Round25.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Try this:
+  [apply] exact HasseWeil.exists_hasMeromorphicContinuation E
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:74:35: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+'Campaign2Round26.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:84:35: error: unclosed mathematical obligation
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:86:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:89:35: error: unclosed mathematical obligation
+hm : GPTConsolidatedAnalytic.ModularityBridge
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+this : Module.Finite ℤ E.Point
+L : ℂ → ℂ
+hL : HasseWeil.HasAnalyticContinuation E L
+⊢ ∃ a, meromorphicOrderAt L 1 = ↑a ∧ GPTConsolidatedDirect.freeDescent E.Point 2 = 2 ^ a
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+hm : GPTConsolidatedAnalytic.ModularityBridge
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+this : Module.Finite ℤ E.Point
+L : ℂ → ℂ
+hL : HasseWeil.HasAnalyticContinuation E L
+⊢ ∃ a, meromorphicOrderAt L 1 = ↑a ∧ GPTConsolidatedDirect.freeDescent E.Point 2 = 2 ^ a
+'Campaign2Round27.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Try this:
+  [apply] exact HasseWeil.exists_hasMeromorphicContinuation E
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch22.lean:103:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+⊢ ∀ᶠ (z : ℂ) in 𝓝[≠] 1, |((z - 1) * logDeriv L z).re - ↑(Campaign2.dyadicRank E)| ≤ 1 / 2
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+⊢ ∀ᶠ (z : ℂ) in 𝓝[≠] 1, |((z - 1) * logDeriv L z).re - ↑(Campaign2.dyadicRank E)| ≤ 1 / 2
+'Campaign2Round28.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

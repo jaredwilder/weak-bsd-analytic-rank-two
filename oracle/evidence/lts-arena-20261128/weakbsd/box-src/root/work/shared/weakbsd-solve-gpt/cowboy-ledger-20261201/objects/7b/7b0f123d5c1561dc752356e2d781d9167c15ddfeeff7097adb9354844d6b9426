@@ -1,0 +1,123 @@
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch01.lean:13:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M B P Q SP SQ l,
+    (∀ n ∉ SP, P n = 0) ∧
+      (∀ n ∉ SQ, Q n = 0) ∧
+        LSeries (⇑P) 1 ≠ 0 ∧
+          LSeries (⇑Q) 1 ≠ 0 ∧
+            Meromorphic M ∧
+              (∀ (z : ℂ), 2 < z.re → LSeriesSummable (⇑B) z ∧ M z = LSeries (⇑B) z) ∧
+                B.IsMultiplicative ∧
+                  P.IsMultiplicative ∧
+                    Q.IsMultiplicative ∧
+                      (∀ (p k : ℕ), Nat.Prime p → (↑(WeierstrassCurve.LFunction E) * Q) (p ^ k) = (B * P) (p ^ k)) ∧
+                        l.NeBot ∧
+                          l ≤ 𝓝[≠] 1 ∧
+                            ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv M z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M B P Q SP SQ l,
+    (∀ n ∉ SP, P n = 0) ∧
+      (∀ n ∉ SQ, Q n = 0) ∧
+        LSeries (⇑P) 1 ≠ 0 ∧
+          LSeries (⇑Q) 1 ≠ 0 ∧
+            Meromorphic M ∧
+              (∀ (z : ℂ), 2 < z.re → LSeriesSummable (⇑B) z ∧ M z = LSeries (⇑B) z) ∧
+                B.IsMultiplicative ∧
+                  P.IsMultiplicative ∧
+                    Q.IsMultiplicative ∧
+                      (∀ (p k : ℕ), Nat.Prime p → (↑(WeierstrassCurve.LFunction E) * Q) (p ^ k) = (B * P) (p ^ k)) ∧
+                        l.NeBot ∧
+                          l ≤ 𝓝[≠] 1 ∧
+                            ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv M z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+'Campaign2Round01.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch01.lean:21:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L l,
+    l.NeBot ∧
+      l ≤ 𝓝[≠] 1 ∧
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv L z).re - ↑(Campaign2.dyadicRank E)| ≤ 1 / 2
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L l,
+    l.NeBot ∧
+      l ≤ 𝓝[≠] 1 ∧
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv L z).re - ↑(Campaign2.dyadicRank E)| ≤ 1 / 2
+'Campaign2Round02.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch01.lean:31:35: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M,
+    Meromorphic M ∧
+      (∀ (z : ℂ), 2 < z.re → M z = WeierstrassCurve.LSeries E z) ∧ meromorphicOrderAt M 1 = ↑(Module.finrank ℤ E.Point)
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M,
+    Meromorphic M ∧
+      (∀ (z : ℂ), 2 < z.re → M z = WeierstrassCurve.LSeries E z) ∧ meromorphicOrderAt M 1 = ↑(Module.finrank ℤ E.Point)
+'Campaign2Round03.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch01.lean:42:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun z => (z - 1) * logDeriv L z) (𝓝[≠] 1) (𝓝 ↑(Module.finrank ℤ E.Point))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun z => (z - 1) * logDeriv L z) (𝓝[≠] 1) (𝓝 ↑(Module.finrank ℤ E.Point))
+'Campaign2Round04.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch01.lean:50:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L l,
+    l.NeBot ∧
+      l ≤ 𝓝[≠] 1 ∧
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv L z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L l,
+    l.NeBot ∧
+      l ≤ 𝓝[≠] 1 ∧
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv L z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+'Campaign2Round05.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch01.lean:57:43: error: unclosed mathematical obligation
+case h3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch01.lean:57:43: error: unclosed mathematical obligation
+case hsmall
+⊢ GPTConsolidated.ShaDyadicTest
+case h3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+case hsmall
+⊢ GPTConsolidated.ShaDyadicTest
+'Campaign2Round06.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/rounds/Batch01.lean:71:35: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M S P Q,
+    Meromorphic M ∧
+      (∀ i ∈ S, Differentiable ℂ (P i)) ∧
+        (∀ i ∈ S, Differentiable ℂ (Q i)) ∧
+          (∀ i ∈ S, P i 1 ≠ 0) ∧
+            (∀ i ∈ S, Q i 1 ≠ 0) ∧
+              (∀ (z : ℂ), 3 / 2 < z.re → WeierstrassCurve.LSeries E z = ((∏ i ∈ S, P i z) / ∏ i ∈ S, Q i z) * M z) ∧
+                meromorphicOrderAt M 1 = ↑(Module.finrank ℤ E.Point)
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M S P Q,
+    Meromorphic M ∧
+      (∀ i ∈ S, Differentiable ℂ (P i)) ∧
+        (∀ i ∈ S, Differentiable ℂ (Q i)) ∧
+          (∀ i ∈ S, P i 1 ≠ 0) ∧
+            (∀ i ∈ S, Q i 1 ≠ 0) ∧
+              (∀ (z : ℂ), 3 / 2 < z.re → WeierstrassCurve.LSeries E z = ((∏ i ∈ S, P i z) / ∏ i ∈ S, Q i z) * M z) ∧
+                meromorphicOrderAt M 1 = ↑(Module.finrank ℤ E.Point)
+'Campaign2Round07.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

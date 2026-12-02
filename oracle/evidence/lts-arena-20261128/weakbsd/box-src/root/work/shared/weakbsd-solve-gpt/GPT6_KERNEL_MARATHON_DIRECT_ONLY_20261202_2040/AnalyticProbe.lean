@@ -1,0 +1,19 @@
+import H1TailGammaProbe
+open Real Set MeasureTheory
+#check Integrable.mono'
+#check Integrable.mono
+#check IntegrableOn
+#check Real.GammaIntegral_convergent
+#check setIntegral_mono_on
+#check setIntegral_mono_set
+#check setIntegral_mono_of_nonneg
+#check integrableOn_mul
+#check integrableOn_Ioi_comp_mul_left_iff
+#check integrableOn_exp_mul_Ioi
+#check integral_exp_mul_Ioi
+#check Real.log_nonneg
+#check Real.log_le_sub_one_of_pos
+#check Real.exp_add
+#check IntegrableOn.mono_set
+#check integrableOn_Ioi
+#check integrableOn_Ioi_iff

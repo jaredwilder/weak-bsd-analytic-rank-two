@@ -1,0 +1,214 @@
+open HurwitzZeta
+set_option maxHeartbeats 1000000
+
+theorem theta_product_hasSumS (a b α β : ℝ) (hα : 0 < α) (hβ : 0 < β) {t : ℝ} (ht : 0 < t) :
+    HasSum (fun mn : ℤ × ℤ => Real.exp (-Real.pi * ((mn.1 : ℝ) + a) ^ 2 * (α * t)) *
+        (((mn.2 : ℝ) + b) * Real.exp (-Real.pi * ((mn.2 : ℝ) + b) ^ 2 * (β * t))))
+      (evenKernel (a : UnitAddCircle) (α * t) * oddKernel (b : UnitAddCircle) (β * t)) := by
+  have h1 := hasSum_int_evenKernel a (mul_pos hα ht)
+  have h2 := hasSum_int_oddKernel b (mul_pos hβ ht)
+  have s1 : Summable fun n : ℤ => ‖Real.exp (-Real.pi * ((n : ℝ) + a) ^ 2 * (α * t))‖ := by
+    simpa [Real.norm_eq_abs] using (summable_abs_iff.2 h1.summable)
+  have s2 : Summable fun n : ℤ => ‖((n : ℝ) + b) * Real.exp (-Real.pi * ((n : ℝ) + b) ^ 2 * (β * t))‖ := by
+    simpa [Real.norm_eq_abs] using (summable_abs_iff.2 h2.summable)
+  exact h1.mul h2 (summable_mul_of_summable_norm s1 s2)
+
+theorem theta_product_mellinS (a b α β : ℝ) (hα : 0 < α) (hβ : 0 < β) {s : ℂ} (hs : 0 < s.re)
+    (hsum : Summable fun mn : ℤ × ℤ => ‖(((mn.2 : ℝ) + b : ℝ) : ℂ)‖ /
+      (Real.pi * (α * ((mn.1 : ℝ) + a) ^ 2 + β * ((mn.2 : ℝ) + b) ^ 2)) ^ s.re) :
+    HasSum (fun mn : ℤ × ℤ => Complex.Gamma s * (((mn.2 : ℝ) + b : ℝ) : ℂ) /
+        ((Real.pi * (α * ((mn.1 : ℝ) + a) ^ 2 + β * ((mn.2 : ℝ) + b) ^ 2) : ℝ) : ℂ) ^ s)
+      (mellin (fun t => ((evenKernel (a : UnitAddCircle) (α * t) *
+        oddKernel (b : UnitAddCircle) (β * t) : ℝ) : ℂ)) s) := by
+  refine hasSum_mellin (a := fun mn : ℤ × ℤ => (((mn.2 : ℝ) + b : ℝ) : ℂ))
+    (p := fun mn : ℤ × ℤ => Real.pi * (α * ((mn.1 : ℝ) + a) ^ 2 + β * ((mn.2 : ℝ) + b) ^ 2)) ?_ hs ?_ hsum
+  · intro mn
+    by_cases h : ((mn.2 : ℝ) + b) = 0
+    · left; simp [h]
+    · right
+      have : 0 < ((mn.2 : ℝ) + b) ^ 2 := by positivity
+      have : 0 ≤ ((mn.1 : ℝ) + a) ^ 2 := sq_nonneg _
+      positivity
+  · intro t ht
+    have h := (theta_product_hasSumS a b α β hα hβ (t := t) ht)
+    have h' := (Complex.ofRealCLM.hasSum h)
+    convert h' using 1
+    funext mn
+    simp only [Complex.ofRealCLM_apply]
+    push_cast
+    rw [show (-((Real.pi : ℂ) * ((α : ℂ) * ((mn.1 : ℂ) + a) ^ 2 + (β : ℂ) * ((mn.2 : ℂ) + b) ^ 2)) * (t : ℂ)) =
+      (-(Real.pi : ℂ) * ((mn.1 : ℂ) + a) ^ 2 * ((α : ℂ) * (t : ℂ))) +
+        (-(Real.pi : ℂ) * ((mn.2 : ℂ) + b) ^ 2 * ((β : ℂ) * (t : ℂ))) by ring,
+      Complex.exp_add]
+    ring
+    all_goals first | rfl | simp
+
+
+
+open HurwitzZeta Filter Asymptotics
+
+lemma isBigO_comp_mul {h : ℝ → ℝ} {c p : ℝ} (hc : 0 < c)
+    (H : h =O[atTop] fun x => Real.exp (-p * x)) :
+    (fun x => h (c * x)) =O[atTop] fun x => Real.exp (-(p * c) * x) := by
+  have ht : Tendsto (fun x : ℝ => c * x) atTop atTop := tendsto_id.const_mul_atTop hc
+  have := H.comp_tendsto ht
+  simpa [Function.comp_def, mul_assoc, neg_mul] using this
+
+lemma isBigO_sub_comp_mul {h : ℝ → ℝ} {c p d : ℝ} (hc : 0 < c)
+    (H : (fun x => h x - d) =O[atTop] fun x => Real.exp (-p * x)) :
+    (fun x => h (c * x) - d) =O[atTop] fun x => Real.exp (-(p * c) * x) :=
+  isBigO_comp_mul (h := fun x => h x - d) hc H
+
+noncomputable def cmFEPairS (a b : UnitAddCircle) (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) : WeakFEPair ℂ where
+  f x := ((evenKernel a (α * x) * oddKernel b (β * x) : ℝ) : ℂ)
+  g x := ((α ^ (-(1 : ℝ) / 2) * β ^ (-(3 : ℝ) / 2) *
+      (cosKernel a (α⁻¹ * x) * sinKernel b (β⁻¹ * x)) : ℝ) : ℂ)
+  k := 2
+  ε := 1
+  f₀ := 0
+  g₀ := 0
+  hf_int := (Complex.continuous_ofReal.comp_continuousOn
+    (((continuousOn_evenKernel a).comp (continuousOn_const.mul continuousOn_id)
+        (fun x (hx : 0 < x) => mul_pos hα hx)).mul
+      ((continuousOn_oddKernel b).comp (continuousOn_const.mul continuousOn_id)
+        (fun x (hx : 0 < x) => mul_pos hβ hx)))).locallyIntegrableOn measurableSet_Ioi
+  hg_int := (Complex.continuous_ofReal.comp_continuousOn
+    (continuousOn_const.mul
+      (((continuousOn_cosKernel a).comp (continuousOn_const.mul continuousOn_id)
+        (fun x (hx : 0 < x) => mul_pos (inv_pos.2 hα) hx)).mul
+      ((continuousOn_sinKernel b).comp (continuousOn_const.mul continuousOn_id)
+        (fun x (hx : 0 < x) => mul_pos (inv_pos.2 hβ) hx))))).locallyIntegrableOn measurableSet_Ioi
+  hk := by norm_num
+  hε := one_ne_zero
+  h_feq x hx := by
+    have hx' : (0 : ℝ) < x := hx
+    simp only [one_mul]
+    have e1 : α * (1 / x) = 1 / (α⁻¹ * x) := by field_simp
+    have e2 : β * (1 / x) = 1 / (β⁻¹ * x) := by field_simp
+    rw [e1, e2, evenKernel_functional_equation, oddKernel_functional_equation, one_div_one_div,
+      one_div_one_div]
+    have ha : 0 < α⁻¹ * x := by positivity
+    have hb : 0 < β⁻¹ * x := by positivity
+    have key : 1 / (1 / (α⁻¹ * x)) ^ ((1 : ℝ) / 2) * (1 / (1 / (β⁻¹ * x)) ^ ((3 : ℝ) / 2)) =
+        x ^ (2 : ℝ) * (α ^ (-(1 : ℝ) / 2) * β ^ (-(3 : ℝ) / 2)) := by
+      rw [Real.div_rpow zero_le_one ha.le, Real.div_rpow zero_le_one hb.le, Real.one_rpow, Real.one_rpow, one_div_one_div, one_div_one_div, Real.mul_rpow (by positivity) hx'.le,
+        Real.mul_rpow (by positivity) hx'.le, Real.inv_rpow hα.le, Real.inv_rpow hβ.le,
+        ← Real.rpow_neg hα.le, ← Real.rpow_neg hβ.le]
+      have : x ^ ((1 : ℝ) / 2) * x ^ ((3 : ℝ) / 2) = x ^ (2 : ℝ) := by
+        rw [← Real.rpow_add hx']; norm_num
+      rw [show -((1 : ℝ) / 2) = -(1 : ℝ) / 2 by ring, show -((3 : ℝ) / 2) = -(3 : ℝ) / 2 by ring]
+      calc _ = (x ^ ((1 : ℝ) / 2) * x ^ ((3 : ℝ) / 2)) * (α ^ (-(1 : ℝ) / 2) * β ^ (-(3 : ℝ) / 2)) := by ring
+        _ = _ := by rw [this]
+    push_cast
+    rw [smul_eq_mul]
+    have : (1 / (1 / (α⁻¹ * x)) ^ ((1 : ℝ) / 2) * cosKernel a (α⁻¹ * x)) *
+        (1 / (1 / (β⁻¹ * x)) ^ ((3 : ℝ) / 2) * sinKernel b (β⁻¹ * x)) =
+        x ^ (2 : ℝ) * (α ^ (-(1 : ℝ) / 2) * β ^ (-(3 : ℝ) / 2) *
+          (cosKernel a (α⁻¹ * x) * sinKernel b (β⁻¹ * x))) := by
+      calc _ = (1 / (1 / (α⁻¹ * x)) ^ ((1 : ℝ) / 2) * (1 / (1 / (β⁻¹ * x)) ^ ((3 : ℝ) / 2))) *
+            (cosKernel a (α⁻¹ * x) * sinKernel b (β⁻¹ * x)) := by ring
+        _ = _ := by rw [key]; ring
+    exact_mod_cast this
+  hf_top r := by
+    obtain ⟨p, hp, hE⟩ := isBigO_atTop_evenKernel_sub a
+    obtain ⟨q, hq, hO⟩ := isBigO_atTop_oddKernel b
+    exact decay_mul (bounded_of_sub_exp (mul_pos hp hα) (isBigO_sub_comp_mul hα hE))
+      (mul_pos hq hβ) (isBigO_comp_mul hβ hO) r
+  hg_top r := by
+    obtain ⟨p, hp, hC⟩ := isBigO_atTop_cosKernel_sub a
+    obtain ⟨q, hq, hS⟩ := isBigO_atTop_sinKernel b
+    have hu := bounded_of_sub_exp (mul_pos hp (inv_pos.2 hα)) (isBigO_sub_comp_mul (inv_pos.2 hα) hC)
+    have hv := isBigO_comp_mul (inv_pos.2 hβ) hS
+    have hv' := hv.const_mul_left (α ^ (-(1 : ℝ) / 2) * β ^ (-(3 : ℝ) / 2))
+    have := decay_mul hu (mul_pos hq (inv_pos.2 hβ)) hv' r
+    simpa [mul_comm, mul_left_comm, mul_assoc] using this
+
+theorem cmFEPairS_differentiable (a b : UnitAddCircle) (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) (s : ℂ) :
+    DifferentiableAt ℂ (cmFEPairS a b α β hα hβ).Λ s :=
+  (cmFEPairS a b α β hα hβ).differentiableAt_Λ (Or.inr rfl) (Or.inr rfl)
+
+
+
+/-- SUM-OF-BLOCKS template for a character-twisted CM L-function: a finite family of scaled CM pairs,
+    block i with shifts (a i, b i) and complex weight w i (e.g. χ_n of the residue class). -/
+noncomputable def blockLambda {ι : Type*} (S : Finset ι) (w : ι → ℂ) (a b : ι → UnitAddCircle)
+    (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) (s : ℂ) : ℂ :=
+  ∑ i ∈ S, w i * (cmFEPairS (a i) (b i) α β hα hβ).Λ s
+
+/-- Every block sum is entire (the first analytic wall of the twisted close, for ANY weights and shifts). -/
+theorem blockLambda_differentiable {ι : Type*} (S : Finset ι) (w : ι → ℂ) (a b : ι → UnitAddCircle)
+    (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) :
+    Differentiable ℂ (blockLambda S w a b α β hα hβ) := by
+  intro s
+  unfold blockLambda
+  exact DifferentiableAt.fun_sum (fun i _ =>
+    (differentiableAt_const _).mul (cmFEPairS_differentiable _ _ _ _ _ _ s))
+
+open IsDedekindDomain WithZero IsDiscreteValuationRing
+
+
+
+theorem pow12_ne_exp_n (x : ℤᵐ⁰) (n : ℤ) (hn : ¬ (12 : ℤ) ∣ n) : x ^ 12 ≠ exp n := by
+  rcases eq_or_ne x 0 with rfl | hx
+  · simpa using (WithZero.exp_ne_zero (a := n)).symm
+  · rw [← WithZero.exp_log hx, ← WithZero.exp_nsmul]
+    intro h
+    have := WithZero.exp_injective h
+    apply hn
+    refine ⟨WithZero.log x, ?_⟩
+    rw [← this, nsmul_eq_mul]
+    push_cast
+    ring
+
+section redC
+variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+
+theorem val_Δ_vc_ne_one_gen (W : WeierstrassCurve K) (n : ℤ) (hn : ¬ (12 : ℤ) ∣ n)
+    (hW : HeightOneSpectrum.valuation K (maximalIdeal R) W.Δ = exp (-n))
+    (C : WeierstrassCurve.VariableChange K) :
+    HeightOneSpectrum.valuation K (maximalIdeal R) (C • W).Δ ≠ 1 := by
+  rw [WeierstrassCurve.variableChange_Δ, map_mul, map_pow, hW]
+  intro h
+  apply pow12_ne_exp_n (HeightOneSpectrum.valuation K (maximalIdeal R) (C.u⁻¹ : Kˣ)) n hn
+  have h6 : exp (-n) * exp n = (1 : ℤᵐ⁰) := by rw [← WithZero.exp_add]; simp
+  calc _ = HeightOneSpectrum.valuation K (maximalIdeal R) (C.u⁻¹ : Kˣ) ^ 12 *
+        (exp (-n) * exp n) := by rw [h6, mul_one]
+    _ = exp n := by rw [← mul_assoc, h, one_mul]
+
+theorem not_good_minimal_gen (W : WeierstrassCurve K) (n : ℤ) (hn : ¬ (12 : ℤ) ∣ n)
+    (hW : HeightOneSpectrum.valuation K (maximalIdeal R) W.Δ = exp (-n)) :
+    ¬ (W.minimal R).HasGoodReduction R := by
+  intro h
+  exact val_Δ_vc_ne_one_gen R W n hn hW _ h.goodReduction
+
+theorem not_mult_c4_zero_vc (W : WeierstrassCurve K) (hc : W.c₄ = 0)
+    (C : WeierstrassCurve.VariableChange K)
+    (hc' : HeightOneSpectrum.valuation K (maximalIdeal R) (C • W).c₄ = 1) : False := by
+  rw [WeierstrassCurve.variableChange_c₄, hc, mul_zero, map_zero] at hc'
+  exact zero_ne_one hc'
+
+theorem not_mult_minimal_c4 (W : WeierstrassCurve K) (hc : W.c₄ = 0) :
+    ¬ (W.minimal R).HasMultiplicativeReduction R := fun h =>
+  not_mult_c4_zero_vc R W hc _ h.multiplicativeReduction
+end redC
+
+theorem dvr_val_three (v : HeightOneSpectrum (NumberField.RingOfIntegers ℚ))
+    (hv : v.asIdeal = Ideal.span {((3 : ℤ) : NumberField.RingOfIntegers ℚ)}) :
+    HeightOneSpectrum.valuation (v.adicCompletion ℚ)
+      (IsDiscreteValuationRing.maximalIdeal (v.adicCompletionIntegers ℚ)) 3 = exp (-1 : ℤ) := by
+  have hm := completion_maximalIdeal_eq v (p := 3) (by norm_num) hv
+  have h := HeightOneSpectrum.valuation_of_algebraMap (K := v.adicCompletion ℚ)
+    (IsDiscreteValuationRing.maximalIdeal (v.adicCompletionIntegers ℚ))
+    ((3 : ℤ) : v.adicCompletionIntegers ℚ)
+  have hne : ((3 : ℤ) : v.adicCompletionIntegers ℚ) ≠ 0 := by
+    intro h0
+    have h1 := congrArg (fun x : v.adicCompletionIntegers ℚ => Valued.v (x : v.adicCompletion ℚ)) h0
+    simp only [ZeroMemClass.coe_zero, map_zero] at h1
+    rw [show (((3 : ℤ) : v.adicCompletionIntegers ℚ) : v.adicCompletion ℚ) =
+      ((3 : ℤ) : v.adicCompletion ℚ) by push_cast; rfl, completion_val_gen v (by norm_num) hv] at h1
+    exact exp_ne_zero h1
+  rw [HeightOneSpectrum.intValuation_singleton _ hne (by exact hm)] at h
+  convert h using 2
+  simp
+  norm_cast

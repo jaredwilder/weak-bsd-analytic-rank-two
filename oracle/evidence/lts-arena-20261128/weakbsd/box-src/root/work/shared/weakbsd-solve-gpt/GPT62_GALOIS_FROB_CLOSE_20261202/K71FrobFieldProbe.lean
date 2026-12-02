@@ -1,0 +1,19 @@
+import K71TrueAffineField
+open GPT62GeneralFrob GPT62Morning InfiniteGalois
+#check @InfiniteGalois.normalAutEquivQuotient
+#check @InfiniteGalois.normalAutEquivQuotient_apply
+#check @IntermediateField.restrictNormalHom
+#check @AlgEquiv.restrictNormalHom
+#check @IntermediateField.fixingSubgroup
+#check @Subgroup.FiniteIndex
+#check @orderOf_injective
+#check @MulEquiv.orderOf_eq
+#check @MulEquiv.orderOf_eq
+#check @QuotientGroup.mk'
+#check @IsGalois.card_aut_eq_finrank
+#check @IsGalois.mk
+#check @IsGalois.to_normal
+#check @IsGalois.to_isSeparable
+#check @IntermediateField.finrank_eq_fixingSubgroup_index
+#check @IntermediateField.normal_iff_isGalois
+#check @InfiniteGalois.normal_iff_isGalois

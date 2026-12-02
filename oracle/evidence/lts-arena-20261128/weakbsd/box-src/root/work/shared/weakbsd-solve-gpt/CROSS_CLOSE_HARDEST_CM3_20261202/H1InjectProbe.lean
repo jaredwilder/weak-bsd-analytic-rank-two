@@ -1,0 +1,20 @@
+import ActualH71RationalKummer
+open CrossCloseCM3 CrossCloseKummerFp CrossCloseMorning
+#check QuotientAddGroup.map_mk
+#check QuotientAddGroup.eq_zero_iff
+#check QuotientAddGroup.eq_iff_sub_mem
+#check QuotientAddGroup.mk_surjective
+#check QuotientAddGroup.mk_add
+#check QuotientAddGroup.map_mk
+#check CrossCloseKummerFp.kummer_injective
+#check CrossCloseKummerFp.fixedHom
+#check CrossCloseKummerFp.fixedClass
+#check CrossCloseKummerFp.klass_eq_iff
+#check Submodule.mem_span_singleton
+#check Submodule.mem_span_singleton.mpr
+#check Submodule.mem_span_singleton.mp
+#check Submodule.mem_span_pair
+#check AddMonoidHom.map_nsmul
+#check Subgroup.add_mem
+#check AddSubgroup.mem_mk
+#check QuotientAddGroup.eq_zero_iff

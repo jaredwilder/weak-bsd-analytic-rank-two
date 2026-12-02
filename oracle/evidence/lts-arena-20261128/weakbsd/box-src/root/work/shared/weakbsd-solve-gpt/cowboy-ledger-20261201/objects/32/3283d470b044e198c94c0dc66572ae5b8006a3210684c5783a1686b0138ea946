@@ -1,0 +1,15 @@
+import MeshProof
+import Mathlib
+#check Finset.prod_eq_zero
+#check Finset.prod_ne_zero_iff
+#check Finset.prod_ne_zero_iff
+#check Finset.prod_ne_zero_iff
+#check Finset.mem_range
+#check AnalyticAt.analyticOrderAt_eq_zero
+#check analyticOrderAt_centeredMonomial
+#check Finset.prod_ne_zero_iff
+#check Finset.prod_ne_zero_iff
+#check Finset.prod_ne_zero_iff
+#check Finset.prod_ne_zero_iff
+#check Finset.prod_ne_zero_iff
+#check Finset.prod_ne_zero_iff

@@ -1,0 +1,6 @@
+import ExecutableTrue80755Array
+#eval GPT6Aux80755Pos.actual80755Coeff802000 1
+#eval GPT6Aux80755Pos.actual80755Coeff802000 2
+#eval GPT6Aux80755Pos.actual80755Coeff802000 3
+#eval GPT6Aux80755Pos.actual80755Coeff802000 49
+#eval GPT6Aux80755Pos.actual80755Coeff802000 203

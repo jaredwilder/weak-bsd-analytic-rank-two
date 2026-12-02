@@ -1,0 +1,17 @@
+import E2605FastOneDimAllCoefficients
+import Mathlib
+#check jacobiSym.trichotomy
+#check abs_add_le
+#check abs_le
+#check Int.card_Icc
+#check Int.toNat_of_nonneg
+#check Finset.sum_const
+#check nsmul_eq_mul
+#check Nat.cast_two
+#check natCast_zsmul
+#check abs_mul
+#check abs_mul_le
+#check abs_of_nonneg
+#check abs_of_nonpos
+#check abs_sum_le_sum_abs
+#check Finset.abs_sum_le_sum_abs

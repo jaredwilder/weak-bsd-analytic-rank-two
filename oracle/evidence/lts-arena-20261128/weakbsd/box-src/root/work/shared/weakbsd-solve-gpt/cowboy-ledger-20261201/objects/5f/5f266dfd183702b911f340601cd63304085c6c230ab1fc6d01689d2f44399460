@@ -1,0 +1,74 @@
+/root/work/shared/weakbsd-solve-gpt/campaign2/FullTarget.lean:11:33: error: unclosed corrected-model/residue obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M B P Q SP SQ l,
+    (∀ n ∉ SP, P n = 0) ∧
+      (∀ n ∉ SQ, Q n = 0) ∧
+        LSeries (⇑P) 1 ≠ 0 ∧
+          LSeries (⇑Q) 1 ≠ 0 ∧
+            Meromorphic M ∧
+              (∀ (z : ℂ), 2 < z.re → LSeriesSummable (⇑B) z ∧ M z = LSeries (⇑B) z) ∧
+                B.IsMultiplicative ∧
+                  P.IsMultiplicative ∧
+                    Q.IsMultiplicative ∧
+                      (∀ (p k : ℕ), Nat.Prime p → (↑(WeierstrassCurve.LFunction E) * Q) (p ^ k) = (B * P) (p ^ k)) ∧
+                        l.NeBot ∧
+                          l ≤ 𝓝[≠] 1 ∧
+                            ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv M z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M B P Q SP SQ l,
+    (∀ n ∉ SP, P n = 0) ∧
+      (∀ n ∉ SQ, Q n = 0) ∧
+        LSeries (⇑P) 1 ≠ 0 ∧
+          LSeries (⇑Q) 1 ≠ 0 ∧
+            Meromorphic M ∧
+              (∀ (z : ℂ), 2 < z.re → LSeriesSummable (⇑B) z ∧ M z = LSeries (⇑B) z) ∧
+                B.IsMultiplicative ∧
+                  P.IsMultiplicative ∧
+                    Q.IsMultiplicative ∧
+                      (∀ (p k : ℕ), Nat.Prime p → (↑(WeierstrassCurve.LFunction E) * Q) (p ^ k) = (B * P) (p ^ k)) ∧
+                        l.NeBot ∧
+                          l ≤ 𝓝[≠] 1 ∧
+                            ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv M z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+'Campaign2Attack.whole_corrected_prime' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/FullTarget.lean:17:33: error: unclosed arithmetic/analytic residue estimate
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L l,
+    l.NeBot ∧
+      l ≤ 𝓝[≠] 1 ∧
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv L z).re - ↑(Campaign2.dyadicRank E)| ≤ 1 / 2
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L l,
+    l.NeBot ∧
+      l ≤ 𝓝[≠] 1 ∧
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv L z).re - ↑(Campaign2.dyadicRank E)| ≤ 1 / 2
+'Campaign2Attack.whole_descent_residue' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign2/FullTarget.lean:22:35: error: missing verified modularity
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+/root/work/shared/weakbsd-solve-gpt/campaign2/FullTarget.lean:20:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (30000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+'Campaign2Attack.whole_residue_from_modularity' does not depend on any axioms
+/root/work/shared/weakbsd-solve-gpt/campaign2/FullTarget.lean:35:35: error: missing global model and rank
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M,
+    Meromorphic M ∧
+      (∀ (z : ℂ), 2 < z.re → M z = WeierstrassCurve.LSeries E z) ∧ meromorphicOrderAt M 1 = ↑(Module.finrank ℤ E.Point)
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ M,
+    Meromorphic M ∧
+      (∀ (z : ℂ), 2 < z.re → M z = WeierstrassCurve.LSeries E z) ∧ meromorphicOrderAt M 1 = ↑(Module.finrank ℤ E.Point)
+'Campaign2Attack.whole_from_local_central_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

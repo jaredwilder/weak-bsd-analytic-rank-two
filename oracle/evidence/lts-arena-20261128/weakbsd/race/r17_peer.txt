@@ -1,0 +1,34 @@
+solve/e5_close.lean
+solve/e5_close2.lean
+solve/e5f_A.lean
+F=solve/e5_close.lean
+515:    (u : Kˣ) (m : Multiplicative ℤ) :
+516:    v.valuationOfNeZero u = m ↔ v.valuation K (u : K) = (m : WithZero (Multiplicative ℤ)) := by
+522:    (n : ℤ) ∣ Multiplicative.toAdd (v.valuationOfNeZero u) := by
+527:  exact ⟨Multiplicative.toAdd (v.valuationOfNeZero z), by rw [hu]; simp [toAdd_pow]⟩
+533:      Multiplicative.ofAdd ((Multiplicative.toAdd (v.valuationOfNeZero u) : ℤ) : ZMod n) :=
+540:      (n : ℤ) ∣ Multiplicative.toAdd (v.valuationOfNeZero u) := by
+1070:    Multiplicative.toAdd (v.valuationOfNeZero x) =
+1072:  have h : (v.valuationOfNeZero x : WithZero (Multiplicative ℤ)) =
+1572:noncomputable def sUnitValuation : S.unit K →* (S → Multiplicative ℤ) where
+1668:    show ((_ : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) = _ from
+1931:def mapVariableChange : (C • W).toAffine.Point →+ W.toAffine.Point where
+2485:noncomputable def μ : Multiplicative W.Point →* W.M :=
+2486:  .ofMapMulMulEqOne (f := μ₀ ∘ Multiplicative.toAdd) (by simp) fun P' Q' R' ↦ by
+2604:lemma ker_μ_eq : (μ (W := W)).ker = (nsmulAddMonoidHom 2).range.toSubgroup := by
+2606:  obtain ⟨P, rfl⟩ := Multiplicative.ofAdd.surjective P'
+2607:  rw [MonoidHom.mem_ker, μ_apply, Multiplicative.mem_toSubgroup, toAdd_ofAdd,
+2608:    AddMonoidHom.mem_range]
+2609:  simp only [nsmulAddMonoidHom_apply]
+2618:lemma finite_index_range_nsmulAddMonoidHom_two_iff :
+2619:    (nsmulAddMonoidHom (α := W.Point) 2).range.FiniteIndex ↔ Finite (μ (W := W)).range := by
+3019:    (2 : ℤ) ∣ Multiplicative.toAdd (w.valuationOfNeZero u) := by
+3035:    (2 : ℤ) ∣ Multiplicative.toAdd (w.valuationOfNeZero u) := by
+3052:    (2 : ℤ) ∣ Multiplicative.toAdd (w.valuationOfNeZero u) := by
+3109:          (2 : ℤ) ∣ Multiplicative.toAdd (w.valuationOfNeZero u) :=
+3169:  obtain ⟨P, rfl⟩ := Multiplicative.ofAdd.surjective P
+3205:theorem finite_index_range_nsmulAddMonoidHom_two :
+3206:    (nsmulAddMonoidHom (α := W.Point) 2).range.FiniteIndex := by
+3207:  rw [finite_index_range_nsmulAddMonoidHom_two_iff]
+3249:  exact AddCommGroup.fg_of_descent' (W.finite_index_range_nsmulAddMonoidHom_two R) H₂ hC
+3260:  exact AddGroup.fg_of_surjective (f := (Point.equivVariableChange W C).toAddMonoidHom)

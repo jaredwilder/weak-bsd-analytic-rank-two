@@ -1,0 +1,9 @@
+import Mathlib
+#check HasDerivAt.const_sub
+#check HasDerivAt.const_add
+#check HasDerivAt.id_sub
+#check HasDerivAt.sub_const
+#check HasDerivAt.const_mul
+#check HasDerivAt.neg
+#check HasDerivAt.mul_const
+#check HasDerivAt.comp

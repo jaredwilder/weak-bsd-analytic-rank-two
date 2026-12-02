@@ -1,0 +1,26 @@
+import ActualAntiRepresentative
+import K31TwistModel
+import Mathlib
+open WeierstrassCurve WeierstrassCurve.Affine GPT6ActualAuxProduct
+#check QuadraticAlgebra.re_star
+#check QuadraticAlgebra.im_star
+#check QuadraticAlgebra.re_mul
+#check QuadraticAlgebra.im_mul
+#check QuadraticAlgebra.re_neg
+#check QuadraticAlgebra.im_neg
+#check QuadraticAlgebra.re_algebraMap
+#check QuadraticAlgebra.im_algebraMap
+#check QuadraticAlgebra.re_omega
+#check QuadraticAlgebra.im_omega
+#check QuadraticAlgebra.ext
+#check QuadraticAlgebra.omega
+#check QuadraticAlgebra.im
+#check QuadraticAlgebra.re
+#check GPT6ActualAuxProduct.true_sqrt_minus31
+#check GPT6ActualAuxProduct.conj31_apply
+#check GPT6ActualAuxProduct.fixed_coordinate31
+#check CrossCloseOdd.equation_f
+#check FearlessSquarefreeAnalytic.W
+#check WeierstrassCurve.Affine.equation_iff_nonsingular
+#check WeierstrassCurve.Affine.Point.some.injEq
+#check WeierstrassCurve.Affine.Point.neg_some

@@ -1,0 +1,11 @@
+/root/work/shared/weakbsd-solve-gpt/Step01.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/Step01.lean:11:5: warning: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GPTWeakBSD.pointwise_completion_forces_zero_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPTWeakBSD.close_from_jet' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+import RowsCore
+#check List.forall_mem_append
+#check List.Forall_append
+#check List.forall_mem_of_forall_mem
+#check List.Forall.mem
+#check List.forall_mem_iff_forall
+#check List.mem_append
+#check List.Forall
+#check FearlessGridWitness.cells0_valid

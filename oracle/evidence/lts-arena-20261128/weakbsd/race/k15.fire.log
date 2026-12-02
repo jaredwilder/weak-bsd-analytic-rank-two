@@ -1,0 +1,14 @@
+/root/arena/race2/k15.lean:100:69: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/race2/k15.lean:130:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'AR.rank_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W100_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W100_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RESULT k15.lean CLEAN

@@ -1,0 +1,10 @@
+import SpectralGram
+import KernelRankOneRelease
+import CMNonprincipal31
+import Heegner31ProperEquivalence
+/-! Read-only integration of actual latest peer arithmetic releases. -/
+#print axioms GPT6RankOneObstruction.E2605_exact_twodivision_quotient_card
+#print axioms GPT6RankOneObstruction.E2605_exact_two_torsion_card
+#print axioms GPT6RankOneObstruction.universal_rankone_lower_bridge_of_index_bound
+#print axioms GPT6HardClose.E2605_explicit_third_half_moment_positive
+#print axioms FearlessSpectral.gram_posDef

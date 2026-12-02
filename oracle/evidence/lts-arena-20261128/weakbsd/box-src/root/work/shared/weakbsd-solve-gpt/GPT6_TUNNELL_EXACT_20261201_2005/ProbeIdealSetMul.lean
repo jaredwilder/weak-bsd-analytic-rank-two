@@ -1,0 +1,17 @@
+import Mathlib
+#check Set.insert_mul
+#check Set.mul_insert
+#check Set.mul_singleton
+#check Set.singleton_mul
+#check Set.insert_mul
+#check Set.insert_mul_set
+#check Ideal.span_mul_span
+#check Ideal.span_insert
+#check Ideal.span_union
+#check Ideal.span_singleton_mul_span_singleton
+#check sup_mul
+#check mul_sup
+#check Ideal.sup_mul
+#check Ideal.mul_sup
+#check Ideal.span_singleton_mul_span_singleton
+#check Set.singleton_mul_singleton

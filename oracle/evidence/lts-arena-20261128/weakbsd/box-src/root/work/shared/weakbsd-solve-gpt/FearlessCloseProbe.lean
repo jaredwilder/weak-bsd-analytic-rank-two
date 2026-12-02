@@ -1,0 +1,16 @@
+import FearlessE2605Rank
+#check Nat.dvd_mul
+#check Nat.dvd_mul_iff
+#check Nat.dvd_mul_iff_exists_dvd_dvd
+#check Nat.dvd_prime_pow
+#check Nat.Coprime.dvd_mul
+#check Int.natAbs_dvd_natAbs
+#check Int.natAbs_eq_natAbs_iff
+#check Int.natAbs_eq_iff
+#check AddMonoidHom.map_add
+#check FearlessE2605.E2605D.sq_zero_imp
+#check FearlessE2605.E2605D.sq_eq_of
+#check AddSubgroup.index_ker
+#check Int.Prime.dvd_pow'
+#check Int.Prime.dvd_mul
+#check Int.dvd_mul

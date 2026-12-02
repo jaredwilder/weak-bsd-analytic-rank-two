@@ -1,0 +1,16 @@
+import Actual2605Dirichlet
+import Mathlib
+#check DirichletCharacter.factorsThrough_conductor
+#check DirichletCharacter.conductor_mem_conductorSet
+#check DirichletCharacter.factorsThrough_iff_ker_unitsMap
+#check DirichletCharacter.FactorsThrough
+#check Nat.mem_divisors
+#check Nat.divisors
+#check Finset.mem_insert
+#check ZMod.intCast_eq_intCast_iff_dvd_sub
+#check ZMod.intCast_cast
+#check Nat.dvd_mul_right
+#check DirichletCharacter.changeLevel_eq_cast_of_dvd'
+#check DirichletCharacter.isPrimitive_def
+#check DirichletCharacter.conductor_dvd_level
+#check DirichletCharacter.conductor_eq_zero_iff_level_eq_zero

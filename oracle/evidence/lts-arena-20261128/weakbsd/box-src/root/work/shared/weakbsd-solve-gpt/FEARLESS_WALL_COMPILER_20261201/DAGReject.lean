@@ -1,0 +1,2 @@
+import WallDAG
+compile_wall_dag invalid_candidate via WeierstrassCurve.Affine.Rat.weakBSD

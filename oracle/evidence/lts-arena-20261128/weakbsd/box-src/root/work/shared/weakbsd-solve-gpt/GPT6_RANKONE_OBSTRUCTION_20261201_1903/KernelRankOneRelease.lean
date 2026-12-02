@@ -1,0 +1,29 @@
+import OneGeneratorRankGap
+import ExactTwoIndex32
+import UniversalSelmerRankOneGate
+import K5000FirstMomentOnly
+/-!
+CURRENT BEST ACTUAL BD RANK-ONE ARITHMETIC KERNEL RELEASE.
+All declarations are theorems with Lean proofs; the conditional
+Euler-system/analytic lower-rank implication is explicit and still open.
+The original all-curves BSD conjecture is NOT proved.
+-/
+#print axioms GPT6RankOneObstruction.no_cyclic_torsion_quotient
+#print axioms GPT6RankOneObstruction.first_moment_zero_of_rankone_cyclic_euler_system
+#print axioms GPT6RankOneObstruction.E2605_weakBSD_of_rankone_cyclic_euler_system
+#print axioms GPT6RankOneObstruction.E2605_two_index_is_eight_times_torsion
+#print axioms GPT6RankOneObstruction.E2605_two_index_exceeds_rankone_bound
+#print axioms GPT6RankOneObstruction.E2605_first_moment_zero_of_rankone_two_index_bound
+#print axioms GPT6RankOneObstruction.E2605_weakBSD_of_rankone_two_index_bound
+#print axioms GPT6RankOneObstruction.universal_index_four_times_torsion_of_rank_ge_two
+#print axioms GPT6RankOneObstruction.universal_index_rejects_rankone_of_rank_ge_two
+#print axioms GPT6RankOneObstruction.universal_rankone_lower_bridge_of_index_bound
+#print axioms GPT6RankOneObstruction.universal_exclude_analytic_rank_one_of_euler_index_bound
+#print axioms GPT6RankOneObstruction.E2605_exact_two_torsion_card
+#print axioms GPT6RankOneObstruction.E2605_exact_twodivision_quotient_card
+#print axioms GPT6RankOneObstruction.E2605_rank_one_quotient_ceiling_is_eight
+#print axioms GPT6RankOneObstruction.universal_quotient_by_one_point_rank_gap
+#print axioms GPT6RankOneObstruction.E2605_quotient_by_any_point_rank_ge_two
+#print axioms GPT6RankOneObstruction.E2605_no_rankzero_cyclic_quotient
+#print axioms GPT6HardClose.E2605_explicit_third_half_moment_positive
+#print axioms GPT6HardClose.E2605_weakBSD_iff_exact_first_half_Mellin_moment_zero

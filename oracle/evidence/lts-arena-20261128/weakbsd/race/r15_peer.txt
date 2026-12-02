@@ -1,0 +1,25 @@
+3336:def E : WeierstrassCurve.Affine ℚ := (⟨0, 0, 0, -25, 0⟩ : WeierstrassCurve ℚ).toAffine
+3422:theorem not_torsion : ¬ IsOfFinAddOrder P := by
+3443:theorem rank_pos : 1 ≤ Module.finrank ℤ E.Point := by
+5774:def E : WeierstrassCurve.Affine ℚ := (⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve ℚ).toAffine
+12240:theorem dbl_v2_gen (n x y : ℚ) (hn0 : n ≠ 0) (hn : 0 ≤ padicValRat 2 n) (hy : y ≠ 0)
+12266:namespace EnR
+12333:theorem not_torsion (hn : n ≠ 0) (x0 y0 : ℚ) (h0 : (EnQ n).toAffine.Nonsingular x0 y0)
+12354:theorem rank_pos (hn : n ≠ 0) (x0 y0 : ℚ) (h0 : (EnQ n).toAffine.Nonsingular x0 y0)
+12240:theorem dbl_v2_gen (n x y : ℚ) (hn0 : n ≠ 0) (hn : 0 ≤ padicValRat 2 n) (hy : y ≠ 0)
+12241-    (h : y ^ 2 = x ^ 3 - n ^ 2 * x) (hv : padicValRat 2 x < 0) :
+12242-    padicValRat 2 (((3 * x ^ 2 - n ^ 2) / (2 * y)) ^ 2 - 2 * x) = padicValRat 2 x - 2 := by
+12243-  have hx0 : x ≠ 0 := by rintro rfl; simp at hv
+12244-  set v := padicValRat 2 x
+12245-  have hid : ((3 * x ^ 2 - n ^ 2) / (2 * y)) ^ 2 - 2 * x = (x ^ 2 + n ^ 2) ^ 2 / (4 * y ^ 2) := by
+12246-    field_simp
+12247-    rw [h]; ring
+12248-  rw [hid]
+3443:theorem rank_pos : 1 ≤ Module.finrank ℤ E.Point := by
+3444-  haveI : Module.Finite ℤ E.Point := mordell_weil_Q E
+3445-  by_contra h0
+3446-  push_neg at h0
+3447-  have h00 : Module.finrank ℤ E.Point = 0 := by omega
+3448-  rw [Module.finrank_eq_zero_iff] at h00
+3449-  obtain ⟨a, ha, haP⟩ := h00 P
+--

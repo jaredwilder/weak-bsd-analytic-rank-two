@@ -1,0 +1,189 @@
+
+
+end L41
+
+namespace GapP
+/-- Same definition as GapP.φ in gapiso/FrozenCert.lean. -/
+noncomputable def φ (f : ℂ → ℂ) (r : ℝ) : ℂ := ∫ t : ℝ in Set.Ioi 0, f (r + Complex.I * t)
+end GapP
+
+namespace L41
+
+section glue
+open Complex Real MeasureTheory
+
+/-- Glue.mellin_one_symbol (gapiso/Glue.lean, CLEAN), restated with GapP.φ; same proof. -/
+theorem mellin_one_symbol (Fr : ℝ → ℝ) (f : ℂ → ℂ) (κ b : ℝ) (hb : 0 < b)
+    (hF : ∀ x : ℝ, 0 < x → (Fr x : ℂ) = κ * f (I * (b * x))) :
+    mellin (fun x => (Fr x : ℂ)) 1 = κ * b⁻¹ * GapP.φ f 0 := by
+  unfold mellin
+  have h1 : ∀ x ∈ Set.Ioi (0 : ℝ), ((x : ℂ) ^ ((1 : ℂ) - 1)) • (Fr x : ℂ) = κ * f (I * (b * x)) := by
+    intro x hx
+    rw [sub_self, Complex.cpow_zero, one_smul]
+    exact hF x hx
+  rw [setIntegral_congr_fun measurableSet_Ioi h1, integral_const_mul]
+  have := integral_comp_mul_left_Ioi (fun u : ℝ => f (I * u)) (0 : ℝ) hb
+  simp only [mul_zero] at this
+  have e : ∀ x : ℝ, f (I * (b * x)) = (fun u : ℝ => f (I * u)) (b * x) := by
+    intro x; simp only; push_cast; ring_nf
+  simp_rw [e]
+  rw [this, GapP.φ]
+  simp only [Complex.ofReal_zero, zero_add, real_smul]
+  push_cast
+  ring
+
+end glue
+
+section birch
+open Complex MeasureTheory Set
+open scoped Real
+
+instance fact41 : Fact (Nat.Prime 41) := ⟨by norm_num⟩
+
+/-- q^n at z. -/
+noncomputable def qe (n : ℕ) (z : ℂ) : ℂ := cexp (2 * π * I * n * z)
+
+/-- The cusp form with coefficient sequence e: Σ_{n≥1} e(n) qⁿ. -/
+noncomputable def qser (e : ℕ → ℂ) (z : ℂ) : ℂ := ∑' k : ℕ, e (k + 1) * qe (k + 1) z
+
+/-- χ41 = the quadratic character mod 41, as a complex Dirichlet character. -/
+noncomputable def chi41 : DirichletCharacter ℂ 41 :=
+  (quadraticChar (ZMod 41)).ringHomComp (Int.castRingHom ℂ)
+
+theorem chi41_apply (a : ZMod 41) : chi41 a = ((quadraticChar (ZMod 41) a : ℤ) : ℂ) := by
+  simp [chi41, MulChar.ringHomComp_apply]
+
+theorem chi41_nat (n : ℕ) : chi41 (n : ZMod 41) = ((jacobiSym (n : ℤ) 41 : ℤ) : ℂ) := by
+  rw [chi41_apply, ← jacobiSym.legendreSym.to_jacobiSym]
+  simp [legendreSym]
+
+theorem chi41_three : chi41 (3 : ZMod 41) = -1 := by
+  have h := chi41_nat 3
+  have hj : jacobiSym ((3 : ℕ) : ℤ) 41 = -1 := by norm_num
+  rw [hj] at h
+  simpa using h
+
+theorem chi41_ne_one : chi41 ≠ 1 := by
+  intro h
+  have h3 := chi41_three
+  have hu : IsUnit (3 : ZMod 41) := Ne.isUnit (by decide)
+  rw [h, MulChar.one_apply hu] at h3
+  norm_num at h3
+
+theorem chi41_prim : chi41.IsPrimitive := by
+  rw [DirichletCharacter.isPrimitive_def]
+  have hd := chi41.conductor_dvd_level
+  have h1 : chi41.conductor ≠ 1 := fun h =>
+    chi41_ne_one ((DirichletCharacter.eq_one_iff_conductor_eq_one (χ := chi41)).mpr h)
+  rcases (Nat.dvd_prime (by norm_num : Nat.Prime 41)).mp hd with h | h
+  · exact absurd h h1
+  · exact h
+
+theorem chi41_inv : chi41⁻¹ = chi41 := by
+  refine MulChar.ext' fun a => ?_
+  rw [MulChar.inv_apply_eq_inv', chi41_apply]
+  by_cases ha : a = 0
+  · subst ha; simp
+  · rcases quadraticChar_dichotomy ha with h | h <;> rw [h] <;> norm_num
+
+theorem tau_ne : gaussSum chi41 ZMod.stdAddChar ≠ 0 :=
+  gaussSum_ne_zero_of_nontrivial (by rw [ZMod.card]; norm_num) chi41_ne_one
+    (ZMod.isPrimitive_stdAddChar 41)
+
+theorem add_shift (k a : ℕ) (t : ℝ) :
+    ZMod.stdAddChar (((k + 1 : ℕ) : ZMod 41) * (a : ZMod 41)) * qe (k + 1) (I * t) =
+      qe (k + 1) ((((a : ℝ) / ((41 : ℕ) : ℝ) : ℝ) : ℂ) + I * t) := by
+  have hc : ((k + 1 : ℕ) : ZMod 41) * (a : ZMod 41) = ((((k + 1) * a : ℕ) : ℤ) : ZMod 41) := by
+    push_cast; ring
+  rw [hc, ZMod.stdAddChar_coe, qe, qe, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+theorem add_shift' (k : ℕ) (a : ZMod 41) (t : ℝ) :
+    ZMod.stdAddChar (((k + 1 : ℕ) : ZMod 41) * a) * qe (k + 1) (I * t) =
+      qe (k + 1) ((((a.val : ℝ) / ((41 : ℕ) : ℝ) : ℝ) : ℂ) + I * t) := by
+  have := add_shift k a.val t
+  rwa [ZMod.natCast_zmod_val] at this
+
+/-- **Birch twist on one ray** (BirchTwist.twist_tsum, specialised): for t > 0,
+τ · g(it) = Σ_{a<41} χ41(a) · f(a/41 + it), where g = Σ χ41(n) e(n) qⁿ and f = Σ e(n) qⁿ. -/
+theorem twist_ray (e : ℕ → ℂ) (f : ℂ → ℂ)
+    (hq : ∀ z : ℂ, 0 < z.im → HasSum (fun k : ℕ => e (k + 1) * qe (k + 1) z) (f z))
+    (t : ℝ) (ht : 0 < t) :
+    gaussSum chi41 ZMod.stdAddChar * qser (fun n => chi41 (n : ZMod 41) * e n) (I * t) =
+      ∑ a ∈ Finset.range 41, chi41 (a : ZMod 41) * f ((((a : ℝ) / ((41 : ℕ) : ℝ) : ℝ) : ℂ) + I * t) := by
+  set τ := gaussSum chi41 ZMod.stdAddChar with hτ
+  have him : ∀ a : ℕ, 0 < ((((a : ℝ) / ((41 : ℕ) : ℝ) : ℝ) : ℂ) + I * t).im := by
+    intro a; simpa using ht
+  have hcoef : ∀ n : ZMod 41, chi41 n * τ = ∑ a : ZMod 41, chi41 a * ZMod.stdAddChar (n * a) := by
+    intro n
+    have h : chi41⁻¹ n * gaussSum chi41 ZMod.stdAddChar =
+        ∑ a : ZMod 41, chi41 a * ZMod.stdAddChar (n * a) := by
+      rw [← gaussSum_mulShift_of_isPrimitive _ chi41_prim]; rfl
+    rwa [chi41_inv] at h
+  have hS : ∀ a : ZMod 41, Summable fun k : ℕ =>
+      e (k + 1) * ZMod.stdAddChar (((k + 1 : ℕ) : ZMod 41) * a) * qe (k + 1) (I * t) := by
+    intro a
+    refine (hq _ (him a.val)).summable.congr fun k => ?_
+    rw [mul_assoc, add_shift']
+  have hpt : ∀ k : ℕ, τ * (chi41 ((k + 1 : ℕ) : ZMod 41) * e (k + 1) * qe (k + 1) (I * t)) =
+      ∑ a : ZMod 41, chi41 a *
+        (e (k + 1) * ZMod.stdAddChar (((k + 1 : ℕ) : ZMod 41) * a) * qe (k + 1) (I * t)) := by
+    intro k
+    calc τ * (chi41 ((k + 1 : ℕ) : ZMod 41) * e (k + 1) * qe (k + 1) (I * t))
+        = (chi41 ((k + 1 : ℕ) : ZMod 41) * τ) * (e (k + 1) * qe (k + 1) (I * t)) := by ring
+      _ = (∑ a : ZMod 41, chi41 a * ZMod.stdAddChar (((k + 1 : ℕ) : ZMod 41) * a)) *
+            (e (k + 1) * qe (k + 1) (I * t)) := by rw [hcoef]
+      _ = _ := by
+        rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun a _ => ?_; ring
+  have e1 : τ * qser (fun n => chi41 (n : ZMod 41) * e n) (I * t) =
+      ∑' k : ℕ, τ * (chi41 ((k + 1 : ℕ) : ZMod 41) * e (k + 1) * qe (k + 1) (I * t)) := by
+    rw [qser, ← tsum_mul_left]
+  rw [e1, tsum_congr hpt, Summable.tsum_finsetSum (fun a _ => (hS a).mul_left (chi41 a))]
+  have hR : ∀ a : ZMod 41, ∑' k : ℕ, chi41 a *
+      (e (k + 1) * ZMod.stdAddChar (((k + 1 : ℕ) : ZMod 41) * a) * qe (k + 1) (I * t)) =
+      chi41 ((a.val : ℕ) : ZMod 41) * f ((((a.val : ℝ) / ((41 : ℕ) : ℝ) : ℝ) : ℂ) + I * t) := by
+    intro a
+    rw [tsum_mul_left, ZMod.natCast_zmod_val]
+    congr 1
+    rw [← (hq _ (him a.val)).tsum_eq]
+    refine tsum_congr fun k => ?_
+    rw [mul_assoc, add_shift']
+  rw [Finset.sum_congr rfl (fun a _ => hR a), Finset.sum_range]
+  rfl
+
+/-- **(b) BIRCH ON RAYS.** If f32 = Σ e(n) qⁿ on ℍ, then for g = Σ χ41(n) e(n) qⁿ:
+φ_g(0) = Σ_{a<41} (χ41(a)/τ) · φ_{f32}(a/41). Finite sums only. -/
+theorem birch_on_rays (e : ℕ → ℂ)
+    (hq : ∀ z : ℂ, 0 < z.im → HasSum (fun k : ℕ => e (k + 1) * qe (k + 1) z) (f32 z)) :
+    GapP.φ (qser (fun n => chi41 (n : ZMod 41) * e n)) 0 =
+      ∑ a ∈ Finset.range 41, (chi41 (a : ZMod 41) / gaussSum chi41 ZMod.stdAddChar) *
+        GapP.φ f32 ((a : ℝ) / ((41 : ℕ) : ℝ)) := by
+  have hτ := tau_ne
+  unfold GapP.φ
+  have hpt : ∀ t ∈ Ioi (0 : ℝ), qser (fun n => chi41 (n : ZMod 41) * e n) (((0 : ℝ) : ℂ) + I * t) =
+      ∑ a ∈ Finset.range 41, (chi41 (a : ZMod 41) / gaussSum chi41 ZMod.stdAddChar) *
+        f32 ((((a : ℝ) / ((41 : ℕ) : ℝ) : ℝ) : ℂ) + I * t) := by
+    intro t ht
+    have h := twist_ray e f32 hq t ht
+    rw [Complex.ofReal_zero, zero_add]
+    simp_rw [div_mul_eq_mul_div]
+    rw [← Finset.sum_div, eq_div_iff hτ, mul_comm, h]
+  rw [setIntegral_congr_fun measurableSet_Ioi hpt, integral_finsetSum]
+  · refine Finset.sum_congr rfl fun a _ => ?_
+    rw [integral_const_mul]
+  · intro a _
+    have hcast : (((a : ℚ) / 41 : ℚ) : ℂ) = ((((a : ℝ) / ((41 : ℕ) : ℝ) : ℝ)) : ℂ) := by push_cast; ring
+    have := f32_ray_integrable ((a : ℚ) / 41)
+    rw [hcast] at this
+    exact this.const_mul _
+
+end birch
+
+end L41
+
+#print axioms L41.f32_ray_integrable
+#print axioms L41.mellin_one_symbol
+#print axioms L41.twist_ray
+#print axioms L41.birch_on_rays

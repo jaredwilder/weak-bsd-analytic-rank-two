@@ -1,0 +1,39 @@
+/-! E13K new piece 1: the dual kernel Gk as the 338-class Finset block sum, and its lattice HasSum with
+coefficient −i·n·SD(m mod 52, n mod 52). -/
+
+noncomputable def SD (r1 r2 : ℕ) : ℂ :=
+  ∑ i ∈ E13L.S13, (E13L.W13 i.1 i.2 : ℂ) * ζ52 ^ ((i.2.toNat * r1 + i.1.toNat * r2) % 52)
+
+noncomputable def Gk (x : ℝ) : ℂ :=
+  ∑ i ∈ E13L.S13, (E13L.W13 i.1 i.2 : ℂ) *
+    ((cosKernel (((i.2 : ℝ) / 52 : ℝ)) x * sinKernel (((i.1 : ℝ) / 52 : ℝ)) x : ℝ) : ℂ)
+
+theorem zeta_exp_congr' (p q m n : ℤ) (hp : 0 ≤ p) (hq : 0 ≤ q) :
+    ζ52 ^ (((p * m + q * n) % 52).toNat) =
+      ζ52 ^ ((p.toNat * (m % 52).toNat + q.toNat * (n % 52).toNat) % 52) := by
+  obtain ⟨p', rfl⟩ := Int.eq_ofNat_of_zero_le hp
+  obtain ⟨q', rfl⟩ := Int.eq_ofNat_of_zero_le hq
+  simp only [Int.toNat_natCast]
+  exact zeta_exp_congr p' q' m n
+
+theorem Gk_hasSum {x : ℝ} (hx : 0 < x) :
+    HasSum (fun mn : ℤ × ℤ => -I * mn.2 * SD (mn.1 % 52).toNat (mn.2 % 52).toNat *
+      rexp (-π * (mn.1 ^ 2 + mn.2 ^ 2) * x)) (Gk x) := by
+  have H := hasSum_sum (s := E13L.S13) (fun i _ =>
+    (dual_product_hasSum ((i.2 : ℝ) / 52) ((i.1 : ℝ) / 52) hx).mul_left (E13L.W13 i.1 i.2 : ℂ))
+  have hG : Gk x = ∑ i ∈ E13L.S13, (E13L.W13 i.1 i.2 : ℂ) *
+      ((cosKernel (((i.2 : ℝ) / 52 : ℝ)) x : ℂ) * (sinKernel (((i.1 : ℝ) / 52 : ℝ)) x : ℂ)) := by
+    unfold Gk; simp only [Complex.ofReal_mul]
+  rw [hG]
+  have hf : (fun mn : ℤ × ℤ => -I * mn.2 * SD (mn.1 % 52).toNat (mn.2 % 52).toNat *
+      rexp (-π * (mn.1 ^ 2 + mn.2 ^ 2) * x)) = fun mn : ℤ × ℤ => ∑ i ∈ E13L.S13, (E13L.W13 i.1 i.2 : ℂ) *
+      ((cexp (2 * π * I * (((i.2 : ℝ) / 52 : ℝ) : ℂ) * mn.1) * rexp (-π * mn.1 ^ 2 * x)) *
+        (-I * mn.2 * cexp (2 * π * I * (((i.1 : ℝ) / 52 : ℝ) : ℂ) * mn.2) * rexp (-π * mn.2 ^ 2 * x))) := by
+    funext mn
+    simp only [SD, Finset.sum_mul, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun i hi => ?_)
+    have hi' := E13L.mem_S13.1 hi
+    rw [dual_term, zeta_exp_congr' i.2 i.1 mn.1 mn.2 hi'.2.1.1 hi'.1.1]
+    ring
+  rw [hf]
+  exact H

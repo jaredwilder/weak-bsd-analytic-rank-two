@@ -1,0 +1,13 @@
+import E13D
+import Mathlib
+#check Finsupp.sum_apply
+#check Finsupp.single_apply
+#check Finset.sum_apply
+#check Int.toNat_of_nonneg
+#check Int.natAbs_of_nonneg
+#check Finset.sum_filter
+#check E13Cert.hcF
+#check E13Cert.hc_eq_hcF
+#check Int.natCast_dvd_natCast
+#check Finsupp.single_eq_same
+#check Function.Embedding.sum_comp

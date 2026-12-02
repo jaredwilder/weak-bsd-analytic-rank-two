@@ -1,0 +1,12 @@
+import LogSharpTail
+#check summable_nat_add_iff
+#check pow_lt_one₀
+#check pow_lt_one₀
+#check mul_nonneg
+#check div_le_div_of_nonneg_left
+#check Real.tsum_le_tsum
+#check Summable.tsum_le_tsum
+#check HasSum.summable
+#check HasSum.tsum_eq
+#check summable_geometric_of_lt_one
+#check tsum_geometric_of_lt_one

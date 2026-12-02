@@ -1,0 +1,17 @@
+import Prime7Maximal
+import Mathlib
+#check orderOf_pow
+#check orderOf_pow'
+#check orderOf_mul
+#check orderOf_inv
+#check orderOf_eq_prime
+#check orderOf_pow_of_coprime
+#check orderOf_pow_of_coprime
+#check orderOf_eq_zero_iff
+#check orderOf_eq_prime
+#check Nat.Coprime
+#check IsOfFinOrder.orderOf_pow
+#check Nat.gcd
+#check orderOf_pow
+#check GPT6CMClass31.primeClass3_order_eq_three
+#check GPT6HardTrace.actual_CM31_prime7_class_eq_order3_square

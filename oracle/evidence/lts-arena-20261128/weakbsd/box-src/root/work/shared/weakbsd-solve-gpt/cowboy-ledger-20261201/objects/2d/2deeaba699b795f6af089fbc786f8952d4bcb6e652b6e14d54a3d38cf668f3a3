@@ -1,0 +1,12 @@
+/root/work/shared/weakbsd-solve-gpt/FearlessDual.lean:50:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessDual.count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDual.arithmetic_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDual.power_gap' depends on axioms: [propext, Quot.sound]
+'FearlessDual.whole_from_dual_scale' depends on axioms: [propext, Classical.choice, Quot.sound]

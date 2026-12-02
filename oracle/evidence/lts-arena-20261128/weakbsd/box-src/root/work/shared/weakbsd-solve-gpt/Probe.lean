@@ -1,0 +1,11 @@
+import Mathlib
+#check Complex.cpow_eq_zero_iff
+#check Filter.Tendsto.atTop_add
+#check Filter.Tendsto.atTop_add_const
+#check Filter.tendsto_atTop_add_const_right
+#check tendsto_natCast_atTop_atTop
+#check Filter.Tendsto.add_const
+#check Filter.Tendsto.atTop_of_const_sub
+#check Filter.tendsto_atTop_mono
+#check Filter.Tendsto.const_add
+#check Filter.tendsto_atTop.2

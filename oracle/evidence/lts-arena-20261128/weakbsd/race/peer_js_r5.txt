@@ -1,0 +1,9 @@
+js_r5.lean
+js_r5_tail.lean
+1798:theorem fam_kernel_FE_v8 (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) {x : ℝ} (hx : 0 < x) :
+1799-    blockF (famS n) (famW n) (4 * n) (1 / x) =
+1800-      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * (x : ℂ) ^ 2) *
+1801-        blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2) * x) := by
+1802-  refine fam_kernel_FE_of_coeff n hn.1.pos (fun m => ?_) hx
+1803-  rw [famG_closed_split n hn m (famG_odd_clean n hn m)
+1804-      (famG_even_of_parts n hn (fun jk h => gauss_pointwise_v3 n hn jk h) lattice_fiber' m),

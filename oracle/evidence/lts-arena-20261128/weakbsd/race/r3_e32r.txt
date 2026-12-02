@@ -1,0 +1,16 @@
+12:theorem FermatMinus.no_minimal (x y z : ℤ) : ¬ FermatMinus.Minimal x y z := by
+73:/-- **Fermat's right-triangle theorem** (minus-sign Fermat): x⁴ - y⁴ = z² has no solution in
+75:theorem not_fermat_42_minus {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+79:theorem rat_sq_int_is_int (r : ℚ) (n : ℤ) (h : r ^ 2 = n) : ∃ m : ℤ, (m : ℚ) = r := by
+90:theorem rat_quartic_minus (a c : ℚ) (h : a ^ 4 - 1 = c ^ 2) : c = 0 := by
+114:theorem doubling_squares (x y : ℚ) (hy : y ≠ 0) (h : y ^ 2 = x ^ 3 - x) :
+123:theorem rat_sq_ne_two (r : ℚ) : r ^ 2 ≠ 2 := by
+131:theorem E32_rat_point_y_eq_zero (x y : ℚ) (h : y ^ 2 = x ^ 3 - x) : y = 0 := by
+143:namespace E32R
+146:def E : WeierstrassCurve.Affine ℚ := (⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve ℚ).toAffine
+148:instance : (⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve ℚ).IsElliptic := by
+152:theorem neg_eq_self (P : E.Point) : -P = P := by
+164:theorem two_smul_eq_zero (P : E.Point) : (2 : ℤ) • P = 0 := by
+169:attribute [local instance] EllipticCurveRank.mordell_weil
+172:theorem rank_zero : Module.finrank ℤ E.Point = 0 := by
+742:namespace E32R

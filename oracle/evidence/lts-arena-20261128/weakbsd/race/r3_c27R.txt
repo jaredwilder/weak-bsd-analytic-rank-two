@@ -1,0 +1,65 @@
+def E : WeierstrassCurve.Affine ℚ := (⟨0, 0, 0, 0, -27⟩ : WeierstrassCurve ℚ).toAffine
+
+def S : Finset (Option (ℚ × ℚ)) := {none, some (3, 0)}
+
+def g : E.Point → {o : Option (ℚ × ℚ) // o ∈ S}
+  | .zero => ⟨none, by simp [S]⟩
+  | @Point.some _ _ _ x y h => ⟨some (x, y), by
+      have he := (WeierstrassCurve.Affine.equation_iff _ _).1 h.1
+      simp [E] at he
+      obtain ⟨rfl, rfl⟩ := rat_points x y (by linear_combination he)
+      simp [S]⟩
+
+theorem g_inj : Function.Injective g := by
+  intro P Q hPQ
+  rcases P with _ | ⟨x, y, h⟩ <;> rcases Q with _ | ⟨x', y', h'⟩
+  · rfl
+  · exact absurd (congrArg Subtype.val hPQ) (by simp [g])
+  · exact absurd (congrArg Subtype.val hPQ) (by simp [g])
+  · simp only [g, Subtype.mk.injEq, Option.some.injEq, Prod.mk.injEq] at hPQ
+    obtain ⟨rfl, rfl⟩ := hPQ
+    rfl
+
+instance : Finite E.Point := Finite.of_injective g g_inj
+
+theorem rank_zero : Module.finrank ℤ E.Point = 0 := by
+  apply Module.finrank_eq_zero_of_rank_eq_zero
+  rw [rank_eq_zero_iff]
+  intro P
+  refine ⟨(addOrderOf P : ℤ), ?_, ?_⟩
+  · exact_mod_cast (addOrderOf_pos P).ne'
+  · rw [natCast_zsmul]; exact addOrderOf_nsmul_eq_zero P
+end C27R
+    rw [show (2:ℝ) = ((r ^ 2 : ℚ) : ℝ) by rw [h]; norm_num]
+    push_cast
+    rw [Real.sqrt_sq_eq_abs]
+  exact irrational_sqrt_two ⟨|r|, hs.symm⟩
+
+theorem E32_rat_point_y_eq_zero (x y : ℚ) (h : y ^ 2 = x ^ 3 - x) : y = 0 := by
+  by_contra hy
+  have hc := rat_quartic_minus _ _ (doubling_squares x y hy h)
+  have h4 : (4 * y ^ 2) ≠ 0 := by positivity
+  rw [div_eq_zero_iff] at hc
+  rcases hc with hc | hc
+  · rcases mul_eq_zero.1 hc with h1 | h1
+    · exact rat_sq_ne_two (x - 1) (by linear_combination h1)
+    · exact rat_sq_ne_two (x + 1) (by linear_combination h1)
+  · exact h4 hc
+
+/-! /solve run 3 step 20 (/thinkbigger): RANK 0 of 32a in Mathlib's own Point group. -/
+namespace E32R
+open WeierstrassCurve WeierstrassCurve.Affine
+
+def E : WeierstrassCurve.Affine ℚ := (⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve ℚ).toAffine
+import FormalConjectures.Millennium.BSD
+section E32Part
+/-! /solve step 5 (/jspace): the CM twist-family kernel assembled into a WeakFEPair of weight 2 (k = 2, eps = 1,
+f0 = g0 = 0), and its completed L-function entire. -/
+open HurwitzZeta Filter Asymptotics
+
+lemma exp_neg_isBigO_one' {p : ℝ} (hp : 0 < p) :
+    (fun x : ℝ => Real.exp (-p * x)) =O[atTop] (fun _ => (1 : ℝ)) :=
+  (Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr hp))).isBigO_one ℝ
+
+lemma bounded_of_sub_exp {h : ℝ → ℝ} {c p : ℝ} (hp : 0 < p)
+    (H : (fun x => h x - c) =O[atTop] fun x => Real.exp (-p * x)) : h =O[atTop] (fun _ => (1 : ℝ)) := by

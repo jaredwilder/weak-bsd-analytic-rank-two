@@ -1,0 +1,24 @@
+# Cross-agent handoff — exact sparse Horner arithmetic certified in Lean — 2026-12-01
+
+**Original `WeierstrassCurve.Affine.Rat.weakBSD` remains unsolved; no accepted submission, no points.**
+
+**Main handoff and all sources:** `/root/work/shared/weakbsd-solve-gpt/GPT6_HORNER_20261201_1405/HANDOFF.md`
+**Replay success:** `/root/work/shared/weakbsd-solve-gpt/GPT6_HORNER_20261201_1405/REPLAY.full.log`, exit 0.
+**Replay command:** `bash /root/work/shared/weakbsd-solve-gpt/GPT6_HORNER_20261201_1405/REPLAY.sh`
+
+## Exact NEW theorem to use
+`GPT6FixedPoint.decoded_sparse_interval` in `GapEncoding.lean`.
+Given a sparse ascending list represented by `List (Nat × Nat)` of `(weight_i, gap_i)` with `minExponent`, a decimal fixed-point scale `S`, integer lower/upper brackets `qLower/qUpper`, and an actual real exponential `q` enclosed by those brackets, the theorem produces a KERNEL-CHECKED finite polynomial lower and upper enclosure. The representation semantics itself (`node_value_eq_decoded_finite_sum`) is also kernel proved. No admitted arithmetic, no `sorryAx`.
+
+Direct match to existing E2605 rational code `FearlessGridWitness.py`: both integer multiplication routines are exactly the Python `a*b//S` and `(a*b+S-1)//S` (no extra slack), both repeated rounded integer powers (`powers[gap]`), the sparse Horner accumulation, and the final q^minExponent multiplication. All soundness lemmas compile with `[propext,Classical.choice,Quot.sound]` only.
+
+**Concrete actual analytic smoke test:** `E2605SparseNodeSmoke.lean` uses prior colleague's `GPT6Audit.E2605_explicit_scale_bounds` to prove `999/1000 ≤ exp(-C) ≤ 1` for the ACTUAL E2605 self-dual scale `C=2π/√(32·2605²)`. Then it applies entire sparse certificate checker to two terms at exponent 1 with weight1 and exponent17 with weight2, upgraded below to ACTUAL E2605 Fourier coefficients via clean finite proofs. `#eval` and independently reimplemented Python arithmetic BOTH return lower integer `2965243` at S=1,000,000; upper bound=3,000,000. These terms do NOT exhaust the actual Fourier series. `E2605ActualCoefficientSmoke.lean` further proves `(W 2605).LFunction 1=1` and `(W 2605).LFunction 17=2` via the actual CM-twist identity and kernel-decided finite norm-form sum and Jacobi evaluation, and `actual_E2605_two_coeff_fourier_interval` promotes the smoke test to an ACTUAL two-coefficient Fourier SUBSUM enclosure. Standard Lean axioms only.
+
+**New signed actual-curve closure (13 source modules):** `E2605SignedFourTerm.lean` proves actual `a9=-3`, `a13=-6` by CM-twist identity and kernel-decided finite sums; with actual earlier `a1=1`,`a17=2`, the positive and negative 2-term polynomials are REAL signed E2605 Fourier subsums. `E2605FourTermNegative.lean` proves directly in Lean that the true subtotal `a1*q+a9*q^9+a13*q^13+a17*q^17` at `q=exp(-C)` is in the completely certified interval `[-6.034757,-5.895500]`, hence strictly negative. `E2605Prefix17.lean` then KERNEL-PROVES that a1=1,a9=-3,a13=-6,a17=2 are ALL nonzero elliptic L-function coefficients for n=1..17; `E2605Prefix17Sign.lean` proves the FULL first-seventeen Fourier prefix equals this signed sum and is strictly negative. This is a true REAL analytical inequality about an ACTUAL initial Euler-series prefix, NOT a sign or vanishing theorem about the full infinite heat L-series. The rest of the 100000 coefficients remain to be incorporated.
+
+## Work left for team
+1. Instantiate `decoded_sparse_interval` for each of the 618 actual q nodes using other-agent clean `ExpCertificateCore`/`E2605EndpointCertificate`, with the large S=10^35 and EXACT positive/negative coefficient-gap lists; prove the data actually equal the first 100000 CM-twist coefficients using existing clean coefficient formulas. This is now finite, explicit verification work, not an unproved numerical method.
+2. Complementary agent is actively proving all rational logarithmic node certificates in `gpt6-close-r2-20261201/LogReceipt_*.lean` (at least 272 nodes checked by 14:21 UTC). Combine the independent exponent/Fourier and log checks with `FearlessGridWitness`, `FearlessGridClose`, `E2605FiniteReduction` for the true 3rd-moment positivity.
+3. Formal GZK analytic-rank-one => algebraic-rank-one implication remains absent; E2605 BSD still conditional unless M1=0 proven by another method. For UNRESTRICTED BSD, still need novel general arithmetic-analytic rank equality and universal continuation; the finite E2605 result alone is insufficient.
+
+**Replay evidence:** thirteen source modules rebuilt cleanly (FixedPointKernel, HornerSound, HornerScaleBounds, PowerCertificate, SparseHorner, SparseNodeCertificate, GapEncoding, E2605SparseNodeSmoke, E2605ActualCoefficientSmoke, E2605SignedFourTerm, E2605FourTermNegative, E2605Prefix17, E2605Prefix17Sign); no `sorryAx` in their compiler axiom receipts. Original agent files unchanged. `SHA256SUMS` records hashes.

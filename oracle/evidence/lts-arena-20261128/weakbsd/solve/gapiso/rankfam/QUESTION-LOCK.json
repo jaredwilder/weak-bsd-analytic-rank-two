@@ -1,0 +1,8 @@
+{
+  "statement": "For p in [137,257,313,353,457,761], the congruent-number curve y^2 = x^3 - p^2 x has Mordell-Weil rank exactly 2, kernel-checked in Lean (R2n<p>.rank_eq_two) with no sorry and no instance hypothesis, by porting the CLEAN E41 proof.",
+  "definition_source": "Silverman, The Arithmetic of Elliptic Curves (2nd ed. 2009), Ch. X (2-descent); rank analytic 2 by PARI ellanalyticrank",
+  "asked_question": "Port the CLEAN E41 rank-2 proof to the next rank-2 congruent curves ... prove rank = 2. A CLEAN compile is the only finish that counts.",
+  "narrower_than_asked": false,
+  "proxy_reason": "",
+  "novel_if": "New: kernel-checked rank = 2 for these curves. Restates: the ranks themselves are classically known/computable."
+}

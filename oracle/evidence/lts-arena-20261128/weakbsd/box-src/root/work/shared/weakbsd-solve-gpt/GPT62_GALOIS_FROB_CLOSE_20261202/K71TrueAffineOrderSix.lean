@@ -1,0 +1,56 @@
+import K71IndexTwo
+import K71ActualSquare
+/-! True K71 rational-Galois mod-3 affine quotient has a selected
+outside quadratic element of exact order six, assuming only the
+explicit actual continuous Kummer-class/parity/eigenvalue input. -/
+namespace GPT62GeneralFrob
+open GPT62Morning CrossCloseKrull CrossCloseSah groupCohomology
+noncomputable section
+set_option maxHeartbeats 1500000
+local instance : Fact (∀ r:ℚ,r^2 ≠ (-71:ℚ)+0*r) :=
+  ⟨fun r h => by nlinarith [sq_nonneg r]⟩
+local instance (priority := 2000) : Algebra K71 L71 := AlgebraicClosure.instAlgebra K71
+local instance : DecidableEq K71 := Classical.decEq _
+local instance : DecidableEq L71 := Classical.decEq _
+local instance : Fact (Nat.Prime 3) := ⟨by decide⟩
+
+/-- The selected K71 rational arithmetic coset has exact group order six
+in the NORMAL CORE of actual residual action and pair of Kummer cocycles.
+No assumed extension with required group order is used. -/
+theorem actual_K71_selected_affine_order_six
+    (c d:CH71)
+    (hc:H1π _ c ∉ Submodule.span (ZMod 3) ({H1π _ d}:Set _))
+    (hd:H1π _ d≠0)
+    (s:ZMod 3) (hs:s*s=1)
+    (hcpar:∀ n:H71,n∈actionKernel H71 VQ71 →
+      evalFun c (conjElt H71 complexConj71 conj_normalizes_H71 n)=s • (complexConj71 • evalFun c n))
+    (hdpar:∀ n:H71,n∈actionKernel H71 VQ71 →
+      evalFun d (conjElt H71 complexConj71 conj_normalizes_H71 n)=s • (complexConj71 • evalFun d n))
+    (l:VQ71→ₗ[ZMod 3] ZMod 3) (hl:l≠0)
+    (heig:∀ P:VQ71,l (complexConj71 • P)=s*l P) :
+    ∃ g:GQ71,
+      g∉H71 ∧
+      orderOf (QuotientGroup.mk' (rationalAffineCore H71 c d) g)=6 := by
+  obtain ⟨n,hn,hout,hval,hker,hc',hd'⟩ :=
+    actual_same_sign_square c d hc hd s hs hcpar hdpar l hl heig
+  let g := complexConj71*n.val
+  have hg2 : g^2 ∈ H71 := by
+    rw [← hval]
+    exact (squareElt H71 complexConj71 conj_normalizes_H71 n).property
+  have hsquare : (⟨g^2,hg2⟩:H71) = squareElt H71 complexConj71 conj_normalizes_H71 n :=
+    Subtype.ext hval.symm
+  have hker2 : (⟨g^2,hg2⟩:H71) ∈ actionKernel H71 VQ71 := by
+    rw [hsquare]; exact hker
+  have hnon : evalFun c ⟨g^2,hg2⟩≠0 := by
+    intro hzero
+    have he : l (evalFun c (squareElt H71 complexConj71 conj_normalizes_H71 n))=0 := by
+      rw [←hsquare,hzero,map_zero]
+    rw [he] at hc'
+    exact zero_ne_one hc'
+  refine ⟨g,hout,?_⟩
+  exact selected_order_six_in_normal_affine_quotient H71 c d g hg2 hout hker2 hnon
+     (H71_outside_coset_covers g hout)
+
+#print axioms actual_K71_selected_affine_order_six
+end
+end GPT62GeneralFrob

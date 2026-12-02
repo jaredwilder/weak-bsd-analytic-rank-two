@@ -1,0 +1,71 @@
+/root/arena/solve/t3_r17d.lean:10:91: error: unsolved goals
+case e'_5
+a u v : ℝ
+ha : a ≠ 0
+x : ℝ
+a✝ : x ∈ uIcc u v
+this :
+  HasDerivAt (fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a)
+    (-(rexp ((-fun y => a * id y) x) * -(a * 1)) / a) x
+e_4✝ : instAddCommGroup = NormedField.toNormedDivisionRing.toAddCommGroup
+⊢ Semiring.toModule = (NormedAlgebra.toNormedSpace ℝ).toModule
+
+case e'_8
+a u v : ℝ
+ha : a ≠ 0
+x : ℝ
+a✝ : x ∈ uIcc u v
+this :
+  HasDerivAt (fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a)
+    (-(rexp ((-fun y => a * id y) x) * -(a * 1)) / a) x
+⊢ (fun x => -rexp (-(a * x)) / a) = fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a
+
+case e'_9
+a u v : ℝ
+ha : a ≠ 0
+x : ℝ
+a✝ : x ∈ uIcc u v
+this :
+  HasDerivAt (fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a)
+    (-(rexp ((-fun y => a * id y) x) * -(a * 1)) / a) x
+⊢ rexp (-(a * x)) = -(rexp ((-fun y => a * id y) x) * -(a * 1)) / a
+case e'_4
+a u v : ℝ
+ha : a ≠ 0
+x : ℝ
+a✝ : x ∈ uIcc u v
+this :
+  HasDerivAt (fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a)
+    (-(rexp ((-fun y => a * id y) x) * -(a * 1)) / a) x
+⊢ instAddCommGroup = NormedField.toNormedDivisionRing.toAddCommGroup
+
+case e'_5
+a u v : ℝ
+ha : a ≠ 0
+x : ℝ
+a✝ : x ∈ uIcc u v
+this :
+  HasDerivAt (fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a)
+    (-(rexp ((-fun y => a * id y) x) * -(a * 1)) / a) x
+e_4✝ : instAddCommGroup = NormedField.toNormedDivisionRing.toAddCommGroup
+⊢ Semiring.toModule = (NormedAlgebra.toNormedSpace ℝ).toModule
+
+case e'_8
+a u v : ℝ
+ha : a ≠ 0
+x : ℝ
+a✝ : x ∈ uIcc u v
+this :
+  HasDerivAt (fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a)
+    (-(rexp ((-fun y => a * id y) x) * -(a * 1)) / a) x
+⊢ (fun x => -rexp (-(a * x)) / a) = fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a
+
+case e'_9
+a u v : ℝ
+ha : a ≠ 0
+x : ℝ
+a✝ : x ∈ uIcc u v
+this :
+  HasDerivAt (fun x => (-fun x => rexp ((-fun y => a * id y) x)) x / a)
+    (-(rexp ((-fun y => a * id y) x) * -(a * 1)) / a) x
+⊢ rexp (-(a * x)) = -(rexp ((-fun y => a * id y) x) * -(a * 1)) / a

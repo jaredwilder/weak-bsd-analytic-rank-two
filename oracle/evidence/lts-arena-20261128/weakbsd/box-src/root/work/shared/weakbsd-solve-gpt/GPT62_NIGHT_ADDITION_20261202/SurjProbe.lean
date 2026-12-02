@@ -1,0 +1,29 @@
+import HeegnerPointTrace
+import Mathlib.Analysis.Complex.Liouville
+open Complex Filter Set PeriodPair FearlessGeometry GPT62Night
+open scoped Topology
+#check PeriodPair.mem_lattice
+#print FearlessGeometry.square
+#check PeriodPair.weierstrassP_add_coe
+#check AnalyticAt.congr
+#check AnalyticAt.comp
+#check AnalyticAt.inv
+#check Differentiable.apply_eq_apply_of_bounded
+#check IsCompact.image
+#check IsCompact.isBounded
+#check Bornology.IsBounded.subset
+#check Complex.norm_le_abs_re_add_abs_im
+#check Complex.norm_le_abs_re_add_abs_im
+#check Int.floor_le
+#check Int.lt_floor_add_one
+#check Complex.ext
+#check PeriodPair.omega₁_div_two_not_mem_lattice
+#check PeriodPair.analyticAt_weierstrassP
+#check FearlessGeometry.XY_equation
+#check FearlessGeometry.point
+#check WeierstrassCurve.Affine.Point.some
+#check WeierstrassCurve.Affine.nonsingular_iff
+#check sq_eq_sq_iff_eq_or_eq_neg
+#check map_nsmul
+#check nsmul_eq_mul
+#check Metric.mem_closedBall

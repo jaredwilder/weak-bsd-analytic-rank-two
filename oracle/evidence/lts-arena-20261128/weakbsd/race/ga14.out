@@ -1,0 +1,12 @@
+/root/arena/race2/ga14.lean:59:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/ga14.lean:73:48: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'orbit_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RESULT ga14.lean CLEAN

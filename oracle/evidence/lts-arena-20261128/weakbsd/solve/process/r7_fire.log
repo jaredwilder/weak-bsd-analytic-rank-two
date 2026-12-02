@@ -1,0 +1,7 @@
+LEAN_RESULT e29d rc=0 52s CLEAN
+LEAN_RESULT e37d rc=1 53s ERROR: /root/arena/solve/descn/e37d.lean:694:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+VOLLEY_SECONDS=53 files=2
+90:'E29_descent_bound15' depends on axioms: [propext, Classical.choice, Quot.sound]
+38:/root/arena/solve/descn/e37d.lean:694:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+50:/root/arena/solve/descn/e37d.lean:702:8: error: (kernel) unknown constant 'E37D.div2738'
+93:'E37_descent_bound15' depends on axioms: [propext, Classical.choice, E37D.image_generic, Quot.sound]

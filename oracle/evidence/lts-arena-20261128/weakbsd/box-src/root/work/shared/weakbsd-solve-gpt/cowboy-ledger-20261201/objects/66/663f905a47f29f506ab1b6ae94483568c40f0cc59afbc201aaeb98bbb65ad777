@@ -1,0 +1,9 @@
+import Mathlib
+#check Differentiable.const_cpow
+#check Complex.differentiableAt_const_cpow
+#check Complex.differentiable_const_cpow
+#check Differentiable.cpow
+#check Complex.ofReal_mem_slitPlane
+#check Complex.ofReal_mem_slitPlane_iff
+#check Complex.ofReal_pos
+#check Subgroup.strictWidthInfty_pos

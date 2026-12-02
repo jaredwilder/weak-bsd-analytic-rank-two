@@ -1,0 +1,297 @@
+
+/-! ## zeta1: the full Γ0(32) law, via g2(z) = η(z)²η(2z)² on Γ0(2) with the explicit character
+χ([[a,b],[2h,d]]) = i^(a(b-h)), proved by Euclid descent on (h, d) with T^{±1}, L^{±1}. -/
+
+noncomputable def g2 (z : ℂ) : ℂ := η z ^ 2 * η (2 * z) ^ 2
+
+theorem f32_eq_g2 (z : ℂ) : f32 z = g2 (4 * z) := by
+  unfold f32 g2
+  rw [show 2 * (4 * z) = 8 * z by ring]
+
+theorem g2_T (w : ℂ) : g2 (w + 1) = I * g2 w := by
+  have h := f32_quarter (w / 4)
+  rw [f32_eq_g2, f32_eq_g2, show 4 * (w / 4 + 1 / 4) = w + 1 by ring,
+    show 4 * (w / 4) = w by ring] at h
+  exact h
+
+theorem g2_Tinv (w : ℂ) : g2 (w - 1) = -I * g2 w := by
+  have h := g2_T (w - 1)
+  rw [sub_add_cancel] at h
+  rw [h]
+  linear_combination (g2 (w - 1)) * Complex.I_sq
+
+theorem g2_W (z : ℂ) (hz : 0 < z.im) : g2 (-1 / (2 * z)) = -2 * z ^ 2 * g2 z := by
+  have hz0 : z ≠ 0 := fun h0 => by simp [h0] at hz
+  have h2 : 2 * (-1 / (2 * z)) = -1 / z := by
+    field_simp
+  have h2z : 0 < (2 * z).im := by simp; linarith
+  unfold g2
+  rw [h2, eta_neg_inv_sq _ h2z, eta_neg_inv_sq _ hz]
+  linear_combination (2 * z ^ 2 * η z ^ 2 * η (2 * z) ^ 2) * Complex.I_sq
+
+theorem g2_L (z : ℂ) (hz : 0 < z.im) : g2 (z / (2 * z + 1)) = -I * (2 * z + 1) ^ 2 * g2 z := by
+  have hz0 : z ≠ 0 := fun h0 => by simp [h0] at hz
+  have hW : (2 * z + 1) ≠ 0 := fun h0 => by
+    have := congrArg Complex.im h0
+    simp at this
+    linarith
+  set u := z / (2 * z + 1) with hu_def
+  have hui : 0 < u.im := by
+    have : u.im = z.im / Complex.normSq (2 * z + 1) := by
+      rw [hu_def, Complex.div_im]
+      simp
+      ring
+    rw [this]
+    exact div_pos hz (Complex.normSq_pos.mpr hW)
+  have hshift : -1 / (2 * u) = -1 / (2 * z) - 1 := by
+    rw [hu_def]
+    field_simp
+    ring
+  have key : -2 * u ^ 2 * g2 u = -I * (-2 * z ^ 2 * g2 z) := by
+    rw [← g2_W u hui, hshift, ← g2_W z hz]
+    exact g2_Tinv _
+  have hu2 : u ^ 2 * (2 * z + 1) ^ 2 = z ^ 2 := by
+    rw [hu_def, div_pow, div_mul_cancel₀ _ (pow_ne_zero 2 hW)]
+  apply mul_left_cancel₀ (pow_ne_zero 2 hz0)
+  linear_combination (-(g2 u)) * hu2 + ((2 * z + 1) ^ 2 / (-2)) * key
+
+theorem g2_Linv (z : ℂ) (hz : 0 < z.im) : g2 (z / (-2 * z + 1)) = I * (-2 * z + 1) ^ 2 * g2 z := by
+  have hq : (-2 * z + 1) ≠ 0 := by
+    have := den_ne 1 0 (-2) 1 (by norm_num) z hz
+    push_cast at this
+    simpa using this
+  set w := z / (-2 * z + 1) with hw
+  have hwi : 0 < w.im := by
+    have := mob_im_pos 1 0 (-2) 1 (by norm_num) z hz
+    push_cast at this
+    simpa [hw] using this
+  have hwq : w * (-2 * z + 1) = z := by
+    rw [hw, div_mul_cancel₀ _ hq]
+  have h2 : (2 * w + 1) * (-2 * z + 1) - 1 = 0 := by
+    linear_combination 2 * hwq
+  have h1 : w / (2 * w + 1) = z := by
+    have hp : (2 * w + 1) ≠ 0 := by
+      intro h0
+      rw [h0] at h2
+      simp at h2
+    rw [div_eq_iff hp]
+    linear_combination (-w) * h2 + (2 * w + 1) * hwq
+  have hL := g2_L w hwi
+  rw [h1] at hL
+  linear_combination (-I * (-2 * z + 1) ^ 2) * hL - g2 w * ((2 * w + 1) * (-2 * z + 1) + 1) * h2
+    + g2 w * (2 * w + 1) ^ 2 * (-2 * z + 1) ^ 2 * Complex.I_sq
+
+theorem g2_add_int (z : ℂ) (n : ℤ) : g2 (z + n) = I ^ n * g2 z := by
+  induction n using Int.induction_on with
+  | zero => simp
+  | succ i ih =>
+    have e : z + (((i : ℤ) + 1 : ℤ) : ℂ) = (z + ((i : ℤ) : ℂ)) + 1 := by push_cast; ring
+    rw [e, g2_T, ih, zpow_add_one₀ I_ne_zero]
+    ring
+  | pred i ih =>
+    have e : z + ((-(i : ℤ) - 1 : ℤ) : ℂ) = (z + ((-(i : ℤ) : ℤ) : ℂ)) - 1 := by push_cast; ring
+    rw [e, g2_Tinv, ih, zpow_sub_one₀ I_ne_zero, Complex.inv_I]
+    ring
+
+theorem I_zpow_congr (m n : ℤ) (h : (m : ZMod 4) = (n : ZMod 4)) : (I : ℂ) ^ m = I ^ n := by
+  have h0 : ((n - m : ℤ) : ZMod 4) = 0 := by push_cast; rw [h]; ring
+  obtain ⟨k, hk⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (n - m) 4).mp h0
+  have hn : n = m + 4 * k := by push_cast at hk; omega
+  have h4 : (I : ℂ) ^ (4 * k) = 1 := by
+    rw [zpow_mul, show ((4 : ℤ)) = ((4 : ℕ) : ℤ) from rfl, zpow_natCast, Complex.I_pow_four, one_zpow]
+  rw [hn, zpow_add₀ I_ne_zero, h4, mul_one]
+
+theorem zc (a b h d : ℤ) (hdet : a * d - b * (2 * h) = 1) :
+    (a : ZMod 4) * d - b * (2 * h) = 1 := by
+  have := congrArg (Int.cast : ℤ → ZMod 4) hdet
+  push_cast at this
+  exact this
+
+theorem zT_plus : ∀ a b h d : ZMod 4, a * d - b * (2 * h) = 1 → a * (b - h) = a * ((b - a) - h) + 1 := by
+  decide
+theorem zT_minus : ∀ a b h d : ZMod 4, a * d - b * (2 * h) = 1 → a * (b - h) = a * ((b + a) - h) - 1 := by
+  decide
+theorem zL_plus : ∀ a b h d : ZMod 4, a * d - b * (2 * h) = 1 →
+    a * (b - h) = (a - 2 * b) * (b - (h - d)) - 1 := by
+  decide
+theorem zL_minus : ∀ a b h d : ZMod 4, a * d - b * (2 * h) = 1 →
+    a * (b - h) = (a + 2 * b) * (b - (h + d)) + 1 := by
+  decide
+
+/-- the weight-2 law for g2 under [[a,b],[2h,d]] with character i^(a(b-h)). -/
+abbrev LawG (a b h d : ℤ) : Prop := ∀ z : ℂ, 0 < z.im →
+  g2 ((a * z + b) / (((2 * h : ℤ) : ℂ) * z + d)) = I ^ (a * (b - h)) * (((2 * h : ℤ) : ℂ) * z + d) ^ 2 * g2 z
+
+theorem stepTp (a b h d : ℤ) (hdet : a * d - b * (2 * h) = 1)
+    (hL : LawG a (b - a) h (d - 2 * h)) : LawG a b h d := by
+  intro z hz
+  have hz1 : 0 < (z + 1).im := by simpa using hz
+  have H := hL (z + 1) hz1
+  have e1 : ((a : ℂ) * z + b) / (((2 * h : ℤ) : ℂ) * z + d)
+      = ((a : ℂ) * (z + 1) + ((b - a : ℤ) : ℂ)) / (((2 * h : ℤ) : ℂ) * (z + 1) + ((d - 2 * h : ℤ) : ℂ)) := by
+    congr 1 <;> push_cast <;> ring
+  have ex : (I : ℂ) ^ (a * (b - h)) = I ^ (a * ((b - a) - h)) * I := by
+    rw [← zpow_add_one₀ I_ne_zero]
+    apply I_zpow_congr
+    push_cast
+    exact zT_plus _ _ _ _ (zc a b h d hdet)
+  rw [e1, H, g2_T, ex]
+  push_cast
+  ring
+
+theorem stepTm (a b h d : ℤ) (hdet : a * d - b * (2 * h) = 1)
+    (hL : LawG a (b + a) h (d + 2 * h)) : LawG a b h d := by
+  intro z hz
+  have hz1 : 0 < (z - 1).im := by simpa using hz
+  have H := hL (z - 1) hz1
+  have e1 : ((a : ℂ) * z + b) / (((2 * h : ℤ) : ℂ) * z + d)
+      = ((a : ℂ) * (z - 1) + ((b + a : ℤ) : ℂ)) / (((2 * h : ℤ) : ℂ) * (z - 1) + ((d + 2 * h : ℤ) : ℂ)) := by
+    congr 1 <;> push_cast <;> ring
+  have ex : (I : ℂ) ^ (a * (b - h)) = I ^ (a * ((b + a) - h)) * (-I) := by
+    rw [← Complex.inv_I, ← zpow_sub_one₀ I_ne_zero]
+    apply I_zpow_congr
+    push_cast
+    exact zT_minus _ _ _ _ (zc a b h d hdet)
+  rw [e1, H, g2_Tinv, ex]
+  push_cast
+  ring
+
+theorem stepLp (a b h d : ℤ) (hdet : a * d - b * (2 * h) = 1)
+    (hL : LawG (a - 2 * b) b (h - d) d) : LawG a b h d := by
+  intro z hz
+  have hp : (2 * z + 1) ≠ 0 := by
+    have := den_ne 1 0 2 1 (by norm_num) z hz
+    push_cast at this
+    simpa using this
+  have hw : 0 < (z / (2 * z + 1)).im := by
+    have := mob_im_pos 1 0 2 1 (by norm_num) z hz
+    push_cast at this
+    simpa using this
+  have H := hL _ hw
+  have hzp : z / (2 * z + 1) * (2 * z + 1) = z := div_mul_cancel₀ _ hp
+  have hN : (((a - 2 * b : ℤ) : ℂ) * (z / (2 * z + 1)) + (b : ℂ)) * (2 * z + 1) = (a : ℂ) * z + b := by
+    push_cast
+    linear_combination ((a : ℂ) - 2 * b) * hzp
+  have hD : (((2 * (h - d) : ℤ) : ℂ) * (z / (2 * z + 1)) + (d : ℂ)) * (2 * z + 1)
+      = ((2 * h : ℤ) : ℂ) * z + d := by
+    push_cast
+    linear_combination (2 * ((h : ℂ) - d)) * hzp
+  have e1 : ((a : ℂ) * z + b) / (((2 * h : ℤ) : ℂ) * z + d) =
+      (((a - 2 * b : ℤ) : ℂ) * (z / (2 * z + 1)) + (b : ℂ)) /
+      (((2 * (h - d) : ℤ) : ℂ) * (z / (2 * z + 1)) + (d : ℂ)) := by
+    rw [← hN, ← hD, mul_div_mul_right _ _ hp]
+  have ex : (I : ℂ) ^ (a * (b - h)) = I ^ ((a - 2 * b) * (b - (h - d))) * (-I) := by
+    rw [← Complex.inv_I, ← zpow_sub_one₀ I_ne_zero]
+    apply I_zpow_congr
+    push_cast
+    exact zL_plus _ _ _ _ (zc a b h d hdet)
+  rw [e1, H, g2_L z hz, ex, ← hD]
+  ring
+
+theorem stepLm (a b h d : ℤ) (hdet : a * d - b * (2 * h) = 1)
+    (hL : LawG (a + 2 * b) b (h + d) d) : LawG a b h d := by
+  intro z hz
+  have hp : (-2 * z + 1) ≠ 0 := by
+    have := den_ne 1 0 (-2) 1 (by norm_num) z hz
+    push_cast at this
+    simpa using this
+  have hw : 0 < (z / (-2 * z + 1)).im := by
+    have := mob_im_pos 1 0 (-2) 1 (by norm_num) z hz
+    push_cast at this
+    simpa using this
+  have H := hL _ hw
+  have hzp : z / (-2 * z + 1) * (-2 * z + 1) = z := div_mul_cancel₀ _ hp
+  have hN : (((a + 2 * b : ℤ) : ℂ) * (z / (-2 * z + 1)) + (b : ℂ)) * (-2 * z + 1) = (a : ℂ) * z + b := by
+    push_cast
+    linear_combination ((a : ℂ) + 2 * b) * hzp
+  have hD : (((2 * (h + d) : ℤ) : ℂ) * (z / (-2 * z + 1)) + (d : ℂ)) * (-2 * z + 1)
+      = ((2 * h : ℤ) : ℂ) * z + d := by
+    push_cast
+    linear_combination (2 * ((h : ℂ) + d)) * hzp
+  have e1 : ((a : ℂ) * z + b) / (((2 * h : ℤ) : ℂ) * z + d) =
+      (((a + 2 * b : ℤ) : ℂ) * (z / (-2 * z + 1)) + (b : ℂ)) /
+      (((2 * (h + d) : ℤ) : ℂ) * (z / (-2 * z + 1)) + (d : ℂ)) := by
+    rw [← hN, ← hD, mul_div_mul_right _ _ hp]
+  have ex : (I : ℂ) ^ (a * (b - h)) = I ^ ((a + 2 * b) * (b - (h + d))) * I := by
+    rw [← zpow_add_one₀ I_ne_zero]
+    apply I_zpow_congr
+    push_cast
+    exact zL_minus _ _ _ _ (zc a b h d hdet)
+  rw [e1, H, g2_Linv z hz, ex, ← hD]
+  ring
+
+theorem lawG_base (a b d : ℤ) (hdet : a * d - b * (2 * 0) = 1) : LawG a b 0 d := by
+  have had : a * d = 1 := by simpa using hdet
+  intro z hz
+  rcases Int.eq_one_or_neg_one_of_mul_eq_one' had with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · have e : (((1 : ℤ) : ℂ) * z + (b : ℂ)) / ((((2 * 0 : ℤ)) : ℂ) * z + ((1 : ℤ) : ℂ)) = z + (b : ℂ) := by
+      push_cast; ring
+    rw [e, g2_add_int, show (1 : ℤ) * (b - 0) = b by ring]
+    push_cast
+    ring
+  · have e : (((-1 : ℤ) : ℂ) * z + (b : ℂ)) / ((((2 * 0 : ℤ)) : ℂ) * z + ((-1 : ℤ) : ℂ))
+        = z + ((-b : ℤ) : ℂ) := by
+      push_cast; ring
+    rw [e, g2_add_int, show (-1 : ℤ) * (b - 0) = -b by ring]
+    push_cast
+    ring
+
+theorem lawG_all (n : ℕ) : ∀ a b h d : ℤ, a * d - b * (2 * h) = 1 →
+    h.natAbs + d.natAbs ≤ n → LawG a b h d := by
+  induction n with
+  | zero =>
+    intro a b h d hdet hn
+    have h0 : h = 0 := by omega
+    subst h0
+    exact lawG_base a b d hdet
+  | succ n ih =>
+    intro a b h d hdet hn
+    rcases eq_or_ne h 0 with h0 | h0
+    · subst h0
+      exact lawG_base a b d hdet
+    have hd0 : d ≠ 0 := by
+      rintro rfl
+      have : (1 : ℤ) = 2 * (-(b * h)) := by linear_combination -hdet
+      generalize b * h = k at this
+      omega
+    rcases lt_or_gt_of_ne h0 with hh | hh <;> rcases lt_or_gt_of_ne hd0 with hd | hd
+    · -- h < 0, d < 0
+      by_cases hc : d < h
+      · exact stepTp a b h d hdet (ih a (b - a) h (d - 2 * h) (by linear_combination hdet) (by omega))
+      · exact stepLp a b h d hdet (ih (a - 2 * b) b (h - d) d (by linear_combination hdet) (by omega))
+    · -- h < 0, d > 0
+      by_cases hc : -h < d
+      · exact stepTm a b h d hdet (ih a (b + a) h (d + 2 * h) (by linear_combination hdet) (by omega))
+      · exact stepLm a b h d hdet (ih (a + 2 * b) b (h + d) d (by linear_combination hdet) (by omega))
+    · -- h > 0, d < 0
+      by_cases hc : h < -d
+      · exact stepTm a b h d hdet (ih a (b + a) h (d + 2 * h) (by linear_combination hdet) (by omega))
+      · exact stepLm a b h d hdet (ih (a + 2 * b) b (h + d) d (by linear_combination hdet) (by omega))
+    · -- h > 0, d > 0
+      by_cases hc : h < d
+      · exact stepTp a b h d hdet (ih a (b - a) h (d - 2 * h) (by linear_combination hdet) (by omega))
+      · exact stepLp a b h d hdet (ih (a - 2 * b) b (h - d) d (by linear_combination hdet) (by omega))
+
+/-- **THE LEMMA, closed**: f32 = η(4z)²η(8z)² is weight 2 for all of Γ0(32), trivial character. -/
+theorem f32_Gamma0_32 (a b c d : ℤ) (hdet : a * d - b * c = 1) (h32 : 32 ∣ c) (z : ℂ)
+    (hz : 0 < z.im) :
+    f32 ((a * z + b) / (c * z + d)) = (c * z + d) ^ 2 * f32 z := by
+  obtain ⟨k, rfl⟩ := h32
+  have hL := lawG_all _ a (4 * b) (4 * k) d (by linear_combination hdet) le_rfl
+  have h4z : 0 < (4 * z).im := by simp; linarith
+  have H := hL (4 * z) h4z
+  have e : (4 : ℂ) * ((a * z + b) / (((32 * k : ℤ) : ℂ) * z + d)) =
+      ((a : ℂ) * (4 * z) + ((4 * b : ℤ) : ℂ)) / ((((2 * (4 * k)) : ℤ) : ℂ) * (4 * z) + d) := by
+    rw [show ((((2 * (4 * k)) : ℤ) : ℂ) * (4 * z) + d) = ((32 * k : ℤ) : ℂ) * z + d by push_cast; ring,
+      mul_div_assoc']
+    congr 1
+    push_cast
+    ring
+  have hI : (I : ℂ) ^ (a * (4 * b - 4 * k)) = 1 := by
+    rw [show a * (4 * b - 4 * k) = 4 * (a * (b - k)) by ring, zpow_mul,
+      show ((4 : ℤ)) = ((4 : ℕ) : ℤ) from rfl, zpow_natCast, Complex.I_pow_four, one_zpow]
+  rw [f32_eq_g2, e, H, hI, ← f32_eq_g2 z,
+    show ((((2 * (4 * k)) : ℤ) : ℂ) * (4 * z) + d) = ((32 * k : ℤ) : ℂ) * z + d by push_cast; ring]
+  ring
+
+#print axioms f32_Gamma0_32

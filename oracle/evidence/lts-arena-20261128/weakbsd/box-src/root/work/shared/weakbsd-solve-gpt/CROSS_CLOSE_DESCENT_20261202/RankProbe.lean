@@ -1,0 +1,15 @@
+import FearlessDual
+open OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1
+#check index_range_nsmul_eq
+#check relIndex_torsion_bound
+#check AddSubgroup.index
+#check Nat.card_eq_zero
+#check Finite.of_card_ne_zero
+#check Module.natCard_eq_pow_finrank
+#check Nat.card_pos
+#check Finite.of_injective
+#check Nat.card_congr
+#check Nat.le_mul_of_pos_left
+#check Nat.le_mul_of_pos_right
+#check AddSubgroup.index_pos_iff
+#check Submodule.mem_span_singleton

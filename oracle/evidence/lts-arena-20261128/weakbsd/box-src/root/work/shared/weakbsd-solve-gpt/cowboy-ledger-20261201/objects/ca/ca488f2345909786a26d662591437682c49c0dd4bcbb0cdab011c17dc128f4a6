@@ -1,0 +1,208 @@
+/root/arena/solve/e9r_a.lean:80:39: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_a.lean:87:39: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_a.lean:144:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/e9r_a.lean:145:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/e9r_a.lean:192:53: error: linarith failed to find a contradiction
+case h1
+m n : ℤ
+hm3 : ¬3 ∣ m
+hm2 : ¬2 ∣ m
+f : ℤ
+hme : IsCoprime m (2 * f)
+he : 2 * f ≠ 0
+h : n ^ 2 = m ^ 4 - 9 * (2 * f) ^ 4
+hf : f ≠ 0
+hm0 : m ≠ 0
+hz : ↑n ^ 2 = ↑m ^ 4 - 9 * (2 * ↑f) ^ 4
+key : ∀ (a b c : ZMod 2), c ^ 2 = a ^ 4 - 9 * (2 * b) ^ 4 → c = a ^ 2
+h2 : ↑(m ^ 2) = ↑n
+k : ℤ
+hk : n - m ^ 2 = 2 * k
+a✝ : 2 * k < m ^ 2 - n
+⊢ False
+failed
+/root/arena/solve/e9r_a.lean:213:17: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_a.lean:214:17: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_a.lean:220:39: error: ring failed, ring expressions not equal
+m n : ℤ
+hm3 : ¬3 ∣ m
+hm2 : ¬2 ∣ m
+f : ℤ
+hme : IsCoprime m (2 * f)
+he : 2 * f ≠ 0
+h : n ^ 2 = m ^ 4 - 9 * (2 * f) ^ 4
+hf : f ≠ 0
+hm0 : m ≠ 0
+hz : ↑n ^ 2 = ↑m ^ 4 - 9 * (2 * ↑f) ^ 4
+key : ∀ (a b c : ZMod 2), c ^ 2 = a ^ 4 - 9 * (2 * b) ^ 4 → c = a ^ 2
+h2✝ : ↑(m ^ 2) = ↑n
+k : ℤ
+hk : n - m ^ 2 = ↑2 * k
+e1 : 2 * k = m ^ 2 - n
+hp4 : 4 * (k * (k + n)) = 4 * (36 * f ^ 4)
+huv : k * (k + n) = 36 * f ^ 4
+hsum : k + (k + n) = m ^ 2
+hf4 : 0 < f ^ 4
+hm2p : 0 < m ^ 2
+hu : 0 < k
+hv : 0 < k + n
+h2c : IsCoprime 2 m
+h3c : IsCoprime 3 m
+h36c : IsCoprime 36 m
+hcop : IsCoprime k (k + n)
+a b : ℤ
+hab : IsCoprime a b
+hf2 : f ^ 2 = a ^ 2 * b ^ 2
+ha0 : a ≠ 0
+hb0 : b ≠ 0
+h1 : k = a ^ 4
+h2 : k + n = 36 * b ^ 4
+⊢ m ^ 2 * 2 - a ^ 4 * 2 - b ^ 4 * 72 = 0
+/root/arena/solve/e9r_a.lean:227:9: error: ring failed, ring expressions not equal
+m n : ℤ
+hm3 : ¬3 ∣ m
+hm2 : ¬2 ∣ m
+f : ℤ
+hme : IsCoprime m (2 * f)
+he : 2 * f ≠ 0
+h : n ^ 2 = m ^ 4 - 9 * (2 * f) ^ 4
+hf : f ≠ 0
+hm0 : m ≠ 0
+hz : ↑n ^ 2 = ↑m ^ 4 - 9 * (2 * ↑f) ^ 4
+key : ∀ (a b c : ZMod 2), c ^ 2 = a ^ 4 - 9 * (2 * b) ^ 4 → c = a ^ 2
+h2✝ : ↑(m ^ 2) = ↑n
+k : ℤ
+hk : n - m ^ 2 = ↑2 * k
+e1 : 2 * k = m ^ 2 - n
+hp4 : 4 * (k * (k + n)) = 4 * (36 * f ^ 4)
+huv : k * (k + n) = 36 * f ^ 4
+hsum : k + (k + n) = m ^ 2
+hf4 : 0 < f ^ 4
+hm2p : 0 < m ^ 2
+hu : 0 < k
+hv : 0 < k + n
+h2c : IsCoprime 2 m
+h3c : IsCoprime 3 m
+h36c : IsCoprime 36 m
+hcop : IsCoprime k (k + n)
+a b : ℤ
+hab : IsCoprime a b
+hf2 : f ^ 2 = a ^ 2 * b ^ 2
+ha0 : a ≠ 0
+hb0 : b ≠ 0
+h1 : k = 4 * a ^ 4
+h2 : k + n = 9 * b ^ 4
+hcc : IsCoprime (4 * a ^ 4) (9 * b ^ 4)
+h2b : IsCoprime 2 b
+⊢ m ^ 2 * 8 - a ^ 4 * 32 - b ^ 4 * 72 = 0
+/root/arena/solve/e9r_a.lean:233:9: error: ring failed, ring expressions not equal
+m n : ℤ
+hm3 : ¬3 ∣ m
+hm2 : ¬2 ∣ m
+f : ℤ
+hme : IsCoprime m (2 * f)
+he : 2 * f ≠ 0
+h : n ^ 2 = m ^ 4 - 9 * (2 * f) ^ 4
+hf : f ≠ 0
+hm0 : m ≠ 0
+hz : ↑n ^ 2 = ↑m ^ 4 - 9 * (2 * ↑f) ^ 4
+key : ∀ (a b c : ZMod 2), c ^ 2 = a ^ 4 - 9 * (2 * b) ^ 4 → c = a ^ 2
+h2✝ : ↑(m ^ 2) = ↑n
+k : ℤ
+hk : n - m ^ 2 = ↑2 * k
+e1 : 2 * k = m ^ 2 - n
+hp4 : 4 * (k * (k + n)) = 4 * (36 * f ^ 4)
+huv : k * (k + n) = 36 * f ^ 4
+hsum : k + (k + n) = m ^ 2
+hf4 : 0 < f ^ 4
+hm2p : 0 < m ^ 2
+hu : 0 < k
+hv : 0 < k + n
+h2c : IsCoprime 2 m
+h3c : IsCoprime 3 m
+h36c : IsCoprime 36 m
+hcop : IsCoprime k (k + n)
+a b : ℤ
+hab : IsCoprime a b
+hf2 : f ^ 2 = a ^ 2 * b ^ 2
+ha0 : a ≠ 0
+hb0 : b ≠ 0
+h1 : k = 9 * a ^ 4
+h2 : k + n = 4 * b ^ 4
+hcc : IsCoprime (9 * a ^ 4) (4 * b ^ 4)
+h2a : IsCoprime 2 a
+⊢ m ^ 2 * 8 - b ^ 4 * 32 - a ^ 4 * 72 = 0
+/root/arena/solve/e9r_a.lean:234:44: error: ring failed, ring expressions not equal
+m n : ℤ
+hm3 : ¬3 ∣ m
+hm2 : ¬2 ∣ m
+f : ℤ
+hme : IsCoprime m (2 * f)
+he : 2 * f ≠ 0
+h : n ^ 2 = m ^ 4 - 9 * (2 * f) ^ 4
+hf : f ≠ 0
+hm0 : m ≠ 0
+hz : ↑n ^ 2 = ↑m ^ 4 - 9 * (2 * ↑f) ^ 4
+key : ∀ (a b c : ZMod 2), c ^ 2 = a ^ 4 - 9 * (2 * b) ^ 4 → c = a ^ 2
+h2✝ : ↑(m ^ 2) = ↑n
+k : ℤ
+hk : n - m ^ 2 = ↑2 * k
+e1 : 2 * k = m ^ 2 - n
+hp4 : 4 * (k * (k + n)) = 4 * (36 * f ^ 4)
+huv : k * (k + n) = 36 * f ^ 4
+hsum : k + (k + n) = m ^ 2
+hf4 : 0 < f ^ 4
+hm2p : 0 < m ^ 2
+hu : 0 < k
+hv : 0 < k + n
+h2c : IsCoprime 2 m
+h3c : IsCoprime 3 m
+h36c : IsCoprime 36 m
+hcop : IsCoprime k (k + n)
+a b : ℤ
+hab : IsCoprime a b
+hf2 : f ^ 2 = a ^ 2 * b ^ 2
+ha0 : a ≠ 0
+hb0 : b ≠ 0
+h1 : k = 36 * a ^ 4
+h2 : k + n = b ^ 4
+⊢ m ^ 2 * 2 - b ^ 4 * 2 - a ^ 4 * 72 = 0
+/root/arena/solve/e9r_a.lean:270:17: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_a.lean:271:17: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_a.lean:329:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/e9r_a.lean:351:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℤ ℤ ?m.262
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/root/arena/solve/e9r_a.lean:351:62: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℤ ℤ ℤ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/root/arena/solve/e9r_a.lean:388:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'E9.E9_rat_x' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'E9.E9_rank_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

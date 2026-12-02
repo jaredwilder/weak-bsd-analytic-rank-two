@@ -1,0 +1,15 @@
+import UniversalRealHeatPositive
+import FearlessUniversalMellin
+#check Complex.re_tsum
+#check Complex.reCLM
+#check Complex.re_sum
+#check Complex.re_ofReal
+#check Complex.mul_re
+#check Complex.ofReal_mul
+#check Complex.reCLM.map_tsum
+#check Complex.reCLM
+#check HasSum
+#check Summable.hasSum
+#check FearlessUniversalMellin.heat_hasSum
+#check Complex.re_tsum
+#check ContinuousLinearMap.map_tsum

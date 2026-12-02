@@ -1,0 +1,13 @@
+import Mathlib
+#check AnalyticAt.analyticOrderAt_eq_one_of_zero_deriv_ne_zero
+#check hasDerivAt_const
+#check hasDerivAt_id
+#check HasDerivAt.comp
+#check HasDerivAt.mul_const
+#check Complex.exp_zero
+#check Real.log_ne_zero
+#check Complex.ofReal_ne_zero
+#check nsmul_eq_mul
+#check ENat.nsmul_coe
+#check ENat.nsmul_one
+#check Nat.cast_nsmul

@@ -1,0 +1,13 @@
+import WholePrime
+open Complex Filter
+open scoped Topology
+set_option maxHeartbeats 24000
+set_option maxRecDepth 1000
+namespace Campaign3Round13
+theorem whole_target : type_of% @WeierstrassCurve.Affine.Rat.weakBSD := by
+  intro E hE
+  have hs : WeierstrassCurve.Affine.NumberField.StrongBSD E := by
+    first | exact? | (trace_state; fail "unclosed mathematical obligation")
+  exact hs.weakBSD
+#print axioms whole_target
+end Campaign3Round13

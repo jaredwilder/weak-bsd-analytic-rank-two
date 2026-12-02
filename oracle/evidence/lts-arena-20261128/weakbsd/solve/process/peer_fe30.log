@@ -1,0 +1,4 @@
+103:'famG_odd_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+104:'fam_kernel_FE_v4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+836:theorem famG_even (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 0) :
+1020:theorem fam_kernel_FE_v4 (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) {x : ℝ} (hx : 0 < x) :

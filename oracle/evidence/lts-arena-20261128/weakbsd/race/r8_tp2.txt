@@ -1,0 +1,55 @@
+end=2025
+987: section red
+1004: variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+1005: variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1055: end red
+1084: section addv
+1116: end addv
+1146: section api
+1155: namespace WeierstrassCurve
+1226: end WeierstrassCurve
+1277: namespace WeierstrassCurve
+1310: end WeierstrassCurve
+1318: end api
+1320: section lift
+1385: end lift
+1434: namespace WeierstrassCurve
+1436: variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+1437: variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1493: end WeierstrassCurve
+1501: namespace WeierstrassCurve
+1503: variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+1504: variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1521: end WeierstrassCurve
+1529: namespace WeierstrassCurve
+1531: variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+1532: variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1602: end WeierstrassCurve
+1610: namespace WeierstrassCurve
+1612: variable (R : Type*) [CommRing R] [IsDomain R] {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1633: end WeierstrassCurve
+1661: namespace WeierstrassCurve
+1663: variable {F : Type*} [Field F] (W : WeierstrassCurve F) (C : VariableChange F)
+1695: end WeierstrassCurve
+1697: section tb14
+1704: variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+1705: variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1725: end tb14
+1730: section JoinLift
+1733: variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+1734: variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1755: end JoinLift
+1759: section JoinReduce
+1762: variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+1763: variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1773: end JoinReduce
+1777: section JoinCount
+1780: variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+1781: variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+1830: end JoinCount
+1854: section rec
+1880: end rec
+1964: section place
+1996: end place
+renamed 67 decls: WeierstrassCurve.Affine.card_point_eq_card_equation_add_one We
+9316 w32.lean

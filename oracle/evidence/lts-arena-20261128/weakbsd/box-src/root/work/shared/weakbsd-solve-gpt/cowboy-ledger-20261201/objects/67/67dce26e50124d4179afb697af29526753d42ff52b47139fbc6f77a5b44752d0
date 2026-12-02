@@ -1,0 +1,2 @@
+import FormalConjectures.Millennium.BSD
+#print WeierstrassCurve.localPolynomial

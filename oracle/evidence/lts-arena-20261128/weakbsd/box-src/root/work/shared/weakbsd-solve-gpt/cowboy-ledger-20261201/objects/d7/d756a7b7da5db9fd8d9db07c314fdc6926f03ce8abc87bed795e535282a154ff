@@ -1,0 +1,17 @@
+import FormalConjectures.Millennium.BSD
+import Mathlib
+#check Complex.conj_cpow
+#check Complex.natCast_arg
+#check Complex.arg_ofReal_of_nonneg
+#check Complex.conj_tsum
+#check Complex.conj_div
+#check Complex.conj_intCast
+#check Complex.conj_natCast
+#check Complex.conj_ofReal
+#check Complex.conj_eq_iff_real
+#check Complex.conj_re
+#check Complex.ofReal_cpow
+#check Complex.cpow_ofReal
+#check Complex.ofReal_rpow
+#check Complex.cpow_ofReal
+#check analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero

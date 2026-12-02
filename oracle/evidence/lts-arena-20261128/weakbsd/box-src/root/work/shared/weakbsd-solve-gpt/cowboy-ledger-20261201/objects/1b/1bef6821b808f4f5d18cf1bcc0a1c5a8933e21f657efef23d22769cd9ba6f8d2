@@ -1,0 +1,41 @@
+/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:17:35: error: UNSOLVED MODULAR FORM WITNESS
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:19:35: error: UNSOLVED HIGH-RANK BSD LAW
+hModular : GPTConsolidatedAnalytic.ModularityBridge
+⊢ GPTConsolidatedAnalytic.CentralRankLaw
+⊢ GPTConsolidatedAnalytic.ModularityBridge
+hModular : GPTConsolidatedAnalytic.ModularityBridge
+⊢ GPTConsolidatedAnalytic.CentralRankLaw
+/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:30:35: error: UNSOLVED ANALYTIC CONTINUATION/REGULARITY
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1
+/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:35:35: error: UNSOLVED ORDER-RANK IDENTIFICATION
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+hAt : AnalyticAt ℂ L 1
+n : ℕ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = Module.finrank ℤ E.Point
+/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_Whole_Modular.lean:36:33: error: No goals to be solved
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L, HasseWeil.HasMeromorphicContinuation E L ∧ AnalyticAt ℂ L 1
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+hAt : AnalyticAt ℂ L 1
+n : ℕ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = Module.finrank ℤ E.Point
+'GPT6CampaignWhole.target_from_verified_analytic_bridges' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GPT6CampaignWhole.target_from_center_regular_meromorphic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,7 @@
+import ActualRationalTwistEmbed
+open GPT6TrueTwistScale GPT6ActualAuxProduct WeierstrassCurve WeierstrassCurve.Affine
+#check true_E80755_to_E2605_quadratic_group_equiv
+#check true_E80755_rational_twist_hom
+#check Point.map_some
+#check Point.baseChange
+#print true_E80755_to_E2605_quadratic_group_equiv

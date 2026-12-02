@@ -1,0 +1,14 @@
+import FearlessSquarefreeMoments
+open FearlessSquarefreeCoeff
+#check LFunction_twist
+#check E32_LFunction_eq_hc
+#check hc_inert_pow
+#check jacobiSym.quadratic_reciprocity_one_mod_four'
+#check jacobiSym.quadratic_reciprocity_three_mod_four
+#check jacobiSym.legendreSym.to_jacobiSym
+#check jacobiSym.sq_one
+#check jacobiSym.eq_zero_iff_not_coprime
+#check Nat.Prime.coprime_iff_not_dvd
+#check Int.gcd_eq_natAbs_gcd_natAbs
+#check FearlessEvenFE.En_qseries_positive
+#check FearlessEvenFE.famF_closed_positive

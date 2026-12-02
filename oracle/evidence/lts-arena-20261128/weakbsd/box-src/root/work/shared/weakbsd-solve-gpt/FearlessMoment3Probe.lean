@@ -1,0 +1,24 @@
+import FearlessExplicit2605
+open MeasureTheory Set Complex Filter Asymptotics
+#check mellinConvergent_of_isBigO_rpow
+#check mellin_hasDerivAt_of_isBigO_rpow
+#check MellinConvergent
+#check IntegrableOn.re
+#check Complex.integrable_ofReal
+#check Complex.integrable_ofReal_iff
+#check Complex.integral_re
+#check Complex.ofReal_integral
+#check Odd.neg_pow
+#check integral_comp_rpow_Ioi
+#check MeasureTheory.integral_Ioi_sub_Ioi
+#check integral_exp_mul_Ioi
+#check integral_Ioc_sub_Ioc
+#check setIntegral_mono_on
+#check integrableOn_rpow_mul_exp_neg_mul_rpow
+#check integral_rpow_mul_exp_neg_mul_rpow
+#check summable_geometric_of_lt_one
+#check tsum_geometric_of_lt_one
+#check Summable.tsum_eq_sum_add_tsum_nat_add
+#check Real.exp_nat_mul
+#check Real.log_nonneg
+#check Real.log_le_sub_one_of_pos

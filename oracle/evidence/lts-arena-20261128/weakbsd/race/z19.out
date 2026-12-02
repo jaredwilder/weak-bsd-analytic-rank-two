@@ -1,0 +1,53 @@
+/root/arena/race2/z19.lean:27:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/z19.lean:70:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/race2/z19.lean:91:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'hc_inert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hc_inert_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/arena/race2/z19.lean:214:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+GaussianInt : Type
+@Zsqrtd.norm_mul : ∀ {d : ℤ} (n m : ℤ√d), (n * m).norm = n.norm * m.norm
+@Zsqrtd.norm_def : ∀ {d : ℤ} (n : ℤ√d), n.norm = n.re * n.re - d * n.im * n.im
+GaussianInt.prime_iff_mod_four_eq_three_of_nat_prime : ∀ (p : ℕ) [Fact (Nat.Prime p)], Prime ↑p ↔ p % 4 = 3
+inferInstance : EuclideanDomain GaussianInt
+inferInstance : UniqueFactorizationMonoid GaussianInt
+/root/arena/race2/z19.lean:229:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'hc_eq_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gaussS_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/arena/race2/z19.lean:284:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/race2/z19.lean:285:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/race2/z19.lean:284:6: warning: Unused tactic linter: `(exfalso; norm_num at hw)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/race2/z19.lean:285:6: warning: Unused tactic linter: `(exfalso;
+  simp only [mul_neg, mul_one, mul_zero, neg_mul, one_mul, zero_mul, add_zero, zero_add, sub_zero, neg_zero,
+    neg_neg] at huw;
+  omega)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'normdG_unit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dvd_of_dvd_mul_coprime_norm' depends on axioms: [propext, Quot.sound]
+/root/arena/race2/z19.lean:316:47: warning: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'mul_injective_normd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'star_mem_gaussS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gaussS_prime_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hc_prime_eq_two_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RESULT z19.lean CLEAN

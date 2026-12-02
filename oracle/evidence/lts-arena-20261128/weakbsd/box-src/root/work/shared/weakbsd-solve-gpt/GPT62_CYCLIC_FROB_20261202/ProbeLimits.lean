@@ -1,0 +1,31 @@
+import Mathlib
+open NumberField Ideal Filter Set IsDedekindDomain
+open scoped Topology
+#check le_of_tendsto_of_tendsto
+#check Filter.Tendsto.div_const
+#check Filter.Tendsto.add
+#check Filter.Tendsto.div_atTop
+#check Set.Finite.fintype
+#check Set.Finite.toFinset
+#check Set.Finite.toFinset_card
+#check Set.indicator_of_mem
+#check Set.indicator_of_notMem
+#check Real.rpow_le_rpow_of_exponent_le
+#check Real.rpow_neg
+#check Real.rpow_nonneg
+#check Real.rpow_le_one_of_one_le_of_nonpos
+#check Ideal.mem_primesOver
+#check Ideal.primesOver
+#check Ideal.ramificationIdxIn
+#check Ideal.inertiaDegIn
+#check Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn
+#check Ideal.inertiaDeg_eq_inertiaDegIn
+#check Ideal.ramificationIdx_eq_ramificationIdxIn
+#check Ideal.inertiaDegIn_eq
+#check IsGalois.card_aut_eq_finrank
+#check Ideal.card_stabilizer_eq
+#check NumberField.RingOfIntegers.instAlgebra
+#check NumberField.RingOfIntegers.isIntegral
+#check NumberField.RingOfIntegers.instIsIntegral
+#check NumberField.RingOfIntegers.instModuleFinite
+#check Ideal.sum_ramification_inertia

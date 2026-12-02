@@ -1,0 +1,18 @@
+/root/arena/solve/c36x_rank.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c36x_rank.lean:265:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/c36x_rank.lean:377:2: error: unsolved goals
+case neg
+x y : ℚ
+h : y ^ 2 = x ^ 3 + 1
+hy : ¬y = 0
+⊢ x = 0 ∧ (y = 1 ∨ y = -1) ∨ x = 2 ∧ (y = 3 ∨ y = -3)
+/root/arena/solve/c36x_rank.lean:378:6: error: unexpected token 'have'; expected command
+'C36R.rank_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

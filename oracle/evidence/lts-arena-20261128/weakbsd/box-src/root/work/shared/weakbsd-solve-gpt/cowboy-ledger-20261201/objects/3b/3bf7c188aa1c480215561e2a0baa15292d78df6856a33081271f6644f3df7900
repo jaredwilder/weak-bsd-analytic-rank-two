@@ -1,0 +1,82 @@
+FearlessMoment.lean: OK
+FearlessMoment.log: OK
+FearlessMomentClose.lean: OK
+FearlessMomentClose.log: OK
+Fearless990.lean: OK
+Fearless990.log: OK
+FearlessSeparator.lean: OK
+FearlessSeparator.log: OK
+FearlessTail.lean: OK
+FearlessTail.log: OK
+FearlessEuler.lean: OK
+FearlessEuler.log: OK
+FearlessGlobal.lean: OK
+FearlessGlobal.log: OK
+FearlessCertified.lean: OK
+FearlessCertified.log: OK
+FearlessCampaignWhole.lean: OK
+FearlessCampaignWhole.log: OK
+FearlessScaleExperiment.py: OK
+FearlessMomentExperiment.py: OK
+FearlessMomentExperiment.jsonl: OK
+Fearless990b1.py: OK
+Fearless990b1.jsonl: OK
+FEARLESS_CAMPAIGN_HANDOFF.md: OK
+fearless_campaign_replay.sh: OK
+GPTAbsoluteConvergenceAudit.lean: OK
+GPTAbsoluteConvergenceAudit.olean: OK
+GPT62RationalEulerMult.lean: OK
+GPT62RationalEulerMult.olean: OK
+GPTConsolidatedFinalCore.lean: OK
+GPTConsolidatedFinalCore.olean: OK
+GPTConsolidatedAnalytic.olean: OK
+GPTConsolidatedCore.olean: OK
+FEARLESS_REPLAY_ENDTOEND.log: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'FearlessMoment.separator_forces_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessMoment.separator_bounds_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessMomentClose.upper_from_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessMomentClose.close_from_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fearless990.left_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fearless990.right_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fearless990.signs_of_bounded_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessMomentShot.separator_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessMomentShot.whole_from_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessTail.lean:49:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FearlessTail.term_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessTail.bounded_fourier_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessEuler.off_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessEuler.mul_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessEuler.finite_product_off_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessEuler.euler_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessGlobal.lean:28:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/FearlessGlobal.lean:41:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessGlobal.prime_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessGlobal.elliptic_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessCertified.elliptic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessCertified.left_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessCertified.right_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessCertified.sign_change_of_prefix_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessCertified.continuous_qSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessCertified.zero_of_prefix_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessCampaignWhole.lean:10:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+/root/work/shared/weakbsd-solve-gpt/FearlessCampaignWhole.lean:14:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+/root/work/shared/weakbsd-solve-gpt/FearlessCampaignWhole.lean:15:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+'FearlessCampaign.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Whole target exit: 1 (expected failure; not a certificate)

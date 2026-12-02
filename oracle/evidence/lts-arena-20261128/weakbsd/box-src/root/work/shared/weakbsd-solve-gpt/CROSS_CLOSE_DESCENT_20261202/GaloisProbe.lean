@@ -1,0 +1,27 @@
+import Mathlib
+import Mathlib.FieldTheory.Galois.Infinite
+open WeierstrassCurve WeierstrassCurve.Affine
+#check Point.map
+#check Point.map_some
+#check Point.map_map
+#check Point.map_id
+#check Point.map_baseChange
+#check Point.baseChange
+#check Point.some.inj
+#check Point.some.injEq
+#check WeierstrassCurve.Affine.baseChange_nonsingular
+#check WeierstrassCurve.Affine.baseChange
+#check InfiniteGalois.mem_range_algebraMap_iff_fixed
+#check IsGalois.of_separable_normal
+#check AlgEquiv.mul_apply
+#check AlgEquiv.one_apply
+#check AlgEquiv.commutes
+#check AlgEquiv.toAlgHom_mul
+#check AlgEquiv.mul_def
+#check AlgEquiv.toAlgHom_one
+#check Algebra.ofId
+#check AlgEquiv.refl
+#check AlgebraicClosure
+#check AlgebraicClosure.isGalois
+#check WeierstrassCurve.Affine.Point.some
+#check WeierstrassCurve.Affine.Point

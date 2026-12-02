@@ -1,0 +1,24 @@
+import CMTraceMap
+open Complex Set Filter
+#check Complex.imLm
+#check Complex.imCLM
+#check LinearMap.isLinear
+#check convex_halfSpace_gt
+#check Complex.continuous_im
+#check isOpen_lt
+#check Complex.smul_im
+#check Complex.ofReal_exp
+#check Complex.norm_mul
+#check Complex.norm_I
+#check Complex.norm_real
+#check Complex.normSq_pos
+#check Complex.normSq_ne_zero
+#check Complex.ne_zero_of_im_pos
+#check HasDerivAt.div
+#check HasDerivAt.fun_div
+#check hasDerivAt_id
+#check Metric.mem_closure_iff
+#check Complex.analyticOnNhd_iff_differentiableOn
+#check Complex.ofReal_ne_zero
+#check Complex.ofReal_div
+#check IsOpen.eqOn_of_deriv_eq

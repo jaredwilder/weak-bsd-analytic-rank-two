@@ -1,0 +1,37 @@
+/root/arena/solve/e9r_b.lean:80:39: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_b.lean:87:39: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_b.lean:144:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/e9r_b.lean:145:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/e9r_b.lean:213:17: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_b.lean:214:17: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_b.lean:270:17: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_b.lean:271:17: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+/root/arena/solve/e9r_b.lean:329:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/e9r_b.lean:390:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'E9.E9_rat_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E9.E9_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

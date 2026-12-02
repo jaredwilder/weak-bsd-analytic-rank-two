@@ -1,0 +1,13 @@
+import TriplePointFormula
+import Mathlib
+#check neg_nsmul
+#check nsmul_neg
+#check neg_nsmul_eq
+#check nsmul_neg_eq
+#check smul_neg
+#check neg_smul
+#check neg_add_rev
+#check eq_neg_iff_add_eq_zero
+#check mul_ne_zero
+#check pow_ne_zero
+#check neg_neg

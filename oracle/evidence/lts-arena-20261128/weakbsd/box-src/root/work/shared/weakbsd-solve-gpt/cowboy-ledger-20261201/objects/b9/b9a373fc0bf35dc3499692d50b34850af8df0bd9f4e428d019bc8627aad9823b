@@ -1,0 +1,30 @@
+/root/work/shared/weakbsd-solve-gpt/GPT62ModularProbe.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+CuspForm.hasSum_L.{u_1} {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {k : ℤ} (hk : 0 < k) {F : Type u_1}
+  [FunLike F UpperHalfPlane ℂ] (f : F) {s : ℂ} [CuspFormClass F Γ k] (hs : ↑k / 2 + 1 < s.re) :
+  HasSum (fun n => (PowerSeries.coeff n) (UpperHalfPlane.qExpansion Γ.strictWidthInfty ⇑f) / ↑n ^ s)
+    (↑Γ.strictWidthInfty ^ (-s) * ModularForm.L hk f s)
+CuspForm.differentiable_L.{u_1} {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {k : ℤ} (hk : 0 < k) {F : Type u_1}
+  [FunLike F UpperHalfPlane ℂ] (f : F) [CuspFormClass F Γ k] : Differentiable ℂ (ModularForm.L hk f)
+Subgroup.strictWidthInfty (𝒢 : Subgroup (GL (Fin 2) ℝ)) : ℝ
+LSeries_def₀ {f : ℕ → ℂ} (hf : f 0 = 0) (s : ℂ) : LSeries f s = ∑' (n : ℕ), f n / ↑n ^ s
+LSeries.term_def₀ {f : ℕ → ℂ} (hf : f 0 = 0) (s : ℂ) (n : ℕ) : LSeries.term f s n = f n * ↑n ^ (-s)
+CuspFormClass.zero_at_infty.{u_1} {k : ℤ} {F : Type u_1} {Γ : Subgroup (GL (Fin 2) ℝ)} [FunLike F UpperHalfPlane ℂ]
+  (f : F) [CuspFormClass F Γ k] [Fact (IsCusp OnePoint.infty Γ)] : UpperHalfPlane.IsZeroAtImInfty ⇑f
+/root/work/shared/weakbsd-solve-gpt/GPT62ModularProbe.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `qExpansion`
+/root/work/shared/weakbsd-solve-gpt/GPT62ModularProbe.lean:12:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+WeierstrassCurve.LSeries.{u_1} {K : Type u_1} [Field K] [NumberField K] (W : WeierstrassCurve K) (s : ℂ) : ℂ
+LSeriesHasSum.LSeries_eq {f : ℕ → ℂ} {s a : ℂ} (h : LSeriesHasSum f s a) : LSeries f s = a
+ModularForm.L.{u_1} {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {k : ℤ} (hk : 0 < k) {F : Type u_1}
+  [FunLike F UpperHalfPlane ℂ] (f : F) [ModularFormClass F Γ k] (s : ℂ) : ℂ
+/root/work/shared/weakbsd-solve-gpt/GPT62ModularProbe.lean:16:7: error(lean.unknownIdentifier): Unknown constant `ModularForm.CuspForm.L`
+/root/work/shared/weakbsd-solve-gpt/GPT62ModularProbe.lean:16:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/GPT62ModularProbe.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `Gamma0`
+/root/work/shared/weakbsd-solve-gpt/GPT62ModularProbe.lean:17:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`

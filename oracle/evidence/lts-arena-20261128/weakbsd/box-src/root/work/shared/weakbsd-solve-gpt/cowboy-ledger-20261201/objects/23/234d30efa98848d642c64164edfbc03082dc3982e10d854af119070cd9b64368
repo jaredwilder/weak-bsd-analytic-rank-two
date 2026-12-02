@@ -1,0 +1,16 @@
+import Mathlib
+#check Complex.norm_exp
+#check Complex.norm_exp_eq_exp_re
+#check Complex.exp_re
+#check Complex.mul_re
+#check Complex.ofReal_re
+#check Complex.ofReal_im
+#check Real.exp_lt_one_iff
+#check Real.log_pos
+#check Real.log_two_pos
+#check Complex.norm_sub_le
+#check norm_sub_rev
+#check norm_sub_le
+#check norm_one
+#check Complex.ext
+#check Real.exp_lt_one_iff

@@ -1,0 +1,11 @@
+import Mathlib
+#check LSeriesSummable_of_le_const_mul_rpow
+#check LSeriesSummable_of_isBigO_rpow
+#check Real.rpow_natCast
+#check Nat.cast_nonneg
+#check ArithmeticFunction.intCast
+#check ArithmeticFunction.LSeries_mul'
+#check LSeries.logMul
+#check LSeriesSummable_logMul_of_lt_re
+#check logDeriv
+#check LSeries.tendsto_atTop

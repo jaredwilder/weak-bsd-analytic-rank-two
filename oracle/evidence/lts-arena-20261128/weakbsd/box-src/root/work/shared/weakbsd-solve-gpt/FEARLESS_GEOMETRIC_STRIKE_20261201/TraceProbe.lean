@@ -1,0 +1,25 @@
+import FourierPrimitive
+open WeierstrassCurve WeierstrassCurve.Affine FearlessSquarefreeAnalytic FearlessGeometry
+#check WeierstrassCurve.Affine.Point.map
+#check WeierstrassCurve.Affine.Point.map_zero
+#check WeierstrassCurve.Affine.Point.map_some
+#check WeierstrassCurve.Affine.Point.baseChange
+#check GPT6GZKFullStrike.HeegnerLevelForm
+#print GPT6GZKFullStrike.HeegnerLevelForm
+#check UpperHalfPlane.mk
+#check Complex.ofReal_mul
+#check Complex.div_ofReal
+#check Complex.div_re
+#check Complex.div_im
+#check Complex.ofReal_im
+#check Complex.I_re
+#check Complex.I_im
+#check Complex.mul_im
+#check Complex.mul_re
+#check Complex.ofReal_re
+#check Real.sq_sqrt
+#check Real.sqrt_pos
+#check hasDerivAt_const
+#check HasDerivAt.const_mul
+#check HasDerivAt.comp
+#check HasDerivAt.deriv

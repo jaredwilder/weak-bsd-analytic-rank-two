@@ -1,0 +1,16 @@
+BOARD dirs=['/root/arena/race2', '/root/arena/solve']
+shots .lean=778 compiled(.out)=72 clean_files=1
+WeakBSD theorems=2639 clean=44
+CLEAN SPECIFIC-CURVE, 0 hypotheses (unconditional closes): 2 -> ['E32_weakBSD', 'E5_weakBSD']
+CLEAN GENERAL (curve binder), fewest hypotheses first: 1 -> [('E32_arena_instance', 0)]
+FROZEN-TARGET shaped (general curve, 0 h-hypotheses): 68
+   weakBSD_universal_two_walls  file=ga43.lean  sorry_in_file=2  clean=None
+   E32_arena_instance  file=ub32.lean  sorry_in_file=0  clean=None
+   E32_arena_instance  file=apbound.lean  sorry_in_file=0  clean=None
+   E32_arena_instance  file=badrec.lean  sorry_in_file=0  clean=None
+   E32_arena_instance  file=blocks.lean  sorry_in_file=0  clean=None
+   C36_arena_instance  file=blocks.lean  sorry_in_file=0  clean=None
+   E32_arena_instance  file=c15_cond.lean  sorry_in_file=0  clean=None
+   C36_arena_instance  file=c15_cond.lean  sorry_in_file=0  clean=None
+   E32_arena_instance  file=c15r.lean  sorry_in_file=0  clean=None
+   C36_arena_instance  file=c15r.lean  sorry_in_file=0  clean=None

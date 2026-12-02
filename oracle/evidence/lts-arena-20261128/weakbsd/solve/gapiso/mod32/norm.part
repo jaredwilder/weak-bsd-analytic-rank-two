@@ -1,0 +1,15 @@
+
+/-! ## /solve step 18: the NORM law on all of Γ0(8) - exactly what cusp integrability (input (a)) needs.
+|ζ(γ)| = 1 for the unknown 12th root of unity, so the root of unity never has to be identified for decay. -/
+
+theorem f32_norm_Gamma0_8 (a b c d : ℤ) (hdet : a * d - b * c = 1) (h8 : 8 ∣ c) (z : ℂ)
+    (hz : 0 < z.im) :
+    ‖f32 ((a * z + b) / (c * z + d))‖ = ‖((c : ℂ) * z + d)‖ ^ 2 * ‖f32 z‖ := by
+  have h := congrArg (fun w : ℂ => ‖w‖) (f32_pow12_Gamma0_8 a b c d hdet h8 z hz)
+  simp only [norm_mul, norm_pow] at h
+  have h' : ‖f32 ((a * z + b) / (c * z + d))‖ ^ 12 =
+      (‖((c : ℂ) * z + d)‖ ^ 2 * ‖f32 z‖) ^ 12 := by
+    rw [h, mul_pow, ← pow_mul]
+  exact (pow_left_inj₀ (norm_nonneg _) (by positivity) (by norm_num)).mp h'
+
+#print axioms f32_norm_Gamma0_8

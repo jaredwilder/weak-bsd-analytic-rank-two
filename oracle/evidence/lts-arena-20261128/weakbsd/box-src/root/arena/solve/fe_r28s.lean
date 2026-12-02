@@ -1,0 +1,898 @@
+import FormalConjectures.Millennium.BSD
+/-! /solve step 5 (/jspace): the CM twist-family kernel assembled into a WeakFEPair of weight 2 (k = 2, eps = 1,
+f0 = g0 = 0), and its completed L-function entire. -/
+open HurwitzZeta Filter Asymptotics
+
+lemma exp_neg_isBigO_one' {p : ℝ} (hp : 0 < p) :
+    (fun x : ℝ => Real.exp (-p * x)) =O[atTop] (fun _ => (1 : ℝ)) :=
+  (Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr hp))).isBigO_one ℝ
+
+lemma bounded_of_sub_exp {h : ℝ → ℝ} {c p : ℝ} (hp : 0 < p)
+    (H : (fun x => h x - c) =O[atTop] fun x => Real.exp (-p * x)) : h =O[atTop] (fun _ => (1 : ℝ)) := by
+  have := (H.trans (exp_neg_isBigO_one' hp)).add (isBigO_const_const c one_ne_zero atTop)
+  simpa using this
+
+lemma decay_mul {u v : ℝ → ℝ} (hu : u =O[atTop] (fun _ => (1 : ℝ))) {q : ℝ} (hq : 0 < q)
+    (hv : v =O[atTop] fun x => Real.exp (-q * x)) (r : ℝ) :
+    (fun x => ((u x * v x : ℝ) : ℂ) - 0) =O[atTop] fun x => x ^ r := by
+  have huv : (fun x => u x * v x) =O[atTop] fun x => Real.exp (-q * x) := by simpa using hu.mul hv
+  have h := huv.trans (isLittleO_exp_neg_mul_rpow_atTop hq r).isBigO
+  simp only [sub_zero]
+  exact (isBigO_norm_left.mp (by simpa [Complex.norm_real] using h.norm_left))
+
+noncomputable def cmFEPair (a b : UnitAddCircle) : WeakFEPair ℂ where
+  f x := ((evenKernel a x * oddKernel b x : ℝ) : ℂ)
+  g x := ((cosKernel a x * sinKernel b x : ℝ) : ℂ)
+  k := 2
+  ε := 1
+  f₀ := 0
+  g₀ := 0
+  hf_int := (Complex.continuous_ofReal.comp_continuousOn
+    ((continuousOn_evenKernel a).mul (continuousOn_oddKernel b))).locallyIntegrableOn measurableSet_Ioi
+  hg_int := (Complex.continuous_ofReal.comp_continuousOn
+    ((continuousOn_cosKernel a).mul (continuousOn_sinKernel b))).locallyIntegrableOn measurableSet_Ioi
+  hk := by norm_num
+  hε := one_ne_zero
+  h_feq x hx := by
+    have hx' : (0 : ℝ) < x := hx
+    simp only [one_mul]
+    rw [evenKernel_functional_equation, oddKernel_functional_equation, one_div_one_div]
+    have h1 : (1 / x) ^ ((1 : ℝ) / 2) * (1 / x) ^ ((3 : ℝ) / 2) = (x ^ (2 : ℝ))⁻¹ := by
+      rw [← Real.rpow_add (by positivity), Real.div_rpow zero_le_one hx'.le, Real.one_rpow,
+        one_div]; norm_num
+    have h2 : (0 : ℝ) < (1 / x) ^ ((1 : ℝ) / 2) := by positivity
+    have h3 : (0 : ℝ) < (1 / x) ^ ((3 : ℝ) / 2) := by positivity
+    have h4 : (0 : ℝ) < x ^ (2 : ℝ) := by positivity
+    push_cast
+    have : (1 / (1 / x) ^ ((1 : ℝ) / 2) * cosKernel a x) * (1 / (1 / x) ^ ((3 : ℝ) / 2) * sinKernel b x)
+        = x ^ (2 : ℝ) * (cosKernel a x * sinKernel b x) := by
+      have e : 1 / (1 / x) ^ ((1 : ℝ) / 2) * (1 / (1 / x) ^ ((3 : ℝ) / 2)) = x ^ (2 : ℝ) := by
+        rw [div_mul_div_comm, one_mul, h1, one_div, inv_inv]
+      calc _ = (1 / (1 / x) ^ ((1 : ℝ) / 2) * (1 / (1 / x) ^ ((3 : ℝ) / 2))) * (cosKernel a x * sinKernel b x) := by ring
+        _ = _ := by rw [e]
+    rw [smul_eq_mul]
+    exact_mod_cast this
+  hf_top r := by
+    obtain ⟨p, hp, hE⟩ := isBigO_atTop_evenKernel_sub a
+    obtain ⟨q, hq, hO⟩ := isBigO_atTop_oddKernel b
+    exact decay_mul (bounded_of_sub_exp hp hE) hq hO r
+  hg_top r := by
+    obtain ⟨p, hp, hC⟩ := isBigO_atTop_cosKernel_sub a
+    obtain ⟨q, hq, hS⟩ := isBigO_atTop_sinKernel b
+    exact decay_mul (bounded_of_sub_exp hp hC) hq hS r
+
+/-- The completed CM L-function of the twist family is entire: no pole anywhere, s = 1 included. -/
+
+/- /kbk process r4: THE TWISTED CM FUNCTIONAL EQUATION, UNIFORM in the modulus N, the weights and the scale M.
+Block kernel over ANY finite set of residue pairs mod N with ANY integer weights: F(1/x) = x²·G(x) (CLEAN,
+blockwise cmFEPair). Then F(1/x) = -(M x²) F(M x) follows from the two q-series identities alone. For E_n the
+remaining per-n input is exactly those two identities (the Gauss-sum step), nothing else. -/
+noncomputable def blockF (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (x : ℝ) : ℂ :=
+  ∑ i ∈ S, (w i : ℂ) * ((evenKernel ((((i.2 : ℝ) / N : ℝ)) : UnitAddCircle) x *
+    oddKernel ((((i.1 : ℝ) / N : ℝ)) : UnitAddCircle) x : ℝ) : ℂ)
+
+noncomputable def blockG (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (x : ℝ) : ℂ :=
+  ∑ i ∈ S, (w i : ℂ) * ((cosKernel ((((i.2 : ℝ) / N : ℝ)) : UnitAddCircle) x *
+    sinKernel ((((i.1 : ℝ) / N : ℝ)) : UnitAddCircle) x : ℝ) : ℂ)
+
+theorem blockF_inv (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) {x : ℝ} (hx : 0 < x) :
+    blockF S w N (1 / x) = ((x ^ (2 : ℝ) : ℝ) : ℂ) * blockG S w N x := by
+  unfold blockF blockG
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  have h := (cmFEPair ((((i.2 : ℝ) / N : ℝ)) : UnitAddCircle) ((((i.1 : ℝ) / N : ℝ)) : UnitAddCircle)).h_feq x hx
+  simp only [cmFEPair, one_mul, smul_eq_mul] at h
+  rw [h]; ring
+
+/-- **UNIFORM TWISTED FE**: for any modulus, weights, scale M > 0 and coefficient sequence a, if the f-side at M x
+    and the g-side at x are both multiples (A, B = -M·A) of the same q-series, the kernel is ε = -1 self-dual. -/
+theorem blockF_FE (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (M : ℝ) (A : ℂ) (a : ℕ → ℤ)
+    (hF : ∀ x : ℝ, 0 < x → blockF S w N (M * x) = A * ∑' n : ℕ, (a n : ℂ) * Real.exp (-(2 * Real.pi * n * x)))
+    (hG : ∀ x : ℝ, 0 < x → blockG S w N x = -(M : ℂ) * A * ∑' n : ℕ, (a n : ℂ) * Real.exp (-(2 * Real.pi * n * x)))
+    {x : ℝ} (hx : 0 < x) :
+    blockF S w N (1 / x) = -((M : ℂ) * (x : ℂ) ^ 2) * blockF S w N (M * x) := by
+  rw [blockF_inv S w N hx, hG x hx, hF x hx]
+  have : ((x ^ (2 : ℝ) : ℝ) : ℂ) = (x : ℂ) ^ 2 := by rw [Real.rpow_two]; push_cast; ring
+  rw [this]; ring
+
+/-- GAP (per n, the Gauss-sum step): the two q-series identities for the χ_n-twisted CM kernel, n prime ≡ 5 mod 8,
+    modulus 4n, scale 32n². -/
+theorem En_twisted_qseries (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) :
+    ∃ (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (A : ℂ) (a : ℕ → ℤ),
+      (∀ x : ℝ, 0 < x → blockF S w (4 * n) (32 * n ^ 2) * 0 + blockF S w (4 * n) ((32 * n ^ 2 : ℕ) * x) =
+        A * ∑' k : ℕ, (a k : ℂ) * Real.exp (-(2 * Real.pi * k * x))) ∧
+      (∀ x : ℝ, 0 < x → blockG S w (4 * n) x =
+        -((32 * n ^ 2 : ℕ) : ℂ) * A * ∑' k : ℕ, (a k : ℂ) * Real.exp (-(2 * Real.pi * k * x))) := by
+  sorry
+
+/-- The family FE, routed: every n prime ≡ 5 mod 8 gets an ε = -1 self-dual CM kernel. OPEN only at the q-series. -/
+theorem En_kernel_FE (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) :
+    ∃ (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ), ∀ x : ℝ, 0 < x →
+      blockF S w (4 * n) (1 / x) = -(((32 * n ^ 2 : ℕ) : ℝ) : ℂ) * (x : ℂ) ^ 2 *
+        blockF S w (4 * n) (((32 * n ^ 2 : ℕ) : ℝ) * x) := by
+  obtain ⟨S, w, A, a, hF, hG⟩ := En_twisted_qseries n hn
+  refine ⟨S, w, fun x hx => ?_⟩
+  have h := blockF_FE S w (4 * n) ((32 * n ^ 2 : ℕ) : ℝ) A a
+    (fun y hy => by have := hF y hy; simpa using this) (fun y hy => by have := hG y hy; push_cast at this ⊢; exact this) hx
+  rw [h]; ring
+
+#print axioms blockF_inv
+#print axioms blockF_FE
+#print axioms En_kernel_FE
+
+/- /kbk process r5: F-SIDE of En_twisted_qseries, UNIFORM in N: each block evenKernel(p/N)·oddKernel(q/N) at
+2N²x is the lattice sum over the residue class, and the weighted block kernel blockF at 2N²x is the
+weighted lattice theta. -/
+theorem theta_product_hasSum (a b : ℝ) {t : ℝ} (ht : 0 < t) :
+    HasSum (fun mn : ℤ × ℤ => Real.exp (-Real.pi * ((mn.1 : ℝ) + a) ^ 2 * t) *
+        (((mn.2 : ℝ) + b) * Real.exp (-Real.pi * ((mn.2 : ℝ) + b) ^ 2 * t)))
+      (evenKernel (a : UnitAddCircle) t * oddKernel (b : UnitAddCircle) t) := by
+  have h1 := hasSum_int_evenKernel a ht
+  have h2 := hasSum_int_oddKernel b ht
+  have s1 : Summable fun n : ℤ => ‖Real.exp (-Real.pi * ((n : ℝ) + a) ^ 2 * t)‖ := by
+    simpa [Real.norm_eq_abs] using (summable_abs_iff.2 h1.summable)
+  have s2 : Summable fun n : ℤ => ‖((n : ℝ) + b) * Real.exp (-Real.pi * ((n : ℝ) + b) ^ 2 * t)‖ := by
+    simpa [Real.norm_eq_abs] using (summable_abs_iff.2 h2.summable)
+  exact h1.mul h2 (summable_mul_of_summable_norm s1 s2)
+
+/-- lattice term of the CM theta at modulus N: X = N·m₂ + q (odd slot), Y = N·m₁ + p (even slot). -/
+noncomputable def latTerm (N : ℕ) (p q : ℤ) (x : ℝ) (mn : ℤ × ℤ) : ℝ :=
+  ((N * mn.2 + q : ℤ) : ℝ) / N *
+    Real.exp (-(2 * Real.pi * (((N * mn.2 + q : ℤ) : ℝ) ^ 2 + ((N * mn.1 + p : ℤ) : ℝ) ^ 2) * x))
+
+/-- One block, ANY modulus N: the lattice expansion at scale 2N²x. -/
+theorem blkN_hasSum (N : ℕ) (hN : 0 < N) (p q : ℤ) {x : ℝ} (hx : 0 < x) :
+    HasSum (latTerm N p q x)
+      (evenKernel (((p : ℝ) / N : ℝ) : UnitAddCircle) (2 * N ^ 2 * x) *
+        oddKernel (((q : ℝ) / N : ℝ) : UnitAddCircle) (2 * N ^ 2 * x)) := by
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hN
+  have hN0 : (N : ℝ) ≠ 0 := hNr.ne'
+  have h := theta_product_hasSum ((p : ℝ) / N) ((q : ℝ) / N) (t := 2 * N ^ 2 * x) (by positivity)
+  refine h.congr_fun ?_
+  intro mn
+  unfold latTerm
+  have e1 : ((mn.2 : ℝ) + (q : ℝ) / N) = ((N * mn.2 + q : ℤ) : ℝ) / N := by
+    push_cast; field_simp
+  have e2 : ((mn.1 : ℝ) + (p : ℝ) / N) = ((N * mn.1 + p : ℤ) : ℝ) / N := by
+    push_cast; field_simp
+  rw [e1, e2]
+  rw [show Real.exp (-(2 * Real.pi * (((N * mn.2 + q : ℤ) : ℝ) ^ 2 + ((N * mn.1 + p : ℤ) : ℝ) ^ 2) * x)) =
+      Real.exp (-Real.pi * (((N * mn.1 + p : ℤ) : ℝ) / N) ^ 2 * (2 * N ^ 2 * x)) *
+        Real.exp (-Real.pi * (((N * mn.2 + q : ℤ) : ℝ) / N) ^ 2 * (2 * N ^ 2 * x)) by
+    rw [← Real.exp_add]; congr 1; field_simp; ring]
+  ring
+
+/-- The whole weighted block kernel, ANY modulus: blockF at 2N²x is the weighted sum of lattice sums. -/
+theorem blockF_lattice (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (hN : 0 < N) {x : ℝ} (hx : 0 < x) :
+    HasSum (fun mn : ℤ × ℤ => ∑ i ∈ S, (w i : ℂ) * ((latTerm N i.2 i.1 x mn : ℝ) : ℂ))
+      (blockF S w N (2 * N ^ 2 * x)) := by
+  unfold blockF
+  refine hasSum_sum (fun i _ => ?_)
+  have h := (Complex.ofRealCLM.hasSum (blkN_hasSum N hN i.2 i.1 hx)).mul_left (w i : ℂ)
+  simpa using h
+
+#print axioms blkN_hasSum
+#print axioms blockF_lattice
+
+/- /kbk process r6: THE FAMILY KERNEL, explicit for every n ≡ 5 mod 8. Residues mod N = 4n on the normalized
+classes (X odd, Y even, X + Y ≡ 1 mod 4), weight χ_n(X² + Y²) (Jacobi symbol). The ε = -1 self-dual FE is proved
+from blockF_FE; OPEN only at the two q-series identities, now stated for THIS explicit kernel. -/
+def normdN (X Y : ℤ) : Prop := X % 2 = 1 ∧ Y % 2 = 0 ∧ (X + Y) % 4 = 1
+instance (X Y : ℤ) : Decidable (normdN X Y) := by unfold normdN; infer_instance
+
+/-- the explicit family kernel data: residue set and χ_n weights mod 4n. -/
+noncomputable def famS (n : ℕ) : Finset (ℤ × ℤ) :=
+  (Finset.Ico (0 : ℤ) (4 * n) ×ˢ Finset.Ico (0 : ℤ) (4 * n)).filter (fun i => normdN i.1 i.2)
+
+def famW (n : ℕ) (i : ℤ × ℤ) : ℤ := if normdN i.1 i.2 then jacobiSym (i.1 ^ 2 + i.2 ^ 2) n else 0
+
+/-- GAP Q (per n, explicit): the two q-series identities for famS/famW at modulus 4n, scale M = 2(4n)² = 32n². -/
+theorem fam_qseries (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) :
+    ∃ (A : ℂ) (a : ℕ → ℤ),
+      (∀ x : ℝ, 0 < x → blockF (famS n) (famW n) (4 * n) (2 * ((4 * n : ℕ) : ℝ) ^ 2 * x) =
+        A * ∑' k : ℕ, (a k : ℂ) * Real.exp (-(2 * Real.pi * k * x))) ∧
+      (∀ x : ℝ, 0 < x → blockG (famS n) (famW n) (4 * n) x =
+        -((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * A * ∑' k : ℕ, (a k : ℂ) * Real.exp (-(2 * Real.pi * k * x))) := by
+  obtain ⟨hp, h8⟩ := hn
+  have hN : 0 < 4 * n := by have := hp.pos; omega
+  -- F side: the weighted lattice theta (CLEAN, blockF_lattice); collecting X² + Y² = k gives a k.
+  have hlat := fun x (hx : (0 : ℝ) < x) => blockF_lattice (famS n) (famW n) (4 * n) hN hx
+  sorry
+
+/-- **THE FAMILY SELF-DUAL KERNEL**: every n ≡ 5 mod 8 (prime) has an explicit ε = -1 CM kernel. OPEN at fam_qseries. -/
+theorem fam_kernel_FE (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) {x : ℝ} (hx : 0 < x) :
+    blockF (famS n) (famW n) (4 * n) (1 / x) =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * (x : ℂ) ^ 2) *
+        blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) * x) := by
+  obtain ⟨A, a, hF, hG⟩ := fam_qseries n hn
+  exact blockF_FE (famS n) (famW n) (4 * n) (2 * ((4 * n : ℕ) : ℝ) ^ 2) A a hF hG hx
+
+#print axioms fam_kernel_FE
+
+/- /kbk process r8: G-SIDE lattice expansion, Mathlib's own term shapes (cexp/rexp, explicit casts). -/
+open Complex Real in
+theorem cos_sin_product_hasSum (a b : ℝ) {t : ℝ} (ht : 0 < t) :
+    HasSum (fun jk : ℤ × ℤ => (cexp (2 * π * I * a * jk.1) * rexp (-π * jk.1 ^ 2 * t)) *
+        (-I * jk.2 * cexp (2 * π * I * b * jk.2) * rexp (-π * jk.2 ^ 2 * t)))
+      ((cosKernel a t : ℂ) * (sinKernel b t : ℂ)) := by
+  have h1 := hasSum_int_cosKernel a ht
+  have h2 := hasSum_int_sinKernel b ht
+  have s1 : Summable fun n : ℤ => ‖cexp (2 * π * I * a * n) * rexp (-π * n ^ 2 * t)‖ := by
+    have e : ∀ n : ℤ, ‖cexp (2 * π * I * a * n) * rexp (-π * n ^ 2 * t)‖ = rexp (-π * n ^ 2 * t) := by
+      intro n
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le,
+        show (2 * π * I * a * n : ℂ) = ((2 * π * a * n : ℝ) : ℂ) * I by push_cast; ring,
+        Complex.norm_exp_ofReal_mul_I, one_mul]
+    simp_rw [e]
+    have := (hasSum_int_evenKernel 0 ht).summable
+    simpa using this
+  have s2 : Summable fun n : ℤ => ‖-I * n * cexp (2 * π * I * b * n) * rexp (-π * n ^ 2 * t)‖ := by
+    have e : ∀ n : ℤ, ‖-I * n * cexp (2 * π * I * b * n) * rexp (-π * n ^ 2 * t)‖ =
+        |(n : ℝ) * rexp (-π * n ^ 2 * t)| := by
+      intro n
+      rw [norm_mul, norm_mul, norm_mul, norm_neg, Complex.norm_I, one_mul, Complex.norm_real,
+        Real.norm_of_nonneg (Real.exp_pos _).le, Complex.norm_intCast,
+        show (2 * π * I * b * n : ℂ) = ((2 * π * b * n : ℝ) : ℂ) * I by push_cast; ring,
+        Complex.norm_exp_ofReal_mul_I, mul_one, abs_mul, abs_of_pos (Real.exp_pos _)]
+    simp_rw [e]
+    have := summable_abs_iff.2 (hasSum_int_oddKernel 0 ht).summable
+    simpa using this
+  set f : ℤ → ℂ := fun n => cexp (2 * π * I * a * n) * rexp (-π * n ^ 2 * t) with hf
+  set g : ℤ → ℂ := fun n => -I * n * cexp (2 * π * I * b * n) * rexp (-π * n ^ 2 * t) with hg
+  have hs : Summable (fun jk : ℤ × ℤ => f jk.1 * g jk.2) := summable_mul_of_summable_norm (f := f) (g := g) s1 s2
+  exact HasSum.mul (f := f) (g := g) h1 h2 hs
+
+#print axioms cos_sin_product_hasSum
+
+/- /kbk process r9: G-SIDE of the family kernel, UNIFORM in N: blockG is the phase-weighted lattice sum
+Σ_{(j,k)} Σ_i w_i e^{2πi(j·p_i + k·q_i)/N}·(-I k)·e^{-π(j²+k²)x}, i.e. the finite 2D Fourier transform of the weights. -/
+open Complex Real in
+theorem blockG_lattice (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) {x : ℝ} (hx : 0 < x) :
+    HasSum (fun jk : ℤ × ℤ => ∑ i ∈ S, (w i : ℂ) *
+        ((cexp (2 * π * I * ((i.2 : ℝ) / N) * jk.1) * rexp (-π * jk.1 ^ 2 * x)) *
+          (-I * jk.2 * cexp (2 * π * I * ((i.1 : ℝ) / N) * jk.2) * rexp (-π * jk.2 ^ 2 * x))))
+      (blockG S w N x) := by
+  unfold blockG
+  refine hasSum_sum (fun i _ => ?_)
+  have h := (cos_sin_product_hasSum ((i.2 : ℝ) / N) ((i.1 : ℝ) / N) hx).mul_left (w i : ℂ)
+  simpa [Complex.ofReal_mul] using h
+
+#print axioms blockG_lattice
+
+/- /kbk process r11: the family FE from the COEFFICIENT-LEVEL dual identity (numerically exact, 0 mismatches for
+m ≤ 400 at n = 5, 13: coef_check.py). Real proof: blockF_inv + the two regrouped q-series + cG = -M·cF. -/
+theorem fam_FE_of_coeff (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (M : ℝ) (cF cG : ℕ → ℂ)
+    (hF : ∀ x : ℝ, 0 < x → blockF S w N (M * x) = ∑' m : ℕ, cF m * Real.exp (-(Real.pi * m * x)))
+    (hG : ∀ x : ℝ, 0 < x → blockG S w N x = ∑' m : ℕ, cG m * Real.exp (-(Real.pi * m * x)))
+    (hc : ∀ m, cG m = -(M : ℂ) * cF m) {x : ℝ} (hx : 0 < x) :
+    blockF S w N (1 / x) = -((M : ℂ) * (x : ℂ) ^ 2) * blockF S w N (M * x) := by
+  rw [blockF_inv S w N hx, hG x hx, hF x hx]
+  simp_rw [hc]
+  have h2 : ((x ^ (2 : ℝ) : ℝ) : ℂ) = (x : ℂ) ^ 2 := by rw [Real.rpow_two]; push_cast; ring
+  rw [h2]
+  have : ∑' m : ℕ, -(M : ℂ) * cF m * Real.exp (-(Real.pi * m * x)) =
+      -(M : ℂ) * ∑' m : ℕ, cF m * Real.exp (-(Real.pi * m * x)) := by
+    rw [← tsum_mul_left]; congr 1; funext m; ring
+  rw [this]; ring
+
+/-- GAP R (per n): regrouping the CLEAN lattice expansions (blockF_lattice, blockG_lattice) by m = X²+Y² into
+    q-series, and the coefficient identity cG(m) = -M·cF(m) for the explicit family kernel. -/
+theorem fam_coeff_dual (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) :
+    ∃ cF cG : ℕ → ℂ,
+      (∀ x : ℝ, 0 < x → blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2) * x) =
+        ∑' m : ℕ, cF m * Real.exp (-(Real.pi * m * x))) ∧
+      (∀ x : ℝ, 0 < x → blockG (famS n) (famW n) (4 * n) x = ∑' m : ℕ, cG m * Real.exp (-(Real.pi * m * x))) ∧
+      (∀ m, cG m = -((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * cF m) := by
+  sorry
+
+/-- **THE FAMILY KERNEL FE**, routed through the coefficient identity. OPEN only at fam_coeff_dual. -/
+theorem fam_kernel_FE' (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) {x : ℝ} (hx : 0 < x) :
+    blockF (famS n) (famW n) (4 * n) (1 / x) =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * (x : ℂ) ^ 2) *
+        blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2) * x) := by
+  obtain ⟨cF, cG, hF, hG, hc⟩ := fam_coeff_dual n hn
+  exact fam_FE_of_coeff (famS n) (famW n) (4 * n) _ cF cG hF hG hc hx
+
+#print axioms fam_FE_of_coeff
+#print axioms fam_kernel_FE'
+
+/- /kbk process r12: PART 1 of fam_coeff_dual, UNIFORM: any HasSum over a lattice of terms c(p)·e^{-π q(p) x}
+regroups into the q-series Σ_m (Σ_{q(p)=m} c(p)) e^{-π m x}. Via Mathlib's HasSum.tsum_fiberwise. -/
+theorem lattice_regroup {ι : Type*} (c : ι → ℂ) (q : ι → ℕ) {x : ℝ} {a : ℂ}
+    (h : HasSum (fun p => c p * Real.exp (-(Real.pi * q p * x))) a) :
+    HasSum (fun m : ℕ => (∑' p : q ⁻¹' {m}, c p) * Real.exp (-(Real.pi * m * x))) a := by
+  have hf := h.tsum_fiberwise q
+  refine hf.congr_fun ?_
+  intro m
+  rw [← tsum_mul_right]
+  congr 1
+  funext p
+  have hp : q p = m := p.2
+  simp only [hp]
+
+/-- consequence in tsum form, as fam_FE_of_coeff consumes it. -/
+theorem lattice_regroup_tsum {ι : Type*} (c : ι → ℂ) (q : ι → ℕ) {x : ℝ} {a : ℂ}
+    (h : HasSum (fun p => c p * Real.exp (-(Real.pi * q p * x))) a) :
+    a = ∑' m : ℕ, (∑' p : q ⁻¹' {m}, c p) * Real.exp (-(Real.pi * m * x)) :=
+  (lattice_regroup c q h).tsum_eq.symm
+
+#print axioms lattice_regroup
+#print axioms lattice_regroup_tsum
+
+/- /kbk process r13: G side wired, UNIFORM: blockG S w N x = Σ' m, cGof S w N m · e^{-π m x}, with the explicit
+coefficient cGof = Σ over j²+k² = m of the phase-weighted (-I k) terms. -/
+open Complex Real in
+noncomputable def gTerm (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (jk : ℤ × ℤ) : ℂ :=
+  ∑ i ∈ S, (w i : ℂ) * (cexp (2 * π * I * ((i.2 : ℝ) / N) * jk.1) *
+    (-I * jk.2 * cexp (2 * π * I * ((i.1 : ℝ) / N) * jk.2)))
+
+def qNorm (jk : ℤ × ℤ) : ℕ := (jk.1 ^ 2 + jk.2 ^ 2).toNat
+
+noncomputable def cGof (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (m : ℕ) : ℂ :=
+  ∑' p : qNorm ⁻¹' {m}, gTerm S w N p
+
+open Complex Real in
+theorem blockG_qseries (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) {x : ℝ} (hx : 0 < x) :
+    blockG S w N x = ∑' m : ℕ, cGof S w N m * rexp (-(π * m * x)) := by
+  have h := blockG_lattice S w N hx
+  have h' : HasSum (fun jk : ℤ × ℤ => gTerm S w N jk * rexp (-(π * qNorm jk * x))) (blockG S w N x) := by
+    refine h.congr_fun ?_
+    intro jk
+    have hq : ((qNorm jk : ℕ) : ℝ) = (jk.1 : ℝ) ^ 2 + (jk.2 : ℝ) ^ 2 := by
+      unfold qNorm
+      have : (0 : ℤ) ≤ jk.1 ^ 2 + jk.2 ^ 2 := by positivity
+      rw [show ((jk.1 ^ 2 + jk.2 ^ 2).toNat : ℝ) = ((jk.1 ^ 2 + jk.2 ^ 2 : ℤ) : ℝ) by
+        exact_mod_cast Int.toNat_of_nonneg this]
+      push_cast; ring
+    have he : rexp (-(π * (qNorm jk : ℝ) * x)) = rexp (-π * jk.1 ^ 2 * x) * rexp (-π * jk.2 ^ 2 * x) := by
+      rw [← Real.exp_add, hq]; congr 1; ring
+    unfold gTerm
+    rw [he, Finset.sum_mul]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    push_cast
+    ring
+  exact lattice_regroup_tsum (gTerm S w N) qNorm h'
+
+#print axioms blockG_qseries
+
+/- /kbk process r13b: F side wired, UNIFORM: blockF S w N (2N²x) = Σ' m, cFof S w N m · e^{-π m x}. -/
+def qF (N : ℕ) (p q : ℤ) (mn : ℤ × ℤ) : ℕ := (2 * ((N * mn.2 + q) ^ 2 + (N * mn.1 + p) ^ 2)).toNat
+
+noncomputable def fCoef (N : ℕ) (p q : ℤ) (mn : ℤ × ℤ) : ℂ := ((((N * mn.2 + q : ℤ) : ℝ) / N : ℝ) : ℂ)
+
+theorem blkN_qseries (N : ℕ) (hN : 0 < N) (p q : ℤ) {x : ℝ} (hx : 0 < x) :
+    HasSum (fun m : ℕ => (∑' r : qF N p q ⁻¹' {m}, fCoef N p q r) * Real.exp (-(Real.pi * m * x)))
+      (((evenKernel (((p : ℝ) / N : ℝ) : UnitAddCircle) (2 * N ^ 2 * x) *
+        oddKernel (((q : ℝ) / N : ℝ) : UnitAddCircle) (2 * N ^ 2 * x) : ℝ) : ℂ)) := by
+  apply lattice_regroup
+  have h := Complex.ofRealCLM.hasSum (blkN_hasSum N hN p q hx)
+  refine h.congr_fun ?_
+  intro mn
+  simp only [Complex.ofRealCLM_apply, latTerm, fCoef]
+  have hq : ((qF N p q mn : ℕ) : ℝ) = 2 * (((N * mn.2 + q : ℤ) : ℝ) ^ 2 + ((N * mn.1 + p : ℤ) : ℝ) ^ 2) := by
+    unfold qF
+    have : (0 : ℤ) ≤ 2 * ((N * mn.2 + q) ^ 2 + (N * mn.1 + p) ^ 2) := by positivity
+    rw [← Int.cast_natCast, Int.toNat_of_nonneg this]
+    push_cast; ring
+  rw [hq]
+  push_cast
+  congr 2
+  ring
+
+noncomputable def cFof (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (m : ℕ) : ℂ :=
+  ∑ i ∈ S, (w i : ℂ) * ∑' r : qF N i.2 i.1 ⁻¹' {m}, fCoef N i.2 i.1 r
+
+theorem blockF_qseries (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (hN : 0 < N) {x : ℝ} (hx : 0 < x) :
+    blockF S w N (2 * N ^ 2 * x) = ∑' m : ℕ, cFof S w N m * Real.exp (-(Real.pi * m * x)) := by
+  have hs : HasSum (fun m : ℕ => cFof S w N m * Real.exp (-(Real.pi * m * x))) (blockF S w N (2 * N ^ 2 * x)) := by
+    unfold cFof blockF
+    simp_rw [Finset.sum_mul]
+    refine hasSum_sum (fun i _ => ?_)
+    have h := (blkN_qseries N hN i.2 i.1 hx).mul_left (w i : ℂ)
+    refine h.congr_fun ?_
+    intro m; ring
+  exact hs.tsum_eq.symm
+
+#print axioms blockF_qseries
+
+/- /kbk process r14: THE FAMILY KERNEL FE, fully wired: the ONLY input is the finite coefficient identity
+cGof(m) = -(2N²)·cFof(m), N = 4n (numerically exact for m ≤ 400 at n = 5, 13: coef_check.py, same conventions:
+odd slot X = i.1 paired with k, even slot Y = i.2 paired with j). -/
+theorem fam_kernel_FE_of_coeff (n : ℕ) (hn : 0 < n)
+    (hcoef : ∀ m : ℕ, cGof (famS n) (famW n) (4 * n) m =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ)) : ℂ) * cFof (famS n) (famW n) (4 * n) m)
+    {x : ℝ} (hx : 0 < x) :
+    blockF (famS n) (famW n) (4 * n) (1 / x) =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * (x : ℂ) ^ 2) *
+        blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2) * x) := by
+  have hN : 0 < 4 * n := by omega
+  refine fam_FE_of_coeff (famS n) (famW n) (4 * n) (2 * ((4 * n : ℕ) : ℝ) ^ 2)
+    (cFof (famS n) (famW n) (4 * n)) (cGof (famS n) (famW n) (4 * n)) (fun y hy => ?_)
+    (fun y hy => blockG_qseries (famS n) (famW n) (4 * n) hy) hcoef hx
+  have h := blockF_qseries (famS n) (famW n) (4 * n) hN hy
+  rw [← h]
+
+/-- GAP C (finite, per n): the coefficient identity for the χ_n kernel - the Gauss-sum step. -/
+theorem fam_coeff_identity (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+    cGof (famS n) (famW n) (4 * n) m = -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ)) : ℂ) * cFof (famS n) (famW n) (4 * n) m := by
+  sorry
+
+/-- **THE FAMILY KERNEL FE** for every prime n ≡ 5 mod 8. OPEN only at the finite identity fam_coeff_identity. -/
+theorem fam_kernel_FE_final (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) {x : ℝ} (hx : 0 < x) :
+    blockF (famS n) (famW n) (4 * n) (1 / x) =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * (x : ℂ) ^ 2) *
+        blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2) * x) :=
+  fam_kernel_FE_of_coeff n hn.1.pos (fam_coeff_identity n hn) hx
+
+#print axioms fam_kernel_FE_of_coeff
+#print axioms fam_kernel_FE_final
+
+/- /kbk process r16: fam_coeff_identity SPLIT into two one-sided closed forms against 32a's Hecke coefficient
+hc(k) = Σ_{normalized X²+Y²=k} X (both numerically exact, k ≤ 150, n = 5, 13: hecke_check.py):
+  F: cFof(2k) = χ_n(k)·hc(k)/N,   G: cGof(2k) = -2N·χ_n(k)·hc(k),   both 0 at odd m.
+Then cGof = -(2N²)·cFof is ALGEBRA (proved here). -/
+noncomputable def hcQ (k : ℕ) : ℂ :=
+  ∑' p : {p : ℤ × ℤ // normdN p.1 p.2 ∧ p.1 ^ 2 + p.2 ^ 2 = k}, ((p.1.1 : ℤ) : ℂ)
+
+noncomputable def famH (n : ℕ) (m : ℕ) : ℂ :=
+  if m % 2 = 0 then (jacobiSym ((m / 2 : ℕ) : ℤ) n : ℂ) * hcQ (m / 2) / ((4 * n : ℕ) : ℂ) else 0
+
+/-- GAP F (closed form, F side): a regrouping of the definitions (χ_n depends only on X²+Y²). -/
+theorem famF_closed (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+    cFof (famS n) (famW n) (4 * n) m = famH n m := by
+  sorry
+
+/-- GAP G (closed form, G side): the Gauss-sum evaluation. -/
+theorem famG_closed (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+    cGof (famS n) (famW n) (4 * n) m = -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ)) : ℂ) * famH n m := by
+  sorry
+
+/-- fam_coeff_identity from the two closed forms (real proof). -/
+theorem fam_coeff_identity_split (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+    cGof (famS n) (famW n) (4 * n) m =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ)) : ℂ) * cFof (famS n) (famW n) (4 * n) m := by
+  rw [famG_closed n hn m, famF_closed n hn m]
+
+/-- **THE FAMILY KERNEL FE**, now OPEN only at the two closed forms famF_closed / famG_closed. -/
+theorem fam_kernel_FE_split (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) {x : ℝ} (hx : 0 < x) :
+    blockF (famS n) (famW n) (4 * n) (1 / x) =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * (x : ℂ) ^ 2) *
+        blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2) * x) :=
+  fam_kernel_FE_of_coeff n hn.1.pos (fam_coeff_identity_split n hn) hx
+
+#print axioms fam_coeff_identity_split
+#print axioms fam_kernel_FE_split
+
+/- /kbk process r17: famF_closed at ODD m, proved: every F-side exponent qF = 2(X²+Y²) is even, so the odd-m
+fibers are empty and cFof m = 0 = famH n m. Plus the both-sides-vanish half of famG at odd m reduced to fibers. -/
+theorem qF_even (N : ℕ) (p q : ℤ) (mn : ℤ × ℤ) : qF N p q mn % 2 = 0 := by
+  unfold qF
+  have h0 : (0 : ℤ) ≤ 2 * ((N * mn.2 + q) ^ 2 + (N * mn.1 + p) ^ 2) := by positivity
+  have h : ((2 * ((N * mn.2 + q) ^ 2 + (N * mn.1 + p) ^ 2)).toNat : ℤ) = 2 * ((N * mn.2 + q) ^ 2 + (N * mn.1 + p) ^ 2) :=
+    Int.toNat_of_nonneg h0
+  omega
+
+theorem cFof_odd (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (m : ℕ) (hm : m % 2 = 1) :
+    cFof S w N m = 0 := by
+  unfold cFof
+  refine Finset.sum_eq_zero (fun i _ => ?_)
+  have hE : IsEmpty (qF N i.2 i.1 ⁻¹' {m}) := by
+    refine ⟨fun r => ?_⟩
+    have h1 : qF N i.2 i.1 r.1 = m := r.2
+    have h2 := qF_even N i.2 i.1 r.1
+    omega
+  rw [tsum_empty, mul_zero]
+
+theorem famF_closed_odd (n : ℕ) (m : ℕ) (hm : m % 2 = 1) :
+    cFof (famS n) (famW n) (4 * n) m = famH n m := by
+  rw [cFof_odd _ _ _ m hm]
+  unfold famH
+  rw [if_neg (by omega)]
+
+#print axioms famF_closed_odd
+
+/- /kbk process r18: famF_closed (even m), WEIGHT HALF: a normalized lattice point's residue pair mod 4n is
+normalized, and its weight is the Jacobi symbol of the point's OWN norm: famW n (X mod 4n, Y mod 4n) = (X²+Y² / n). -/
+theorem normdN_mod (n : ℕ) (hn : 0 < n) (X Y : ℤ) (h : normdN X Y) :
+    normdN (X % (4 * n : ℕ)) (Y % (4 * n : ℕ)) := by
+  obtain ⟨h1, h2, h3⟩ := h
+  have hd : ((4 : ℤ)) ∣ ((4 * n : ℕ) : ℤ) := ⟨n, by push_cast; ring⟩
+  have e2 : ∀ Z : ℤ, Z % ((4 * n : ℕ) : ℤ) % 2 = Z % 2 := fun Z =>
+    Int.emod_emod_of_dvd Z (dvd_trans ⟨2, by norm_num⟩ hd)
+  have e4 : ∀ Z : ℤ, Z % ((4 * n : ℕ) : ℤ) % 4 = Z % 4 := fun Z => Int.emod_emod_of_dvd Z hd
+  refine ⟨by rw [e2]; exact h1, by rw [e2]; exact h2, ?_⟩
+  rw [Int.add_emod, e4, e4, ← Int.add_emod]; exact h3
+
+theorem famW_residue (n : ℕ) (hn : 0 < n) (X Y : ℤ) (h : normdN X Y) :
+    famW n (X % (4 * n : ℕ), Y % (4 * n : ℕ)) = jacobiSym (X ^ 2 + Y ^ 2) n := by
+  unfold famW
+  rw [if_pos (normdN_mod n hn X Y h)]
+  have hd : ((n : ℕ) : ℤ) ∣ ((4 * n : ℕ) : ℤ) := ⟨4, by push_cast; ring⟩
+  rw [jacobiSym.mod_left, jacobiSym.mod_left (X ^ 2 + Y ^ 2)]
+  congr 1
+  have eX : X % ((4 * n : ℕ) : ℤ) % (n : ℤ) = X % n := Int.emod_emod_of_dvd X hd
+  have eY : Y % ((4 * n : ℕ) : ℤ) % (n : ℤ) = Y % n := Int.emod_emod_of_dvd Y hd
+  rw [Int.add_emod, pow_two, pow_two, Int.mul_emod, eX, Int.mul_emod (Y % _), eY, ← Int.mul_emod,
+    ← Int.mul_emod]
+  rw [pow_two X, pow_two Y, Int.add_emod (X * X)]
+
+#print axioms famW_residue
+
+/- /kbk process r19: famF_closed (even m), REINDEX HALF: block lattice points ↔ global normalized points.
+blockPt i r = (N r.2 + i.1, N r.1 + i.2) and its inverse from a point's residues and quotients. -/
+def blockPt (N : ℕ) (i : ℤ × ℤ) (r : ℤ × ℤ) : ℤ × ℤ := (N * r.2 + i.1, N * r.1 + i.2)
+
+def blockOf (N : ℕ) (p : ℤ × ℤ) : (ℤ × ℤ) × (ℤ × ℤ) :=
+  ((p.1 % (N : ℤ), p.2 % (N : ℤ)), (p.2 / (N : ℤ), p.1 / (N : ℤ)))
+
+/-- every point is recovered from its block and block coordinates. -/
+theorem blockPt_blockOf (N : ℕ) (p : ℤ × ℤ) : blockPt N (blockOf N p).1 (blockOf N p).2 = p := by
+  unfold blockPt blockOf
+  ext
+  · show (N : ℤ) * (p.1 / N) + p.1 % N = p.1
+    first | exact Int.mul_ediv_add_emod p.1 (N : ℤ) | (have := Int.emod_add_mul_ediv p.1 (N : ℤ); linarith)
+  · show (N : ℤ) * (p.2 / N) + p.2 % N = p.2
+    first | exact Int.mul_ediv_add_emod p.2 (N : ℤ) | (have := Int.emod_add_mul_ediv p.2 (N : ℤ); linarith)
+
+/-- block coordinates are recovered from the point, for residues in range (block injectivity). -/
+theorem blockOf_blockPt (N : ℕ) (hN : 0 < N) (i r : ℤ × ℤ) (h1 : 0 ≤ i.1 ∧ i.1 < N) (h2 : 0 ≤ i.2 ∧ i.2 < N) :
+    blockOf N (blockPt N i r) = (i, r) := by
+  have hNz : (0 : ℤ) < N := by exact_mod_cast hN
+  unfold blockOf blockPt
+  have a1 : ((N : ℤ) * r.2 + i.1) % N = i.1 := by
+    rw [Int.add_comm, Int.add_mul_emod_self_left]; exact Int.emod_eq_of_lt h1.1 h1.2
+  have a2 : ((N : ℤ) * r.1 + i.2) % N = i.2 := by
+    rw [Int.add_comm, Int.add_mul_emod_self_left]; exact Int.emod_eq_of_lt h2.1 h2.2
+  have b1 : ((N : ℤ) * r.2 + i.1) / N = r.2 := by
+    rw [Int.add_comm, Int.add_mul_ediv_left _ _ hNz.ne', Int.ediv_eq_zero_of_lt h1.1 h1.2, zero_add]
+  have b2 : ((N : ℤ) * r.1 + i.2) / N = r.1 := by
+    rw [Int.add_comm, Int.add_mul_ediv_left _ _ hNz.ne', Int.ediv_eq_zero_of_lt h2.1 h2.2, zero_add]
+  simp [a1, a2, b1, b2]
+
+/-- a block lattice point's F-exponent is twice its norm, and its coefficient is X/N. -/
+theorem qF_blockPt (N : ℕ) (i r : ℤ × ℤ) :
+    ((qF N i.2 i.1 r : ℕ) : ℤ) = 2 * ((blockPt N i r).1 ^ 2 + (blockPt N i r).2 ^ 2) := by
+  unfold qF blockPt
+  have h0 : (0 : ℤ) ≤ 2 * ((N * r.2 + i.1) ^ 2 + (N * r.1 + i.2) ^ 2) := by positivity
+  rw [Int.toNat_of_nonneg h0]
+
+#print axioms blockPt_blockOf
+#print axioms blockOf_blockPt
+#print axioms qF_blockPt
+
+/- /kbk process r20: famF_closed ASSEMBLY, PER-BLOCK STEP: one block's fiber tsum equals the tsum over the actual
+lattice points in residue class i with 2(X²+Y²) = m, of X/N. Equiv built from blockPt/blockOf (CLEAN r19). -/
+def blockFiber (N : ℕ) (i : ℤ × ℤ) (m : ℕ) : Type :=
+  {p : ℤ × ℤ // p.1 % (N : ℤ) = i.1 ∧ p.2 % (N : ℤ) = i.2 ∧ 2 * (p.1 ^ 2 + p.2 ^ 2) = (m : ℤ)}
+
+noncomputable def blockEquiv (N : ℕ) (hN : 0 < N) (i : ℤ × ℤ) (h1 : 0 ≤ i.1 ∧ i.1 < N) (h2 : 0 ≤ i.2 ∧ i.2 < N)
+    (m : ℕ) : (qF N i.2 i.1 ⁻¹' {m}) ≃ blockFiber N i m where
+  toFun r := ⟨blockPt N i r.1, by
+    have hb := blockOf_blockPt N hN i r.1 h1 h2
+    have hr : qF N i.2 i.1 r.1 = m := r.2
+    have hq := qF_blockPt N i r.1
+    refine ⟨?_, ?_, ?_⟩
+    · have := congrArg (fun z => z.1.1) hb; simpa [blockOf] using this
+    · have := congrArg (fun z => z.1.2) hb; simpa [blockOf] using this
+    · rw [← hq, hr]⟩
+  invFun p := ⟨(blockOf N p.1).2, by
+    obtain ⟨hp1, hp2, hp3⟩ := p.2
+    show qF N i.2 i.1 (blockOf N p.1).2 = m
+    have hq := qF_blockPt N i (blockOf N p.1).2
+    have hpt : blockPt N i (blockOf N p.1).2 = p.1 := by
+      have := blockPt_blockOf N p.1
+      have hi : (blockOf N p.1).1 = i := by
+        unfold blockOf; ext <;> simp [hp1, hp2]
+      rw [hi] at this; exact this
+    rw [hpt] at hq
+    have : ((qF N i.2 i.1 (blockOf N p.1).2 : ℕ) : ℤ) = (m : ℤ) := by rw [hq, hp3]
+    exact_mod_cast this⟩
+  left_inv r := by
+    apply Subtype.ext
+    have hb := blockOf_blockPt N hN i r.1 h1 h2
+    simp only
+    rw [hb]
+  right_inv p := by
+    obtain ⟨hp1, hp2, hp3⟩ := p.2
+    apply Subtype.ext
+    simp only
+    have := blockPt_blockOf N p.1
+    have hi : (blockOf N p.1).1 = i := by
+      unfold blockOf; ext <;> simp [hp1, hp2]
+    rw [hi] at this; exact this
+
+/-- one block's fiber sum, as a sum over actual lattice points. -/
+theorem block_fiber_tsum (N : ℕ) (hN : 0 < N) (i : ℤ × ℤ) (h1 : 0 ≤ i.1 ∧ i.1 < N) (h2 : 0 ≤ i.2 ∧ i.2 < N)
+    (m : ℕ) :
+    ∑' r : qF N i.2 i.1 ⁻¹' {m}, fCoef N i.2 i.1 r = ∑' p : blockFiber N i m, ((((p.1.1 : ℤ) : ℝ) / N : ℝ) : ℂ) := by
+  rw [← (blockEquiv N hN i h1 h2 m).tsum_eq]
+  rfl
+
+#print axioms block_fiber_tsum
+
+/- /solve#3 step 9: famF_closed ASSEMBLY. Real proof: every block of famS has residues in [0, 4n), so each fiber
+tsum becomes a sum over actual lattice points (block_fiber_tsum), and each nonempty block carries weight
+χ_n(m/2) (famW_residue). OPEN only at the disjoint-union step (blocks → global normalized fiber). -/
+theorem famS_range (n : ℕ) (i : ℤ × ℤ) (hi : i ∈ famS n) :
+    (0 ≤ i.1 ∧ i.1 < ((4 * n : ℕ) : ℤ)) ∧ (0 ≤ i.2 ∧ i.2 < ((4 * n : ℕ) : ℤ)) := by
+  unfold famS at hi
+  rw [Finset.mem_filter, Finset.mem_product, Finset.mem_Ico, Finset.mem_Ico] at hi
+  obtain ⟨⟨⟨a, b⟩, ⟨c, d⟩⟩, _⟩ := hi
+  refine ⟨⟨a, by exact_mod_cast b⟩, ⟨c, by exact_mod_cast d⟩⟩
+
+theorem cFof_blocks (n : ℕ) (hn : 0 < n) (m : ℕ) :
+    cFof (famS n) (famW n) (4 * n) m =
+      ∑ i ∈ famS n, (famW n i : ℂ) * ∑' p : blockFiber (4 * n) i m, ((((p.1.1 : ℤ) : ℝ) / (4 * n : ℕ) : ℝ) : ℂ) := by
+  unfold cFof
+  refine Finset.sum_congr rfl (fun i hi => ?_)
+  obtain ⟨h1, h2⟩ := famS_range n i hi
+  rw [block_fiber_tsum (4 * n) (by omega) i h1 h2 m]
+
+/-- a point of a block's fiber pins the block's weight to χ_n of the point's norm. -/
+theorem famW_of_fiber (n : ℕ) (hn : 0 < n) (i : ℤ × ℤ) (hi : i ∈ famS n) (m : ℕ)
+    (p : blockFiber (4 * n) i m) (hpn : normdN p.1.1 p.1.2) :
+    famW n i = jacobiSym (p.1.1 ^ 2 + p.1.2 ^ 2) n := by
+  obtain ⟨hp1, hp2, _⟩ := p.2
+  have := famW_residue n hn p.1.1 p.1.2 hpn
+  rw [hp1, hp2] at this
+  simpa using this
+
+/-- GAP (disjoint union): the blocks' fibers, weighted, assemble into famH n m. -/
+theorem famF_closed_even (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 0) :
+    cFof (famS n) (famW n) (4 * n) m = famH n m := by
+  rw [cFof_blocks n hn.1.pos m]
+  sorry
+
+/-- **famF_closed**, all m: odd CLEAN (famF_closed_odd), even routed through cFof_blocks. -/
+theorem famF_closed' (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+    cFof (famS n) (famW n) (4 * n) m = famH n m := by
+  rcases Nat.mod_two_eq_zero_or_one m with h | h
+  · exact famF_closed_even n hn m h
+  · exact famF_closed_odd n m h
+
+#print axioms cFof_blocks
+#print axioms famW_of_fiber
+#print axioms famF_closed'
+
+/- /solve#3 step 10: famF_closed_even, WEIGHT FACTORING proved: every block weight times its fiber sum equals
+χ_n(m/2) times the fiber sum (empty fiber: both 0; nonempty: the point pins the weight). OPEN only at the merge
+Σ_i (fiber sum of block i) = hcQ(m/2)/N. -/
+theorem normdN_of_residue (n : ℕ) (X Y : ℤ) (i : ℤ × ℤ) (hi : normdN i.1 i.2)
+    (h1 : X % ((4 * n : ℕ) : ℤ) = i.1) (h2 : Y % ((4 * n : ℕ) : ℤ) = i.2) : normdN X Y := by
+  obtain ⟨a, b, c⟩ := hi
+  have hd : ((4 : ℤ)) ∣ ((4 * n : ℕ) : ℤ) := ⟨n, by push_cast; ring⟩
+  have e2 : ∀ Z : ℤ, Z % ((4 * n : ℕ) : ℤ) % 2 = Z % 2 := fun Z =>
+    Int.emod_emod_of_dvd Z (dvd_trans ⟨2, by norm_num⟩ hd)
+  have e4 : ∀ Z : ℤ, Z % ((4 * n : ℕ) : ℤ) % 4 = Z % 4 := fun Z => Int.emod_emod_of_dvd Z hd
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← e2 X, h1]; exact a
+  · rw [← e2 Y, h2]; exact b
+  · rw [Int.add_emod, ← e4 X, ← e4 Y, h1, h2, ← Int.add_emod]; exact c
+
+theorem weight_factor (n : ℕ) (hn : 0 < n) (i : ℤ × ℤ) (hi : i ∈ famS n) (m : ℕ) (hm : m % 2 = 0) :
+    (famW n i : ℂ) * ∑' p : blockFiber (4 * n) i m, ((((p.1.1 : ℤ) : ℝ) / (4 * n : ℕ) : ℝ) : ℂ) =
+      (jacobiSym ((m / 2 : ℕ) : ℤ) n : ℂ) *
+        ∑' p : blockFiber (4 * n) i m, ((((p.1.1 : ℤ) : ℝ) / (4 * n : ℕ) : ℝ) : ℂ) := by
+  by_cases hE : IsEmpty (blockFiber (4 * n) i m)
+  · rw [tsum_empty, mul_zero, mul_zero]
+  · rw [not_isEmpty_iff] at hE
+    obtain ⟨p⟩ := hE
+    have hin : normdN i.1 i.2 := by
+      unfold famS at hi; rw [Finset.mem_filter] at hi; exact hi.2
+    obtain ⟨hp1, hp2, hp3⟩ := p.2
+    have hpn := normdN_of_residue n p.1.1 p.1.2 i hin hp1 hp2
+    have hw := famW_of_fiber n hn i hi m p hpn
+    have hk : p.1.1 ^ 2 + p.1.2 ^ 2 = ((m / 2 : ℕ) : ℤ) := by
+      have : (m : ℤ) = 2 * ((m / 2 : ℕ) : ℤ) := by push_cast; omega
+      omega
+    rw [hw, hk]
+
+/-- famF_closed_even, weights factored: OPEN only at the fiber merge. -/
+theorem famF_closed_even' (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 0) :
+    cFof (famS n) (famW n) (4 * n) m = famH n m := by
+  rw [cFof_blocks n hn.1.pos m]
+  rw [Finset.sum_congr rfl (fun i hi => weight_factor n hn.1.pos i hi m hm), ← Finset.mul_sum]
+  unfold famH
+  rw [if_pos hm]
+  -- MERGE GAP: Σ_{i∈famS} Σ'_{blockFiber i} X/N = hcQ(m/2)/N (disjoint union of residue classes = normalized fiber)
+  sorry
+
+#print axioms weight_factor
+#print axioms famF_closed_even'
+
+/- /solve#3 step 11: the MERGE wall's finiteness spine: every norm fiber {X²+Y² = k} is finite (inside the box
+[-k,k]²), so every fiber tsum in famF_closed_even' / hcQ is a finite sum (summability free). -/
+theorem norm_fiber_finite (k : ℕ) : {p : ℤ × ℤ | p.1 ^ 2 + p.2 ^ 2 = (k : ℤ)}.Finite := by
+  refine (Set.finite_Icc ((-(k : ℤ)), (-(k : ℤ))) ((k : ℤ), (k : ℤ))).subset ?_
+  intro p hp
+  simp only [Set.mem_setOf_eq] at hp
+  have h1 : p.1 ^ 2 ≤ (k : ℤ) := by nlinarith [sq_nonneg p.2]
+  have h2 : p.2 ^ 2 ≤ (k : ℤ) := by nlinarith [sq_nonneg p.1]
+  have a1 : |p.1| ≤ (k : ℤ) := by nlinarith [sq_abs p.1, abs_nonneg p.1, Int.le_self_sq |p.1|]
+  have a2 : |p.2| ≤ (k : ℤ) := by nlinarith [sq_abs p.2, abs_nonneg p.2, Int.le_self_sq |p.2|]
+  rw [abs_le] at a1 a2
+  exact ⟨⟨a1.1, a2.1⟩, ⟨a1.2, a2.2⟩⟩
+
+/-- hcQ's index type is finite: the normalized fiber sits inside the norm fiber. -/
+theorem hcQ_fiber_finite (k : ℕ) : Finite {p : ℤ × ℤ // normdN p.1 p.2 ∧ p.1 ^ 2 + p.2 ^ 2 = k} := by
+  have hf := (norm_fiber_finite k).subset (show {p : ℤ × ℤ | normdN p.1 p.2 ∧ p.1 ^ 2 + p.2 ^ 2 = k} ⊆
+    {p : ℤ × ℤ | p.1 ^ 2 + p.2 ^ 2 = (k : ℤ)} from fun p hp => hp.2)
+  exact hf.to_subtype
+
+/-- every block fiber is finite too (2·norm = m). -/
+theorem blockFiber_finite (N : ℕ) (i : ℤ × ℤ) (m : ℕ) : Finite (blockFiber N i m) := by
+  have hf := (norm_fiber_finite (m / 2)).subset (show {p : ℤ × ℤ | p.1 % (N : ℤ) = i.1 ∧ p.2 % (N : ℤ) = i.2 ∧
+      2 * (p.1 ^ 2 + p.2 ^ 2) = (m : ℤ)} ⊆ {p : ℤ × ℤ | p.1 ^ 2 + p.2 ^ 2 = ((m / 2 : ℕ) : ℤ)} from by
+    intro p hp
+    obtain ⟨_, _, h3⟩ := hp
+    show p.1 ^ 2 + p.2 ^ 2 = ((m / 2 : ℕ) : ℤ)
+    omega)
+  exact hf.to_subtype
+
+#print axioms norm_fiber_finite
+#print axioms hcQ_fiber_finite
+#print axioms blockFiber_finite
+
+/- /solve#3 step 13 kbk r1: the fiber merge, finite form. Gset k = normalized lattice points of norm k as a Finset
+(inside the box [-k,k]²); hcQ k = Σ_{p ∈ Gset k} X. -/
+def Gset (k : ℕ) : Finset (ℤ × ℤ) :=
+  (Finset.Icc (-(k : ℤ)) k ×ˢ Finset.Icc (-(k : ℤ)) k).filter (fun p => normdN p.1 p.2 ∧ p.1 ^ 2 + p.2 ^ 2 = k)
+
+theorem mem_Gset (k : ℕ) (p : ℤ × ℤ) : p ∈ Gset k ↔ normdN p.1 p.2 ∧ p.1 ^ 2 + p.2 ^ 2 = k := by
+  unfold Gset
+  rw [Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc]
+  constructor
+  · exact fun h => h.2
+  · intro h
+    refine ⟨?_, h⟩
+    have hp := h.2
+    have a1 : |p.1| ≤ (k : ℤ) := by nlinarith [sq_abs p.1, abs_nonneg p.1, Int.le_self_sq |p.1|, sq_nonneg p.2]
+    have a2 : |p.2| ≤ (k : ℤ) := by nlinarith [sq_abs p.2, abs_nonneg p.2, Int.le_self_sq |p.2|, sq_nonneg p.1]
+    rw [abs_le] at a1 a2
+    exact ⟨⟨a1.1, a1.2⟩, ⟨a2.1, a2.2⟩⟩
+
+theorem hcQ_eq_sum (k : ℕ) : hcQ k = ∑ p ∈ Gset k, ((p.1 : ℤ) : ℂ) := by
+  unfold hcQ
+  let e : {p : ℤ × ℤ // normdN p.1 p.2 ∧ p.1 ^ 2 + p.2 ^ 2 = k} ≃ (Gset k : Set (ℤ × ℤ)) :=
+    Equiv.subtypeEquivRight (fun p => by rw [Finset.mem_coe, mem_Gset])
+  rw [← e.symm.tsum_eq]
+  exact Finset.tsum_subtype (Gset k) (fun p => ((p.1 : ℤ) : ℂ))
+
+#print axioms hcQ_eq_sum
+
+/- /solve#3 step 13 kbk r1: block fibers in finite form, the residue partition, and famF_closed_even CLOSED. -/
+theorem block_tsum_eq_sum (n : ℕ) (hn : 0 < n) (i : ℤ × ℤ) (hi : i ∈ famS n) (m : ℕ) (hm : m % 2 = 0) :
+    ∑' p : blockFiber (4 * n) i m, ((((p.1.1 : ℤ) : ℝ) / (4 * n : ℕ) : ℝ) : ℂ) =
+      ∑ p ∈ (Gset (m / 2)).filter (fun p => p.1 % ((4 * n : ℕ) : ℤ) = i.1 ∧ p.2 % ((4 * n : ℕ) : ℤ) = i.2),
+        ((((p.1 : ℤ) : ℝ) / (4 * n : ℕ) : ℝ) : ℂ) := by
+  have hin : normdN i.1 i.2 := by unfold famS at hi; rw [Finset.mem_filter] at hi; exact hi.2
+  let S := (Gset (m / 2)).filter (fun p => p.1 % ((4 * n : ℕ) : ℤ) = i.1 ∧ p.2 % ((4 * n : ℕ) : ℤ) = i.2)
+  let e : blockFiber (4 * n) i m ≃ (S : Set (ℤ × ℤ)) := Equiv.subtypeEquivRight (fun p => by
+    rw [Finset.mem_coe, Finset.mem_filter, mem_Gset]
+    constructor
+    · rintro ⟨h1, h2, h3⟩
+      exact ⟨⟨normdN_of_residue n p.1 p.2 i hin h1 h2, by omega⟩, h1, h2⟩
+    · rintro ⟨⟨_, h3⟩, h1, h2⟩
+      exact ⟨h1, h2, by omega⟩)
+  rw [← e.symm.tsum_eq]
+  exact Finset.tsum_subtype S (fun p => ((((p.1 : ℤ) : ℝ) / (4 * n : ℕ) : ℝ) : ℂ))
+
+/-- the residue classes mod 4n partition the normalized fiber. -/
+theorem residue_partition (n : ℕ) (hn : 0 < n) (k : ℕ) (f : ℤ × ℤ → ℂ) :
+    ∑ i ∈ famS n, ∑ p ∈ (Gset k).filter (fun p => p.1 % ((4 * n : ℕ) : ℤ) = i.1 ∧ p.2 % ((4 * n : ℕ) : ℤ) = i.2), f p =
+      ∑ p ∈ Gset k, f p := by
+  have hfib := Finset.sum_fiberwise_of_maps_to (s := Gset k) (t := famS n)
+    (g := fun p : ℤ × ℤ => (p.1 % ((4 * n : ℕ) : ℤ), p.2 % ((4 * n : ℕ) : ℤ))) (f := f) (fun p hp => by
+      rw [mem_Gset] at hp
+      unfold famS
+      rw [Finset.mem_filter, Finset.mem_product, Finset.mem_Ico, Finset.mem_Ico]
+      have hN : (0 : ℤ) < ((4 * n : ℕ) : ℤ) := by exact_mod_cast (show 0 < 4 * n by omega)
+      exact ⟨⟨⟨Int.emod_nonneg _ hN.ne', by exact_mod_cast Int.emod_lt_of_pos _ hN⟩,
+        ⟨Int.emod_nonneg _ hN.ne', by exact_mod_cast Int.emod_lt_of_pos _ hN⟩⟩,
+        normdN_mod n hn p.1 p.2 hp.1⟩)
+  rw [← hfib]
+  refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr ?_ (fun _ _ => rfl))
+  ext p; simp only [Finset.mem_filter, Prod.ext_iff]
+
+/-- **famF_closed_even, CLOSED.** -/
+theorem famF_closed_even_clean (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 0) :
+    cFof (famS n) (famW n) (4 * n) m = famH n m := by
+  have hn0 := hn.1.pos
+  rw [cFof_blocks n hn0 m]
+  rw [Finset.sum_congr rfl (fun i hi => weight_factor n hn0 i hi m hm), ← Finset.mul_sum]
+  rw [Finset.sum_congr rfl (fun i hi => block_tsum_eq_sum n hn0 i hi m hm)]
+  rw [residue_partition n hn0 (m / 2) (fun p => ((((p.1 : ℤ) : ℝ) / (4 * n : ℕ) : ℝ) : ℂ))]
+  unfold famH
+  rw [if_pos hm, hcQ_eq_sum, mul_div_assoc, Finset.sum_div]
+  congr 1
+  refine Finset.sum_congr rfl (fun p _ => ?_)
+  push_cast; ring
+
+theorem famF_closed_clean (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+    cFof (famS n) (famW n) (4 * n) m = famH n m := by
+  rcases Nat.mod_two_eq_zero_or_one m with h | h
+  · exact famF_closed_even_clean n hn m h
+  · exact famF_closed_odd n m h
+
+#print axioms famF_closed_clean
+
+/- /solve#3 step 13: the family kernel FE, routed through the CLEAN famF_closed_clean; OPEN only at the G-side
+Gauss sum, split by parity of m: odd m (cancellation of j²+k² odd fibers) and even m = 2k (Gauss sum of χ_n). -/
+theorem famG_closed_split (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ)
+    (hodd : m % 2 = 1 → cGof (famS n) (famW n) (4 * n) m = 0)
+    (heven : m % 2 = 0 → cGof (famS n) (famW n) (4 * n) m =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ)) : ℂ) * famH n m) :
+    cGof (famS n) (famW n) (4 * n) m = -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ)) : ℂ) * famH n m := by
+  rcases Nat.mod_two_eq_zero_or_one m with h | h
+  · exact heven h
+  · rw [hodd h]; unfold famH; rw [if_neg (by omega)]; ring
+
+/-- GAP G-odd: odd-norm fibers cancel. -/
+theorem famG_odd (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 1) :
+    cGof (famS n) (famW n) (4 * n) m = 0 := by
+  sorry
+
+/-- GAP G-even: the Gauss-sum evaluation at m = 2k. -/
+theorem famG_even (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 0) :
+    cGof (famS n) (famW n) (4 * n) m = -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ)) : ℂ) * famH n m := by
+  sorry
+
+/-- **THE FAMILY KERNEL FE** (every prime n ≡ 5 mod 8): F side CLEAN; OPEN only at famG_odd / famG_even. -/
+theorem fam_kernel_FE_v3 (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) {x : ℝ} (hx : 0 < x) :
+    blockF (famS n) (famW n) (4 * n) (1 / x) =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * (x : ℂ) ^ 2) *
+        blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2) * x) := by
+  refine fam_kernel_FE_of_coeff n hn.1.pos (fun m => ?_) hx
+  rw [famG_closed_split n hn m (famG_odd n hn m) (famG_even n hn m), famF_closed_clean n hn m]
+
+#print axioms famG_closed_split
+#print axioms fam_kernel_FE_v3
+
+/- /solve#3 step 13: THE FROZEN TARGET at the analytic seam: weak BSD for the congruent curve y² = x³ - n²x,
+n prime ≡ 5 mod 8, rank 1, from the family kernel FE (F side CLEAN, G side = famG_odd/famG_even) + the Mellin
+match of the kernel to the curve's L-series + a nonzero log-moment. -/
+theorem En_weakBSD_from_kernel (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (W : WeierstrassCurve ℚ)
+    (hW : W = ⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩) (hrank : Module.finrank ℤ W.toAffine.Point = 1) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine := by
+  -- the ε = -1 self-dual kernel FE for this n (OPEN only at famG_odd / famG_even)
+  have hFE : ∀ x : ℝ, 0 < x → blockF (famS n) (famW n) (4 * n) (1 / x) =
+      -(((2 * ((4 * n : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) * (x : ℂ) ^ 2) *
+        blockF (famS n) (famW n) (4 * n) ((2 * ((4 * n : ℕ) : ℝ) ^ 2) * x) :=
+    fun x hx => fam_kernel_FE_v3 n hn hx
+  -- GAP: Mellin(blockF)·G = W.LSeries (q-series coefficients = W.LFunction via famF_closed_clean + coefficient
+  -- match), the log-moment certificate, then weakBSD_of_order_one.
+  sorry
+
+#print axioms En_weakBSD_from_kernel
+
+/- /solve#3 step 14: famG_odd re-aimed - it is POINTWISE: at every lattice point with j²+k² odd, gTerm = 0
+(the (2n,2n) residue shift fixes the weights and flips the phase by e^{πi(j+k)} = -1). Numerically 480/480 at
+n = 5, 13 (godd_check.py). Real proof: pointwise vanishing ⇒ cGof(odd m) = 0. -/
+theorem cGof_zero_of_pointwise (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℤ) (N : ℕ) (m : ℕ)
+    (h : ∀ jk : ℤ × ℤ, qNorm jk = m → gTerm S w N jk = 0) : cGof S w N m = 0 := by
+  unfold cGof
+  have : ∀ p : qNorm ⁻¹' {m}, gTerm S w N p = 0 := fun p => h p.1 p.2
+  simp_rw [this, tsum_zero]
+
+/-- GAP (finite, symmetry): gTerm vanishes at odd-norm lattice points for the χ_n kernel. -/
+theorem gTerm_odd_zero (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (jk : ℤ × ℤ) (hodd : (jk.1 + jk.2) % 2 = 1) :
+    gTerm (famS n) (famW n) (4 * n) jk = 0 := by
+  sorry
+
+theorem famG_odd' (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 1) :
+    cGof (famS n) (famW n) (4 * n) m = 0 := by
+  refine cGof_zero_of_pointwise _ _ _ m (fun jk hq => gTerm_odd_zero n hn jk ?_)
+  have h0 : (0 : ℤ) ≤ jk.1 ^ 2 + jk.2 ^ 2 := by positivity
+  have hq' : jk.1 ^ 2 + jk.2 ^ 2 = (m : ℤ) := by
+    have := congrArg (fun t : ℕ => (t : ℤ)) hq
+    simp only [qNorm] at this
+    rw [Int.toNat_of_nonneg h0] at this; exact this
+  have : (jk.1 ^ 2 + jk.2 ^ 2) % 2 = 1 := by rw [hq']; omega
+  have e : (jk.1 + jk.2) % 2 = (jk.1 ^ 2 + jk.2 ^ 2) % 2 := by
+    rw [Int.add_emod, Int.add_emod (jk.1 ^ 2), pow_two, pow_two, Int.mul_emod jk.1, Int.mul_emod jk.2]
+    rcases Int.emod_two_eq_zero_or_one jk.1 with h1 | h1 <;> rcases Int.emod_two_eq_zero_or_one jk.2 with h2 | h2 <;>
+      simp [h1, h2]
+  rw [e]; exact this
+
+#print axioms cGof_zero_of_pointwise
+#print axioms famG_odd'

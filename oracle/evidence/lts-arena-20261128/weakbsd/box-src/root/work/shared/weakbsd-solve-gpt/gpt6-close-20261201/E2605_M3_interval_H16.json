@@ -1,0 +1,93 @@
+{
+  "curve": "y^2=x^3-2605^2*x",
+  "scale": "2*pi/sqrt(32*2605^2)",
+  "formal_function": "M3(c) = 2*int_1^infty log(t)^3 heat(E2605,c,t) dt",
+  "double_precision_used": false,
+  "python_arithmetic": "Fraction and integer outward interval only",
+  "n": 2605,
+  "coef_truncation_K": 120000,
+  "nonzero_coeffs": 10749,
+  "H_panels_per_unit_u": 16,
+  "total_panels": 192,
+  "fixed_point_denominator": "1000000000000000000000000000000",
+  "c_lower": "85276064072137547927368157/200000000000000000000000000000",
+  "c_upper": "213190160180343869818420393/500000000000000000000000000000",
+  "total_moment_interval_integer": [
+    949067,
+    1439386
+  ],
+  "positive_lower_bound": true,
+  "tail_upper": "6612941/3858750000000000",
+  "bands_integer": [
+    [
+      1,
+      -385,
+      119
+    ],
+    [
+      2,
+      -6808,
+      -1260
+    ],
+    [
+      3,
+      -39191,
+      -18086
+    ],
+    [
+      4,
+      -142747,
+      -90126
+    ],
+    [
+      5,
+      -348143,
+      -247374
+    ],
+    [
+      6,
+      -537237,
+      -386003
+    ],
+    [
+      7,
+      -407969,
+      -208796
+    ],
+    [
+      8,
+      225436,
+      524339
+    ],
+    [
+      9,
+      852054,
+      1299567
+    ],
+    [
+      10,
+      948793,
+      1438814
+    ],
+    [
+      11,
+      949067,
+      1439386
+    ],
+    [
+      12,
+      949067,
+      1439386
+    ]
+  ],
+  "LEAN_KERNEL_PROVED": false,
+  "derived_from_kernel_checked_elliptic_coefficient_identities": true,
+  "derivation": "w monotonic; positive/negative coefficient generating functions monotonic; rational outward exp intervals; n\u00b2 geometric-series and t\u00b3*exp tails",
+  "warnings": [
+    "The analytic envelope inequalities are classically justified, not yet separately Lean-kernel-checked.",
+    "The explicit self-dual scale must be connected to the existing existential-scale FE certificate before concluding formal WeakBSD(E2605).",
+    "The GZK low-rank implication remains a Lean hypothesis.",
+    "No claim of solving unrestricted BSD."
+  ],
+  "seconds": 13.81
+}

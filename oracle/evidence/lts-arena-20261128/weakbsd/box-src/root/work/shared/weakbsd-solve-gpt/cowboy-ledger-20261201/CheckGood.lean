@@ -1,0 +1,23 @@
+import PrimeOnlyClose
+import GPTMordellWeilAudit
+open IsDedekindDomain NumberField IsDiscreteValuationRing
+#check HeightOneSpectrum.finite_setOf_valuation_ne_one
+#check HeightOneSpectrum.Support.finite
+#check HeightOneSpectrum.valuedAdicCompletion_eq_valuation'
+#check HeightOneSpectrum.mem_adicCompletionIntegers
+#check HeightOneSpectrum.adicCompletionIntegers.isUnit_iff_valued_eq_one
+#check HeightOneSpectrum.valuation_of_algebraMap
+#check HeightOneSpectrum.intValuation_eq_one_iff
+#check WeierstrassCurve.isIntegral_of_exists_lift
+#check WeierstrassCurve.map_Δ
+#check WeierstrassCurve.isElliptic_iff
+#check Set.Finite.image
+#check Set.Finite.preimage
+#check Set.Finite.of_finite_image
+#check Set.Finite.toFinset
+#check Set.Finite.tsum_eq_sum
+#check tsum_subtype
+#check Complex.cpow_natCast
+#check Complex.cpow_mul
+#check Complex.cpow_sub
+#check Complex.natCast_cpow_mul

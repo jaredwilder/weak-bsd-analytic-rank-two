@@ -1,0 +1,12 @@
+import Mathlib
+#check List.isChain_iff_getElem
+#check List.getElem_map
+#check List.getElem_append_left
+#check List.getElem_append_right
+#check List.getElem_concat_length
+#check List.getElem_append_right'
+#check List.length_map
+#check List.getLast_eq_getElem
+#check List.getLast!
+#check List.getD_eq_getElem
+#check List.getElem?_eq_getElem

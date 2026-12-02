@@ -1,0 +1,14 @@
+import InfiniteTrueKolyvagin3
+open FearlessSquarefreeCoeff
+#check EnLF.En_ap_formula
+#check FearlessSquarefreeCoeff.EnLF.En_ap_formula
+#check En_ap_formula
+#check EnLF.En_place_facts
+#check En_place_facts
+#check FearlessSquarefreeAnalytic.W
+#check FearlessSquarefreeCoeff.EnQ
+#check Int.natCast_dvd_natCast
+#check Int.natCast_dvd_natCast
+#check Nat.dvd_of_mul_dvd_mul_left
+#check Nat.Prime.dvd_mul
+#check Rat.HeightOneSpectrum.primesEquiv

@@ -1,0 +1,8 @@
+243c243
+<      have hirr := Nat.prime_thirteen.irrational_sqrt
+---
+>      have hirr := (show Nat.Prime 13 by norm_num).irrational_sqrt
+1041d1040
+< 
+1043d1041
+< #print axioms E13_descent_bound15_E

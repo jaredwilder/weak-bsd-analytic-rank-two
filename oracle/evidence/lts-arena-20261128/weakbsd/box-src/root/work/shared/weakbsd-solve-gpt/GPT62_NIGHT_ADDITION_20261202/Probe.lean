@@ -1,0 +1,35 @@
+import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import Mathlib
+open Complex Filter Set
+open scoped Topology
+#check Meromorphic.eventuallyEq
+#check MeromorphicOn.eqOn_of_preconnected_of_eventuallyEq
+#check AnalyticAt.eventuallyEq_iff
+#check AnalyticAt.eq_of_eventuallyEq
+#check AnalyticAt.eq_of_iteratedDeriv_eq
+#check AnalyticAt.eventuallyEq_of_iteratedDeriv_eq
+#check iteratedDeriv_succ
+#check iteratedDeriv_mul
+#check Filter.EventuallyEq.iteratedDeriv
+#check Filter.EventuallyEq.deriv
+#check Filter.EventuallyEq.deriv_eq
+#check Filter.EventuallyEq.eq_of_nhds
+#check Filter.EventuallyEq.filter_mono
+#check AnalyticAt.deriv
+#check AnalyticAt.eventually_analyticAt
+#check AnalyticAt.eventuallyEq_zero
+#check AnalyticAt.eq_zero_of_frequently_eq_zero
+#check MeromorphicAt.eventuallyEq_nhdsNE
+#check MeromorphicOn.eventuallyEq_of_eventuallyEq
+#check MeromorphicOn.eqOn_of_preconnected
+#check Filter.Eventually.filter_mono
+#check PeriodPair.compl_lattice_sdiff_singleton_mem_nhds
+#check PeriodPair.derivWeierstrassP_sq
+#check PeriodPair.weierstrassPExcept_def
+#check PeriodPair.derivWeierstrassPExcept_def
+#check PeriodPair.derivWeierstrassPExcept_zero_zero
+#check PeriodPair.weierstrassPExcept_zero
+#check HasDerivAt.congr_of_eventuallyEq
+#check AnalyticAt.eventually_differentiableAt
+#check Filter.EventuallyEq.fun_comp
+#check Filter.EventuallyEq.eq_of_nhds

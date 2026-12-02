@@ -1,0 +1,59 @@
+25:299:theorem E32_kernel_pos {x : ℝ} (hx : 0 < x) :
+27:313:noncomputable def E32K (x : ℝ) : ℝ :=
+28:317:theorem Lambda_E32_one :
+30:364:noncomputable def LambdaE32 (s : ℂ) : ℂ :=
+31:368:theorem LambdaE32_differentiable : Differentiable ℂ LambdaE32 := fun s =>
+32:371:theorem LambdaE32_one_ne_zero : LambdaE32 1 ≠ 0 := by
+33:377:theorem LambdaE32_order_one : meromorphicOrderAt LambdaE32 1 = 0 :=
+58:730:theorem E32_rat_point_y_eq_zero (x y : ℚ) (h : y ^ 2 = x ^ 3 - x) : y = 0 := by
+64:783:theorem E32_weakBSD_of_analytic (L : ℂ → ℂ) (hL : HasMeromorphicContinuation E32R.E L)
+65:792:theorem E32_weakBSD_of_normalization {G : ℂ → ℂ} (hG : Differentiable ℂ G) (hG1 : G 1 ≠ 0)
+69:815:theorem E32_weakBSD_of_matching (c : ℂ)
+74:849:theorem E32_weakBSD_of_two_walls (c : ℂ)
+75:864:theorem E32R_LFunction_eq :
+76:867:theorem E32_weakBSD_of_two_walls' (c : ℂ)
+82:971:def E32Q : WeierstrassCurve ℚ := ⟨0, 0, 0, -1, 0⟩
+83:973:theorem E32Q_Δ : E32Q.Δ = 64 := by
+84:977:theorem E32Q_c₄ : E32Q.c₄ = 48 := by
+91:1058:theorem E32_vals_at_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)}) :
+92:1074:theorem E32_not_good_at_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)}) :
+93:1079:theorem E32_not_mult_at_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)}) :
+96:1119:theorem E32_localEulerFactor_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)})
+98:1138:theorem E32_localEulerFactor_two' (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)})
+115:1389:theorem E32_LFunction_two_pow (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)})
+139:1833:instance E32_isIntegral :
+140:1838:theorem E32_good_at_odd (hv : ((2 : ℤ) : NumberField.RingOfIntegers ℚ) ∉ v.asIdeal) :
+147:1999:theorem E32_LFunction_ppow_zero (k : ℕ) (hk : 1 ≤ k) : E32Q.LFunction (2 ^ k) = 0 := by
+148:2006:theorem E32_LFunction_rec (p : ℕ) (hp : p.Prime) (k : ℕ) :
+155:2137:theorem E32_wallA (hc : ArithmeticFunction ℤ) (hm : hc.IsMultiplicative)
+157:2152:theorem E32_weakBSD_close (c : ℂ) (hm : hcA6.IsMultiplicative)
+158:2162:theorem E32_weakBSD_close_odd (c : ℂ) (hm : hcA6.IsMultiplicative)
+159:2187:theorem E32_weakBSD_close4 (c : ℂ) (hm : hcA6.IsMultiplicative)
+202:2749:theorem LambdaE32_eq_mellin (s : ℂ) :
+203:2761:theorem E32_hB {s : ℂ} (hs : 3 / 2 < s.re) :
+204:2783:theorem E32_weakBSD_close5 (hm : hcA6.IsMultiplicative)
+252:3420:theorem E32_weakBSD_of_hprime
+253:3430:theorem charSum_E32_eq_zero (p : ℕ) [Fact p.Prime] (hp : p % 4 = 3) :
+254:3447:theorem card_affine_E32 (p : ℕ) [Fact p.Prime] (hp : p % 4 = 3) :
+255:3469:theorem card_affine_E32_jacobsthal (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) :
+259:3506:lemma roots_E32 (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) :
+260:3514:lemma card_roots_E32 (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) :
+274:3768:def E32 (F : Type*) [Field F] : WeierstrassCurve.Affine F := ⟨0, 0, 0, -1, 0⟩
+276:3776:theorem E32_nonsingular_i (h2 : (2 : F) ≠ 0) {i : F} (hi : i ^ 2 = -1) :
+277:3786:theorem E32_nonsingular_zero (h2 : (2 : F) ≠ 0) : (E32 F).Nonsingular 0 0 := by
+280:3825:theorem E32_nonsingular_root (h2 : (2 : F) ≠ 0) {e : F} (he : e ^ 3 - e = 0) (hd : 3 * e ^ 2 - 1 ≠ 0) :
+281:3831:theorem E32_root_self_neg (h2 : (2 : F) ≠ 0) {e : F} (he : e ^ 3 - e = 0) (hd : 3 * e ^ 2 - 1 ≠ 0) :
+282:3837:theorem E32_root_two_torsion (h2 : (2 : F) ≠ 0) {e : F} (he : e ^ 3 - e = 0) (hd : 3 * e ^ 2 - 1 ≠ 0) :
+299:4087:theorem E32_weakBSD_of_count
+301:4120:theorem valuation_t_le_one_E32 (W : WeierstrassCurve K) (C : VariableChange K)
+302:4133:theorem valuation_r_le_one_E32 (W : WeierstrassCurve K) (C : VariableChange K)
+303:4161:theorem exists_integral_variableChange_E32 (W : WeierstrassCurve K) [IsIntegral R W] (C : VariableChange K)
+304:4181:theorem card_reduction_minimal_eq_E32 (W' : WeierstrassCurve R) [IsIntegral R (W'⁄K)]
+305:4196:theorem card_point_reduction_minimal_eq_E32 (W' : WeierstrassCurve R) [IsIntegral R (W'⁄K)]
+306:4211:theorem card_point_minimal_reduction_E32 (W' : WeierstrassCurve R) [IsIntegral R (W'⁄K)]
+308:4272:theorem E32_ap_formula (p : ℕ) (hp : p.Prime) (h2 : p ≠ 2) :
+314:4336:theorem E32_red_count_odd (p : ℕ) [hpF : Fact p.Prime] (hp2 : p ≠ 2) :
+315:4420:theorem E32_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD E32R.E := by
+316:4432:instance E32R_E_isElliptic : WeierstrassCurve.IsElliptic E32R.E := by
+317:4434:theorem E32_arena_instance : (fun (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E] => WeierstrassCurve.Affine.NumberField.WeakBSD E) E32R.E := E32_weakBSD
+971:def E32Q : WeierstrassCurve ℚ := ⟨0, 0, 0, -1, 0⟩

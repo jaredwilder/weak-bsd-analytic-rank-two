@@ -1,0 +1,262 @@
+/root/arena/solve/c27a_1.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/arena/solve/c27a_1.lean:64:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:65:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:83:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:84:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:90:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:92:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:94:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:95:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:118:7: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/solve/c27a_1.lean:118:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/arena/solve/c27a_1.lean:76:17: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c27a_1.lean:118:7: warning: Unused tactic linter: `constructor <;> intro h` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c27a_1.lean:118:35: warning: Unused tactic linter: `linear_combination h` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c27a_1.lean:208:38: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+/root/arena/solve/c27a_1.lean:231:4: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/arena/solve/c27a_1.lean:708:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/c27a_1.lean:815:167: warning: This simp argument is unused:
+  map_intCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_ofNat, Int.cast_ofNat] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/c27a_1.lean:830:167: warning: This simp argument is unused:
+  map_intCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_ofNat, Int.cast_ofNat] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/c27a_1.lean:957:49: warning: `Set.toFinset_setOf` has been deprecated: Use `Set.toFinset_ofPred` instead
+/root/arena/solve/c27a_1.lean:985:4: error: unsolved goals
+case inr
+p : ℕ
+hp : Fact (Nat.Prime p)
+hp5 : 5 ≤ p
+hp2 : p ≠ 2
+h : p % 3 = 2
+hc : #{xy | xy.2 ^ 2 = xy.1 ^ 3 + 1} = p
+this : ↑p = ∑ x, (quadraticChar (ZMod p)) (x ^ 3 + 1) + ↑p
+hS : ∑ u, (quadraticChar (ZMod p)) (u ^ 3 + 1) = 0
+⊢ (quadraticChar (ZMod p)) (-3) * 0 + ∑ x, 1 = 0 + ∑ x, 1
+/root/arena/solve/c27a_1.lean:1005:23: error: unsolved goals
+case a₆
+w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ (-27).toCompletion = (-↑27).toCompletion
+/root/arena/solve/c27a_1.lean:1053:52: error: unsolved goals
+case a₆
+p : ℕ
+hpF : Fact (Nat.Prime p)
+hp2 : p ≠ 2
+hp3 : p ≠ 3
+w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ) := Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, ⋯⟩
+hpv : ↑(Rat.HeightOneSpectrum.primesEquiv w) = p
+hnot : ∀ (q : ℕ), Nat.Prime q → q ≠ p → ↑↑q ∉ w.asIdeal
+hodd : ↑↑2 ∉ w.asIdeal
+h3n : ↑↑3 ∉ w.asIdeal
+hgood :
+  HasGoodReduction (↥(HeightOneSpectrum.adicCompletionIntegers ℚ w))
+    (minimal (↥(HeightOneSpectrum.adicCompletionIntegers ℚ w)) C27Q⁄(HeightOneSpectrum.adicCompletion ℚ w))
+hm : ↑(-314928) ∉ w.asIdeal
+R : ValuationSubring (HeightOneSpectrum.adicCompletion ℚ w) := HeightOneSpectrum.adicCompletionIntegers ℚ w
+K : Type := HeightOneSpectrum.adicCompletion ℚ w
+W' : WeierstrassCurve ↥R := { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -27 }
+⊢ (-(algebraMap (↥R) K) 27).toCompletion = (-27).toCompletion
+/root/arena/solve/c27a_1.lean:1057:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:1058:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:1063:105: error: unsolved goals
+case a₆
+p : ℕ
+hpF : Fact (Nat.Prime p)
+hp2 : p ≠ 2
+hp3 : p ≠ 3
+w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ) := Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, ⋯⟩
+hpv : ↑(Rat.HeightOneSpectrum.primesEquiv w) = p
+hnot : ∀ (q : ℕ), Nat.Prime q → q ≠ p → ↑↑q ∉ w.asIdeal
+hodd : ↑↑2 ∉ w.asIdeal
+h3n : ↑↑3 ∉ w.asIdeal
+hgood :
+  HasGoodReduction (↥(HeightOneSpectrum.adicCompletionIntegers ℚ w))
+    (minimal (↥(HeightOneSpectrum.adicCompletionIntegers ℚ w)) C27Q⁄(HeightOneSpectrum.adicCompletion ℚ w))
+hm : ↑(-314928) ∉ w.asIdeal
+R : ValuationSubring (HeightOneSpectrum.adicCompletion ℚ w) := HeightOneSpectrum.adicCompletionIntegers ℚ w
+K : Type := HeightOneSpectrum.adicCompletion ℚ w
+W' : WeierstrassCurve ↥R := { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -27 }
+hEq : W'⁄K = C27Q⁄K
+hcardR : Nat.card (IsLocalRing.ResidueField ↥R) = p
+this✝ : Finite (IsLocalRing.ResidueField ↥R)
+this : Fintype (IsLocalRing.ResidueField ↥R) := Fintype.ofFinite (IsLocalRing.ResidueField ↥R)
+hK : Fintype.card (IsLocalRing.ResidueField ↥R) = p
+iso : IsLocalRing.ResidueField ↥R ≃+* ZMod p := ringEquivZModOfCard hK
+E : WeierstrassCurve (ZMod p) := { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := -27 }
+⊢ iso ((IsLocalRing.residue ↥R) 27) = 27
+/root/arena/solve/c27a_1.lean:1076:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:1077:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:1083:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:1085:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:1087:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:1088:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/arena/solve/c27a_1.lean:1141:167: warning: This simp argument is unused:
+  map_intCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_ofNat, Int.cast_ofNat] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/c27a_1.lean:1156:167: warning: This simp argument is unused:
+  map_intCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_ofNat, Int.cast_ofNat] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/arena/solve/c27a_1.lean:1250:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/arena/solve/c27a_1.lean:1269:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'C27_LFunction_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

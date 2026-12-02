@@ -1,0 +1,63 @@
+solve/c36class.lean
+solve/class36.lean
+solve/class36_close.lean
+solve/c15_cond.lean:7562:theorem C27_weakBSD_of (hrank : Module.finrank ℤ C27R.E.Point = 0)
+solve/c15_cond.lean-7563-    (hL : ∀ n : ℕ, C27Q.LFunction n = C36Q.LFunction n) :
+solve/c15_cond.lean-7564-    WeierstrassCurve.Affine.NumberField.WeakBSD C27R.E := by
+solve/c15_cond.lean-7565-  have hd : Differentiable ℂ (fun s => LambdaC36' s * GnormC36 s) := by
+solve/c15_cond.lean-7566-    refine LambdaC36'_differentiable.mul ?_
+solve/c15_cond.lean-7567-    unfold GnormC36
+solve/c15_cond.lean-7568-    exact ((differentiable_const _).mul ((differentiable_id.const_mul _).cexp)).mul
+solve/c15_cond.lean-7569-      Complex.differentiable_one_div_Gamma
+solve/c15_cond.lean-7570-  have hG1 : GnormC36 1 ≠ 0 := by
+--
+solve/c15r.lean:8009:theorem C27_weakBSD_of (hrank : Module.finrank ℤ C27R.E.Point = 0)
+solve/c15r.lean-8010-    (hL : ∀ n : ℕ, C27Q.LFunction n = C36Q.LFunction n) :
+solve/c15r.lean-8011-    WeierstrassCurve.Affine.NumberField.WeakBSD C27R.E := by
+solve/c15r.lean-8012-  have hd : Differentiable ℂ (fun s => LambdaC36' s * GnormC36 s) := by
+solve/c15r.lean-8013-    refine LambdaC36'_differentiable.mul ?_
+solve/c15r.lean-8014-    unfold GnormC36
+solve/c15r.lean-8015-    exact ((differentiable_const _).mul ((differentiable_id.const_mul _).cexp)).mul
+solve/c15r.lean-8016-      Complex.differentiable_one_div_Gamma
+solve/c15r.lean-8017-  have hG1 : GnormC36 1 ≠ 0 := by
+--
+solve/c15r.lean:8036:theorem C27_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD C27R.E :=
+solve/c15r.lean-8037-  C27_weakBSD_of C27R.rank_zero C27_LFunction_eq
+solve/c15r.lean-8038-
+solve/c15r.lean-8039-theorem weakBSD_of_C36_class (W : WeierstrassCurve ℚ) (hrank : Module.finrank ℤ W.toAffine.Point = 0)
+solve/c15r.lean-8040-    (hL : ∀ n : ℕ, W.LFunction n = C36Q.LFunction n) :
+solve/c15r.lean-8041-    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine := by
+solve/c15r.lean-8042-  have hd : Differentiable ℂ (fun s => LambdaC36' s * GnormC36 s) := by
+solve/c15r.lean-8043-    refine LambdaC36'_differentiable.mul ?_
+solve/c15r.lean-8044-    unfold GnormC36
+--
+solve/c15r.lean:8111:theorem weakBSD_of_isogenous_to_C36 (W : WeierstrassCurve ℚ)
+solve/c15r.lean-8112-    (hL : ∀ n : ℕ, W.LFunction n = C36Q.LFunction n)
+solve/c15r.lean-8113-    (hr : Module.finrank ℤ W.toAffine.Point = Module.finrank ℤ C36R.E.Point) :
+solve/c15r.lean-8114-    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine :=
+solve/c15r.lean-8115-  weakBSD_transfer C36Q W (fun n => (hL n).symm) hr.symm C36_weakBSD
+solve/c15r.lean-8116-
+solve/c15r.lean-8117-
+solve/c15r.lean-8118-/-- Any curve with 32a's L-coefficients and rank satisfies weak BSD (transfer from the CLEAN E32 close). -/
+solve/c15r.lean:8119:theorem weakBSD_of_isogenous_to_E32 (W : WeierstrassCurve ℚ)
+solve/c15r.lean-8120-    (hL : ∀ n : ℕ, W.LFunction n = E32Q.LFunction n)
+solve/c15r.lean-8121-    (hr : Module.finrank ℤ W.toAffine.Point = Module.finrank ℤ E32R.E.Point) :
+solve/c15r.lean-8122-    WeierstrassCurve.Affine.NumberField.WeakBSD W.toAffine :=
+solve/c15r.lean-8123-  weakBSD_transfer E32Q W (fun n => (hL n).symm) hr.symm E32_weakBSD
+solve/c15r.lean-8124-
+solve/c15r.lean-8125-
+solve/c15r.lean-8126-/-- Rank 0 from ANY injection of the rational points into a finite set (the shape every class rank proof takes). -/
+solve/c15r.lean-8127-theorem rank_zero_of_injective (W : WeierstrassCurve ℚ) (S : Type) [Finite S]
+--
+solve/c15via.lean:8009:theorem C27_weakBSD_of (hrank : Module.finrank ℤ C27R.E.Point = 0)
+solve/c15via.lean-8010-    (hL : ∀ n : ℕ, C27Q.LFunction n = C36Q.LFunction n) :
+solve/c15via.lean-8011-    WeierstrassCurve.Affine.NumberField.WeakBSD C27R.E := by
+solve/c15via.lean-8012-  have hd : Differentiable ℂ (fun s => LambdaC36' s * GnormC36 s) := by
+solve/c15via.lean-8013-    refine LambdaC36'_differentiable.mul ?_
+solve/c15via.lean-8014-    unfold GnormC36
+solve/c15via.lean-8015-    exact ((differentiable_const _).mul ((differentiable_id.const_mul _).cexp)).mul
+solve/c15via.lean-8016-      Complex.differentiable_one_div_Gamma
+solve/c15via.lean-8017-  have hG1 : GnormC36 1 ≠ 0 := by
+--
+solve/c15via.lean:8036:theorem C27_weakBSD : WeierstrassCurve.Affine.NumberField.WeakBSD C27R.E :=
+solve/c15via.lean-8037-  C27_weakBSD_of C27R.rank_zero C27_LFunction_eq

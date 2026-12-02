@@ -1,0 +1,12 @@
+theorem En_twisted_qseries (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) :
+theorem fam_qseries (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) :
+theorem fam_coeff_dual (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) :
+theorem fam_coeff_identity (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+theorem famF_closed (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+theorem famG_closed (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+theorem famF_closed_even (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 0)
+446:theorem famG_closed (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) :
+454:  rw [famG_closed n hn m, famF_closed n hn m]
+456:/-- **THE FAMILY KERNEL FE**, now OPEN only at the two closed forms famF_closed / famG_closed. -/
+641:theorem famF_closed_even (n : ℕ) (hn : n.Prime ∧ n % 8 = 5) (m : ℕ) (hm : m % 2 = 0) :
+650:  · exact famF_closed_even n hn m h

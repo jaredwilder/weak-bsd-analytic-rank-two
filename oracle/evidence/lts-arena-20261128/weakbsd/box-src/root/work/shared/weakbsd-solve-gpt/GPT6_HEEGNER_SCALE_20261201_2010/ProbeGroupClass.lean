@@ -1,0 +1,10 @@
+import HeegnerLevelClassGroup
+import Mathlib
+#check orderOf_inv
+#check orderOf_inv'
+#check orderOf_pow
+#check orderOf_eq_one_iff
+#check ClassGroup.mk_eq_one_of_coe_ideal
+#check Ideal.span_singleton_eq_bot
+#check Ideal.mem_span_singleton
+#check Ideal.subset_span

@@ -1,0 +1,10 @@
+import InfiniteFixedRationalPrimes
+import AuxProductActual
+import RankTwoSelmerHardWall
+import TrueCM31GlobalLFunctionNativeLocalFactor
+/-! Simultaneous imports of ALL actual cross-session arithmetic, analytic and cohomological
+proofs into a single exact FULL BSD target harness. No new theorem or assumption. -/
+#print axioms CrossCloseFixedField.actual_E2605_one_field_infinitely_many_distinct_rational_primes
+#print axioms GPT6ActualAuxProduct.actual_E2605_E80755_twist_product_full_analytic_gate
+#print axioms MorningKummerClose.true_E2605_K71_rational_Kummer_image_not_two_generated
+#print axioms GPT6ActualAuxProduct.true_aux80755_zero_order

@@ -1,0 +1,23 @@
+def WeierstrassCurve.minimal.{u_1, u_2} : (R : Type u_1) →
+  [inst : CommRing R] →
+    [inst_1 : IsDomain R] →
+      [IsDiscreteValuationRing R] →
+        {K : Type u_2} →
+          [inst_3 : Field K] →
+            [inst_4 : Algebra R K] → [IsFractionRing R K] → WeierstrassCurve K → WeierstrassCurve K :=
+fun R [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K} [Field K] [Algebra R K] [IsFractionRing R K] W =>
+  ⋯.choose • W
+class WeierstrassCurve.IsMinimal.{u_1, u_2} (R : Type u_1) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+  {K : Type u_2} [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) : Prop
+number of parameters: 9
+fields:
+  WeierstrassCurve.IsMinimal.val_Δ_maximal : MaximalFor (fun C => WeierstrassCurve.IsIntegral R (C • W))
+      (fun C => WeierstrassCurve.valuation_Δ_aux R (C • W)) 1
+constructor:
+  WeierstrassCurve.IsMinimal.mk.{u_1, u_2} {R : Type u_1} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    {K : Type u_2} [Field K] [Algebra R K] [IsFractionRing R K] {W : WeierstrassCurve K}
+    (val_Δ_maximal :
+      MaximalFor (fun C => WeierstrassCurve.IsIntegral R (C • W)) (fun C => WeierstrassCurve.valuation_Δ_aux R (C • W))
+        1) :
+    WeierstrassCurve.IsMinimal R W
+LEAN_RESULT ub11.lean CLEAN

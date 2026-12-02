@@ -1,0 +1,17 @@
+import ClassThreeOrbit
+import Mathlib
+open GPT6CMClass31
+#check isOfFinOrder_iff_orderOf_ne_zero
+#check IsOfFinOrder.of_pow_eq_one
+#check isOfFinOrder_of_pow_eq_one
+#check isOfFinOrder_iff_pow_eq_one
+#check IsOfFinOrder.finEquivZPowers
+#check finEquivZPowers
+#check Subgroup.zpowers
+#check Nat.card_zpowers
+#check Fintype.card_zpowers
+#check orderOf_eq_prime
+#check pow_ne_one_of_lt_orderOf
+#check pow_injOn_Iio_orderOf
+#check pow_injOn_Iio
+#check Fin.ext

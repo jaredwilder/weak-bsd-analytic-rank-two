@@ -1,0 +1,112 @@
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:11:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Campaign2.dyadicRank E)))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Campaign2.dyadicRank E)))
+'Campaign3Round01.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:19:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Module.finrank ℤ E.Point)))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Module.finrank ℤ E.Point)))
+'Campaign3Round02.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Try this:
+  [apply] exact HasseWeil.exists_hasMeromorphicContinuation E
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:32:35: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+hres : Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1) (𝓝 (-↑n))
+⊢ n = ↑(Module.finrank ℤ E.Point)
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+hres : Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1) (𝓝 (-↑n))
+⊢ n = ↑(Module.finrank ℤ E.Point)
+'Campaign3Round03.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:43:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun z => (z - 1) * logDeriv L z) (𝓝[≠] 1) (𝓝 ↑(Module.finrank ℤ E.Point))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun z => (z - 1) * logDeriv L z) (𝓝[≠] 1) (𝓝 ↑(Module.finrank ℤ E.Point))
+'Campaign3Round04.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:51:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L l,
+    l.NeBot ∧
+      l ≤ 𝓝[≠] 1 ∧
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv L z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+⊢ ∃ L l,
+    l.NeBot ∧
+      l ≤ 𝓝[≠] 1 ∧
+        HasseWeil.HasMeromorphicContinuation E L ∧
+          ∀ᶠ (z : ℂ) in l, |((z - 1) * logDeriv L z).re - ↑(Module.finrank ℤ E.Point)| ≤ 1 / 2
+'Campaign3Round05.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:58:43: error: unclosed mathematical obligation
+case h3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:58:43: error: unclosed mathematical obligation
+case hsmall
+⊢ GPTConsolidated.ShaDyadicTest
+case h3
+⊢ OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1.H3
+case hsmall
+⊢ GPTConsolidated.ShaDyadicTest
+'Campaign3Round06.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/rounds/Batch01.lean:68:33: error: unclosed mathematical obligation
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+hn : ∀ (s : ℂ), 3 / 2 < s.re → WeierstrassCurve.LSeries E s ≠ 0
+I : ArithmeticFunction ℂ
+hI : ↑(WeierstrassCurve.LFunction E) * I = 1
+hsI : ∀ (s : ℂ), 3 / 2 < s.re → LSeriesSummable (⇑I) s
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Module.finrank ℤ E.Point)))
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+hn : ∀ (s : ℂ), 3 / 2 < s.re → WeierstrassCurve.LSeries E s ≠ 0
+I : ArithmeticFunction ℂ
+hI : ↑(WeierstrassCurve.LFunction E) * I = 1
+hsI : ∀ (s : ℂ), 3 / 2 < s.re → LSeriesSummable (⇑I) s
+⊢ ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      Tendsto (fun t => (↑t - 1) * Campaign3Inverse.ContinuedPrimeSquare E L ↑t) (𝓝[>] 1)
+        (𝓝 (-↑(Module.finrank ℤ E.Point)))
+'Campaign3Round07.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

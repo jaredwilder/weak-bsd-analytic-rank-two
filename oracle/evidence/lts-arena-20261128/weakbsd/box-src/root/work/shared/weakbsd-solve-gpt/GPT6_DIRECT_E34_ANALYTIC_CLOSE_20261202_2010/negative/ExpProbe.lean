@@ -1,0 +1,13 @@
+import Mathlib
+#check WithZero.exp_le_exp
+#check WithZero.exp_lt_exp
+#check WithZero.exp_lt_one
+#check WithZero.one_lt_exp
+#check WithZero.exp_neg
+#check WithZero.exp_le_one
+#check WithZero.exp_le_exp
+#check WithZero.exp_lt_exp
+#check WithZero.exp_zero
+#check mul_le_one'
+#check WithZero.exp_injective
+#check IsDedekindDomain.HeightOneSpectrum.valuation_le_one

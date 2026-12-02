@@ -1,0 +1,35 @@
+import Mathlib
+open Filter Set
+open scoped Topology
+#check tendsto_nhdsWithin_iff
+#check tendsto_nhdsWithin_iff_eventually
+#check tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+#check tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_mem
+#check tendsto_nhdsWithin_mono_right
+#check tendsto_id
+#check tendsto_nhdsWithin
+#check Filter.Tendsto.sub_const
+#check Filter.Tendsto.neg
+#check Filter.Tendsto.neg_atBot_atTop
+#check tendsto_neg_atBot_atTop
+#check tendsto_neg_atTop_atBot
+#check Filter.Tendsto.const_add
+#check Filter.Tendsto.add_const
+#check Filter.Tendsto.div_atTop
+#check Filter.Tendsto.congr'
+#check tendsto_of_tendsto_of_tendsto_of_le_of_le'
+#check Filter.EventuallyLE
+#check Filter.Tendsto.eventually_const_lt
+#check Filter.Tendsto.eventually_lt_const
+#check Filter.Tendsto.eventually_lt
+#check Filter.Tendsto.eventually_le_const
+#check Filter.Eventually.filter_mono
+#check Real.tendsto_log_nhdsGT_zero
+#check Real.continuousAt_log
+#check continuousAt_id
+#check Filter.Tendsto.comp
+#check Filter.Tendsto.add
+#check Filter.Tendsto.sub
+#check Filter.Tendsto.eventually_ne
+#check Filter.Tendsto.inv_tendsto_atTop
+#check tendsto_const_nhds

@@ -1,0 +1,12 @@
+import PrimePowerHasse
+#check Nat.Prime.dvd_mul
+#check Nat.Prime.dvd_of_dvd_pow
+#check Nat.Prime.dvd_prime
+#check Nat.Coprime.gcd_eq_one
+#check Nat.dvd_gcd
+#check Nat.Prime.not_dvd_one
+#check Nat.dvd_pow_self
+#check Nat.twoStepInduction
+#check Nat.Prime.eq_two_or_odd
+#check Real.sqrt_le_sqrt
+#check Nat.Prime.two_le

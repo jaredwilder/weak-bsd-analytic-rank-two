@@ -1,0 +1,13 @@
+/root/work/shared/weakbsd-solve-gpt/campaign3-residue-inverse/HasseLog.lean:9:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Campaign3Inverse.global_hasse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.norm_log_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.mangoldt_hasse_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign3Inverse.mangoldt_hasse_higher' depends on axioms: [propext, Classical.choice, Quot.sound]

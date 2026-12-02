@@ -1,0 +1,22 @@
+/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/HardRankAttack.lean:12:19: error: Tactic `aesop` failed, made no progress
+Initial goal:
+  E : WeierstrassCurve.Affine ℚ
+  inst✝ : WeierstrassCurve.IsElliptic E
+  L : ℂ → ℂ
+  hL : HasseWeil.HasAnalyticContinuation E L
+  ⊢ ↑(Module.finrank ℤ E.Point) ≤ analyticOrderAt L 1
+/root/work/shared/weakbsd-solve-gpt/GPT6_CAMPAIGN_20261130/HardRankAttack.lean:18:19: error: Tactic `aesop` failed, made no progress
+Initial goal:
+  E : WeierstrassCurve.Affine ℚ
+  inst✝ : WeierstrassCurve.IsElliptic E
+  L : ℂ → ℂ
+  hL : HasseWeil.HasAnalyticContinuation E L
+  ⊢ analyticOrderAt L 1 ≤ ↑(Module.finrank ℤ E.Point)
+'GPT6CampaignHardRank.arithmetic_rank_le_analytic_order' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GPT6CampaignHardRank.analytic_order_le_arithmetic_rank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,33 @@
+Try this:
+  [apply] exact HasseWeil.exists_hasAnalyticContinuation_rat E
+/root/work/shared/weakbsd-solve-gpt/gpt6-campaign-3/WholeAfterInverse.lean:28:35: error: CENTRAL ANALYTIC ORDER / MW RANK EQUALITY NOT ESTABLISHED
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+I : ArithmeticFunction ℂ
+hI : ↑(WeierstrassCurve.LFunction E) * I = 1
+hInvSummable : ∀ (s : ℂ), 5 < s.re → LSeriesSummable (fun n => I n) s
+J : ArithmeticFunction ℂ
+hJ : ↑(WeierstrassCurve.LFunction E) * J = 1
+hLog :
+  LSeries (fun n => (Campaign2.logCoefficients ↑(WeierstrassCurve.LFunction E) * J) n) 6 =
+    -logDeriv (WeierstrassCurve.LSeries E) 6
+L : ℂ → ℂ
+hL : HasseWeil.HasAnalyticContinuation E L
+⊢ analyticOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+E : WeierstrassCurve.Affine ℚ
+hE : WeierstrassCurve.IsElliptic E
+I : ArithmeticFunction ℂ
+hI : ↑(WeierstrassCurve.LFunction E) * I = 1
+hInvSummable : ∀ (s : ℂ), 5 < s.re → LSeriesSummable (fun n => I n) s
+J : ArithmeticFunction ℂ
+hJ : ↑(WeierstrassCurve.LFunction E) * J = 1
+hLog :
+  LSeries (fun n => (Campaign2.logCoefficients ↑(WeierstrassCurve.LFunction E) * J) n) 6 =
+    -logDeriv (WeierstrassCurve.LSeries E) 6
+L : ℂ → ℂ
+hL : HasseWeil.HasAnalyticContinuation E L
+⊢ analyticOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+'GPT6Campaign3.frozen_whole_target_after_inverse_bridge' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

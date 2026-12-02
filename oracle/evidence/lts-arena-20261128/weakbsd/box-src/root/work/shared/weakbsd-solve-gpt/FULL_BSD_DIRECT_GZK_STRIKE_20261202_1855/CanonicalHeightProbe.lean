@@ -1,0 +1,12 @@
+import Mathlib
+#check Function.iterate_succ_apply
+#check Function.iterate_succ_apply'
+#check Function.iterate_succ
+#check Function.iterate_succ'
+#check cauchySeq_of_le_geometric_two
+#check dist_le_of_le_geometric_two_of_tendsto₀
+#check cauchySeq_tendsto_of_complete
+#check tendsto_nat_add_iff
+#check Filter.tendsto_add_atTop_iff_nat
+#check tendsto_add_atTop_iff_nat
+#check tendsto_nat_add_iff

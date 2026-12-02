@@ -1,0 +1,56 @@
+EXIT=1
+8
+'W32_weakBSD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/root/arena/race2/w32full.lean:8432:0: error: unexpected identifier; expected command
+/root/arena/race2/w32full.lean:8473:53: warning: `Set.toFinset_setOf` has been deprecated: Use `Set.toFinset_ofPred` instead
+
+/root/arena/race2/w32full.lean:8623:36: error: unsolved goals
+⊢ False
+/root/arena/race2/w32full.lean:8627:38: error: unsolved goals
+⊢ False
+
+
+--
+/root/arena/race2/w32full.lean:9485:22: error: unsolved goals
+case a₄
+v : HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ 4.toCompletion = (-1).toCompletion
+
+
+--
+/root/arena/race2/w32full.lean:9776:105: error: unsolved goals
+case a₄
+p : ℕ
+hpF : Fact (Nat.Prime p)
+hp2 : p ≠ 2
+w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ) := Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, ⋯⟩
+hpv : ↑(Rat.HeightOneSpectrum.primesEquiv w) = p
+hnot : ∀ (q : ℕ), Nat.Prime q → q ≠ p → ↑↑q ∉ w.asIdeal
+hodd : ↑↑2 ∉ w.asIdeal
+--
+/root/arena/race2/w32full.lean:9802:4: error: Type mismatch: After simplification, term
+  dvr_val_unit w h64
+ has type
+  (HeightOneSpectrum.valuation (HeightOneSpectrum.adicCompletion ℚ w)
+        (maximalIdeal ↥(HeightOneSpectrum.adicCompletionIntegers ℚ w)))
+      4096 =
+    1
+but is expected to have type
+  (HeightOneSpectrum.valuation K (maximalIdeal ↥R)) 64 = 1
+/root/arena/race2/w32full.lean:9809:5: error: unsolved goals
+p : ℕ
+hpF : Fact (Nat.Prime p)
+hp2 : p ≠ 2
+w : HeightOneSpectrum (NumberField.RingOfIntegers ℚ) := Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, ⋯⟩
+hpv : ↑(Rat.HeightOneSpectrum.primesEquiv w) = p
+hnot : ∀ (q : ℕ), Nat.Prime q → q ≠ p → ↑↑q ∉ w.asIdeal
+hodd : ↑↑2 ∉ w.asIdeal
+hgood :
+--
+/root/arena/race2/w32full.lean:9823:2: error: No goals to be solved
+/root/arena/race2/w32full.lean:9801:78: warning: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ, E32Q_Δ_w, map_ofNat]
+

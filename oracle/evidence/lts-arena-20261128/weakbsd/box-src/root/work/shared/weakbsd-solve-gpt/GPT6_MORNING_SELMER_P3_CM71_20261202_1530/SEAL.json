@@ -1,0 +1,39 @@
+{
+  "task": "weak BSD original full close and actual E2605 hard wall",
+  "pinned_repo_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "production_modules": [
+    "CM71GoodPrimeSelection",
+    "ActualCM71HeegnerComplex",
+    "CM71TrueSevenPointNorm",
+    "CM71PrimeSeven",
+    "CM71NormDomain",
+    "CM71PrimeClassSeven",
+    "CM71ClassOrbitSeven",
+    "CM71Prime2Maximal",
+    "MorningCM71Release"
+  ],
+  "replay_job": "ae6c72d1c8",
+  "replay_exit_code": 0,
+  "modules_clean": 9,
+  "named_kernel_axiom_endpoints": 29,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "first_mellin_moment_zero_proved": false,
+  "original_all_curve_weakBSD_proved": false,
+  "exact_CM71_class_order_seven_proved": true,
+  "exact_CM71_prime2_maximal_proved": true,
+  "sha256": {
+    "SHA256SUMS": "9e0c53b25771939d6434374ec33f19352aa3fc6fa504a8c2001fbfb7fbc8981c",
+    "PEER_SHA256SUMS": "8ec0d1fd96df5b8bfdd8f89654ace30d8f10192b0d31bd3a5dada0b2c38e8193",
+    "CROSS_AGENT_NEW_SHA256SUMS": "a56a36b9ef7214d8510f33bc6ebd509976bdbc07dd2ceeac726ea88307656ced",
+    "REPLAY.full.log": "e189ca6707bdfdb9581b44f06641aedb26c9a878e048b516e4cd103db6d703a8",
+    "HANDOFF.md": "153bb429063bd84106016acf60b4b49a291fc1318e524a0c4971dc1c3382dcf2"
+  },
+  "source_replay": "REPLAY.sh",
+  "known_unproved_wall": "real normalized modular parametrization + Shimura reciprocity + Gross-Zagier actual height derivative + Kolyvagin descent actual Selmer bound",
+  "peer_transitive_olean_dependency_rebuild_complete": false
+}

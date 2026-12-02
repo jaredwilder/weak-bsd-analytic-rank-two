@@ -1,0 +1,10 @@
+import K71TrueAffineOpen
+open GPT62Morning CrossCloseKrull InfiniteGalois IntermediateField
+#check InfiniteGalois.fixingSubgroup_fixedField
+#check InfiniteGalois.isOpen_iff_finite
+#check InfiniteGalois.normal_iff_isGalois
+#check InfiniteGalois.isOpen_and_normal_iff_finite_and_isGalois
+#check IntermediateField.fixingSubgroup_fixedField
+#check IntermediateField.finiteDimensional
+#check IsOpen
+#check ClosedSubgroup

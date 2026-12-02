@@ -1,0 +1,51 @@
+771:theorem rank_zero : Module.finrank ℤ E.Point = 0 := by
+772-  apply Module.finrank_eq_zero_of_rank_eq_zero
+773-  rw [rank_eq_zero_iff]
+774-  intro P
+775-  exact ⟨2, two_ne_zero, two_smul_eq_zero P⟩
+776-end E32R
+777-
+778-
+779-/-! /solve run 3 step 21 (/winner): the CLOSE for 32a, with only the analytic half left as hypotheses.
+780-The rank half is DISCHARGED (rank_zero). WeakBSD for y² = x³ - x follows from any continuation L of
+781-its L-series with L nonvanishing-order 0 at s = 1. -/
+782-open WeierstrassCurve.Affine HasseWeil in
+783-theorem E32_weakBSD_of_analytic (L : ℂ → ℂ) (hL : HasMeromorphicContinuation E32R.E L)
+784-    (h1 : meromorphicOrderAt L 1 = 0) :
+785-    WeierstrassCurve.Affine.NumberField.WeakBSD E32R.E := by
+--
+6588:theorem rank_zero : Module.finrank ℤ E.Point = 0 := by
+6589-  apply Module.finrank_eq_zero_of_rank_eq_zero
+6590-  rw [rank_eq_zero_iff]
+6591-  intro P
+6592-  refine ⟨(addOrderOf P : ℤ), ?_, ?_⟩
+6593-  · exact_mod_cast (addOrderOf_pos P).ne'
+6594-  · rw [natCast_zsmul]; exact addOrderOf_nsmul_eq_zero P
+6595-end C36R
+6596-
+6597-
+6598-theorem C36_weakBSD_of_mult_rec (c : ArithmeticFunction ℤ) (hc : ∀ n, c n = c36 n) (hm : c.IsMultiplicative)
+6599-    (hrec : ∀ p, p.Prime → ∀ k, c (p ^ (k + 2)) =
+6600-      c p * c (p ^ (k + 1)) - (if p = 2 ∨ p = 3 then 0 else (p : ℤ)) * c (p ^ k)) :
+6601-    WeierstrassCurve.Affine.NumberField.WeakBSD C36R.E :=
+6602-  C36_weakBSD_of_arith2 C36R.rank_zero c hc hm hrec (fun p hp k hk => C36_LFunction_bad p hp k hk)
+--
+7609:theorem rank_zero : Module.finrank ℤ E.Point = 0 := by
+7610-  apply Module.finrank_eq_zero_of_rank_eq_zero
+7611-  rw [rank_eq_zero_iff]
+7612-  intro P
+7613-  refine ⟨(addOrderOf P : ℤ), ?_, ?_⟩
+7614-  · exact_mod_cast (addOrderOf_pos P).ne'
+7615-  · rw [natCast_zsmul]; exact addOrderOf_nsmul_eq_zero P
+7616-end C27R
+7617-
+7618-
+7619-
+7620-/- ===================== C27: y^2 = x^3 - 27 has the same L-coefficients as 36a1 ===================== -/
+7621-open Finset
+7622-
+7623-theorem c27_neg3_ne (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) : (-3 : ZMod p) ≠ 0 := by
+--
+7962:theorem C27_LFunction_eq (n : ℕ) : C27Q.LFunction n = C36Q.LFunction n := by
+7963-  have h := eq_of_recursion (WeierstrassCurve.LFunction_isMultiplicative C27Q)
+7694:def C27Q : WeierstrassCurve ℚ := ⟨0, 0, 0, 0, -27⟩

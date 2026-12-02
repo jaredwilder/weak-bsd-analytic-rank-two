@@ -1,0 +1,81 @@
+      _ = (x ^ 4 * exp (-4 : ℤ)) * exp (4 : ℤ) := by rw [mul_assoc]
+      _ = exp (4 : ℤ) := by rw [hc', one_mul]
+  have hx12 : x ^ 12 = exp (12 : ℤ) := by
+    rw [show (12 : ℕ) = 4 * 3 from rfl, pow_mul, hx4, ← WithZero.exp_nsmul]; norm_num
+  rw [hx12, ← WithZero.exp_add]
+  norm_num
+  rw [← WithZero.exp_zero]
+  exact WithZero.exp_le_exp.2 (by norm_num)
+
+theorem not_hasMultiplicativeReduction_minimal (W : WeierstrassCurve K)
+    (hΔ : HeightOneSpectrum.valuation K (maximalIdeal R) W.Δ = exp (-6 : ℤ))
+    (hc : HeightOneSpectrum.valuation K (maximalIdeal R) W.c₄ = exp (-4 : ℤ)) :
+    ¬ (W.minimal R).HasMultiplicativeReduction R := by
+  intro h
+  exact not_mult_of_vals R W hΔ hc _ h.multiplicativeReduction h.badReduction
+end red
+
+/-! /solve run 5 step 7 kbk round 1: E32 at the 2-adic place, in Mathlib's own reduction types. -/
+theorem E32_vals_at_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)}) :
+    HeightOneSpectrum.valuation (v.adicCompletion ℚ)
+        (maximalIdeal (v.adicCompletionIntegers ℚ)) (E32Q.baseChange (v.adicCompletion ℚ)).Δ
+          = exp (-6 : ℤ) ∧
+    HeightOneSpectrum.valuation (v.adicCompletion ℚ)
+        (maximalIdeal (v.adicCompletionIntegers ℚ)) (E32Q.baseChange (v.adicCompletion ℚ)).c₄
+          = exp (-4 : ℤ) := by
+  have h3 : HeightOneSpectrum.valuation (v.adicCompletion ℚ)
+      (maximalIdeal (v.adicCompletionIntegers ℚ)) 3 = 1 := by
+    have := dvr_val_unit v (s := 3) (by rw [hv, Ideal.mem_span_singleton]; rintro ⟨c, hc⟩; have := congrArg Rat.ringOfIntegersEquiv hc; simp only [map_mul, map_ofNat, map_intCast, Int.cast_ofNat] at this; omega)
+    simpa using this
+  have hv2 := vals_of_two _ (dvr_val_two v hv) h3
+  simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ, WeierstrassCurve.map_c₄,
+    E32Q_Δ, E32Q_c₄, map_ofNat]
+  exact hv2
+
+theorem E32_not_good_at_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)}) :
+    ¬ ((E32Q.baseChange (v.adicCompletion ℚ)).minimal (v.adicCompletionIntegers ℚ)).HasGoodReduction
+      (v.adicCompletionIntegers ℚ) :=
+  not_hasGoodReduction_minimal _ _ (E32_vals_at_two v hv).1
+
+theorem E32_not_mult_at_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)}) :
+    ¬ ((E32Q.baseChange (v.adicCompletion ℚ)).minimal
+      (v.adicCompletionIntegers ℚ)).HasMultiplicativeReduction (v.adicCompletionIntegers ℚ) :=
+  not_hasMultiplicativeReduction_minimal _ _ (E32_vals_at_two v hv).1 (E32_vals_at_two v hv).2
+
+section addv
+
+/-! /solve run 4 step 12 (/thinkbigger): the BAD-PRIME branch. Mathlib's localPolynomial is 1 at
+additive reduction (neither good nor multiplicative), so the local Euler factor is zero on q^k, k ≥ 1:
+a(2^k) = 0 for E32 at 2, the recursion with c = 0. -/
+
+open PowerSeries (invOfUnit constantCoeff)
+
+theorem WeierstrassCurve.localPolynomial_of_additive (R : Type*) [CommRing R] [IsDomain R]
+    [IsDiscreteValuationRing R] {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+    (W : WeierstrassCurve K) (hg : ¬ (W.minimal R).HasGoodReduction R)
+    (hm : ¬ (W.minimal R).HasMultiplicativeReduction R)
+    (hs : ¬ (W.minimal R).HasSplitMultiplicativeReduction R) :
+    W.localPolynomial R = 1 := by
+  unfold WeierstrassCurve.localPolynomial
+  simp [hg, hm, hs]
+
+theorem WeierstrassCurve.localEulerFactor_ppow_of_additive (R : Type*) [CommRing R] [IsDomain R]
+    [IsDiscreteValuationRing R] {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+    (W : WeierstrassCurve K) (hg : ¬ (W.minimal R).HasGoodReduction R)
+    (hm : ¬ (W.minimal R).HasMultiplicativeReduction R)
+    (hs : ¬ (W.minimal R).HasSplitMultiplicativeReduction R)
+    (hq : 1 < Nat.card (IsLocalRing.ResidueField R)) (k : ℕ) (hk : 1 ≤ k) :
+    W.localEulerFactor R (Nat.card (IsLocalRing.ResidueField R) ^ k) = 0 := by
+  unfold WeierstrassCurve.localEulerFactor WeierstrassCurve.localPowerSeries
+  rw [ArithmeticFunction.ofPowerSeries_apply_pow hq,
+    WeierstrassCurve.localPolynomial_of_additive R W hg hm hs]
+  have : invOfUnit ((1 : Polynomial ℤ) : PowerSeries ℤ) 1 = 1 := by
+    rw [Polynomial.coe_one]
+    have h := PowerSeries.mul_invOfUnit (1 : PowerSeries ℤ) 1 (by simp)
+    simpa using h
+  rw [this, PowerSeries.coeff_one, if_neg (by omega)]
+end addv
+
+/-! /solve run 5 step 8 (/thinkbigger): E32's LOCAL EULER FACTOR at the 2-adic place vanishes on q^k. -/
+theorem E32_localEulerFactor_two (hv : v.asIdeal = Ideal.span {((2 : ℤ) : NumberField.RingOfIntegers ℚ)})
+    (hq : 1 < Nat.card (IsLocalRing.ResidueField (v.adicCompletionIntegers ℚ))) (k : ℕ) (hk : 1 ≤ k) :

@@ -1,0 +1,145 @@
+FearlessRecurrence.lean: OK
+FearlessRecurrence.log: OK
+FearlessGlobalRecurrence.lean: OK
+FearlessGlobalRecurrence.log: OK
+FearlessWidth.lean: OK
+FearlessWidth.log: OK
+FearlessCorrectedModularity.lean: OK
+FearlessCorrectedModularity.log: OK
+FearlessDeflation.lean: OK
+FearlessDeflation.log: OK
+FearlessPrimitive.lean: OK
+FearlessPrimitive.log: OK
+FearlessRecurrenceControls.lean: OK
+FearlessRecurrenceControls.log: OK
+FearlessRound3Whole.lean: OK
+FearlessRound3Whole.log: OK
+FearlessDeflationExperiment.py: OK
+FearlessDeflationExperiment.jsonl: OK
+FearlessDeflationHoldout.py: OK
+FearlessDeflationHoldout.jsonl: OK
+FearlessDeflationHoldout.log: OK
+Fearless9647Exact.py: OK
+Fearless9647Exact.log: OK
+FearlessCremona00000-09999.txt: OK
+FearlessScaleExperiment.py: OK
+FEARLESS_ROUND3_HANDOFF.md: OK
+fearless_round3_replay.sh: OK
+GPTAbsoluteConvergenceAudit.olean: OK
+GPT62RationalEulerMult.olean: OK
+GPT6_CAMPAIGN_20261130/EigenformBridge.olean: OK
+GPT62PrimeToContinuationNoHM.olean: OK
+fearless-campaign-build/FearlessEuler.olean: OK
+fearless-campaign-build/FearlessGlobal.olean: OK
+fearless-campaign-build/FearlessTail.olean: OK
+fearless-campaign-build/FearlessSeparator.olean: OK
+fearless-campaign-build/FearlessMoment.olean: OK
+fearless-campaign-build/FearlessMomentClose.olean: OK
+/root/arena/slots/fable-bsd/.oma/formal-conjectures/FormalConjectures/Wikipedia/ModularityConjecture.lean: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+/root/work/shared/weakbsd-solve-gpt/FearlessWidth.lean:18:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/shared/weakbsd-solve-gpt/FearlessWidth.lean:18:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'FearlessWidth.qParam_pow_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessWidth.wrong_width_coeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessWidth.published_normalization_forces_level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessWidth.gamma0_one_eq_SL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessWidth.no_level_one_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessWidth.no_published_normalized_weight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessWidth.published_modularity_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessRecurrence.lean:55:38: warning: This simp argument is unused:
+  Polynomial.coe_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_sub, Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/FearlessRecurrence.lean:55:57: warning: This simp argument is unused:
+  Polynomial.coe_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_add, Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/FearlessRecurrence.lean:55:76: warning: This simp argument is unused:
+  Polynomial.coe_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_add, Polynomial.coe_sub, Polynomial.coe_pow, Polynomial.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/FearlessRecurrence.lean:55:95: warning: This simp argument is unused:
+  Polynomial.coe_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_add, Polynomial.coe_sub, Polynomial.coe_mul, Polynomial.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/FearlessRecurrence.lean:55:114: warning: This simp argument is unused:
+  Polynomial.coe_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coe_add, Polynomial.coe_sub, Polynomial.coe_mul, Polynomial.coe_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/FearlessRecurrence.lean:55:136: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/shared/weakbsd-solve-gpt/FearlessRecurrence.lean:55:136: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'FearlessRecurrence.reciprocal_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessRecurrence.actual_local_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessGlobalRecurrence.lean:40:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessGlobalRecurrence.global_prime_power_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessGlobalRecurrence.global_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessGlobalRecurrence.quadratic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessGlobalRecurrence.actual_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessGlobalRecurrence.bad_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessGlobalRecurrence.good_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessCorrectedModularity.lean:45:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FearlessCorrectedModularity.corrected_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessCorrectedModularity.continuation_from_corrected_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FearlessCorrectedModularity.all_continuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDeflation.deflate_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessDeflation.positive_deflated_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessPrimitive.primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessPrimitive.primitive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessPrimitive.pos_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessPrimitive.neg_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessPrimitive.primitive_sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessRecurrenceControls.lean:33:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'FearlessRecurrenceControls.coefficient_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessRecurrenceControls.same_trace_wrong_quadratic_rejected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FearlessRecurrenceControls.positive_unit_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessRecurrenceControls.positive_unit_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FearlessRecurrenceControls.negative_zero_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/work/shared/weakbsd-solve-gpt/FearlessRound3Whole.lean:14:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+/root/work/shared/weakbsd-solve-gpt/FearlessRound3Whole.lean:18:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+/root/work/shared/weakbsd-solve-gpt/FearlessRound3Whole.lean:19:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+'FearlessRound3.whole_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Whole target exit: 1 (expected failure; not a certificate)
+NUMERIC_REPLAY_BYTE_IDENTICAL

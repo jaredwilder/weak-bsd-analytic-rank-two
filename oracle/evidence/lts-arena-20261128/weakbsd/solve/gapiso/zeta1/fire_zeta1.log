@@ -1,0 +1,30 @@
+/root/claude-solve/F32Zeta1.lean:39:20: warning: This simp argument is unused:
+  Matrix.SpecialLinearGroup.coe_GL_coe_matrix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [denom, Matrix.SpecialLinearGroup.toGL] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/claude-solve/F32Zeta1.lean:33:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/claude-solve/F32Zeta1.lean:38:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/claude-solve/F32Zeta1.lean:33:6: warning: Unused tactic linter: `simp [A, Matrix.SpecialLinearGroup.map]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/claude-solve/F32Zeta1.lean:38:6: warning: Unused tactic linter: `simp [A, Matrix.SpecialLinearGroup.map]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/claude-solve/F32Zeta1.lean:252:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'f32_zeta_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'f32_Gamma0_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+67481e69f0435a0d29027b027b9b3624e555b4401d9fbe1c825b323d151469f8  /root/claude-solve/F32Zeta1.lean

@@ -1,0 +1,99 @@
+
+/-! ## Target 1: a primitive of f32 on ℍ (Morera on the disc, pulled back by the Cayley map). -/
+
+theorem f32_diffAt (w : ℂ) (hw : 0 < w.im) : DifferentiableAt ℂ f32 w := by
+  have h4 : (4 * w) ∈ upperHalfPlaneSet := by show 0 < (4 * w).im; simp; linarith
+  have h8 : (8 * w) ∈ upperHalfPlaneSet := by show 0 < (8 * w).im; simp; linarith
+  have c4 : DifferentiableAt ℂ (fun z : ℂ => η (4 * z)) w :=
+    (differentiableAt_eta_of_mem_upperHalfPlaneSet h4).comp w (by fun_prop)
+  have c8 : DifferentiableAt ℂ (fun z : ℂ => η (8 * z)) w :=
+    (differentiableAt_eta_of_mem_upperHalfPlaneSet h8).comp w (by fun_prop)
+  unfold f32
+  exact (c4.pow 2).mul (c8.pow 2)
+
+theorem one_sub_ne (w : ℂ) (hw : ‖w‖ < 1) : 1 - w ≠ 0 := by
+  intro h
+  have : w = 1 := by linear_combination -h
+  rw [this, norm_one] at hw
+  exact lt_irrefl _ hw
+
+theorem cayInv_im (w : ℂ) (hw : ‖w‖ < 1) : 0 < (I * (1 + w) / (1 - w)).im := by
+  have hne := one_sub_ne w hw
+  have hn : 0 < Complex.normSq (1 - w) := Complex.normSq_pos.mpr hne
+  have hsq : w.re * w.re + w.im * w.im < 1 := by
+    have h1 : ‖w‖ ^ 2 < 1 := by nlinarith [norm_nonneg w]
+    rw [Complex.sq_norm, Complex.normSq_apply] at h1
+    exact h1
+  rw [mul_div_assoc, Complex.mul_im, Complex.I_re, Complex.I_im, zero_mul, one_mul, zero_add,
+    Complex.div_re]
+  have e : (1 + w).re * (1 - w).re / Complex.normSq (1 - w) + (1 + w).im * (1 - w).im /
+      Complex.normSq (1 - w) = (1 - (w.re * w.re + w.im * w.im)) / Complex.normSq (1 - w) := by
+    rw [← add_div]; congr 1; simp; ring
+  rw [e]
+  exact div_pos (by linarith) hn
+
+theorem cay_mem (z : ℂ) (hz : 0 < z.im) : (z - I) / (z + I) ∈ Metric.ball (0 : ℂ) 1 := by
+  have hne : z + I ≠ 0 := by
+    intro h; have := congrArg Complex.im h; simp at this; linarith
+  rw [Metric.mem_ball, dist_zero_right, norm_div, div_lt_one (norm_pos_iff.mpr hne)]
+  have h2 : ‖z - I‖ ^ 2 < ‖z + I‖ ^ 2 := by
+    rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply]
+    simp; nlinarith
+  exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) h2
+
+/-- The pulled-back integrand on the unit disc. -/
+noncomputable def gC (w : ℂ) : ℂ := f32 (I * (1 + w) / (1 - w)) * (2 * I / (1 - w) ^ 2)
+
+theorem gC_diffOn : DifferentiableOn ℂ gC (Metric.ball 0 1) := by
+  intro w hw
+  rw [Metric.mem_ball, dist_zero_right] at hw
+  have hne := one_sub_ne w hw
+  have hk : DifferentiableAt ℂ (fun w : ℂ => I * (1 + w) / (1 - w)) w :=
+    ((differentiableAt_const _).mul ((differentiableAt_const _).add differentiableAt_id)).div
+      ((differentiableAt_const _).sub differentiableAt_id) hne
+  have hf : DifferentiableAt ℂ (fun w : ℂ => f32 (I * (1 + w) / (1 - w))) w :=
+    DifferentiableAt.comp (g := f32) w (f32_diffAt _ (cayInv_im w hw)) hk
+  have hq : DifferentiableAt ℂ (fun w : ℂ => 2 * I / (1 - w) ^ 2) w :=
+    (differentiableAt_const _).div (((differentiableAt_const _).sub differentiableAt_id).pow 2)
+      (pow_ne_zero 2 hne)
+  exact (hf.mul hq).differentiableWithinAt
+
+theorem exists_F32 : ∃ F : ℂ → ℂ, ∀ z : ℂ, 0 < z.im → HasDerivAt F (f32 z) z := by
+  obtain ⟨G, hG⟩ := gC_diffOn.isExactOn_ball
+  refine ⟨fun z => G ((z - I) / (z + I)), fun z hz => ?_⟩
+  have hne : z + I ≠ 0 := by
+    intro h; have := congrArg Complex.im h; simp at this; linarith
+  have hc : HasDerivAt (fun z : ℂ => (z - I) / (z + I)) (2 * I / (z + I) ^ 2) z := by
+    have h1 : HasDerivAt (fun z : ℂ => z - I) 1 z := (hasDerivAt_id z).sub_const I
+    have h2 : HasDerivAt (fun z : ℂ => z + I) 1 z := (hasDerivAt_id z).add_const I
+    have h := h1.div h2 hne
+    have e : (2 * I / (z + I) ^ 2) = (1 * (z + I) - (z - I) * 1) / (z + I) ^ 2 := by
+      congr 1; ring
+    rw [e]; exact h
+  have hGz := (hG _ (cay_mem z hz)).comp z hc
+  have hk : I * (1 + (z - I) / (z + I)) / (1 - (z - I) / (z + I)) = z := by
+    field_simp
+    all_goals (ring_nf; try simp only [Complex.I_sq]; try ring)
+  have h1c : 1 - (z - I) / (z + I) = 2 * I / (z + I) := by field_simp; ring
+  have hval : gC ((z - I) / (z + I)) * (2 * I / (z + I) ^ 2) = f32 z := by
+    unfold gC
+    rw [hk, h1c]
+    field_simp
+    all_goals (ring_nf; try simp only [Complex.I_sq]; try ring)
+  rw [hval] at hGz
+  exact hGz
+
+/-- **Target 1.** The primitive F32 of f32 on ℍ. -/
+noncomputable def F32 : ℂ → ℂ := Classical.choose exists_F32
+
+theorem F32_hasDerivAt (z : ℂ) (hz : 0 < z.im) : HasDerivAt F32 (f32 z) z :=
+  Classical.choose_spec exists_F32 z hz
+
+/-- **Target 1b.** The period map: F32 ∘ γ − F32 is constant on ℍ for every γ ∈ Γ0(32). -/
+theorem F32_period (a b c d : ℤ) (hdet : a * d - b * c = 1) (h32 : 32 ∣ c) :
+    ∃ P : ℂ, ∀ z : ℂ, 0 < z.im → F32 ((a * z + b) / (c * z + d)) = F32 z + P :=
+  PeriodConst.period_const f32 F32 a b c d hdet F32_hasDerivAt
+    (fun z hz => f32_Gamma0_32 a b c d hdet h32 z hz)
+
+#print axioms F32_hasDerivAt
+#print axioms F32_period

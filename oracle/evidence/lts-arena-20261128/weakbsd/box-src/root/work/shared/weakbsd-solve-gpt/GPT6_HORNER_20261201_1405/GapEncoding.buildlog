@@ -1,0 +1,9 @@
+/root/work/shared/weakbsd-solve-gpt/GPT6_HORNER_20261201_1405/GapEncoding.lean:28:48: warning: This simp argument is unused:
+  Prod.mk.eta
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sparseNodeValue, gapPolynomial, decodeGaps, evaluateTerms, List.map_cons, List.sum_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'GPT6FixedPoint.node_value_eq_decoded_finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPT6FixedPoint.decoded_sparse_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

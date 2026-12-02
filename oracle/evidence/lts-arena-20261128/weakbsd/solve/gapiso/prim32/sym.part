@@ -1,0 +1,295 @@
+
+/-! ## Boundary values of F32 at every rational cusp, and the symbol law. -/
+
+open Filter Topology MeasureTheory
+
+theorem F32_line (z0 v : ℂ) (u : ℝ) (h : 0 < (z0 + v * u).im) :
+    HasDerivAt (fun u : ℝ => F32 (z0 + v * u)) (f32 (z0 + v * u) * v) u := by
+  have h1 : HasDerivAt (fun w : ℂ => z0 + v * w) v (u : ℂ) := by
+    simpa using ((hasDerivAt_id (u : ℂ)).const_mul v).const_add z0
+  exact ((F32_hasDerivAt _ h).comp (u : ℂ) h1).comp_ofReal
+
+/-- The boundary value of F32 at the cusp r (vertical approach). -/
+noncomputable def bv (r : ℚ) : ℂ :=
+  F32 ((r : ℂ) + I * ((1 : ℝ) : ℂ)) + ∫ u in (1 : ℝ)..0, f32 ((r : ℂ) + I * u) * I
+
+theorem bv_tendsto (r : ℚ) :
+    Tendsto (fun t : ℝ => F32 ((r : ℂ) + I * t)) (𝓝[>] 0) (𝓝 (bv r)) := by
+  set g : ℝ → ℂ := fun u => f32 ((r : ℂ) + I * u) * I
+  have hgi : IntegrableOn g (Set.Ioi 0) := (f32_ray_integrable r).mul_const I
+  have hii : IntervalIntegrable g volume 0 1 :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).mpr
+      (hgi.mono_set Set.Ioc_subset_Ioi_self)
+  have hc := intervalIntegral.continuousOn_primitive_interval' (a := 1) hii (by simp)
+  rw [Set.uIcc_of_le zero_le_one] at hc
+  have hIcc : Set.Icc (0 : ℝ) 1 ∈ 𝓝[>] (0 : ℝ) :=
+    mem_of_superset (Ioo_mem_nhdsGT one_pos) Set.Ioo_subset_Icc_self
+  have hcw : Tendsto (fun b => ∫ u in (1 : ℝ)..b, g u) (𝓝[>] 0) (𝓝 (∫ u in (1 : ℝ)..0, g u)) :=
+    (hc 0 ⟨le_rfl, zero_le_one⟩).tendsto.mono_left (nhdsWithin_le_of_mem hIcc)
+  have heq : ∀ t : ℝ, 0 < t →
+      F32 ((r : ℂ) + I * ((1 : ℝ) : ℂ)) + ∫ u in (1 : ℝ)..t, g u = F32 ((r : ℂ) + I * t) := by
+    intro t ht
+    have hpos : ∀ x ∈ Set.uIcc (1 : ℝ) t, 0 < x := by
+      intro x hx
+      have := hx.1
+      exact lt_of_lt_of_le (lt_min one_pos ht) this
+    have hd : ∀ x ∈ Set.uIcc (1 : ℝ) t,
+        HasDerivAt (fun u : ℝ => F32 ((r : ℂ) + I * u)) (g x) x := by
+      intro x hx
+      exact F32_line (r : ℂ) I x (by simpa using hpos x hx)
+    have hint : IntervalIntegrable g volume 1 t := by
+      rw [intervalIntegrable_iff]
+      refine hgi.mono_set (fun x hx => ?_)
+      exact hpos x (Set.uIoc_subset_uIcc hx)
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hint]
+    ring
+  have h := (tendsto_const_nhds (x := F32 ((r : ℂ) + I * ((1 : ℝ) : ℂ)))).add hcw
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with t ht using heq t ht
+
+/-- Im of a det-1 Möbius image. -/
+theorem mob_im_eq (a b c d : ℤ) (hdet : a * d - b * c = 1) (z : ℂ) :
+    ((a * z + b) / (c * z + d)).im = z.im / Complex.normSq ((c : ℂ) * z + d) := by
+  rw [Complex.div_im]
+  have key : (((a : ℂ) * z + b).im * ((c : ℂ) * z + d).re - ((a : ℂ) * z + b).re * ((c : ℂ) * z + d).im)
+      = z.im := by
+    simp only [Complex.add_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im, Complex.add_re,
+      Complex.mul_re]
+    have hd' : ((a : ℝ) * d - b * c) = 1 := by exact_mod_cast hdet
+    linear_combination z.im * hd'
+  rw [← key]; ring
+
+/-- Bounded η^24 in a cone at every rational cusp. -/
+theorem eta24_cone (r : ℚ) : ∃ M δ : ℝ, 0 < δ ∧ ∀ x s : ℝ, 0 < s → s ≤ δ → |x| ≤ s →
+    ‖η ((r : ℂ) + I * s + x)‖ ^ 24 ≤ M := by
+  set p : ℤ := r.num
+  set q : ℤ := (r.den : ℤ)
+  have hq : (0 : ℤ) < q := by simp [q, r.den_pos]
+  have hqR : (0 : ℝ) < q := by exact_mod_cast hq
+  have hcop : IsCoprime p q := by
+    rw [Int.isCoprime_iff_gcd_eq_one]
+    have := r.reduced
+    simpa [p, q, Int.gcd] using this
+  obtain ⟨u, v, huv⟩ := hcop
+  have hr : (r : ℂ) = (p : ℂ) / (q : ℂ) := by
+    have : (r : ℂ) = ((r.num : ℚ) / (r.den : ℚ) : ℚ) := by rw [Rat.num_div_den]
+    rw [this]; push_cast; rfl
+  refine ⟨Real.exp 48 * (Nat.factorial 12 : ℝ) * (2 * (q : ℝ)) ^ 12, 1 / (2 * (q : ℝ) ^ 2),
+    by positivity, ?_⟩
+  intro x s hs hsd hxs
+  have hx2 : x ^ 2 ≤ s ^ 2 := by
+    have := abs_le.mp hxs; nlinarith
+  have hdet : (-u) * (-p) - (-v) * q = 1 := by linear_combination huv
+  set w : ℂ := (r : ℂ) + I * s + x
+  have hw : 0 < w.im := by simp [w, hs]
+  have E := eta24_mat (-u) (-v) q (-p) hdet w hw
+  have hQ : (q : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
+  have hD : (q : ℂ) * w + ((-p : ℤ) : ℂ) = (q : ℂ) * ((x : ℂ) + I * s) := by
+    simp only [w]; rw [hr]; push_cast; field_simp; ring
+  have hDn : Complex.normSq ((q : ℂ) * w + ((-p : ℤ) : ℂ)) = (q : ℝ) ^ 2 * (x ^ 2 + s ^ 2) := by
+    rw [hD, Complex.normSq_mul, Complex.normSq_apply, Complex.normSq_apply]
+    simp; ring
+  have him := mob_im_eq (-u) (-v) q (-p) hdet w
+  rw [hDn] at him
+  set W : ℂ := (((-u : ℤ) : ℂ) * w + ((-v : ℤ) : ℂ)) / ((q : ℂ) * w + ((-p : ℤ) : ℂ))
+  have hwim : w.im = s := by simp [w]
+  rw [hwim] at him
+  set Y0 : ℝ := 1 / (2 * (q : ℝ) ^ 2 * s)
+  have hY0p : 0 < Y0 := by positivity
+  have hYY : Y0 ≤ W.im := by
+    rw [him, div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [sq_nonneg (q : ℝ), mul_nonneg (sq_nonneg (q : ℝ)) (sub_nonneg.mpr hx2)]
+  have hY1 : 1 ≤ Y0 := by
+    simp only [Y0]
+    rw [le_div_iff₀ (by positivity)]
+    have := (le_div_iff₀ (by positivity : (0:ℝ) < 2 * (q:ℝ) ^ 2)).mp hsd
+    linarith
+  have hb := eta24_le W (le_trans hY1 hYY)
+  have hf := Real.pow_div_factorial_le_exp Y0 hY0p.le 12
+  have hexp : Real.exp (-Y0) ≤ (Nat.factorial 12 : ℝ) / Y0 ^ 12 := by
+    rw [Real.exp_neg, inv_eq_one_div, div_le_div_iff₀ (Real.exp_pos Y0) (pow_pos hY0p 12)]
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < (Nat.factorial 12 : ℝ))] at hf
+    linarith
+  have hn := congrArg norm E
+  simp only [norm_pow, norm_mul] at hn
+  -- ‖D‖^12 ≥ (q s)^12
+  have hDsq : ‖(q : ℂ) * w + ((-p : ℤ) : ℂ)‖ ^ 2 = (q : ℝ) ^ 2 * (x ^ 2 + s ^ 2) := by
+    rw [Complex.sq_norm, hDn]
+  have hD12 : ((q : ℝ) * s) ^ 12 ≤ ‖(q : ℂ) * w + ((-p : ℤ) : ℂ)‖ ^ 12 := by
+    have : ((q : ℝ) * s) ^ 2 ≤ ‖(q : ℂ) * w + ((-p : ℤ) : ℂ)‖ ^ 2 := by
+      rw [hDsq]; nlinarith [sq_nonneg x, sq_nonneg (q : ℝ)]
+    have h6 := pow_le_pow_left₀ (by positivity) this 6
+    rw [← pow_mul, ← pow_mul] at h6
+    exact h6
+  have hqs : 0 < (q : ℝ) * s := by positivity
+  have key : ((q : ℝ) * s) ^ 12 * ‖η w‖ ^ 24 ≤
+      ((q : ℝ) * s) ^ 12 * (Real.exp 48 * (Nat.factorial 12 : ℝ) * (2 * (q : ℝ)) ^ 12) := by
+    calc ((q : ℝ) * s) ^ 12 * ‖η w‖ ^ 24
+        ≤ ‖(q : ℂ) * w + ((-p : ℤ) : ℂ)‖ ^ 12 * ‖η w‖ ^ 24 :=
+          mul_le_mul_of_nonneg_right hD12 (by positivity)
+      _ = ‖η W‖ ^ 24 := hn.symm
+      _ ≤ Real.exp 48 * Real.exp (-W.im) := hb
+      _ ≤ Real.exp 48 * Real.exp (-Y0) :=
+          mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith)) (Real.exp_pos _).le
+      _ ≤ Real.exp 48 * ((Nat.factorial 12 : ℝ) / Y0 ^ 12) :=
+          mul_le_mul_of_nonneg_left hexp (Real.exp_pos _).le
+      _ = _ := by simp only [Y0]; field_simp <;> ring
+  exact le_of_mul_le_mul_left key (by positivity)
+
+theorem f32_cone_bound (r : ℚ) : ∃ M δ : ℝ, 0 < δ ∧ ∀ x s : ℝ, 0 < s → s ≤ δ → |x| ≤ s →
+    ‖f32 ((r : ℂ) + I * s + x)‖ ≤ M := by
+  obtain ⟨M4, d4, hd4, h4⟩ := eta24_cone (4 * r)
+  obtain ⟨M8, d8, hd8, h8⟩ := eta24_cone (8 * r)
+  refine ⟨max 1 (M4 * M8), min (d4 / 4) (d8 / 8), by positivity, fun x s hs hsd hxs => ?_⟩
+  have a4 := h4 (4 * x) (4 * s) (by positivity) (by have := min_le_left (d4/4) (d8/8); linarith)
+    (by rw [abs_mul]; norm_num; linarith)
+  have a8 := h8 (8 * x) (8 * s) (by positivity) (by have := min_le_right (d4/4) (d8/8); linarith)
+    (by rw [abs_mul]; norm_num; linarith)
+  have e4 : (((4 * r : ℚ)) : ℂ) + I * ((4 * s : ℝ) : ℂ) + ((4 * x : ℝ) : ℂ) =
+      4 * ((r : ℂ) + I * s + x) := by push_cast; ring
+  have e8 : (((8 * r : ℚ)) : ℂ) + I * ((8 * s : ℝ) : ℂ) + ((8 * x : ℝ) : ℂ) =
+      8 * ((r : ℂ) + I * s + x) := by push_cast; ring
+  rw [e4] at a4; rw [e8] at a8
+  have h12 : ‖f32 ((r : ℂ) + I * s + x)‖ ^ 12 ≤ M4 * M8 := by
+    unfold f32
+    rw [norm_mul, norm_pow, norm_pow, mul_pow, ← pow_mul, ← pow_mul]
+    exact mul_le_mul a4 a8 (by positivity) (le_trans (by positivity) a4)
+  by_cases hx : ‖f32 ((r : ℂ) + I * s + x)‖ ≤ 1
+  · exact le_trans hx (le_max_left _ _)
+  · push_neg at hx
+    exact le_trans (le_trans (le_self_pow₀ hx.le (by norm_num)) h12) (le_max_right _ _)
+
+/-- Horizontal Lipschitz estimate of F32 inside the cone. -/
+theorem F32_cone_lip (r : ℚ) : ∃ M δ : ℝ, 0 < δ ∧ ∀ x s : ℝ, 0 < s → s ≤ δ → |x| ≤ s →
+    ‖F32 ((r : ℂ) + I * s + x) - F32 ((r : ℂ) + I * s)‖ ≤ M * |x| := by
+  obtain ⟨M, δ, hδ, hM⟩ := f32_cone_bound r
+  refine ⟨M, δ, hδ, fun x s hs hsd hxs => ?_⟩
+  set z0 : ℂ := (r : ℂ) + I * s
+  have hder : ∀ y ∈ Set.Icc (-s) s,
+      HasDerivWithinAt (fun u : ℝ => F32 (z0 + 1 * u)) (f32 (z0 + 1 * y) * 1) (Set.Icc (-s) s) y := by
+    intro y _
+    exact (F32_line z0 1 y (by simp [z0, hs])).hasDerivWithinAt
+  have hbd : ∀ y ∈ Set.Icc (-s) s, ‖f32 (z0 + 1 * y) * 1‖ ≤ M := by
+    intro y hy
+    rw [mul_one, one_mul]
+    exact hM y s hs hsd (abs_le.mpr hy)
+  have hx : x ∈ Set.Icc (-s) s := abs_le.mp hxs
+  have h0 : (0 : ℝ) ∈ Set.Icc (-s) s := ⟨by linarith, hs.le⟩
+  have := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hder hbd (convex_Icc _ _) h0 hx
+  simpa [z0] using this
+
+theorem F32_cone_limit (r : ℚ) {ι : Type*} {l : Filter ι} (x s : ι → ℝ)
+    (hs : Tendsto s l (𝓝[>] 0)) (hxs : ∀ᶠ i in l, |x i| ≤ s i) :
+    Tendsto (fun i => F32 ((r : ℂ) + I * s i + x i)) l (𝓝 (bv r)) := by
+  obtain ⟨M, δ, hδ, hL⟩ := F32_cone_lip r
+  have hv : Tendsto (fun i => F32 ((r : ℂ) + I * s i)) l (𝓝 (bv r)) := (bv_tendsto r).comp hs
+  have hs0 : Tendsto s l (𝓝 0) := hs.mono_right nhdsWithin_le_nhds
+  have hev : ∀ᶠ i in l, s i ∈ Set.Ioo 0 δ := hs.eventually (Ioo_mem_nhdsGT hδ)
+  have herr : Tendsto (fun i => F32 ((r : ℂ) + I * s i + x i) - F32 ((r : ℂ) + I * s i)) l (𝓝 0) := by
+    have hMs : Tendsto (fun i => |M| * s i) l (𝓝 0) := by simpa using hs0.const_mul |M|
+    refine squeeze_zero_norm' ?_ hMs
+    filter_upwards [hev, hxs] with i hi hxi
+    calc _ ≤ M * |x i| := hL (x i) (s i) hi.1 hi.2.le hxi
+      _ ≤ |M| * |x i| := mul_le_mul_of_nonneg_right (le_abs_self M) (abs_nonneg _)
+      _ ≤ |M| * s i := mul_le_mul_of_nonneg_left hxi (abs_nonneg _)
+  have := hv.add herr
+  simpa using this
+
+/-- **Target 3: the symbol law.** For γ ∈ Γ0(32) the boundary values satisfy
+bv(γ r) = bv(r) + P(γ) at every rational r with γ r finite, with ONE constant P(γ). -/
+theorem F32_symbol_P (a b c d : ℤ) (hdet : a * d - b * c = 1) (P : ℂ)
+    (hP : ∀ z : ℂ, 0 < z.im → F32 ((a * z + b) / (c * z + d)) = F32 z + P)
+    (r : ℚ) (hr : (c : ℚ) * r + d ≠ 0) :
+      bv (((a : ℚ) * r + b) / ((c : ℚ) * r + d)) = bv r + P := by
+  set e : ℝ := (c : ℝ) * (r : ℝ) + d
+  have he : e ≠ 0 := by
+    have : ((((c : ℚ) * r + d : ℚ)) : ℝ) ≠ 0 := by exact_mod_cast hr
+    simpa [e] using this
+  have hep : 0 < e ^ 2 := by positivity
+  set s : ℝ → ℝ := fun t => t / (e ^ 2 + (c : ℝ) ^ 2 * t ^ 2)
+  set k : ℝ → ℝ := fun t => (c : ℝ) * t / e
+  set x : ℝ → ℝ := fun t => s t * k t
+  -- the Möbius image of the vertical ray, in cone coordinates at γ r
+  have hid : ∀ t : ℝ, 0 < t →
+      ((a : ℂ) * ((r : ℂ) + I * t) + b) / ((c : ℂ) * ((r : ℂ) + I * t) + d) =
+      ((((a : ℚ) * r + b) / ((c : ℚ) * r + d) : ℚ) : ℂ) + I * (s t) + (x t) := by
+    intro t ht
+    have hz : 0 < ((r : ℂ) + I * t).im := by simpa using ht
+    have hden := den_ne a b c d hdet _ hz
+    have heC : (c : ℂ) * (r : ℂ) + d ≠ 0 := by
+      have : ((e : ℝ) : ℂ) ≠ 0 := by exact_mod_cast he
+      simpa [e] using this
+    have hN : ((e ^ 2 + (c : ℝ) ^ 2 * t ^ 2 : ℝ) : ℂ) ≠ 0 := by
+      have : (0 : ℝ) < e ^ 2 + (c : ℝ) ^ 2 * t ^ 2 := by positivity
+      exact_mod_cast this.ne'
+    have hdet' : (a : ℂ) * d - b * c = 1 := by exact_mod_cast hdet
+    simp only [s, k, x]
+    push_cast at hN ⊢
+    have hNe : ((c : ℂ) * r + d) ^ 2 + (c : ℂ) ^ 2 * (t : ℂ) ^ 2 ≠ 0 := by
+      simpa [e] using hN
+    have hnum : ((a : ℂ) * ((r : ℂ) + I * t) + b) * ((c : ℂ) * r + d) -
+        ((c : ℂ) * ((r : ℂ) + I * t) + d) * ((a : ℂ) * r + b) = I * t := by
+      linear_combination (I * (t : ℂ)) * hdet'
+    have hmain : ((a : ℂ) * ((r : ℂ) + I * t) + b) / ((c : ℂ) * ((r : ℂ) + I * t) + d) -
+        ((a : ℂ) * r + b) / ((c : ℂ) * r + d) =
+        I * t / (((c : ℂ) * ((r : ℂ) + I * t) + d) * ((c : ℂ) * r + d)) := by
+      rw [div_sub_div _ _ hden heC, hnum]
+    have hB : I * t / (((c : ℂ) * ((r : ℂ) + I * t) + d) * ((c : ℂ) * r + d)) =
+        (t : ℂ) / (((c : ℂ) * r + d) ^ 2 + (c : ℂ) ^ 2 * (t : ℂ) ^ 2) * ((c : ℂ) * t / ((c : ℂ) * r + d))
+        + I * ((t : ℂ) / (((c : ℂ) * r + d) ^ 2 + (c : ℂ) ^ 2 * (t : ℂ) ^ 2)) := by
+      rw [div_eq_iff (mul_ne_zero hden heC)]
+      have h1 : ((t : ℂ) / (((c : ℂ) * r + d) ^ 2 + (c : ℂ) ^ 2 * (t : ℂ) ^ 2) *
+          ((c : ℂ) * t / ((c : ℂ) * r + d)) +
+          I * ((t : ℂ) / (((c : ℂ) * r + d) ^ 2 + (c : ℂ) ^ 2 * (t : ℂ) ^ 2))) *
+          (((c : ℂ) * ((r : ℂ) + I * t) + d) * ((c : ℂ) * r + d)) =
+          ((c : ℂ) * t ^ 2 + I * ((c : ℂ) * r + d) * t) * (((c : ℂ) * r + d) + I * c * t) /
+            (((c : ℂ) * r + d) ^ 2 + (c : ℂ) ^ 2 * (t : ℂ) ^ 2) := by
+        field_simp
+        ring
+      rw [h1, eq_div_iff hNe]
+      linear_combination (-(((c : ℂ) * r + d) * (c : ℂ) * (t : ℂ) ^ 2)) * Complex.I_sq
+    simp only [e] at hB ⊢
+    push_cast at hB ⊢
+    linear_combination hmain + hB
+  -- s → 0⁺ and the image stays in the cone
+  have hsc : ContinuousAt s 0 := by
+    have : (e ^ 2 + (c : ℝ) ^ 2 * (0 : ℝ) ^ 2) ≠ 0 := by simpa using hep.ne'
+    exact (continuousAt_id.div (by fun_prop) this)
+  have hs0 : Tendsto s (𝓝[>] 0) (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
+    · have := hsc.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+      simpa [s] using this
+    · filter_upwards [self_mem_nhdsWithin] with t ht
+      show 0 < s t
+      exact div_pos ht (by positivity)
+  have hk0 : Tendsto k (𝓝[>] 0) (𝓝 0) := by
+    have : ContinuousAt k 0 := by fun_prop
+    simpa [k] using this.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+  have hcone : ∀ᶠ t in 𝓝[>] (0 : ℝ), |x t| ≤ s t := by
+    have h1 : ∀ᶠ t in 𝓝[>] (0 : ℝ), |k t| < 1 := by
+      have := Metric.tendsto_nhds.mp hk0 1 one_pos
+      filter_upwards [this] with t ht
+      simpa [Real.dist_eq] using ht
+    filter_upwards [h1, self_mem_nhdsWithin] with t ht htp
+    have hsp : 0 ≤ s t := (div_pos htp (by positivity)).le
+    simp only [x]
+    rw [abs_mul, abs_of_nonneg hsp]
+    nlinarith [abs_nonneg (k t)]
+  have hlim1 := F32_cone_limit (((a : ℚ) * r + b) / ((c : ℚ) * r + d)) x s hs0 hcone
+  have hlim2 : Tendsto (fun t : ℝ => F32 (((((a : ℚ) * r + b) / ((c : ℚ) * r + d) : ℚ) : ℂ)
+      + I * (s t) + (x t))) (𝓝[>] 0) (𝓝 (bv r + P)) := by
+    refine ((bv_tendsto r).add_const P).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    rw [← hid t ht]
+    exact (hP _ (by simpa using ht)).symm
+  exact tendsto_nhds_unique hlim1 hlim2
+
+theorem F32_symbol (a b c d : ℤ) (hdet : a * d - b * c = 1) (h32 : 32 ∣ c) :
+    ∃ P : ℂ, ∀ r : ℚ, (c : ℚ) * r + d ≠ 0 →
+      bv (((a : ℚ) * r + b) / ((c : ℚ) * r + d)) = bv r + P := by
+  obtain ⟨P, hP⟩ := F32_period a b c d hdet h32
+  exact ⟨P, F32_symbol_P a b c d hdet P hP⟩
+
+#print axioms bv_tendsto
+#print axioms F32_cone_limit
+#print axioms F32_symbol

@@ -1,0 +1,17 @@
+import AllEllipticHeightParallelogram
+#check cauchySeq_of_le_geometric
+#check dist_le_of_le_geometric_of_tendsto₀
+#check Filter.tendsto_add_atTop_iff_nat
+#check tendsto_nhds_unique
+#check Height.logHeight_one
+#check Height.logHeight_zero
+#check Height.logHeight₁_one
+#check pow_succ
+#check one_div_pow
+#check inv_pow
+#check pow_inv
+#check pow_smul
+#check nsmul_eq_mul
+#check smul_eq_mul
+#check Point.xRep_zero
+#check Height.logHeight_comp_equiv

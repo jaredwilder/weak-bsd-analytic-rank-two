@@ -1,0 +1,47 @@
+Mathlib/Combinatorics/Enumerative/Pentagonal/Basic.lean
+Mathlib/Combinatorics/Enumerative/Pentagonal/PowerSeries.lean
+Mathlib/Combinatorics/Enumerative/Pentagonal/Ring.lean
+Mathlib/LinearAlgebra/CrossProduct.lean
+ArithmeticSubgroups.lean
+Basic.lean
+BoundedAtCusp.lean
+Bounds.lean
+CongruenceSubgroups.lean
+CuspFormSubmodule.lean
+Cusps.lean
+DedekindEta.lean
+Delta.lean
+Derivative.lean
+DimensionFormulas
+Discriminant.lean
+EisensteinSeries
+Identities.lean
+JacobiTheta
+LFunction.lean
+LevelOne
+LevelOne.lean
+NormTrace.lean
+Petersson.lean
+ProperlyDiscontinuous.lean
+QExpansion.lean
+SlashActions.lean
+SlashInvariantForms.lean
+46:lemma eta_q_eq_cexp (n : ℕ) (z : ℂ) : eta_q n z = cexp (2 * π * I * (n + 1) * z) := by
+50:lemma eta_q_eq_pow (n : ℕ) (z : ℂ) : eta_q n z = cexp (2 * π * I * z) ^ (n + 1) := by
+53:lemma one_sub_eta_q_ne_zero (n : ℕ) {z : ℂ} (hz : z ∈ ℍₒ) : 1 - eta_q n z ≠ 0 := by
+66:lemma multipliable_one_sub_pow {q : ℂ} (hq : ‖q‖ < 1) :
+73:lemma multipliableLocallyUniformlyOn_one_sub_pow :
+89:lemma differentiableOn_tprod_one_sub_pow :
+97:lemma differentiableOn_tprod_one_sub_pow_pow (k : ℕ) :
+102:theorem summable_eta_q (z : ℍ) : Summable fun n ↦ ‖-eta_q n z‖ := by
+106:lemma multipliableLocallyUniformlyOn_eta :
+111:lemma eta_tprod_ne_zero {z : ℂ} (hz : z ∈ ℍₒ) : ∏' n, (1 - eta_q n z) ≠ 0 := by
+117:lemma eta_ne_zero {z : ℂ} (hz : z ∈ ℍₒ) : η z ≠ 0 :=
+120:lemma logDeriv_one_sub_cexp (r : ℂ) : logDeriv (fun z ↦ 1 - r * cexp z) =
+125:lemma logDeriv_one_sub_mul_cexp_comp (r : ℂ) {g : ℂ → ℂ} (hg : Differentiable ℂ g) :
+140:lemma tsum_logDeriv_eta_q (z : ℂ) : ∑' n, logDeriv (fun x ↦ 1 - eta_q n x) z =
+145:lemma differentiableAt_eta_tprod {z : ℂ} (hz : z ∈ ℍₒ) :
+151:theorem differentiableAt_eta_of_mem_upperHalfPlaneSet {z : ℂ} (hz : z ∈ ℍₒ) :
+155:lemma logDeriv_qParam (h : ℝ) (z : ℂ) : logDeriv (𝕢 h) z = 2 * π * I / h := by
+162:lemma summable_logDeriv_one_sub_eta_q {z : ℂ} (hz : z ∈ ℍₒ) :
+169:lemma logDeriv_eta_eq_E2 (z : ℍ) : logDeriv eta z = (π * I / 12) * E2 z := by

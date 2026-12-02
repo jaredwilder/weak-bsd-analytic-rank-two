@@ -1,0 +1,81 @@
+theorem c27_cnt (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (b : ZMod p) :
+    ((univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + b).card : ℤ) =
+      ∑ x : ZMod p, (quadraticChar (ZMod p) (x ^ 3 + b) + 1) := by
+  have hF : ringChar (ZMod p) ≠ 2 := by rw [ZMod.ringChar_zmod_n]; exact hp2
+  rw [card_filter, Fintype.sum_prod_type]
+  push_cast
+  refine sum_congr rfl fun x _ => ?_
+  rw [← quadraticChar_card_sqrts hF (x ^ 3 + b), Set.toFinset_setOf]
+  push_cast [card_filter]
+  rfl
+
+theorem c27_sum (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) :
+    ∑ x : ZMod p, quadraticChar (ZMod p) (x ^ 3 + (-27)) =
+      quadraticChar (ZMod p) (-3) * ∑ u : ZMod p, quadraticChar (ZMod p) (u ^ 3 + 1) := by
+  have hn := c27_neg3_ne p hp5
+  rw [mul_sum]
+  refine (Fintype.sum_equiv (Equiv.mulLeft₀ (-3) hn) _ _ fun t => ?_).symm
+  show _ = quadraticChar (ZMod p) (((-3) * t) ^ 3 + (-27))
+  rw [show ((-3 : ZMod p) * t) ^ 3 + (-27) = (-3) ^ 2 * ((-3) * (t ^ 3 + 1)) by ring, map_mul,
+    quadraticChar_sq_one' hn, one_mul, map_mul]
+
+theorem c27_count_eq (p : ℕ) [hp : Fact p.Prime] (hp5 : 5 ≤ p) :
+    (univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + (-27)).card =
+      (univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + 1).card := by
+  have hp2 : p ≠ 2 := by omega
+  have e : ((univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + (-27)).card : ℤ) =
+      (univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + 1).card := by
+    rw [c27_cnt p hp2, c27_cnt p hp2, sum_add_distrib, sum_add_distrib, c27_sum p hp5]
+    have h : p % 3 = 1 ∨ p % 3 = 2 := by
+      have : ¬ 3 ∣ p := by
+        intro h3
+        rcases hp.out.eq_one_or_self_of_dvd 3 h3 with h | h <;> omega
+      omega
+    rcases h with h | h
+    · rw [c27_chi_neg3 p hp5 h, one_mul]
+    · have hc := card_inert p h
+      have := c27_cnt p hp2 1
+      rw [hc, sum_add_distrib, sum_const, card_univ, ZMod.card, nsmul_eq_mul, mul_one] at this
+      have hS : ∑ u : ZMod p, quadraticChar (ZMod p) (u ^ 3 + 1) = 0 := by linarith
+      rw [hS]; simp
+  exact_mod_cast e
+
+open IsDedekindDomain IsDiscreteValuationRing WithZero
+
+theorem C27_red_count_ge5 (p : ℕ) [hpF : Fact p.Prime] (hp2 : p ≠ 2) (hp3 : p ≠ 3) :
+    let w := (Rat.HeightOneSpectrum.primesEquiv (R := NumberField.RingOfIntegers ℚ)).symm ⟨p, hpF.out⟩
+    Nat.card (((C27Q.baseChange (w.adicCompletion ℚ)).minimal (w.adicCompletionIntegers ℚ)).reduction
+        (w.adicCompletionIntegers ℚ)).toAffine.Point =
+      (Finset.univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + (-27)).card + 1 := by
+  intro w
+  have hpv : (Rat.HeightOneSpectrum.primesEquiv w : ℕ) = p :=
+    congrArg Subtype.val (Equiv.apply_symm_apply _ _)
+  have hnot : ∀ q : ℕ, q.Prime → q ≠ p → ((q : ℤ) : NumberField.RingOfIntegers ℚ) ∉ w.asIdeal := by
+    intro q hq hqp hd
+    rw [int_mem_place_iff, hpv] at hd
+    exact hqp ((Nat.prime_dvd_prime_iff_eq hpF.out hq).1 (by exact_mod_cast hd)).symm
+theorem C27_hprime (p : ℕ) [hpF : Fact p.Prime] (hp5 : 5 ≤ p) :
+    C27Q.LFunction p = (p : ℤ) -
+      ((Finset.univ.filter fun xy : ZMod p × ZMod p => xy.2 ^ 2 = xy.1 ^ 3 + (-27)).card : ℤ) := by
+  have hp2 : p ≠ 2 := by omega
+  have hp3 : p ≠ 3 := by omega
+  set v := (Rat.HeightOneSpectrum.primesEquiv (R := NumberField.RingOfIntegers ℚ)).symm ⟨p, hpF.out⟩
+  have hpv : (Rat.HeightOneSpectrum.primesEquiv v : ℕ) = p := congrArg Subtype.val (Equiv.apply_symm_apply _ _)
+  have hnot : ∀ q : ℕ, q.Prime → q ≠ p → ((q : ℤ) : NumberField.RingOfIntegers ℚ) ∉ v.asIdeal := by
+    intro q hq hqp hd
+    rw [int_mem_place_iff, hpv] at hd
+    exact hqp ((Nat.prime_dvd_prime_iff_eq hpF.out hq).1 (by exact_mod_cast hd)).symm
+  have h2 := hnot 2 Nat.prime_two (Ne.symm hp2)
+  have h3 := hnot 3 Nat.prime_three (Ne.symm hp3)
+  have h := WeierstrassCurve.LFunction_apply_prime_of_good C27Q v (C27_good v h2 h3)
+  rw [hpv] at h
+  have hc := C27_red_count_ge5 p hp2 hp3
+  simp only at hc
+  rw [h, hc]
+  push_cast
+  ring
+
+2006:theorem E32_LFunction_rec (p : ℕ) (hp : p.Prime) (k : ℕ) :
+3447:theorem card_affine_E32 (p : ℕ) [Fact p.Prime] (hp : p % 4 = 3) :
+3469:theorem card_affine_E32_jacobsthal (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) :
+4336:theorem E32_red_count_odd (p : ℕ) [hpF : Fact p.Prime] (hp2 : p ≠ 2) :

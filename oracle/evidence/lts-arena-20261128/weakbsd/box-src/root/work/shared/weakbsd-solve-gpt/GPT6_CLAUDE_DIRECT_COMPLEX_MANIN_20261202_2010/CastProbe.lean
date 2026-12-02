@@ -1,0 +1,10 @@
+import Mathlib
+#check ZMod.castHom
+#check ZMod.castHom_apply
+#check ZMod.castHom_intCast
+#check ZMod.castHom_natCast
+#check ZMod.castHom_intCast
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+#check ZMod.intCast_mod
+#check Int.cast_ofNat
+#check Int.cast_dvd

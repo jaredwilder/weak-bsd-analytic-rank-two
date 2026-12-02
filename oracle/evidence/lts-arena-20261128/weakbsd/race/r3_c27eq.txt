@@ -1,0 +1,40 @@
+theorem C27_LFunction_eq (n : ℕ) : C27Q.LFunction n = C36Q.LFunction n := by
+  have h := eq_of_recursion (WeierstrassCurve.LFunction_isMultiplicative C27Q)
+    (WeierstrassCurve.LFunction_isMultiplicative C36Q)
+    (fun p => if p = 2 ∨ p = 3 then 0 else (p : ℤ)) ?_ (fun p hp k => C27_LFunction_rec p hp k)
+    (fun p hp k => C36_LFunction_rec C36_LFunction_bad p hp k)
+  · rw [h]
+  · intro p hp
+    haveI := Fact.mk hp
+    by_cases hb : p = 2 ∨ p = 3
+    · have a := C27_LFunction_bad p hb 1 le_rfl
+      have b := C36_LFunction_bad p hb 1 le_rfl
+      rw [pow_one] at a b
+      rw [a, b]
+    · have hp5 : 5 ≤ p := by
+        by_contra hlt
+        have h2 := hp.two_le
+        have : p = 2 ∨ p = 3 ∨ p = 4 := by omega
+        rcases this with rfl | rfl | rfl
+        · exact hb (Or.inl rfl)
+        · exact hb (Or.inr rfl)
+        · exact absurd hp (by norm_num)
+      rw [C27_hprime p hp5, (c36_hprime_ge5 p hp5).trans (c36_prime p hp5), c27_count_eq p hp5]
+
+
+theorem C36_LFunction_eq_c36 (n : ℕ) : C36Q.LFunction n = c36 n := by
+  have h := C36_wallA (fun p hp k hk => C36_LFunction_bad p hp k hk) c36A c36A_isMultiplicative
+    (fun p hp => by
+      show C36Q.LFunction p = c36 p
+      by_cases h23 : p = 2 ∨ p = 3
+2126:theorem eq_of_recursion {f g : ArithmeticFunction ℤ} (hf : f.IsMultiplicative)
+2127-    (hg : g.IsMultiplicative) (c : ℕ → ℤ) (h1 : ∀ p, p.Prime → f p = g p)
+2128-    (rf : ∀ p, p.Prime → ∀ k, f (p ^ (k + 2)) = f p * f (p ^ (k + 1)) - c p * f (p ^ k))
+2129-    (rg : ∀ p, p.Prime → ∀ k, g (p ^ (k + 2)) = g p * g (p ^ (k + 1)) - c p * g (p ^ k)) :
+2130-    f = g :=
+2131-  (hf.eq_iff_eq_on_prime_powers f g hg).2 fun p k hp =>
+2132-    ppow_eq_of_recursion hf hg (c p) (h1 p hp) (rf p hp) (rg p hp) k
+2133-end recur
+2134-
+2135-/-! /solve run 5 step 17 (/jspace): WALL (A) ASSEMBLY. Everything about E32 is discharged; what is left
+2136-is exactly three facts about the Hecke series hc (the race lane). -/

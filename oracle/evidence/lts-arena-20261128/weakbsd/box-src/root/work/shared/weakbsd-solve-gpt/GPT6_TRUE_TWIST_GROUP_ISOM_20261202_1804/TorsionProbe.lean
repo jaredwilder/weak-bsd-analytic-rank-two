@@ -1,0 +1,12 @@
+import ActualTwistAntiSubgroup
+import FearlessTransfer
+#check Submodule.mem_torsion_iff
+#check Submodule.mem_torsion_iff'
+#check two_zsmul
+#check zsmul_ofNat
+#check Nat.cast_ofNat
+#check Prod.smul_def
+#check Module.finrank_prod
+#check rank_add_rank_le_rank_prod
+#check Cardinal.toNat_add
+#check Module.rank_lt_aleph0

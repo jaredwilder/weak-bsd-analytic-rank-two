@@ -1,0 +1,9 @@
+import Mathlib
+#check Complex.isOpen_slitPlane
+#check DifferentiableOn.analyticOnNhd
+#check Differentiable.analyticOnNhd
+#check AnalyticAt.comp
+#check Complex.mem_slitPlane_iff
+#check LSeries_analyticOnNhd
+#check EReal.coe_lt_coe_iff
+#check HasDerivAt.comp

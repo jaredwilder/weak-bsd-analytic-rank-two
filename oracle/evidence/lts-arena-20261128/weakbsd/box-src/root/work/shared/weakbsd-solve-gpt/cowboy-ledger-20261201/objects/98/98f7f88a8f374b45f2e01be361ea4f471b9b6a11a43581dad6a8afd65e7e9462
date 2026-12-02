@@ -1,0 +1,40 @@
+/root/work/shared/weakbsd-solve-gpt/GPT6_MIRACLE_CAMPAIGN_1830/RankWallTry.lean:24:20: error: OPEN: derive exact rank from arithmetic Euler coefficients
+E : WeierstrassCurve.Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+I : ArithmeticFunction ℂ
+hI : ↑(WeierstrassCurve.LFunction E) * I = 1
+hident :
+  ∀ (L : ℂ → ℂ),
+    HasseWeil.HasMeromorphicContinuation E L →
+      ∀ (s : ℂ),
+        3 / 2 < s.re →
+          LSeriesSummable (⇑I) s →
+            LSeries (fun n => (Campaign2.logCoefficients ↑(WeierstrassCurve.LFunction E) * I) n) s = -logDeriv L s
+hfinite : meromorphicOrderAt L 1 ≠ ⊤
+m : ℤ
+hm : ↑m = meromorphicOrderAt L 1
+hOrd : meromorphicOrderAt L 1 = ↑m
+hres : Tendsto (fun z => (z - 1) * logDeriv L z) (𝓝[≠] 1) (𝓝 ↑m)
+⊢ m = ↑(Module.finrank ℤ E.Point)
+E : WeierstrassCurve.Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasseWeil.HasMeromorphicContinuation E L
+I : ArithmeticFunction ℂ
+hI : ↑(WeierstrassCurve.LFunction E) * I = 1
+hident :
+  ∀ (L : ℂ → ℂ),
+    HasseWeil.HasMeromorphicContinuation E L →
+      ∀ (s : ℂ),
+        3 / 2 < s.re →
+          LSeriesSummable (⇑I) s →
+            LSeries (fun n => (Campaign2.logCoefficients ↑(WeierstrassCurve.LFunction E) * I) n) s = -logDeriv L s
+hfinite : meromorphicOrderAt L 1 ≠ ⊤
+m : ℤ
+hm : ↑m = meromorphicOrderAt L 1
+hOrd : meromorphicOrderAt L 1 = ↑m
+hres : Tendsto (fun z => (z - 1) * logDeriv L z) (𝓝[≠] 1) (𝓝 ↑m)
+⊢ m = ↑(Module.finrank ℤ E.Point)
+'GPT6MiracleRank.universal_rank_log_residue' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

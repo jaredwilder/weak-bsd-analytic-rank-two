@@ -1,0 +1,2 @@
+import GPT6Step02Parity
+#check GPT6Step02.weakBSD_forces_root_number_rank_parity

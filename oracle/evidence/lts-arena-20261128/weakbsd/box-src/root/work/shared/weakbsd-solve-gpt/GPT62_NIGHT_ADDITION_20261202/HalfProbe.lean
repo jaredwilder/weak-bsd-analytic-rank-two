@@ -1,0 +1,19 @@
+import ActualDivisibility
+import E2605Descent
+open WeierstrassCurve WeierstrassCurve.Affine
+#check IsAlgClosed.exists_pow_nat_eq
+#check Point.add_some
+#check Point.add_of_Y_ne
+#check Point.add_of_X_ne
+#check Point.add_def
+#check Point.some.injEq
+#check WeierstrassCurve.Affine.slope_of_X_eq
+#check WeierstrassCurve.Affine.slope_of_Y_ne
+#check WeierstrassCurve.Affine.slope
+#check WeierstrassCurve.Affine.addX
+#check WeierstrassCurve.Affine.addY
+#check equation_iff_nonsingular
+#check WeierstrassCurve.Affine.equation_iff
+#check two_nsmul
+#check CrossCloseE2605.weakBSD_of_actual_descent
+#check CrossCloseE2605.Geo

@@ -1,0 +1,10 @@
+/root/arena/race2/ga12.lean:28:166: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+    Complex.one_im, mul_zero, mul_one, zero_add, add_zero, Complex.zero_im] at him
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'expζ' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RESULT ga12.lean CLEAN

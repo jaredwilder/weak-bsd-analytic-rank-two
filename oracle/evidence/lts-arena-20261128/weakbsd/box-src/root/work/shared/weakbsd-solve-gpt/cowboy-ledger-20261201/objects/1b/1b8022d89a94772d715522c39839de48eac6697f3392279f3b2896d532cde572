@@ -1,0 +1,6 @@
+import PrimeToLog
+#check HasseWeil.exists_hasMeromorphicContinuation
+#print axioms HasseWeil.exists_hasMeromorphicContinuation
+#print HasseWeil.exists_hasMeromorphicContinuation
+#check HasseWeil.exists_hasAnalyticContinuation_rat
+#print axioms HasseWeil.exists_hasAnalyticContinuation_rat

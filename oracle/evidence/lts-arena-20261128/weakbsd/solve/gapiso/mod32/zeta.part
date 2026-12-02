@@ -1,0 +1,88 @@
+
+/-! ## /solve step 18: attack on the open lemma `f32_Gamma0_32`, step 1 of its named plan:
+the 12th-root-of-unity factor ζ(γ) is a CONSTANT (continuity on the connected upper half-plane). -/
+
+theorem f32_contAt (w : ℂ) (hw : 0 < w.im) : ContinuousAt f32 w := by
+  have h4 : (4 * w) ∈ upperHalfPlaneSet := by show 0 < (4 * w).im; simp; linarith
+  have h8 : (8 * w) ∈ upperHalfPlaneSet := by show 0 < (8 * w).im; simp; linarith
+  have c4 : ContinuousAt (fun z : ℂ => η (4 * z)) w :=
+    (differentiableAt_eta_of_mem_upperHalfPlaneSet h4).continuousAt.comp (by fun_prop)
+  have c8 : ContinuousAt (fun z : ℂ => η (8 * z)) w :=
+    (differentiableAt_eta_of_mem_upperHalfPlaneSet h8).continuousAt.comp (by fun_prop)
+  unfold f32
+  exact (c4.pow 2).mul (c8.pow 2)
+
+theorem den_ne (a b c d : ℤ) (hdet : a * d - b * c = 1) (z : ℂ) (hz : 0 < z.im) :
+    (c : ℂ) * z + d ≠ 0 := by
+  intro h
+  have him := congrArg Complex.im h
+  simp at him
+  rcases him with hc | hz0
+  · subst hc
+    have hre := congrArg Complex.re h
+    simp at hre
+    subst hre
+    simp at hdet
+  · linarith
+
+theorem mob_im_pos (a b c d : ℤ) (hdet : a * d - b * c = 1) (z : ℂ) (hz : 0 < z.im) :
+    0 < ((a * z + b) / (c * z + d)).im := by
+  have hden := den_ne a b c d hdet z hz
+  rw [Complex.div_im]
+  have hn : 0 < Complex.normSq ((c : ℂ) * z + d) := Complex.normSq_pos.mpr hden
+  have key : (((a : ℂ) * z + b).im * ((c : ℂ) * z + d).re - ((a : ℂ) * z + b).re * ((c : ℂ) * z + d).im)
+      = z.im := by
+    simp only [Complex.add_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im, Complex.add_re,
+      Complex.mul_re]
+    have hd' : ((a : ℝ) * d - b * c) = 1 := by exact_mod_cast hdet
+    linear_combination z.im * hd'
+  have : ((a : ℂ) * z + b).im * ((c : ℂ) * z + d).re / Complex.normSq ((c : ℂ) * z + d) -
+      ((a : ℂ) * z + b).re * ((c : ℂ) * z + d).im / Complex.normSq ((c : ℂ) * z + d) =
+      z.im / Complex.normSq ((c : ℂ) * z + d) := by
+    rw [← key]; ring
+  rw [this]
+  exact div_pos hz hn
+
+/-- **ζ(γ) is a constant 12th root of unity** for every γ ∈ Γ0(8). -/
+theorem f32_zeta_const (a b c d : ℤ) (hdet : a * d - b * c = 1) (h8 : 8 ∣ c) :
+    ∃ ζ : ℂ, ζ ^ 12 = 1 ∧ ∀ z : ℂ, 0 < z.im →
+      f32 ((a * z + b) / (c * z + d)) = ζ * ((c * z + d) ^ 2 * f32 z) := by
+  set S : Set ℂ := {z : ℂ | 0 < z.im} with hS
+  set g : ℂ → ℂ := fun z => f32 ((a * z + b) / (c * z + d)) / ((c * z + d) ^ 2 * f32 z) with hg
+  set T : Set ℂ := {w : ℂ | w ^ 12 = 1} with hT
+  have hconn : IsPreconnected S := (convex_halfSpace_im_gt 0).isPreconnected
+  have hTfin : T.Finite := by
+    refine (Polynomial.nthRoots 12 (1 : ℂ)).toFinset.finite_toSet.subset ?_
+    intro w hw
+    simp only [Finset.mem_coe, Multiset.mem_toFinset]
+    exact (Polynomial.mem_nthRoots (by norm_num)).mpr hw
+  have hdisc : IsDiscrete T := by
+    rw [isDiscrete_iff_discreteTopology]
+    haveI : Finite T := hTfin.to_subtype
+    infer_instance
+  have hne : ∀ z ∈ S, (c * z + d) ^ 2 * f32 z ≠ (0 : ℂ) := fun z hz =>
+    mul_ne_zero (pow_ne_zero 2 (den_ne a b c d hdet z hz)) (f32_ne_zero z hz)
+  have hcont : ContinuousOn g S := by
+    intro z hz
+    apply ContinuousAt.continuousWithinAt
+    have hm : ContinuousAt (fun z : ℂ => (a * z + b) / (c * z + d)) z :=
+      ContinuousAt.div (by fun_prop) (by fun_prop) (den_ne a b c d hdet z hz)
+    have hf := (f32_contAt _ (mob_im_pos a b c d hdet z hz)).comp hm
+    exact hf.div (((by fun_prop : ContinuousAt (fun z : ℂ => ((c : ℂ) * z + d) ^ 2) z)).mul
+      (f32_contAt z hz)) (hne z hz)
+  have hmaps : Set.MapsTo g S T := by
+    intro z hz
+    show g z ^ 12 = 1
+    simp only [hg, div_pow, mul_pow, ← pow_mul]
+    rw [f32_pow12_Gamma0_8 a b c d hdet h8 z hz]
+    norm_num
+    exact div_self (mul_ne_zero (pow_ne_zero _ (den_ne a b c d hdet z hz))
+      (pow_ne_zero _ (f32_ne_zero z hz)))
+  have hI : (I : ℂ) ∈ S := by show 0 < I.im; simp
+  refine ⟨g I, hmaps hI, fun z hz => ?_⟩
+  have hconst : g z = g I := hconn.constant_of_mapsTo hdisc hcont hmaps hz hI
+  rw [← hconst, hg]
+  simp only
+  rw [div_mul_cancel₀ _ (hne z hz)]
+
+#print axioms f32_zeta_const
