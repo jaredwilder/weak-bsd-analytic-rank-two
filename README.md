@@ -7,6 +7,26 @@ workspace sources are frozen here too, in `box-src/`).
 This vault holds the estate's whole weak BSD record: every proof file, every compile log, every round of the race, the
 repo and the solve campaigns, the certificate engine and its sweeps, and the peer box sources.
 
+## The size of the whole record
+
+**11,432 distinct theorems kernel-checked with only Lean's three standard axioms.** Each one printed
+`depends on axioms: [propext, Classical.choice, Quot.sound]` in a compile log with no `sorry` and no error. 135 of them
+are weak BSD statements: closes, classes, equivalences and reductions.
+
+- **Where the theorems were checked:**
+  - 10,952 in the GPT-6 lanes;
+  - 242 in the Claude lanes on the box;
+  - 308 in the estate's local logs (52 overlap the box logs).
+- **The corpus:** 914 campaigns, 39,846 source files and 11,862 Lean files. Two independent scans found zero drift
+  between them.
+- **Receipts:**
+  - the counter: `solve/count_clean_theorems.py`, with its output in `count_clean_theorems.log`;
+  - the inventory: GPT-6's Stage 1, under `stage1/2026-12-02/` (`index/PASS1_SUMMARY.json`,
+    `index/HISTORICAL_AXIOM_PRINTS.tsv.gz`).
+
+Many of these theorems carry hypotheses. The count is of kernel-checked statements. The unconditional curve closes are
+counted separately below.
+
 ## What is proved
 
 The statement is FormalConjectures' own `WeakBSD`: the L-function continues meromorphically, and its order at s = 1
