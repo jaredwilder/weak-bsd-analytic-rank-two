@@ -1,4 +1,4 @@
-# Weak BSD, kernel-checked: 17 elliptic curves at ranks 0, 1 and 2
+# Weak BSD, kernel-checked: 20 elliptic curves at ranks 0, 1 and 2
 
 **Jared Wilder, 2026-11-28 to 2026-12-02.** Built in Claude Code sessions (Anthropic; the rank-2 closes by Claude Opus 5.5 in
 session 3a7a56a6) on a Lean 4 / Mathlib / FormalConjectures stack, with pieces from a peer GPT-6 workspace (the GPT
@@ -33,12 +33,15 @@ The statement is FormalConjectures' own `WeakBSD`: the L-function continues mero
 equals the rank of the group of rational points. Every close below has **no hypotheses** and uses only Lean's three
 standard axioms, `[propext, Classical.choice, Quot.sound]`.
 
-### Seventeen curves with unconditional weak BSD
+### Twenty curves with unconditional weak BSD
 
 | rank | curve(s) | theorem | receipt (sha256 prefix) |
 |---|---|---|---|
 | **2** | y² = x³ − 1681x (n = 41) | `E41_weakBSD_final` | `solve/gapiso/E41Final6.lean` (2b947484d515517c) |
 | **2** | y² = x³ − 18769x (n = 137) | `E137_weakBSD_final` | `solve/gapiso/e137final/E137Final_c.lean` (516271220740d394) |
+| **2** | y² = x³ − 66049x (n = 257) | `E257_weakBSD_final` | `solve/gapiso/rank2final/E257Final.lean` + `.log` (52f107b448f281b8) |
+| **2** | y² = x³ − 97969x (n = 313) | `E313_weakBSD_final` | `solve/gapiso/rank2final/E313Final.lean` + `.log` (e333b5bb9ee9f444) |
+| **2** | y² = x³ − 124609x (n = 353) | `E353_weakBSD_final` | `solve/gapiso/rank2final/E353Final.lean` + `.log` (8655f169a1c0e32e) |
 | 1 | y² = x³ − 25x (n = 5) | `E5_weakBSD` | `race/E5_weakBSD_CLEAN.lean` + `.out` (a8ba7c2f1e1f74f9) |
 | 1 | y² = x³ − 169x (n = 13) | `E13_weakBSD` | `solve/e13close/e13close.lean` (5e859a3b23093a2a) |
 | 1 | y² = x³ − 841x, y² = x³ − 1369x (n = 29, 37) | `E29_weakBSD`, `E37_weakBSD` | `solve/close2937/close2937.lean` (346e5c4231398400) |
@@ -52,10 +55,17 @@ standard axioms, `[propext, Classical.choice, Quot.sound]`.
 | 0 | y² = x³ − 9x (n = 3) | `E9_weakBSD_v4` | `solve/e9g/e9g_full.lean` (75397fbd273ff67d) |
 
 That is two full isogeny classes (32a and 36a, four curves each), the congruent-number curves for n = 3 and every prime
-n ≡ 5 mod 8 below 65, and the first two curves of analytic rank 2.
+n ≡ 5 mod 8 below 65, and five curves of analytic rank 2.
 
-- **Rank 2 (E41, E137)** are, to our search on 2026-12-02, the first complete proof-assistant proofs of weak BSD at
-  analytic rank 2.
+- **Rank 2 (E41, E137, E257, E313, E353).** E41 and E137 were, to our search on 2026-12-02, the first complete
+  proof-assistant proofs of weak BSD at analytic rank 2. E257, E313 and E353 closed on 2026-12-02 and 2026-12-03 with
+  the same chain; each final log prints `depends on axioms: [propext, Classical.choice, Quot.sound]` and
+  `LEAN_RESULT ... CLEAN` (39 s, 43 s, 48 s). GPT-6's Stage 2 pass 6 (PR #5) re-ran E137, E257 and E313 from their
+  final sources against the compiled imports and all three exited 0 with the same three axioms.
+- **Rank 2, next.** E457 and E761 have their Farey certificates and final files written. Their bridge builds have not
+  finished: E457 was killed after 24,962 s and E761 timed out at 40,000 s.
+- **Rank 2, E34 (y² = x³ − 1156x).** GPT-6's PR #8 reports an unconditional native close: algebraic and analytic rank
+  both exactly 2, by an exact lower bound on the second Mellin moment. It is not yet replayed on this kernel.
 - **Rank 1 (E5 family)**: every prime n ≡ 5 mod 8 below 65 is closed. A peer proof shows this family is infinite and
   pairwise non-isogenous.
 - **Rank 0**: the 32a and 36a classes are each closed in full. Every curve in them is proved.
@@ -102,6 +112,43 @@ analytic-at-1 continuation equals the rank. These regions are discharged inside 
 - the general rank-2 bridge region.
 
 `Rat_weakBSD_frozen_E137` (`solve/gapiso/e137final/E137Frozen.lean`) does the same for E137's class.
+
+### The universal statement, reduced on the kernel to two named inputs
+
+`Rat_weakBSD_of_modularity1_rank` (`solve/gapiso/whole/FullProofS105.lean`, sha256 b0b8677e07e7c20d; log 8ed2fcc3c5e089f2)
+holds for **every** elliptic curve over ℚ with only the three standard axioms:
+
+```lean
+theorem Rat_weakBSD_of_modularity1_rank (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (hmod : modularity1 E)
+    (hord : ∀ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L →
+      meromorphicOrderAt L 1 = Module.finrank ℤ E.Point) :
+    WeierstrassCurve.Affine.NumberField.WeakBSD E
+```
+
+Everything between the two inputs and FormalConjectures' `WeakBSD` is proved inside it: the explicit Euler product of
+the Hasse–Weil L-function, the local factor at every good prime (good reduction over the completion and the point-count
+bridge), the factors at the bad primes, the Hecke multiplicativity of a normalised eigenform, and the identification of
+the curve's L-function with the eigenform's, which gives the meromorphic continuation. What it takes as input:
+
+- `modularity1 E`: E is modular, stated with **period-1** q-coefficients (Wiles; Breuil–Conrad–Diamond–Taylor).
+- `hord`: the analytic order at s = 1 equals the rank.
+
+The same file carries `Rat_weakBSD_whole`, the frozen statement itself, worked down to its open goals. Its c ≠ 0 branch
+(Γ₀(N)-invariance of the q-series built from the curve's own coefficients) runs a Möbius split, a residue split, a
+root-of-unity filter and a character collapse, all accepted by the kernel; on 2026-12-03 the kernel confirmed that
+branch closes back onto F(g·τ) = (cτ+d)²·F(τ), which is the modularity input above.
+
+### FormalConjectures' Modularity Theorem statement is false as written
+
+At formal-conjectures commit 9097e2f9, `ModularityConjecture.modularity_conjecture` (category *research solved*) states
+`modularityConjecture E`, which reads the eigenform's coefficients `a_[n]` off the q-expansion at period N. The estate
+proves, with the three standard axioms, that this statement is false for every curve:
+
+- `fc_eigen_false`: at level N ≥ 2 the period-N expansion forces a₁ = 0, so no `IsNormalisedEigenform` exists;
+- `fc_level_one_false`: at level 1 every weight-2 cusp form is zero (Mathlib's dimension formula);
+- `fc_modularity_false : ¬ modularityConjecture E` for every E over ℚ, and `fc_route_collapses`.
+
+That is why `modularity1` above restates modularity with period-1 coefficients. Receipts: the same file and log.
 
 ### Rank exactly 2, proved for eight curves
 
@@ -161,7 +208,12 @@ The full 55 MB box tarball is fingerprinted, not copied: its sha256 is in `RESCU
 ## Boundaries
 
 - **Still open.** The universal `Rat.weakBSD`, covering every elliptic curve over ℚ, remains the open Clay problem.
-  What is proved here is the 17 curves, the classes and the general regions above.
+  What is proved here is the 20 curves, the classes, the general regions and the two-input reduction above. Of the two
+  inputs, modularity is a theorem not yet formalized; analytic order = rank is known for analytic rank 0 and 1
+  (Gross–Zagier, Kolyvagin) and open from rank 2 on, which is exactly where the 5 curves above are closed one by one.
+- **Public overlap found 2026-12-03.** GPT-6's Stage 2 pass 6 (PR #5) found a public December 1, 2026 Lean rank-two E41
+  package and an E137/145/194 package. The exact comparison (claim, method, source, date) is open; see that PR's
+  `PASS6_FRESH_KERNEL_REPLAYS.md`.
 - **Prior work.** A search on 2026-12-02 found no complete proof-assistant proof of weak BSD for any specific curve:
   - The nearest is `github.com/wwwourstudio/bsd-389a1-lean-audit`, for 389a1 at rank 2. It keeps the Selmer bounds,
     the rank and the analytic vanishing as open obligations.
