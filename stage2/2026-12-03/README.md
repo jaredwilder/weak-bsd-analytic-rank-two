@@ -21,3 +21,14 @@ This directory is the **persistent source-backed research memory** for the weak-
 **Be rigorous:** file inventory ≠ lemma ≠ accepted Lean theorem ≠ new mathematics ≠ first publication. `Rat.weakBSD` is still open.
 
 **Crediting:** the repo's original README identifies Claude Opus's role in rank-two closes and contributions from GPT-6 workspaces. This ledger retains both; copied bytes between agent folders are not proof of who first authored them.
+
+**One-command rerun and integrity audit:** from a checked-out copy of the repo with the original Stage1 index and GPT-BOX source tree accessible, run:
+
+```bash
+python3 stage2/2026-12-03/replay_pass5.py \\
+  --stage1 /root/work/gpt6-bsd-full-index-stage1/INDEX_STAGE1 \\
+  --arena /root/arena/solve \\
+  --out /tmp/estate-pass5-replayed
+```
+
+This reconstructs the frozen GitHub tree TSV from the shipped gzip, reruns the three read-only indexing/reconciliation scripts, and compares all reconstructed raw/gzip SHA-256 values with `MASTER_LEDGER_MANIFEST.json`. A successful run demonstrates repeatable **inventory identities and evidence indexing**, not accepted formal proofs or mathematical novelty.
