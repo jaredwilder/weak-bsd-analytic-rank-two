@@ -1,5 +1,6 @@
 # Resumption protocol — continue the estate without relying on chat memory
 
+> **December 3, 2026 Pass 6 continuation:** open [CURRENT_MISSION_STATE.md](CURRENT_MISSION_STATE.md) first for newly committed source files and fresh E137/E257/E313 terminal kernel replays. The original Stage 5 task queue remains open until its full acceptance gates pass.\n\n
 **Read this file first whenever resuming the weak-BSD estate investigation.**
 
 1. Read [README.md](README.md), [MASTER_ESTATE_SYNTHESIS.md](MASTER_ESTATE_SYNTHESIS.md), [MASTER_RESEARCH_GRAPH.json](MASTER_RESEARCH_GRAPH.json), and [NEXT_PASS_QUEUE.tsv](NEXT_PASS_QUEUE.tsv). The snapshot and original hashes are fixed in `GITHUB_SNAPSHOT.json` and `MASTER_LEDGER_MANIFEST.json`.
