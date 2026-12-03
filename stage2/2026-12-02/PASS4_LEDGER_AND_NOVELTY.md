@@ -21,10 +21,10 @@ This document catalogs the records and the remaining mathematical/scholarly work
 
 The data originated in `oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/farey41/`, especially `genN.py`, `genR.py`, `sweepK.log` and `resK*.json`. Pass 4 independently computed the integer solution counts
 
-[
-A(n)=\#\{(x,y,z)\in\mathbb Z^3:x^2+2y^2+8z^2=n\},qquad
+\[
+A(n)=\#\{(x,y,z)\in\mathbb Z^3:x^2+2y^2+8z^2=n\},\qquad
 B(n)=\#\{(x,y,z)\in\mathbb Z^3:x^2+2y^2+32z^2=n\}.
-]
+\]
 
 The sweep contains every odd squarefree `n` with `3 ≤ n < 1000`, exactly 403 entries. Without using the original code's representation-count function, the Pass 4 script recomputed `A(n)` and `B(n)` and recovered the archived classification in **403/403** cases:
 
@@ -37,7 +37,7 @@ This establishes exact sample agreement against *another arithmetic characteriza
 
 For the 62 available stored residual JSON files, let `r(n)` be the original complete 48-coordinate integer vector, indexed from zero. The verified pattern is:
 
-[
+\[
 r(n)=
 \begin{cases}
 \dfrac{(A(n)-2B(n))^2}{16}\,
@@ -45,7 +45,7 @@ r(n)=
 \dfrac{(A(n)-2B(n))^2}{16}\,
  (0^{41},-1,-1,1,1,0^3),&n\equiv3\pmod8.
 \end{cases}
-]
+\]
 
 The full vector was checked in all **62/62** examples: 28 at `n≡1 (mod 8)`, 34 at `n≡3 (mod 8)`. The sign orientation is fixed by the original algorithm's chosen pivot/elimination basis and need not be an invariant of other modular-symbol algorithms.
 
