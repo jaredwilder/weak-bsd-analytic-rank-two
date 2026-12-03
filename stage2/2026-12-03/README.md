@@ -1,5 +1,6 @@
 # Estate master ledger — entry point
 
+> **Latest audited continuation (Pass 6):** [CURRENT_MISSION_STATE.md](CURRENT_MISSION_STATE.md) links the three fresh E137/E257/E313 terminal Lean replays, precise source hashes, new Claude final-source versions, complete compiler receipts, and open verification/novelty gates. Read it alongside the original Pass 5 synthesis.\n\n
 This directory is the **persistent source-backed research memory** for the weak-BSD estate. It is not a new unconditional proof of universal BSD.
 
 **Start here:**
