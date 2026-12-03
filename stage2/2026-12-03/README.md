@@ -32,3 +32,5 @@ python3 stage2/2026-12-03/replay_pass5.py \\
 ```
 
 This reconstructs the frozen GitHub tree TSV from the shipped gzip, reruns the three read-only indexing/reconciliation scripts, and compares all reconstructed raw/gzip SHA-256 values with `MASTER_LEDGER_MANIFEST.json`. A successful run demonstrates repeatable **inventory identities and evidence indexing**, not accepted formal proofs or mathematical novelty.
+
+**Future sessions:** start with [RESUME_PROTOCOL.md](RESUME_PROTOCOL.md), use the [12-task evidence-gated work queue](NEXT_PASS_QUEUE.tsv), and inspect the completed [reproducibility receipt](PASS5_REPLAY_RECEIPT.md). The entire procedure is designed to work without remembering this chat.
