@@ -1,0 +1,24 @@
+42023
+LEAN_RESULT FullProofS115 rc=1 56s OPEN-or-ERROR
+64:/root/claude-solve/bridgefam/FullProofS115.lean:647:11: error: unsolved goals
+65:case N
+71:case f
+77:case hf
+83:case hap
+95:/root/claude-solve/bridgefam/FullProofS115.lean:672:6: error: unsolved goals
+96:case kolyvagin0
+116:/root/claude-solve/bridgefam/FullProofS115.lean:706:10: error: unsolved goals
+117:case kolyvagin
+144:/root/claude-solve/bridgefam/FullProofS115.lean:734:10: error: unsolved goals
+145:case heegner
+158:case heegner_infinite
+170:/root/claude-solve/bridgefam/FullProofS115.lean:764:10: error: unsolved goals
+171:case neg
+hdes0 : ¬((∃ T2, T2.card = 4 ∧ ∀ t ∈ T2, 2 • t = 0) ∧ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range) ≤ 4 * 2 ^ 0)
+hLm : MeromorphicAt L 1
+hL1 : toMeromorphicNFAt L 1 1 ≠ 0
+P : E.Point
+hP : ∀ (a : ℤ), a ≠ 0 → a • P ≠ 0
+⊢ ¬toMeromorphicNFAt L 1 1 ≠ 0
+/root/claude-solve/bridgefam/FullProofS115.lean:692:10: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:

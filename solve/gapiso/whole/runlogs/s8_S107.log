@@ -1,0 +1,11 @@
+35530
+LEAN_RESULT FullProofS107 rc=1 54s OPEN-or-ERROR
+/root/claude-solve/bridgefam/FullProofS107.lean:642:11: error: unsolved goals
+/root/claude-solve/bridgefam/FullProofS107.lean:650:4: error: unsolved goals
+/root/claude-solve/bridgefam/FullProofS107.lean:658:4: error: unsolved goals
+⊢ ℕ+
+⊢ CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma0 ↑?N)) 2
+⊢ IsNormEigen1 ?f
+⊢ ∀ (p : ℕ), Nat.Prime p → ↑↑?N ≠ 0 → a1 p ?f = ↑(WeierstrassCurve.ap E p)
+⊢ meromorphicOrderAt L 1 = 0
+⊢ meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
