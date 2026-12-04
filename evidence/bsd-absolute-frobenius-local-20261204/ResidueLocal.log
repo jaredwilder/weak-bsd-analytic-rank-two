@@ -1,0 +1,15 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/ResidueLocal.lean:10:0: warning: automatically included section variable(s) unused in theorem `BSDAbsolute.residue_charP`:
+  [Algebra ℚ L]
+  [IsGalois ℚ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ L] [IsGalois ℚ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/ResidueLocal.lean:19:0: warning: automatically included section variable(s) unused in theorem `BSDAbsolute.localized_frobenius`:
+  [IsGalois ℚ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois ℚ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'BSDAbsolute.residue_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDAbsolute.localized_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
