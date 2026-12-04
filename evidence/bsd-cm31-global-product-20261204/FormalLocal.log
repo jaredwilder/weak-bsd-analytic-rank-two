@@ -1,0 +1,22 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/FormalLocal.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/FormalLocal.lean:74:22: warning: This simp argument is unused:
+  Polynomial.coeff_mul_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_mul_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/FormalLocal.lean:74:45: warning: This simp argument is unused:
+  Polynomial.coeff_mul_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_mul_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BSDExcept.den_comp_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.fac_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.fac_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.fac_ram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.local_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
