@@ -138,6 +138,39 @@ The same file carries `Rat_weakBSD_whole`, the frozen statement itself, worked d
 root-of-unity filter and a character collapse, all accepted by the kernel; on 2026-12-03 the kernel confirmed that
 branch closes back onto F(g·τ) = (cτ+d)²·F(τ), which is the modularity input above.
 
+### The frozen theorem itself, worked branch by branch on the kernel (12-03)
+
+`Rat_weakBSD_whole` in `solve/gapiso/whole/FullProofS115.lean` (sha256 aa35dde35c8d7eeb; kernel log fef2880cf36903c3)
+is the frozen universal statement, character for character, with its proof written out on every elliptic curve over
+ℚ. It routes through the two-input reduction above, installs Mordell–Weil (`mordell_weil_Q`), and splits on the analytic
+order of the continuation at s = 1. These parts are proved inside the frozen theorem and accepted by the kernel:
+
+| analytic order at s = 1 | proved inside `Rat_weakBSD_whole` |
+|---|---|
+| 0 | **2-descent region:** full rational 2-torsion and #E/2E ≤ 4 give rank 0 = order. **Everywhere else:** L(E,1) ≠ 0, derived as the value at 1 of the continuation's meromorphic normal form (`toMeromorphicNFAt`), so it does not depend on the value any particular continuation takes at the point 1. |
+| 1 | **Rank ≤ 1:** 2-descent region (#E/2E ≤ 8). Everywhere else, the normal form is analytic at 1 with L(E,1) = 0 and L′(E,1) ≠ 0 derived from its Taylor data. **Rank ≥ 1:** closes as soon as a point of infinite order is exhibited. |
+| ≥ 2 | **Every-rank descent region:** analytic order r ≤ rank, full 2-torsion and #E/2E ≤ 4·2^r give rank = r = order. **Order-template region:** the Taylor data of L at 1 matching the rank gives order = rank. |
+
+The kernel names every remaining goal, with these case labels (`FullProofS115.log`):
+
+| kernel case | what it asks for |
+|---|---|
+| `N`, `f`, `hf`, `hap` (647:11) | modularity of E with period-1 coefficients |
+| `kolyvagin0` (672:6) | a point of infinite order forces L(E,1) = 0 |
+| `kolyvagin` (706:10) | L′(E,1) ≠ 0 rules out two independent points |
+| `heegner`, `heegner_infinite` (734:10) | the Heegner point of infinite order at analytic order 1 |
+| `neg` (764:10) | order = rank at analytic order ≥ 2 outside the descent and template regions |
+
+The first five are exactly modularity (Wiles; Breuil–Conrad–Diamond–Taylor) and Gross–Zagier–Kolyvagin; every other step
+from FormalConjectures' definitions down to those goals is kernel-checked. The chain of whole-proof shots that built this
+is `FullProofS106`–`FullProofS115`, each with its kernel log beside it; per-run logs are in `whole/runlogs/`.
+
+**Integrity check built along the way.** Inside this file, a hole written as `exact absurd h ?name` produced no kernel
+error, while the same line on its own is rejected (`HoleProbe.lean`: `don't know how to synthesize placeholder`,
+`depends on axioms: [sorryAx]`). Every hole in `FullProofS115` is written with `refine`, so the kernel reports each one
+by name, and the two holes it exposed as false as stated (L analytic at 1 for an arbitrary continuation) were removed by
+passing to the normal form.
+
 ### FormalConjectures' Modularity Theorem statement is false as written
 
 At formal-conjectures commit 9097e2f9, `ModularityConjecture.modularity_conjecture` (category *research solved*) states
@@ -197,6 +230,7 @@ All paths in this table are under `solve/`.
 |---|---|
 | `oracle/evidence/lts-arena-20261128/weakbsd/race/` | The race lanes of 11-30 to 12-01: E32, the 32a class and E5, plus the universal-route and modular-law rounds. |
 | `.../weakbsd/solve/` | Every /solve campaign: the 36a class, C27, E9, the E5 family closes, and `gapiso/` (rank 2, the frozen target, the engine). |
+| `solve/gapiso/whole/` | The whole-proof shots of the frozen `Rat_weakBSD_whole`, S105–S115, each with its kernel log; `HoleProbe.lean`; `runlogs/`. |
 | `.../weakbsd/repo/` | The lefttosolve arena's weakBSD proof tree. |
 | `.../weakbsd/lintroot/` | The arena lint root. |
 | `.../weakbsd/box-src/` | Sources from the Vast box: `root/arena` (755 files), `root/claude-solve` (175 files) and GPT-6's `root/work` (5,808 files, 486 dated campaign folders). Binaries, venvs, `.git` and zips are left out. |

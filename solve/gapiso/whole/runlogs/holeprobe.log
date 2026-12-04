@@ -1,0 +1,14 @@
+5:R=/root/claude-solve/bridgefam
+8:cd /root/arena/slots/fable-bsd/.oma/formal-conjectures || exit 2
+/root/claude-solve/bridgefam/HoleProbe.lean:5:17: error: don't know how to synthesize placeholder for argument `h₂`
+context:
+case k
+p : Prop
+h : p
+⊢ ¬p
+/root/claude-solve/bridgefam/HoleProbe.lean:4:48: error: unsolved goals
+p : Prop
+h : p
+⊢ False
+'holeProbe' depends on axioms: [sorryAx]
+LEAN_RESULT HoleProbe rc=1 9s OPEN-or-ERROR

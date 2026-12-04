@@ -1,0 +1,16 @@
+40280
+LEAN_RESULT FullProofS114 rc=1 55s OPEN-or-ERROR
+/root/claude-solve/bridgefam/FullProofS114.lean:643:11: error: unsolved goals
+/root/claude-solve/bridgefam/FullProofS114.lean:663:18: error: unsolved goals
+/root/claude-solve/bridgefam/FullProofS114.lean:711:10: error: unsolved goals
+/root/claude-solve/bridgefam/FullProofS114.lean:741:10: error: unsolved goals
+⊢ ℕ+
+⊢ CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma0 ↑?N)) 2
+⊢ IsNormEigen1 ?f
+⊢ ∀ (p : ℕ), Nat.Prime p → ↑↑?N ≠ 0 → a1 p ?f = ↑(WeierstrassCurve.ap E p)
+⊢ False
+case heegner
+⊢ E.Point
+case heegner_infinite
+⊢ ∀ (t : ℤ), t ≠ 0 → t • ?heegner ≠ 0
+⊢ meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
