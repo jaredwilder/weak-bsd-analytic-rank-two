@@ -1,0 +1,20 @@
+# Actual E2605 arbitrary independent-pair auxiliary prime selection
+
+## Verified mathematical endpoint
+
+For every pair of actual rational points P,R on E2605, every chosen geometric third-division lift Q,W, and the explicit hypotheses that their canonical mod-3 classes are independent (first not in the span of the second, second nonzero), BSDCyclo.E2605_any_independent_pair_aux_prime constructs arbitrarily large rational primes p>2605 with p%12=11 and -71 nonsquare mod p; an actual prime of the ring of integers of the algebraic closure, a true arithmetic Frobenius k preserving it, k outside H71, exact action of complex conjugation on E[3], k^2 in H71 and the residual action kernel, and **full** vector evaluations c(k^2) != 0, d(k^2)=0. The independence hypothesis is explicit, not discharged for an arbitrary Heegner point. The separate existential endpoint E2605_auxiliary_prime_full_vector_detection uses the estate's actual rank-three result to remove the existence hypothesis for some pair.
+
+## New proof steps
+1. The actual mod-3 torsion coordinates control roots of unity of order 4 and 3. Use a genuine nonzero 3-torsion point (x,y) and its CM partner (-x,iy), which is proved 3-torsion by the existing exact division polynomial. Their coordinates determine i. Two distinct x-square branches satisfy 3*x_plus^2*x_minus^2=-2605^4, giving sqrt(-3) as 3*x_plus*x_minus/2605^2. The corresponding primitive cube root is (sqrt(-3)-1)/2.
+2. Complex conjugation negates roots of negative rational squares, so the exact torsion action forces k(i)=-i and k(zeta_3)=zeta_3^2. These roots are algebraic integers; the actual residue congruences prove p=3 mod 4 and p=2 mod 3, hence p=11 mod 12. No Weil-pairing or Chebotarev axiom.
+3. Preserve the selected torsion action all the way through finite normal-core quotient selection and absolute Frobenius lifts, including the inverse branch. The kernel of restriction acts trivially on torsion. This strengthens the earlier existence theorem, which retained only the squared action.
+4. For a rational-point Kummer cocycle and a square of g acting trivially on 3-torsion, the evaluation is fixed by g: use gQ-Q in 3-torsion and commutation of g with g^2. The actual plus/minus eigenbasis shows the + space is one dimensional. Nonzero scalar evaluation of the first vector and zero evaluation of the second now imply entire second vector zero.
+5. The final arbitrary-pair theorem removes the previous restriction to one specially selected pair. No assumption of existence of primes or finite Galois lifts.
+
+## Scope / exact remaining wall
+
+Neither E2605 weak BSD nor unrestricted weak BSD is proved in this release. The necessary Gross-Zagier identity, Heegner norm/reduction relations, global reciprocity/Selmer bound and seed saturation are not established. The prime theorem is for independent rational Kummer classes, not arbitrary opposite-parity Heegner/Euler-system classes, and does not establish v_3(p+1)=1. It is not a full local elliptic reduction theorem or actual Selmer rank restriction. No priority claim. Prior estate source proof bodies were adapted to retain stronger data; attribution to prior GPT/Claude agents and Mathlib remains. Replay uses existing compiled peer dependencies, not a clean rebuild of the entire estate.
+
+## Additional unramified local condition
+
+InertiaBridge proves that any element of absolute inertia restricts to the identity on the selected finite Galois field at an unramified prime: composing with the actual Frobenius produces a second Frobenius with the same residue action, and uniqueness forces equality on the finite field. UnramifiedPair chooses the prime beyond the discriminant of the actual affine field. The inertia subgroup is therefore contained in the simultaneous torsion and cocycle kernel. The endpoint BSDCyclo.E2605_any_pair_unramified_full_detection proves full vector detection plus both canonical cocycles vanish on the entire inertia subgroup, which acts trivially on E[3]. This is a genuine unramified local condition, not the global reciprocity or Selmer dimension bound.
