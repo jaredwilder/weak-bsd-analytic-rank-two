@@ -1,0 +1,83 @@
+# Strong BSD over ℚ: the tower (vault 2026-12-11)
+
+Inventor: **Jared Wilder**. Mordell–Weil over number fields comes from Michael Stoll's formal port
+(mo271/formal-conjectures e58a03a), and the L-function definitions come from Mathlib.
+
+This folder holds the 12-11 session's direct attack on the **full strong Birch and Swinnerton-Dyer
+conjecture over ℚ**: rank equality, finiteness of Sha, and the exact leading coefficient. The target
+statement is universal over every elliptic curve E/ℚ.
+
+The rule here is the same as in the rest of this vault: a piece counts only when the Lean kernel accepts it
+on its own, and the receipt is a `#print axioms` line.
+
+## 1. The certified tower: 14 standalone declarations, 0 errors
+
+`tower/Tower.lean` has one declaration per piece. None of them contains a named hole. The kernel output is in
+`tower/Tower.log`, and every declaration prints only the three standard axioms,
+`[propext, Classical.choice, Quot.sound]`.
+
+| # | Declaration | What it says |
+|---|---|---|
+| T1 | `NumberField.StrongBSD`, `NumberField.bsdQuotient` | The strong-BSD target, with no unproved dependency. The FormalConjectures definitions are copied word for word, except that the Mordell–Weil instance is proved from Stoll's port instead of the upstream `sorry`'d `EllipticCurveRank.mordell_weil`. |
+| T2 | `residueField_finite`, `residueField_card_isPrimePow` | Every p-adic completion of ℚ has a finite residue field whose size is a prime power. The ring of integers is homeomorphic to ℤ_p, hence compact, hence has a finite residue field. |
+| T3 | `localEulerFactor_isMultiplicative`, `LFunction_isMultiplicative`, `LFunction_one` | Every local Euler factor is multiplicative, the global L-function (an Euler product) is multiplicative, and a₁ = 1. |
+| T4 | `twisted_isMultiplicative` | n ↦ aₙ n⁻ᶻ is a multiplicative arithmetic function, for every z. |
+| T5 | `coeff_one_inv`, `abs_local_ap_le` | **\|aₚ\| ≤ q at every prime, for every curve, at good and bad reduction.** At good reduction, 1 ≤ #Ẽ(𝔽_q) ≤ 2q+1: the reduced points inject into the point at infinity plus the affine solutions, and over each x the equation is a monic quadratic in y with at most 2 roots. |
+| T6 | `prime_power_growth`, `two_pow_mul_le_sq` | Any sequence obeying the local three-term recurrence c_{j+2} = a·c_{j+1} − ε·p·c_j, with \|a\| ≤ p and ε ∈ {0,1}, satisfies \|c_j\| ≤ 2ʲpʲ ≤ (pʲ)². (The older (j+1)pʲ bound is too weak to carry through the induction; the 2ʲpʲ bound works.) |
+| T7 | `torsion_finite` | E(ℚ)_tors is finite. ℤ is Noetherian, E(ℚ) is finitely generated, and the torsion is finitely generated and all torsion. |
+| T8 | `order_top_everywhere` | Identity theorem: a function meromorphic on ℂ with infinite order at one point has infinite order everywhere. |
+
+To reproduce on a FormalConjectures checkout (pin in `deps/FC_SHA.txt`, toolchain and manifest in
+`deps/box_sources/`, with the Stoll port under `deps/box_sources/FormalConjecturesForMathlib/...`):
+
+```
+lake env lean solve/strongbsd/tower/Tower.lean
+```
+
+## 2. The whole proof: `frozen/FROZEN2_fullBSD_Q.lean`
+
+The theorem text is character-identical to the frozen statement:
+`theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E`.
+It was re-frozen on 12-11 against the sorry-free T1 target, with the operator's approval. The last kernel fire
+is `frozen/logs/fz82.log`. The file is **not CLEAN**.
+
+The open obligations at fz82 are listed below. They are taken from the source, not from the error list, for
+the reason in §3.
+
+| Obligation | Where | Kind |
+|---|---|---|
+| `HasseWeil.exists_hasMeromorphicContinuation` | upstream FormalConjectures | Prints `sorryAx` upstream. Over ℚ it follows from modularity, which is not yet formalized. |
+| `euler_coeff_at_prime` | FROZEN2 ~l.168 | aₚ = the X-coefficient of the local series at the prime over p. This is Euler-product bookkeeping. |
+| `local_euler_recurrence` | FROZEN2 ~l.300 | a_{p^{j+2}} = aₚ·a_{p^{j+1}} − ε·p·a_{pʲ}, read off the inverse of the local polynomial. |
+| `local_factor_ne_zero`, `log_factor_summable` | FROZEN2 Euler branch | Nonvanishing of the Euler product far to the right. |
+| `order_le_rank_euler_system`, `rank_le_order_regulator` | FROZEN2 order branch | Analytic rank = algebraic rank, in both directions. |
+| `sha_uniform_exponent`, `selmer_N_finite` | FROZEN2 Sha branch | Finiteness of Sha. Finite Sha[n] for each n does not imply finite Sha (ℚ/ℤ is a counterexample); a uniform exponent is the real input. |
+| `regulator_nonzero`, `period_nonzero`, `bsd_leading_identity` | FROZEN2 leading branch | The BSD leading-coefficient identity. |
+
+T5 and T6 together with `euler_coeff_at_prime` and `local_euler_recurrence` give |aₙ| ≤ n², which gives
+absolute convergence for Re s > 3. Those two holes are pure Euler-product bookkeeping. They are the next
+shots.
+
+## 3. Measurement warning (HoleProbe, again)
+
+Elaborating a named hole (`?x`) inside a nested `have … := by …` or `obtain … := ?x` can be **silent**: at fz82
+the kernel's error list does not show `euler_coeff_at_prime` or `local_euler_recurrence`. The same effect was
+found on 12-04 (`solve/gapiso/whole/HoleProbe.lean`).
+
+So the whole-proof error count is not the frontier. The frontier is the source-level obligation list above,
+and a piece counts as done only when it stands alone in `tower/`.
+
+## 4. What else is here
+
+- `s-series/`: S1–S78, the first strong-BSD track (`S78.lean` is the newest), with kernel outputs. It
+  includes an explicit residue-map proof that the residue field is 𝓞/p (S78 l.23–145), a second route
+  alongside T2's compactness proof. It also has the canonical-height / Néron–Tate work and the Sha cohomology
+  outline. Those are open drafts, not certified results.
+- `frozen/`: the first freeze (`FROZEN_fullBSD_Q.lean`), FROZEN2, the axiom probes and every fz kernel log
+  (fz2 is the definition-level axiom audit of T1).
+- `deps/`: `Pre.lean` (the inherited library: heights, Dedekind/Selmer, explicit 2-descent, Mordell–Weil,
+  and the E5 bank; its E5 section has unfinished historical declarations), the box's Mordell–Weil port
+  sources, the FormalConjectures pin and the fire scripts.
+- `reviews/`: two outside reads of this session, a three-pass review and a source excavation of every
+  declaration and obligation. They are kept as written, and they are inventories, not proofs.
+- `MANIFEST.sha256`: a hash of every file in this folder.

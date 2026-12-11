@@ -1,0 +1,324 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:58:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:88:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:91:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:132:20: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:135:20: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:160:16: error: unsolved goals
+case h.zero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+⊢ |↑((LFunction E) 1)| ≤ 1
+FullBSD/FROZEN2_fullBSD_Q.lean:97:82: error: unsolved goals
+case e'_4
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+hpt : ∀ (m : ℕ), ‖↑((LFunction E) m)‖ ≤ ↑m ^ 2
+h : ‖↑((LFunction E) n)‖ ≤ ↑n ^ 2
+⊢ 1 * ↑n ^ (3 - 1) = ↑n ^ 2
+FullBSD/FROZEN2_fullBSD_Q.lean:182:78: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+⊢ (ArithmeticFunction.eulerProduct fun p =>
+        localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+          E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+      1 =
+    1
+FullBSD/FROZEN2_fullBSD_Q.lean:47:45: error: unsolved goals
+case log_factor_summable
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+hmul : (Int.cast ∘ ⇑(LFunction E)) 1 = 1
+habs : Summable fun n => ‖LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n‖
+g : ArithmeticFunction ℂ := { toFun := fun n => LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n, map_zero' := ⋯ }
+hg : g.IsMultiplicative
+hprod : HasProd (fun p => ∑' (e : ℕ), g (↑p ^ e)) (∑' (n : ℕ), g n)
+hfac : ∀ (p : Nat.Primes), ∑' (e : ℕ), g (↑p ^ e) ≠ 0
+⊢ Summable fun p => Complex.log (∑' (e : ℕ), g (↑p ^ e))
+
+case local_factor_ne_zero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+hmul : (Int.cast ∘ ⇑(LFunction E)) 1 = 1
+habs : Summable fun n => ‖LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n‖
+g : ArithmeticFunction ℂ := { toFun := fun n => LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n, map_zero' := ⋯ }
+hg : g.IsMultiplicative
+hprod : HasProd (fun p => ∑' (e : ℕ), g (↑p ^ e)) (∑' (n : ℕ), g n)
+⊢ ∀ (p : Nat.Primes), ∑' (e : ℕ), g (↑p ^ e) ≠ 0
+
+case twisted_multiplicative
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+hmul : (Int.cast ∘ ⇑(LFunction E)) 1 = 1
+habs : Summable fun n => ‖LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n‖
+g : ArithmeticFunction ℂ := { toFun := fun n => LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n, map_zero' := ⋯ }
+⊢ g.IsMultiplicative
+FullBSD/FROZEN2_fullBSD_Q.lean:220:4: error: unsolved goals
+case order_le_rank_euler_system
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n ≤ ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:224:4: error: unsolved goals
+case rank_le_order_regulator
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ ↑(Module.finrank ℤ E.Point) ≤ n
+FullBSD/FROZEN2_fullBSD_Q.lean:233:81: error: unsolved goals
+case selmer_N_finite
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+N : ℕ
+hN0 : 0 < N
+hN : ∀ c ∈ E.tateShafarevich, N • c = 0
+⊢ {c | c ∈ E.tateShafarevich ∧ N • c = 0}.Finite
+FullBSD/FROZEN2_fullBSD_Q.lean:260:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:261:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:263:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:242:2: error: unsolved goals
+case bsd_leading_identity
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+hreg : Affine.Point.regulator E ≠ 0
+hper : period E ≠ 0
+⊢ meromorphicTrailingCoeffAt L 1 * (↑√|↑(NumberField.discr ℚ)| * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2) =
+    ↑(period E) * ↑(Affine.Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct
+
+case period_nonzero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+hreg : Affine.Point.regulator E ≠ 0
+⊢ period E ≠ 0
+
+case regulator_nonzero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+⊢ Affine.Point.regulator E ≠ 0
+FullBSD/FROZEN2_fullBSD_Q.lean:287:12: warning: This simp argument is unused:
+  NumberField.discr_rat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

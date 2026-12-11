@@ -1,0 +1,44 @@
+===== S54A.lean
+FullBSD/S54A.lean:26:106: error: unsolved goals
+E : Affine ℚ
+L : ℂ → ℂ
+--
+FullBSD/S54A.lean:44:16: error(lean.unknownIdentifier): Unknown constant `IsLocalRing.residue_eq_residue_iff_sub_mem`
+FullBSD/S54A.lean:56:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+--
+FullBSD/S54A.lean:117:45: error: unsolved goals
+case selmer_vs_order
+E : Affine ℚ
+L : ℂ → ℂ
+--
+FullBSD/S54A.lean:144:11: error: unsolved goals
+case coboundary_onto
+E : Affine ℚ
+L : ℂ → ℂ
+--
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT S54A.lean 1
+===== S54B.lean
+FullBSD/S54B.lean:44:16: error(lean.unknownIdentifier): Unknown constant `IsLocalRing.residue_eq_residue_iff_sub_mem`
+FullBSD/S54B.lean:56:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+--
+FullBSD/S54B.lean:117:45: error: unsolved goals
+case selmer_vs_order
+E : Affine ℚ
+L : ℂ → ℂ
+--
+FullBSD/S54B.lean:144:11: error: unsolved goals
+case coboundary_onto
+E : Affine ℚ
+L : ℂ → ℂ
+--
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT S54B.lean 1

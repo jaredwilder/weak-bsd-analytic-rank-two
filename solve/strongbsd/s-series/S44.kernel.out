@@ -1,0 +1,163 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S44.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S44.lean:27:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S44.lean:30:14: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    NumberField.RingOfIntegers ℚ ⧸ _a ≃+*
+      IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)
+Error: Application type mismatch: The argument
+  RingHom.instIsTwoSidedKer φ
+has type
+  (RingHom.ker φ).IsTwoSided
+but is expected to have type
+  _a.IsTwoSided
+in the application
+  @Ideal.Quotient.ring (NumberField.RingOfIntegers ℚ) (NumberField.instCommRingRingOfIntegers ℚ).toRing _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case hq
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+φ : NumberField.RingOfIntegers ℚ →+*
+  IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p) :=
+  (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)).comp
+    (algebraMap (NumberField.RingOfIntegers ℚ) ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+hsurj : Function.Surjective ⇑φ
+hker : RingHom.ker φ = p.asIdeal
+this : Finite (NumberField.RingOfIntegers ℚ ⧸ p.asIdeal)
+e :
+  NumberField.RingOfIntegers ℚ ⧸ RingHom.ker φ ≃+*
+    IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)
+⊢ IsPrimePow (Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)))
+FullBSD/S44.lean:58:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S44.lean:62:4: error: unsolved goals
+case points
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hr1 : r > 0
+⊢ ∃ P, LinearIndependent ℤ P
+FullBSD/S44.lean:66:73: error: unsolved goals
+case kummer_lower
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+⊢ 2 ^ Module.finrank ℤ E.Point ≤ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range) / Nat.card { t // 2 • t = 0 }
+
+case selmer_vs_order
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+⊢ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range) / Nat.card { t // 2 • t = 0 } ≤ 2 ^ r
+FullBSD/S44.lean:75:11: error: unsolved goals
+case selmer_bound
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+n : ℕ
+hn : 0 < n
+hkill : ∀ (g : ↥E.tateShafarevich), n • g = 0
+⊢ {x | n • x = 0}.Finite
+
+case exponent
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+⊢ AddMonoid.ExponentExists ↥E.tateShafarevich
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

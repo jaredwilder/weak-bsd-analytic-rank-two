@@ -1,0 +1,25 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:45:41: error(lean.invalidField): Invalid field `meromorphicAt`: The environment does not contain `And.meromorphicAt`, so it is not possible to project the field `meromorphicAt` from an expression
+  hL
+of type
+  Meromorphic L ∧ ∀ (s : ℂ), 3 / 2 < s.re → L s = WeierstrassCurve.LSeries E s
+FullBSD/FROZEN2_fullBSD_Q.lean:47:45: error(lean.invalidField): Invalid field `order_ne_top`: The environment does not contain `And.order_ne_top`, so it is not possible to project the field `order_ne_top` from an expression
+  hL
+of type
+  Meromorphic L ∧ ∀ (s : ℂ), 3 / 2 < s.re → L s = WeierstrassCurve.LSeries E s
+FullBSD/FROZEN2_fullBSD_Q.lean:43:2: error: unsolved goals
+case order_eq_rank
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:51:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite ↥E.tateShafarevich
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/FROZEN2_fullBSD_Q.lean:54:10: error(lean.unknownIdentifier): Unknown identifier `meromorphicTrailingCoeffAt_eq_bsdQuotient`

@@ -1,0 +1,31 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:60:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:68:8: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+FullBSD/FROZEN2_fullBSD_Q.lean:74:8: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+FullBSD/FROZEN2_fullBSD_Q.lean:75:20: error(lean.unknownIdentifier): Unknown constant `ArithmeticFunction.LSeries_eulerProduct_hasProd`
+FullBSD/FROZEN2_fullBSD_Q.lean:43:2: error: unsolved goals
+case order_eq_rank
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:87:16: error: Type mismatch
+  E.tateShafarevich
+has type
+  AddSubgroup ↑(continuousCohomology 1 E.galoisRepresentation).toModuleCat
+but is expected to have type
+  Set ?m.300
+FullBSD/FROZEN2_fullBSD_Q.lean:104:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.

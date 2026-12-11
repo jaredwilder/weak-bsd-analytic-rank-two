@@ -1,0 +1,60 @@
+===== S61A.lean
+FullBSD/S61A.lean:124:19: error: typeclass instance problem is stuck
+  SubtractionCommMonoid ?m.1668
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `SubtractionCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+--
+FullBSD/S61A.lean:196:45: error: unsolved goals
+case selmer_vs_order
+E : Affine ℚ
+L : ℂ → ℂ
+--
+FullBSD/S61A.lean:223:11: error: unsolved goals
+case coboundary_onto
+E : Affine ℚ
+L : ℂ → ℂ
+--
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT S61A.lean 1
+===== S61B.lean
+FullBSD/S61B.lean:125:12: error: Tactic `rfl` failed: The left-hand side
+  -1 •
+      ({
+          toCompletion :=
+            ↑((WithVal.equiv (IsDedekindDomain.HeightOneSpectrum.valuation ℚ p)).symm
+                ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n)) } *
+--
+FullBSD/S61B.lean:197:45: error: unsolved goals
+case selmer_vs_order
+E : Affine ℚ
+L : ℂ → ℂ
+--
+FullBSD/S61B.lean:224:11: error: unsolved goals
+case coboundary_onto
+E : Affine ℚ
+L : ℂ → ℂ
+--
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT S61B.lean 1
+===== S61C.lean
+FullBSD/S61C.lean:124:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -?b + ?a
+in the target expression
+  -({
+            toCompletion :=
+              ↑((WithVal.equiv (IsDedekindDomain.HeightOneSpectrum.valuation ℚ p)).symm
+--
+FullBSD/S61C.lean:197:45: error: unsolved goals
+case selmer_vs_order
+E : Affine ℚ
+L : ℂ → ℂ
+--
+FullBSD/S61C.lean:224:11: error: unsolved goals
+case coboundary_onto
+E : Affine ℚ
+L : ℂ → ℂ
+--
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT S61C.lean 1

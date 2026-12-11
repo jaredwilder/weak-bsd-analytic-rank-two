@@ -1,0 +1,45 @@
+===== S7.lean
+
+FullBSD/S7.lean:130:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+FullBSD/S7.lean:3314:71: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hmero : MeromorphicAt L 1
+hcast : ↑(Module.finrank ℤ E.Point) = ↑↑(Module.finrank ℤ E.Point)
+⊢ Module.finrank ℤ E.Point = 0
+FullBSD/S7.lean:3315:4: error: unsolved goals
+case refine_2
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hmero : MeromorphicAt L 1
+hcast : ↑(Module.finrank ℤ E.Point) = ↑↑(Module.finrank ℤ E.Point)
+⊢ ¬L 1 = 0 ∧ Module.finrank ℤ E.Point = 0
+FullBSD/S7.lean:3316:4: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hmero : MeromorphicAt L 1
+hcast : ↑(Module.finrank ℤ E.Point) = ↑↑(Module.finrank ℤ E.Point)
+s : ℂ
+hs : s ∈ {1}ᶜ
+this : s - 1 ≠ 0
+⊢ L s = (s - 1) ^ ↑(Module.finrank ℤ E.Point) • (L s / (s - 1) ^ Module.finrank ℤ E.Point)
+FullBSD/S7.lean:3320:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite ↥E.tateShafarevich
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/S7.lean:3321:13: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+⊢ (if h₁ : MeromorphicAt L 1 then if h : meromorphicOrderAt L 1 = ⊤ then 0 else ⋯.choose 1 else 0) =
+    ↑(period E) * ↑(Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+      ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT S7.lean 1
