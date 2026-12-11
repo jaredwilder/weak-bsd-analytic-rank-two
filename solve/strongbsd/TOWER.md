@@ -115,6 +115,19 @@ for any topological group G and any continuous representation X:
 - `kerD1Equiv`: **degree-1 cocycles ≃ₗ continuous crossed homomorphisms** f(gh) = f(g) + g·f(h), via Φ ↦ Φ(1);
 - `mem_range_d0_iff`: **a cocycle is a coboundary iff its crossed homomorphism is principal**, f(g) = g·m − m.
 
+**Step 2, first pieces** (`sha/ShaKummer2.lean`, `sha/ShaKummer2.log`: 5 declarations, 0 errors; the Kummer
+algebra uses only `propext`):
+- `exists_two_smul_eq`: **every point of an elliptic curve over an algebraically closed field is twice a
+  point.** Solve the quartic N(x) = x₀·D(x), then the Weierstrass quadratic. Coprimality of N and D rules out
+  a 2-torsion root, and the sign of y is fixed at the end.
+- `kummer_crossed`, `kummer_add`, `kummer_torsion`, `kummer_principal_iff`: for any group acting on an
+  abelian group, σ ↦ σQ − Q is an additive crossed homomorphism into M[N]. It is principal inside M[N]
+  **iff** P is N times an invariant point. This is the injectivity of E(K)/N → H¹(G_K, E[N]).
+
+What blocks odd N: Mathlib defines the division polynomials but does not yet prove x(nP) = Φₙ/Ψₙ² (an
+open TODO in Mathlib). N-divisibility of E(K̄) for odd N needs that formula first. The 2-part goes ahead
+now; the odd part is an infrastructure build of its own.
+
 ## 3. Measurement warning (HoleProbe, again)
 
 Elaborating a named hole (`?x`) inside a nested `have … := by …` or `obtain … := ?x` can be **silent**: at fz82
