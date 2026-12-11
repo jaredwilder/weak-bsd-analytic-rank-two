@@ -40,7 +40,9 @@ on its own, and the receipt is a `#print axioms` line.
 
 | T18 | `neronTate_sum_left`, `canonical_lincomb`, `quad_shift`, `quad_bound`, `regulator_ne_zero` | **The regulator of every elliptic curve over ℚ is nonzero.** ĥ(Σ vᵢPᵢ) = vᵀGv for integer v. If det G = 0, take a null vector w; the lattice points Σ round(t·wᵢ)Pᵢ then have canonical height ≤ Σ\|Gᵢⱼ\| for every t, so Northcott leaves only finitely many. But they are pairwise distinct once t is spaced by 2/\|w_{i₀}\|. This needs no positivity argument. |
 
-48 declarations, 0 errors (`tower/Tower.log`).
+| T19 | `minimalDiscriminant_ne_bot`, `disc_factor_pos`, `psi2Sq_pos_eventually`, `realPeriod_pos`, `period_ne_zero_of_integrable` | **Period ≠ 0, given integrability of the real-period integrand.** The minimal discriminant ideal is nonzero, so the discriminant factor is positive. ℚ has one infinite place, and it is real. The real period 2∫dx/√F is positive once integrable, because F > 0 on a half-line. The integrability itself is the one input left open. |
+
+53 declarations, 0 errors (`tower/Tower.log`).
 
 To reproduce on a FormalConjectures checkout (pin in `deps/FC_SHA.txt`, toolchain and manifest in
 `deps/box_sources/`, with the Stoll port under `deps/box_sources/FormalConjecturesForMathlib/...`):
@@ -54,7 +56,7 @@ lake env lean solve/strongbsd/tower/Tower.lean
 The theorem text is character-identical to the frozen statement:
 `theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E`.
 It was re-frozen on 12-11 against the sorry-free T1 target, with the operator's approval. The last kernel fire
-is `frozen/logs/fz87.log` (it imports `Tower`). The file is **not CLEAN**.
+is `frozen/logs/fz88.log` (it imports `Tower`). The file is **not CLEAN**.
 
 **Regulator ≠ 0 is closed inside the theorem** (fz87, from T18).
 
@@ -63,7 +65,7 @@ vanishing at s = 1 from T14. That replaced the longer Euler-product logarithm ro
 older route is kept in the git history and in the S-series. What remains is upstream continuation plus the
 arithmetic core.
 
-The open obligations at fz87 are listed below. They are taken from the source, not from the error list, for
+The open obligations at fz88 are listed below. They are taken from the source, not from the error list, for
 the reason in §3: `sha_uniform_exponent` is an `obtain … := ?x` hole and is again missing from the error list.
 
 | Obligation | Where | Kind |
@@ -71,10 +73,10 @@ the reason in §3: `sha_uniform_exponent` is an `obtain … := ?x` hole and is a
 | `HasseWeil.exists_hasMeromorphicContinuation` | upstream FormalConjectures | Prints `sorryAx` upstream. Over ℚ it follows from modularity, which is not yet formalized. |
 | `order_le_rank_euler_system`, `rank_le_order_regulator` | FROZEN2 order branch | Analytic rank = algebraic rank, in both directions. |
 | `sha_uniform_exponent`, `selmer_N_finite` | FROZEN2 Sha branch | Finiteness of Sha. Finite Sha[n] for each n does not imply finite Sha (ℚ/ℤ is a counterexample); a uniform exponent is the real input. |
-| `period_nonzero`, `bsd_leading_identity` | FROZEN2 leading branch | The real period, and the BSD leading-coefficient identity. |
+| `real_period_integrable`, `bsd_leading_identity` | FROZEN2 leading branch | Integrability of 1/√F on {F > 0} (F the 2-division cubic, simple roots since Δ ≠ 0; this is all that period ≠ 0 still needs, via T19), and the BSD leading-coefficient identity. |
 
-Next are the arithmetic shots. Period ≠ 0 is established mathematics that still needs formalizing; it is an
-integral over the real points, so how hard it is depends on how FormalConjectures defines `period`. Rank
+Next are the arithmetic shots. Period ≠ 0 now needs only integrability: |x|^(-3/2) decay at infinity and
+|x − e|^(-1/2) singularities at the simple real roots. That is established analysis that still needs formalizing. Rank
 equality, finiteness of Sha and the leading identity are the conjecture itself.
 
 ## 3. Measurement warning (HoleProbe, again)

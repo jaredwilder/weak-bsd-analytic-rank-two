@@ -880,6 +880,73 @@ theorem regulator_ne_zero : Affine.Point.regulator E ≠ 0 := by
 
 end Heights
 
+/-! ## T19. The period: every factor except the real period's integrability
+
+`period E = (|N(Δ)| / N(𝔇_min))^(1/12) · ∏_{v | ∞} Ω_v`. Over ℚ there is one infinite place, real, and
+`Ω_ℝ = 2 ∫ dx / √F(x)` with F the 2-division cubic (integrand 0 where F ≤ 0). -/
+
+theorem minimalDiscriminant_ne_bot (W : WeierstrassCurve ℚ) : W.minimalDiscriminant ≠ ⊥ := by
+  unfold WeierstrassCurve.minimalDiscriminant
+  refine finprod_induction (fun I : Ideal (_root_.NumberField.RingOfIntegers ℚ) => I ≠ ⊥) ?_ ?_ ?_
+  · simp
+  · intro x y hx hy
+    rw [Ne, ← Ideal.zero_eq_bot] at *
+    exact mul_ne_zero hx hy
+  · intro v
+    rw [Ne, ← Ideal.zero_eq_bot]
+    exact pow_ne_zero _ (by rw [Ideal.zero_eq_bot]; exact v.ne_bot)
+
+theorem disc_factor_pos (W : WeierstrassCurve ℚ) [W.IsElliptic] :
+    0 < (|(Algebra.norm ℚ W.Δ : ℝ)| / W.minimalDiscriminant.absNorm) ^ (1 / 12 : ℝ) := by
+  apply Real.rpow_pos_of_pos
+  apply div_pos
+  · rw [Algebra.norm_self, MonoidHom.id_apply]
+    exact abs_pos.mpr (by exact_mod_cast W.isUnit_Δ.ne_zero)
+  · exact_mod_cast Nat.pos_of_ne_zero
+      (fun h => minimalDiscriminant_ne_bot W (Ideal.absNorm_eq_zero_iff.mp h))
+
+theorem psi2Sq_pos_eventually (W : WeierstrassCurve ℝ) :
+    ∃ R, ∀ x, R < x → 0 < W.Ψ₂Sq.eval x := by
+  refine ⟨1 + |W.b₂| + 2 * |W.b₄| + |W.b₆|, fun x hx => ?_⟩
+  simp only [WeierstrassCurve.Ψ₂Sq, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+    Polynomial.eval_pow, Polynomial.eval_X]
+  have hx1 : 1 < x := by linarith [abs_nonneg W.b₂, abs_nonneg W.b₄, abs_nonneg W.b₆]
+  have h2 : -(|W.b₂| * x ^ 2) ≤ W.b₂ * x ^ 2 := by
+    have := neg_abs_le W.b₂; nlinarith [sq_nonneg x]
+  have h4 : -(2 * |W.b₄| * x) ≤ 2 * W.b₄ * x := by
+    have := neg_abs_le W.b₄; nlinarith
+  have h6 : -|W.b₆| ≤ W.b₆ := neg_abs_le _
+  have hx2 : 0 < x ^ 2 := by positivity
+  nlinarith [abs_nonneg W.b₂, abs_nonneg W.b₄, abs_nonneg W.b₆, mul_pos hx2 (by linarith : (0:ℝ) < x - 1)]
+
+/-- The real period is positive once its integrand is integrable. -/
+theorem realPeriod_pos (W : WeierstrassCurve ℝ) (hint : MeasureTheory.Integrable W.realPeriodIntegrand) :
+    0 < W.realPeriod := by
+  unfold WeierstrassCurve.realPeriod
+  have hnn : 0 ≤ W.realPeriodIntegrand := fun x => by
+    unfold WeierstrassCurve.realPeriodIntegrand; positivity
+  have hpos : 0 < ∫ x, W.realPeriodIntegrand x := by
+    rw [MeasureTheory.integral_pos_iff_support_of_nonneg hnn hint]
+    obtain ⟨R, hR⟩ := psi2Sq_pos_eventually W
+    have hsub : Set.Ioi R ⊆ Function.support W.realPeriodIntegrand := fun x hx => by
+      unfold WeierstrassCurve.realPeriodIntegrand
+      exact (inv_pos.mpr (Real.sqrt_pos.mpr (hR x hx))).ne'
+    exact lt_of_lt_of_le (by simp) (MeasureTheory.measure_mono hsub)
+  linarith
+
+/-- **period ≠ 0 over ℚ, given integrability of the real-period integrand.** -/
+theorem period_ne_zero_of_integrable (E : Affine ℚ) [E.IsElliptic]
+    (hint : ∀ φ : ℚ →+* ℝ,
+      MeasureTheory.Integrable ((E : WeierstrassCurve ℚ).map φ).realPeriodIntegrand) :
+    (E : WeierstrassCurve ℚ).period ≠ 0 := by
+  unfold WeierstrassCurve.period
+  refine mul_ne_zero (disc_factor_pos (E : WeierstrassCurve ℚ)).ne' ?_
+  rw [Finset.prod_ne_zero_iff]
+  intro v _
+  have hv : v.IsReal := Subsingleton.elim Rat.infinitePlace v ▸ Rat.isReal_infinitePlace
+  rw [dif_pos hv]
+  exact (realPeriod_pos _ (hint _)).ne'
+
 end FullBSDTower
 
 #print axioms FullBSDTower.NumberField.StrongBSD
@@ -930,3 +997,8 @@ end FullBSDTower
 #print axioms FullBSDTower.quad_shift
 #print axioms FullBSDTower.quad_bound
 #print axioms FullBSDTower.regulator_ne_zero
+#print axioms FullBSDTower.minimalDiscriminant_ne_bot
+#print axioms FullBSDTower.disc_factor_pos
+#print axioms FullBSDTower.psi2Sq_pos_eventually
+#print axioms FullBSDTower.realPeriod_pos
+#print axioms FullBSDTower.period_ne_zero_of_integrable

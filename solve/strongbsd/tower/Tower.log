@@ -250,6 +250,9 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Tower.lean:883:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
 'FullBSDTower.NumberField.StrongBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.NumberField.bsdQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.residueField_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -298,3 +301,8 @@ Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 'FullBSDTower.quad_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.quad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.regulator_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.minimalDiscriminant_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.disc_factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.psi2Sq_pos_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.realPeriod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.period_ne_zero_of_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
