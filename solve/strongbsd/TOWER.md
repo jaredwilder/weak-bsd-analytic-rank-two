@@ -124,6 +124,25 @@ algebra uses only `propext`):
   abelian group, σ ↦ σQ − Q is an additive crossed homomorphism into M[N]. It is principal inside M[N]
   **iff** P is N times an invariant point. This is the injectivity of E(K)/N → H¹(G_K, E[N]).
 
+- `lift_torsion`, `lift_torsion_crossed`: if N·f is the principal crossed homomorphism of m and m = N·m',
+  then f minus the principal crossed homomorphism of m' is still crossed and takes values in M[N]. For
+  N = 2, `exists_two_smul_eq` supplies m' in E(K̄).
+
+**Step 2b** (`sha/ShaH1Class.lean`, `sha/ShaH1Class.log`: 5 declarations, 0 errors, standard axioms only).
+FormalConjectures' Sha sits in the abstract homology object `continuousCohomology 1 A`. Reusing Mathlib's
+explicit kernel/cokernel homology data for topological modules:
+- `classOf`: the H¹ class of a degree-1 cocycle;
+- `classOf_surjective`: every class comes from a cocycle;
+- `classOf_eq_zero_iff`: a class is zero iff its cocycle is a coboundary;
+- `classOf_add`, `classOf_nsmul`: the class map is additive.
+
+Chained together: a class c with 2c = 0 comes from a cocycle with 2·cocycle a coboundary. Its crossed
+homomorphism then shifts, by a principal one, to an E[2]-valued crossed homomorphism. **Next:**
+1. identify Mathlib's degree-1 short complex with the `d 1 2` used in step 1, to join `classOf` with
+   `kerD1Equiv`;
+2. instantiate M = E(ℚ̄) through FormalConjectures' `galoisRepresentation`;
+3. the local conditions.
+
 What blocks odd N: Mathlib defines the division polynomials but does not yet prove x(nP) = Φₙ/Ψₙ² (an
 open TODO in Mathlib). N-divisibility of E(K̄) for odd N needs that formula first. The 2-part goes ahead
 now; the odd part is an infrastructure build of its own.

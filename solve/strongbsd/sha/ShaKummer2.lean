@@ -100,6 +100,20 @@ theorem kummer_principal_iff (n : ℕ) {P Q : M} (hQ : n • Q = P) :
     refine ⟨Q - R, by rw [smul_sub, hQ, hnR, sub_self], fun σ => ?_⟩
     simp only [kummer, smul_sub, hR]; abel
 
+/-- **Lifting an N-torsion class into M[N].** If N•f is the principal crossed homomorphism of m and
+m = N•m', then f minus the principal crossed homomorphism of m' takes values in M[N]. With M = E(K̄)
+and N = 2, `exists_two_smul_eq` supplies m'. -/
+theorem lift_torsion (n : ℕ) (f : G → M) {m m' : M} (hm : n • m' = m)
+    (hn : ∀ g : G, n • f g = g • m - m) (g : G) :
+    n • (f g - (g • m' - m')) = 0 := by
+  rw [smul_sub, hn, smul_sub, smul_comm n g m', hm, sub_self]
+
+theorem lift_torsion_crossed {f : G → M} (hf : ∀ σ τ : G, f (σ * τ) = f σ + σ • f τ) (m' : M)
+    (σ τ : G) :
+    (fun g => f g - (g • m' - m')) (σ * τ) =
+      (fun g => f g - (g • m' - m')) σ + σ • (fun g => f g - (g • m' - m')) τ := by
+  simp only [hf, mul_smul, smul_sub, smul_add]; abel
+
 end Kummer
 
 end FullBSDSha
@@ -109,3 +123,5 @@ end FullBSDSha
 #print axioms FullBSDSha.kummer_add
 #print axioms FullBSDSha.kummer_torsion
 #print axioms FullBSDSha.kummer_principal_iff
+#print axioms FullBSDSha.lift_torsion
+#print axioms FullBSDSha.lift_torsion_crossed
