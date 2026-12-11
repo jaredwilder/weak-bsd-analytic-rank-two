@@ -1,0 +1,96 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:58:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:88:26: error(lean.unknownIdentifier): Unknown constant `ArithmeticFunction.IsMultiplicative.ppow_of_support`
+FullBSD/FROZEN2_fullBSD_Q.lean:93:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ArithmeticFunction.eulerProduct ?m.415) (?m.422 ^ ?m.424 * ?m.423)
+in the target expression
+  ‖↑((LFunction E) (p ^ k * a))‖ ≤ ↑(p ^ k * a) ^ 2
+
+case prime_pow_mul
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih : ‖↑((LFunction E) a)‖ ≤ ↑a ^ 2
+⊢ ‖↑((LFunction E) (p ^ k * a))‖ ≤ ↑(p ^ k * a) ^ 2
+FullBSD/FROZEN2_fullBSD_Q.lean:94:70: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.441 = ?m.441
+but is expected to have type
+  p ≠ p
+in the application
+  (Nat.coprime_primes hp hp).mpr rfl
+FullBSD/FROZEN2_fullBSD_Q.lean:98:8: error: Type mismatch: After simplification, term
+  hpt n
+ has type
+  |↑((LFunction E) n)| ≤ ↑n ^ 2
+but is expected to have type
+  |↑((LFunction E) n)| ≤ ↑n ^ (3 - 1)
+FullBSD/FROZEN2_fullBSD_Q.lean:100:78: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+⊢ (ArithmeticFunction.eulerProduct fun p =>
+        localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+          E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+      1 =
+    1
+FullBSD/FROZEN2_fullBSD_Q.lean:103:50: error(lean.invalidField): Invalid field `map`: The environment does not contain `ZeroHom.map`, so it is not possible to project the field `map` from an expression
+  LFunction E
+of type `ZeroHom ℕ ℤ`
+FullBSD/FROZEN2_fullBSD_Q.lean:103:80: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+FullBSD/FROZEN2_fullBSD_Q.lean:43:2: error: unsolved goals
+case order_eq_rank
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:113:16: error: Type mismatch
+  E.tateShafarevich
+has type
+  AddSubgroup ↑(continuousCohomology 1 E.galoisRepresentation).toModuleCat
+but is expected to have type
+  Set ?m.513
+FullBSD/FROZEN2_fullBSD_Q.lean:130:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.

@@ -1,0 +1,30 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S1.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S1.lean:17:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @Eq (WithTop ℤ) (meromorphicOrderAt L 1) ↑?m.63
+in the target expression
+  @Eq (WithTop ℤ) (meromorphicOrderAt L 1) ↑(Module.finrank ℤ E.Point)
+
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hmero : MeromorphicAt L 1
+⊢ meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+FullBSD/S1.lean:24:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↥E.tateShafarevich
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/S1.lean:25:13: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+⊢ (if h₁ : MeromorphicAt L 1 then if h : meromorphicOrderAt L 1 = ⊤ then 0 else ⋯.choose 1 else 0) =
+    ↑(period E) * ↑(Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+      ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+LEAN_EXIT 1

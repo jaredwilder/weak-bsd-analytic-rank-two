@@ -1,0 +1,28 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S4.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S4.lean:16:46: error(lean.invalidField): Invalid field `meromorphicOrderAt_ne_top_iff_eventually_ne_zero`: The environment does not contain `Exists.meromorphicOrderAt_ne_top_iff_eventually_ne_zero`, so it is not possible to project the field `meromorphicOrderAt_ne_top_iff_eventually_ne_zero` from an expression
+  hmero
+of type
+  ∃ n, AnalyticAt ℂ (fun z => (z - 1) ^ n • L z) 1
+FullBSD/S4.lean:20:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑(Module.finrank ℤ E.Point)
+ b := n
+FullBSD/S4.lean:22:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite ↑↑E.tateShafarevich
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/S4.lean:23:13: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+⊢ (if h₁ : MeromorphicAt L 1 then if h : meromorphicOrderAt L 1 = ⊤ then 0 else ⋯.choose 1 else 0) =
+    ↑(period E) * ↑(Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+      ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2

@@ -1,0 +1,124 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:58:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:94:23: error: typeclass instance problem is stuck
+  IsFractionRing ?m.413 ?m.417
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, fourth, and fifth type arguments to `IsFractionRing` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+FullBSD/FROZEN2_fullBSD_Q.lean:75:82: error: unsolved goals
+case e'_4
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+n : ℕ
+hn : n ≠ 0
+hpt : ∀ (m : ℕ), ‖↑((LFunction E) m)‖ ≤ ↑m ^ 2
+h : ‖↑((LFunction E) n)‖ ≤ ↑n ^ 2
+⊢ 1 * ↑n ^ (3 - 1) = ↑n ^ 2
+FullBSD/FROZEN2_fullBSD_Q.lean:120:78: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+⊢ (ArithmeticFunction.eulerProduct fun p =>
+        localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+          E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+      1 =
+    1
+FullBSD/FROZEN2_fullBSD_Q.lean:133:18: error(lean.invalidField): Invalid field `ne_zero`: The environment does not contain `Function.ne_zero`, so it is not possible to project the field `ne_zero` from an expression
+  hprod
+of type
+  ?m.698 ∈ nhds (∑' (n : ℕ), g n) →
+    ?m.698 ∈
+      Filter.map (fun s => ∏ b ∈ s, (fun p => ∑' (e : ℕ), g (↑p ^ e)) b)
+        (SummationFilter.unconditional Nat.Primes).filter
+FullBSD/FROZEN2_fullBSD_Q.lean:47:45: error: unsolved goals
+case twisted_multiplicative
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+hmul : (Int.cast ∘ ⇑(LFunction E)) 1 = 1
+habs : Summable fun n => ‖LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n‖
+g : ArithmeticFunction ℂ := { toFun := fun n => LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n, map_zero' := ⋯ }
+⊢ g.IsMultiplicative
+FullBSD/FROZEN2_fullBSD_Q.lean:43:2: error: unsolved goals
+case order_eq_rank
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:142:81: error: unsolved goals
+case selmer_N_finite
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+N : ℕ
+hN0 : 0 < N
+hN : ∀ c ∈ E.tateShafarevich, N • c = 0
+⊢ {c | c ∈ E.tateShafarevich ∧ N • c = 0}.Finite
+FullBSD/FROZEN2_fullBSD_Q.lean:167:6: error(lean.unknownIdentifier): Unknown constant `Module.Finite.finite_torsion`
+FullBSD/FROZEN2_fullBSD_Q.lean:166:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:178:4: error: Type mismatch
+  (eq_div_iff ?den_ne).mpr ?bsd_leading_identity
+has type
+  ?m.889 = ?m.887 / ?m.888
+but is expected to have type
+  meromorphicTrailingCoeffAt L 1 =
+    ↑(period E * Affine.Point.regulator E * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+        (√|↑(NumberField.discr ℚ)| * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2))

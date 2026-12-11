@@ -1,0 +1,45 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S3.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S3.lean:18:71: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hmero : MeromorphicAt L 1
+hcast : ↑(Module.finrank ℤ E.Point) = ↑↑(Module.finrank ℤ E.Point)
+⊢ Module.finrank ℤ E.Point = 0
+FullBSD/S3.lean:19:4: error: unsolved goals
+case refine_2
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hmero : MeromorphicAt L 1
+hcast : ↑(Module.finrank ℤ E.Point) = ↑↑(Module.finrank ℤ E.Point)
+⊢ ¬L 1 = 0 ∧ Module.finrank ℤ E.Point = 0
+FullBSD/S3.lean:20:4: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hmero : MeromorphicAt L 1
+hcast : ↑(Module.finrank ℤ E.Point) = ↑↑(Module.finrank ℤ E.Point)
+s : ℂ
+hs : s ∈ {1}ᶜ
+this : s - 1 ≠ 0
+⊢ L s = (s - 1) ^ ↑(Module.finrank ℤ E.Point) • (L s / (s - 1) ^ Module.finrank ℤ E.Point)
+FullBSD/S3.lean:24:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite ↥E.tateShafarevich
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/S3.lean:25:13: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+⊢ (if h₁ : MeromorphicAt L 1 then if h : meromorphicOrderAt L 1 = ⊤ then 0 else ⋯.choose 1 else 0) =
+    ↑(period E) * ↑(Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+      ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2

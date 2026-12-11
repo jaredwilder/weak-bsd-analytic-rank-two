@@ -1,0 +1,388 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S56A.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S56A.lean:44:86: error: Application type mismatch: The argument
+  k
+has type
+  ℚ
+but is expected to have type
+  IsDedekindDomain.HeightOneSpectrum ?m.504
+in the application
+  IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation' k
+FullBSD/S56A.lean:42:59: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+φ : NumberField.RingOfIntegers ℚ →+*
+  IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p) :=
+  (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)).comp
+    (algebraMap (NumberField.RingOfIntegers ℚ) ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+a : ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)
+hopen : IsOpen {z | Valued.v (z - ↑a) < 1}
+k : ℚ
+hk : (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p)) k ∈ {z | Valued.v (z - ↑a) < 1}
+hkv : Valued.v ((algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p)) k) ≤ 1
+⊢ ∃ n,
+    ∃ d ∉ p.asIdeal,
+      True ∧ k = (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n / (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d
+FullBSD/S56A.lean:49:14: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:50:14: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:62:37: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+FullBSD/S56A.lean:75:95: error: Application type mismatch: The argument
+  q
+has type
+  ℚ
+but is expected to have type
+  IsDedekindDomain.HeightOneSpectrum ?m.936
+in the application
+  IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation' q
+FullBSD/S56A.lean:96:12: error: Tactic `rfl` failed: The left-hand side
+  -(↑((algebraMap (NumberField.RingOfIntegers ℚ) ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)) n) *
+        ↑((algebraMap (NumberField.RingOfIntegers ℚ) ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+            d') -
+      ↑a)
+is not definitionally equal to the right-hand side
+  ↑a -
+    (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+        ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n) *
+      (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+        ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d')
+
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+φ : NumberField.RingOfIntegers ℚ →+*
+  IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p) :=
+  (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)).comp
+    (algebraMap (NumberField.RingOfIntegers ℚ) ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+a : ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)
+hopen : IsOpen {z | Valued.v (z - ↑a) < 1}
+n d : NumberField.RingOfIntegers ℚ
+hd : d ∉ p.asIdeal
+hp : True
+hk :
+  (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+      ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n / (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d) ∈
+    {z | Valued.v (z - ↑a) < 1}
+hkv :
+  Valued.v
+      ((algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+        ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n / (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d)) ≤
+    1
+d' : NumberField.RingOfIntegers ℚ
+hd' : d * d' - 1 ∈ p.asIdeal
+h1 :
+  Valued.v
+      (↑a -
+        (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n / (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d)) <
+    1
+hd0 : (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d ≠ 0
+h2 :
+  Valued.v
+      ((algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n / (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d) -
+        (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n * (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d')) <
+    1
+h3 :
+  Valued.v
+      (↑a -
+        (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n * (algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d')) <
+    1
+⊢ -(↑((algebraMap (NumberField.RingOfIntegers ℚ) ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p)) n) *
+          ↑((algebraMap (NumberField.RingOfIntegers ℚ) ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              d') -
+        ↑a) =
+    ↑a -
+      (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) n) *
+        (algebraMap ℚ (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          ((algebraMap (NumberField.RingOfIntegers ℚ) ℚ) d')
+FullBSD/S56A.lean:107:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:110:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:112:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:137:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:144:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:171:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:176:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:169:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:168:45: error: unsolved goals
+case selmer_vs_order
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this✝ : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+this : Finite ↑{t | 2 • t = 0}
+T2 : Finset E.Point := ⋯.toFinset
+hT2 : ∀ t ∈ T2, 2 • t = 0
+hlowB : 2 ^ Module.finrank ℤ E.Point * T2.card ≤ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range)
+⊢ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range) ≤ 2 ^ r * T2.card
+FullBSD/S56A.lean:196:17: warning: `AddMonoid.IsTorsion` has been deprecated: Use `IsAddTorsion` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.IsTorsion` to `IsAddTorsion x`).
+FullBSD/S56A.lean:211:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:212:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:218:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S56A.lean:195:11: error: unsolved goals
+case coboundary_onto
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this✝ : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+htors : AddMonoid.IsTorsion ↥E.tateShafarevich
+hfg : AddGroup.FG ↥E.tateShafarevich
+n : ℕ
+hn : 0 < n
+hkill : ∀ (g : ↥E.tateShafarevich), n • g = 0
+Sbad : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)) := ?bad_primes
+hSfin : Sbad.Finite
+this : NeZero n
+hSelFin : Finite ↥IsDedekindDomain.selmerGroup
+⊢ ∃ f, Function.Surjective f
+
+case bad_primes_finite
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+htors : AddMonoid.IsTorsion ↥E.tateShafarevich
+hfg : AddGroup.FG ↥E.tateShafarevich
+n : ℕ
+hn : 0 < n
+hkill : ∀ (g : ↥E.tateShafarevich), n • g = 0
+Sbad : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)) := ?bad_primes
+⊢ Sbad.Finite
+
+case bad_primes
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+htors : AddMonoid.IsTorsion ↥E.tateShafarevich
+hfg : AddGroup.FG ↥E.tateShafarevich
+n : ℕ
+hn : 0 < n
+hkill : ∀ (g : ↥E.tateShafarevich), n • g = 0
+⊢ Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ))
+
+case sha_finitely_generated
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+htors : AddMonoid.IsTorsion ↥E.tateShafarevich
+⊢ AddGroup.FG ↥E.tateShafarevich
+
+case h1_torsion
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+⊢ AddMonoid.IsTorsion ↥E.tateShafarevich
+FullBSD/S56A.lean:93:23: warning: This simp argument is unused:
+  neg_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletionIntegers_apply, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullBSD/S56A.lean:93:32: warning: This simp argument is unused:
+  IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletionIntegers_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_sub, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

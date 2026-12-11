@@ -1,0 +1,299 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S12.lean:16:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S12.lean:130:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+FullBSD/S12.lean:3417:64: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullBSD/S12.lean:3444:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:3446:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FullBSD/S12.lean:3457:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S12.lean:3469:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:3477:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:3488:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S12.lean:3492:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:3532:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:3537:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:3543:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FullBSD/S12.lean:3556:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S12.lean:3598:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullBSD/S12.lean:3600:81: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullBSD/S12.lean:3598:41: warning: Unused tactic linter: `linear_combination -h2 - h3` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullBSD/S12.lean:3600:81: warning: Unused tactic linter: `linear_combination (r1 + r2 + r3) * h2 + (r1 + r2 + r3) * h3` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullBSD/S12.lean:3620:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S12.lean:3650:45: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self, mul_zero, zero_mul] at hA hB
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullBSD/S12.lean:3668:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S12.lean:3690:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S12.lean:3715:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:3775:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:3791:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S12.lean:3846:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:3847:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:3828:25: warning: This simp argument is unused:
+  CharTwo.add_self_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [two_zsmul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullBSD/S12.lean:3911:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:3909:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:3913:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:3948:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:3954:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FullBSD/S12.lean:3981:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:3987:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:4007:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:4015:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:4071:8: warning: declaration uses `sorry`
+FullBSD/S12.lean:4100:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullBSD/S12.lean:4109:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullBSD/S12.lean:4098:28: warning: Unused tactic linter: `decide` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullBSD/S12.lean:4100:4: warning: Unused tactic linter: `(
+  intro hs
+  have hirr := Nat.prime_five.irrational_sqrt
+  obtain ⟨q, hq⟩ := hs
+  apply hirr
+  refine ⟨|q|, ?_⟩
+  rw [Rat.cast_abs, ← Real.sqrt_sq_eq_abs]
+  congr 1
+  have : ((5 : ℚ) : ℝ) = ((q * q : ℚ) : ℝ) := by rw [hq]
+  push_cast at this ⊢; rw [this]; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullBSD/S12.lean:4109:4: warning: Unused tactic linter: `sorry` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullBSD/S12.lean:4240:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:4246:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FullBSD/S12.lean:4264:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:4269:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FullBSD/S12.lean:4283:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S12.lean:4307:48: error: Application type mismatch: The argument
+  AnalyticAt.analyticOrderAt_ne_top (hA.left 1)
+has type
+  analyticOrderAt L 1 ≠ ⊤ ↔
+    ∃ g, AnalyticAt ℂ g 1 ∧ g 1 ≠ 0 ∧ L =ᶠ[nhds 1] fun z => (z - 1) ^ analyticOrderNatAt L 1 • g z
+but is expected to have type
+  analyticOrderAt ?m.65 ?m.66 ≠ ⊤
+in the application
+  Nat.cast_analyticOrderNatAt (AnalyticAt.analyticOrderAt_ne_top (hA.left 1))
+FullBSD/S12.lean:4315:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↥E.tateShafarevich
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/S12.lean:4316:13: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+L' : ℂ → ℂ
+hM' : HasMeromorphicContinuation E L'
+hord' : meromorphicOrderAt L' 1 = ↑(Module.finrank ℤ E.Point)
+hLL : meromorphicOrderAt L 1 = meromorphicOrderAt L' 1
+⊢ (if h₁ : MeromorphicAt L 1 then if h : meromorphicOrderAt L 1 = ⊤ then 0 else ⋯.choose 1 else 0) =
+    ↑(period E) * ↑(Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+      ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+FullBSD/S12.lean:4301:77: error: unsolved goals
+case pos
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+⊢ r ≤ Module.finrank ℤ E.Point
+
+case T2
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+⊢ Finset E.Point
+
+case card
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+⊢ Finset.card ?T2 = 4
+
+case tors
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+⊢ ∀ t ∈ ?T2, 2 • t = 0
+
+case desc
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+⊢ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range) ≤ 4 * 2 ^ r
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

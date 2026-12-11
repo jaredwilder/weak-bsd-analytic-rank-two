@@ -1,0 +1,263 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S53.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S53.lean:30:14: error: Type mismatch
+  IsOpen.preimage (Continuous.sub continuous_id continuous_const) (Valued.isOpen_ball ?m.221 1)
+has type
+  IsOpen[Valued.toUniformSpace.toTopologicalSpace] ((id - fun x => ?m.224) ⁻¹' {x | Valued.v.restrict x < 1})
+but is expected to have type
+  IsOpen {z | Valued.v (z - ↑a) < 1}
+FullBSD/S53.lean:37:69: error: Type mismatch: After simplification, term
+  hd
+ has type
+  d ∉ p.asIdeal
+but is expected to have type
+  ?m.339 - 1 ∈ Ideal.jacobson ?m.338
+FullBSD/S53.lean:53:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:56:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:58:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:83:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:90:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:117:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:122:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:115:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:114:45: error: unsolved goals
+case selmer_vs_order
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this✝ : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+this : Finite ↑{t | 2 • t = 0}
+T2 : Finset E.Point := ⋯.toFinset
+hT2 : ∀ t ∈ T2, 2 • t = 0
+hlowB : 2 ^ Module.finrank ℤ E.Point * T2.card ≤ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range)
+⊢ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range) ≤ 2 ^ r * T2.card
+FullBSD/S53.lean:142:17: warning: `AddMonoid.IsTorsion` has been deprecated: Use `IsAddTorsion` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.IsTorsion` to `IsAddTorsion x`).
+FullBSD/S53.lean:157:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:158:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:164:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S53.lean:141:11: error: unsolved goals
+case coboundary_onto
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this✝ : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+htors : AddMonoid.IsTorsion ↥E.tateShafarevich
+hfg : AddGroup.FG ↥E.tateShafarevich
+n : ℕ
+hn : 0 < n
+hkill : ∀ (g : ↥E.tateShafarevich), n • g = 0
+Sbad : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)) := ?bad_primes
+hSfin : Sbad.Finite
+this : NeZero n
+hSelFin : Finite ↥IsDedekindDomain.selmerGroup
+⊢ ∃ f, Function.Surjective f
+
+case bad_primes_finite
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+htors : AddMonoid.IsTorsion ↥E.tateShafarevich
+hfg : AddGroup.FG ↥E.tateShafarevich
+n : ℕ
+hn : 0 < n
+hkill : ∀ (g : ↥E.tateShafarevich), n • g = 0
+Sbad : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)) := ?bad_primes
+⊢ Sbad.Finite
+
+case bad_primes
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+htors : AddMonoid.IsTorsion ↥E.tateShafarevich
+hfg : AddGroup.FG ↥E.tateShafarevich
+n : ℕ
+hn : 0 < n
+hkill : ∀ (g : ↥E.tateShafarevich), n • g = 0
+⊢ Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ))
+
+case sha_finitely_generated
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+htors : AddMonoid.IsTorsion ↥E.tateShafarevich
+⊢ AddGroup.FG ↥E.tateShafarevich
+
+case h1_torsion
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+hup : Module.finrank ℤ E.Point ≤ r
+hrank : Module.finrank ℤ E.Point = r
+horder : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+⊢ AddMonoid.IsTorsion ↥E.tateShafarevich
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

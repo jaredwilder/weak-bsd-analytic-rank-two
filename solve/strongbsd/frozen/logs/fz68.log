@@ -1,0 +1,996 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:58:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:88:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:91:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:132:20: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:135:20: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:183:31: error: don't know how to synthesize implicit argument `b`
+  @And.intro (1 ≤ Nat.card ?m.1094) (Nat.card ?m.1094 ≤ 2 * p + 1 ∧ ↑↑1⁻¹ = ↑p + 1 - ↑(Nat.card ?m.1094))
+    ?point_count_pos ⟨?point_count_le, ?m.1101⟩
+context:
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : False
+⊢ Prop
+FullBSD/FROZEN2_fullBSD_Q.lean:183:31: error: don't know how to synthesize implicit argument `a`
+  @And.intro (1 ≤ Nat.card ?m.1094) (Nat.card ?m.1094 ≤ 2 * p + 1 ∧ ↑↑1⁻¹ = ↑p + 1 - ↑(Nat.card ?m.1094))
+    ?point_count_pos ⟨?point_count_le, ?m.1101⟩
+context:
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : False
+⊢ Prop
+FullBSD/FROZEN2_fullBSD_Q.lean:183:31: error: don't know how to synthesize implicit argument `b`
+  @And.intro (Nat.card ?m.1094 ≤ 2 * p + 1) (↑↑1⁻¹ = ↑p + 1 - ↑(Nat.card ?m.1094)) ?point_count_le ?m.1101
+context:
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : False
+⊢ Prop
+FullBSD/FROZEN2_fullBSD_Q.lean:183:31: error: don't know how to synthesize implicit argument `a`
+  @And.intro (Nat.card ?m.1094 ≤ 2 * p + 1) (↑↑1⁻¹ = ↑p + 1 - ↑(Nat.card ?m.1094)) ?point_count_le ?m.1101
+context:
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : False
+⊢ Prop
+FullBSD/FROZEN2_fullBSD_Q.lean:183:41: error: don't know how to synthesize placeholder for argument `α`
+context:
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : False
+⊢ Type ?u.471
+FullBSD/FROZEN2_fullBSD_Q.lean:185:58: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : ¬False
+hmult :
+  HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+    (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+⊢ -↑((PowerSeries.coeff 1) (↑↑p * PowerSeries.X ^ 2)) +
+      (↑p + 1 -
+        ↑(Nat.card
+            (reduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+                  (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+                    (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))).toAffine.Point)) =
+    1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+FullBSD/FROZEN2_fullBSD_Q.lean:187:26: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : ¬False
+hmult :
+  ¬HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝ :
+  HasSplitMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+    (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+⊢ 1 = -1
+FullBSD/FROZEN2_fullBSD_Q.lean:188:58: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : ¬False
+hmult :
+  ¬HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝¹ :
+  ¬HasSplitMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝ :
+  HasMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+    (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+⊢ False
+FullBSD/FROZEN2_fullBSD_Q.lean:168:94: error: unsolved goals
+case neg
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : 1 = 0
+hsplit : ¬False
+hmult :
+  ¬HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝¹ :
+  ¬HasSplitMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝ :
+  ¬HasMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+⊢ ∃ N,
+    1 ≤ N ∧
+      N ≤ 2 * p + 1 ∧
+        ↑(-↑1⁻¹ *
+              ∑ x ∈ Finset.HasAntidiagonal.antidiagonal 1,
+                if x.2 < 1 then (PowerSeries.coeff x.1) ↑1 * (PowerSeries.coeff x.2) ((↑1).invOfUnit 1) else 0) =
+          ↑p + 1 - ↑N
+
+case pos
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : ¬1 = 0
+h✝ : False
+⊢ ∃ N, 1 ≤ N ∧ N ≤ 2 * p + 1 ∧ ↑↑1⁻¹ = ↑p + 1 - ↑N
+
+case pos
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : ¬1 = 0
+h✝¹ : ¬False
+h✝ :
+  HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+    (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+⊢ ∃ N,
+    1 ≤ N ∧
+      N ≤ 2 * p + 1 ∧
+        ↑(-↑1⁻¹ *
+              ∑ x ∈ Finset.HasAntidiagonal.antidiagonal 1,
+                if x.2 < 1 then
+                  (PowerSeries.coeff x.1)
+                      ↑(1 -
+                            Polynomial.C
+                                (↑p + 1 -
+                                  ↑(Nat.card
+                                      (reduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+                                            (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+                                              (E.baseChange
+                                                (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                                  P)))).toAffine.Point)) *
+                              Polynomial.X +
+                          Polynomial.C ↑p * Polynomial.X ^ 2) *
+                    (PowerSeries.coeff x.2)
+                      ((↑(1 -
+                                Polynomial.C
+                                    (↑p + 1 -
+                                      ↑(Nat.card
+                                          (reduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+                                                (minimal
+                                                  (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+                                                  (E.baseChange
+                                                    (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                                      P)))).toAffine.Point)) *
+                                  Polynomial.X +
+                              Polynomial.C ↑p * Polynomial.X ^ 2)).invOfUnit
+                        1)
+                else 0) =
+          ↑p + 1 - ↑N
+
+case pos
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : ¬1 = 0
+h✝² : ¬False
+h✝¹ :
+  ¬HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝ :
+  HasSplitMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+    (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+⊢ ∃ N,
+    1 ≤ N ∧
+      N ≤ 2 * p + 1 ∧
+        ↑(-↑1⁻¹ *
+              ∑ x ∈ Finset.HasAntidiagonal.antidiagonal 1,
+                if x.2 < 1 then
+                  (PowerSeries.coeff x.1) ↑(1 - Polynomial.X) *
+                    (PowerSeries.coeff x.2) ((↑(1 - Polynomial.X)).invOfUnit 1)
+                else 0) =
+          ↑p + 1 - ↑N
+
+case pos
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : ¬1 = 0
+h✝³ : ¬False
+h✝² :
+  ¬HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝¹ :
+  ¬HasSplitMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝ :
+  HasMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+    (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+⊢ ∃ N,
+    1 ≤ N ∧
+      N ≤ 2 * p + 1 ∧
+        ↑(-↑1⁻¹ *
+              ∑ x ∈ Finset.HasAntidiagonal.antidiagonal 1,
+                if x.2 < 1 then
+                  (PowerSeries.coeff x.1) ↑(1 + Polynomial.X) *
+                    (PowerSeries.coeff x.2) ((↑(1 + Polynomial.X)).invOfUnit 1)
+                else 0) =
+          ↑p + 1 - ↑N
+
+case neg
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+ihj : ∀ m < 0 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ (↑m + 1) * ↑p ^ m
+P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+hq : Nat.card (IsLocalRing.ResidueField ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P)) = p
+hcoef :
+  (LFunction E) p =
+    (PowerSeries.coeff 1)
+      (localPowerSeries (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+hgood : ¬1 = 0
+h✝³ : ¬False
+h✝² :
+  ¬HasGoodReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝¹ :
+  ¬HasSplitMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+h✝ :
+  ¬HasMultiplicativeReduction (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ P))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ P)))
+⊢ ∃ N,
+    1 ≤ N ∧
+      N ≤ 2 * p + 1 ∧
+        ↑(-↑1⁻¹ *
+              ∑ x ∈ Finset.HasAntidiagonal.antidiagonal 1,
+                if x.2 < 1 then (PowerSeries.coeff x.1) ↑1 * (PowerSeries.coeff x.2) ((↑1).invOfUnit 1) else 0) =
+          ↑p + 1 - ↑N
+FullBSD/FROZEN2_fullBSD_Q.lean:219:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 * ?a
+in the target expression
+  (Int.cast ∘ ⇑(LFunction E)) n = ↑((LFunction E) n)
+
+case e'_3
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+hpt : ∀ (m : ℕ), ‖↑((LFunction E) m)‖ ≤ ↑m ^ 2
+h : ‖↑((LFunction E) n)‖ ≤ ↑n ^ 2
+⊢ (Int.cast ∘ ⇑(LFunction E)) n = ↑((LFunction E) n)
+FullBSD/FROZEN2_fullBSD_Q.lean:47:45: error: unsolved goals
+case log_factor_summable
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+hmul : (Int.cast ∘ ⇑(LFunction E)) 1 = 1
+habs : Summable fun n => ‖LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n‖
+g : ArithmeticFunction ℂ := { toFun := fun n => LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n, map_zero' := ⋯ }
+hg : g.IsMultiplicative
+hprod : HasProd (fun p => ∑' (e : ℕ), g (↑p ^ e)) (∑' (n : ℕ), g n)
+hfac : ∀ (p : Nat.Primes), ∑' (e : ℕ), g (↑p ^ e) ≠ 0
+⊢ Summable fun p => Complex.log (∑' (e : ℕ), g (↑p ^ e))
+
+case local_factor_ne_zero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+hmul : (Int.cast ∘ ⇑(LFunction E)) 1 = 1
+habs : Summable fun n => ‖LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n‖
+g : ArithmeticFunction ℂ := { toFun := fun n => LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n, map_zero' := ⋯ }
+hg : g.IsMultiplicative
+hprod : HasProd (fun p => ∑' (e : ℕ), g (↑p ^ e)) (∑' (n : ℕ), g n)
+⊢ ∀ (p : Nat.Primes), ∑' (e : ℕ), g (↑p ^ e) ≠ 0
+FullBSD/FROZEN2_fullBSD_Q.lean:282:4: error: unsolved goals
+case order_le_rank_euler_system
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n ≤ ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:286:4: error: unsolved goals
+case rank_le_order_regulator
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ ↑(Module.finrank ℤ E.Point) ≤ n
+FullBSD/FROZEN2_fullBSD_Q.lean:295:81: error: unsolved goals
+case selmer_N_finite
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+N : ℕ
+hN0 : 0 < N
+hN : ∀ c ∈ E.tateShafarevich, N • c = 0
+⊢ {c | c ∈ E.tateShafarevich ∧ N • c = 0}.Finite
+FullBSD/FROZEN2_fullBSD_Q.lean:322:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:323:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:325:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:304:2: error: unsolved goals
+case bsd_leading_identity
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+hreg : Affine.Point.regulator E ≠ 0
+hper : period E ≠ 0
+⊢ meromorphicTrailingCoeffAt L 1 * (↑√|↑(NumberField.discr ℚ)| * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2) =
+    ↑(period E) * ↑(Affine.Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct
+
+case period_nonzero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+hreg : Affine.Point.regulator E ≠ 0
+⊢ period E ≠ 0
+
+case regulator_nonzero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+⊢ Affine.Point.regulator E ≠ 0
+FullBSD/FROZEN2_fullBSD_Q.lean:349:12: warning: This simp argument is unused:
+  NumberField.discr_rat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

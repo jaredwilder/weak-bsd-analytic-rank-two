@@ -1,0 +1,192 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S68.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S68.lean:77:14: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:78:14: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:90:37: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+FullBSD/S68.lean:136:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:139:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:141:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:166:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:173:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:196:12: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FullBSD/S68.lean:197:41: error: don't know how to synthesize placeholder
+context:
+case analytic_rank_le_algebraic
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this : Module.Finite ℤ E.Point
+hr1 : r > 0
+hr2 : r ≥ 2
+hlt : Module.finrank ℤ E.Point < r
+⊢ r ≤ Module.finrank ℤ E.Point
+FullBSD/S68.lean:213:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:218:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:211:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:236:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:240:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:255:33: error: unsolved goals
+case euler_system_bound
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+hlim : Tendsto (fun x => LSeries (Int.cast ∘ ⇑(LFunction E)) ↑x) atTop (𝓝 ((Int.cast ∘ ⇑(LFunction E)) 1))
+s0 : ℝ
+hs0 : 3 / 2 < s0 ∧ WeierstrassCurve.LSeries E ↑s0 ≠ 0
+hnz : L ↑s0 ≠ 0
+hnot : analyticOrderAt L 1 ≠ ⊤
+r : ℕ := analyticOrderNatAt L 1
+hr : r = analyticOrderNatAt L 1
+hord : analyticOrderAt L 1 = ↑r
+this✝ : Module.Finite ℤ E.Point
+hlow : r ≤ Module.finrank ℤ E.Point
+this : Finite ↑{t | 2 • t = 0}
+T2 : Finset E.Point := ⋯.toFinset
+hT2 : ∀ t ∈ T2, 2 • t = 0
+hlowB : 2 ^ Module.finrank ℤ E.Point * T2.card ≤ Nat.card (E.Point ⧸ (zsmulAddGroupHom 2).range)
+Sel : Type
+w✝ : Fintype Sel
+κ : E.Point ⧸ (zsmulAddGroupHom 2).range → Sel
+hκ : Function.Injective κ
+d : ℕ
+hd : Fintype.card Sel = 2 ^ d
+t : ℕ
+ht : T2.card = 2 ^ t
+s : ℕ
+hexact : d = Module.finrank ℤ E.Point + t + s
+⊢ Module.finrank ℤ E.Point + s ≤ r
+FullBSD/S68.lean:274:17: warning: `AddMonoid.IsTorsion` has been deprecated: Use `IsAddTorsion` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.IsTorsion` to `IsAddTorsion x`).
+FullBSD/S68.lean:308:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:309:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/S68.lean:321:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'WeierstrassCurve.Affine.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

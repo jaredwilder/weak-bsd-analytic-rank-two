@@ -1,0 +1,22 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:53:34: error(lean.invalidField): Invalid field `eventually_eq_zero_everywhere_of_eventually_eq_zero`: The environment does not contain `Function.eventually_eq_zero_everywhere_of_eventually_eq_zero`, so it is not possible to project the field `eventually_eq_zero_everywhere_of_eventually_eq_zero` from an expression
+  hL.left
+of type `∀ (x : ℂ), MeromorphicAt L x`
+FullBSD/FROZEN2_fullBSD_Q.lean:54:12: error(lean.unknownIdentifier): Unknown identifier `HasseWeil.LSeries_ne_zero_of_re_gt`
+FullBSD/FROZEN2_fullBSD_Q.lean:43:2: error: unsolved goals
+case order_eq_rank
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:59:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite ↥E.tateShafarevich
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/FROZEN2_fullBSD_Q.lean:62:10: error(lean.unknownIdentifier): Unknown identifier `meromorphicTrailingCoeffAt_eq_bsdQuotient`

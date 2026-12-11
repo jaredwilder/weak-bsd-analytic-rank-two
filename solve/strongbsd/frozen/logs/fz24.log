@@ -1,0 +1,128 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:58:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:88:26: error(lean.unknownIdentifier): Unknown constant `ArithmeticFunction.IsMultiplicative.ppow_of_support`
+FullBSD/FROZEN2_fullBSD_Q.lean:93:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ArithmeticFunction.eulerProduct ?m.415) (?m.422 ^ ?m.424 * ?m.423)
+in the target expression
+  ‖↑((LFunction E) (p ^ k * a))‖ ≤ ↑(p ^ k * a) ^ 2
+
+case prime_pow_mul
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih : ‖↑((LFunction E) a)‖ ≤ ↑a ^ 2
+⊢ ‖↑((LFunction E) (p ^ k * a))‖ ≤ ↑(p ^ k * a) ^ 2
+FullBSD/FROZEN2_fullBSD_Q.lean:94:70: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.441 = ?m.441
+but is expected to have type
+  p ≠ p
+in the application
+  (Nat.coprime_primes hp hp).mpr rfl
+FullBSD/FROZEN2_fullBSD_Q.lean:98:8: error: Type mismatch: After simplification, term
+  hpt n
+ has type
+  |↑((LFunction E) n)| ≤ ↑n ^ 2
+but is expected to have type
+  |↑((LFunction E) n)| ≤ ↑n ^ (3 - 1)
+FullBSD/FROZEN2_fullBSD_Q.lean:100:78: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+⊢ (ArithmeticFunction.eulerProduct fun p =>
+        localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+          E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+      1 =
+    1
+FullBSD/FROZEN2_fullBSD_Q.lean:103:58: error(lean.invalidField): Invalid field `map`: The environment does not contain `ZeroHom.map`, so it is not possible to project the field `map` from an expression
+  (LFunction E).ppow 1
+of type `ZeroHom ℕ ℤ`
+FullBSD/FROZEN2_fullBSD_Q.lean:104:82: error(lean.invalidField): Invalid field `map`: The environment does not contain `And.map`, so it is not possible to project the field `map` from an expression
+  ArithmeticFunction.isMultiplicative_eulerProduct ?m.475 ?local_factor_mult3
+of type
+  (ArithmeticFunction.eulerProduct ?m.475) 1 = 1 ∧
+    ∀ {m n : ℕ},
+      m.Coprime n →
+        (ArithmeticFunction.eulerProduct ?m.475) (m * n) =
+          (ArithmeticFunction.eulerProduct ?m.475) m * (ArithmeticFunction.eulerProduct ?m.475) n
+FullBSD/FROZEN2_fullBSD_Q.lean:43:2: error: unsolved goals
+case order_eq_rank
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:115:16: error: Type mismatch
+  E.tateShafarevich
+has type
+  AddSubgroup ↑(continuousCohomology 1 E.galoisRepresentation).toModuleCat
+but is expected to have type
+  Set ?m.521
+FullBSD/FROZEN2_fullBSD_Q.lean:135:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite ↥(AddCommGroup.torsion E.Point)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/FROZEN2_fullBSD_Q.lean:136:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.567 / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2 = ?m.569
+in the target expression
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+      (nhds (meromorphicTrailingCoeffAt L 1)) ↔
+    meromorphicTrailingCoeffAt L 1 =
+      ↑(period E * Affine.Point.regulator E * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+          (√|↑(NumberField.discr ℚ)| * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2))
+
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+⊢ Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+      (nhds (meromorphicTrailingCoeffAt L 1)) ↔
+    meromorphicTrailingCoeffAt L 1 =
+      ↑(period E * Affine.Point.regulator E * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+          (√|↑(NumberField.discr ℚ)| * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2))

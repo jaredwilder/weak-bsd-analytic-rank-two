@@ -1,0 +1,26 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/S27.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+FullBSD/S27.lean:23:23: error: Type mismatch
+  hC n
+has type
+  ‖(Int.cast ∘ ⇑(LFunction E)) n‖ ≤ C * ↑n ^ 1
+but is expected to have type
+  ‖(Int.cast ∘ ⇑(LFunction E)) n‖ ≤ C * ↑n ^ (1 + 1 - 1)
+FullBSD/S27.lean:17:98: error: unsolved goals
+case coeff_growth
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+hent : AnalyticOnNhd ℂ L Set.univ
+⊢ ∃ C, ∀ (n : ℕ), ‖(Int.cast ∘ ⇑(LFunction E)) n‖ ≤ C * ↑n ^ 1
+FullBSD/S27.lean:10:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'WeierstrassCurve.Affine.fullBSD_Q' does not depend on any axioms

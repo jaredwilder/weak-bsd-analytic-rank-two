@@ -1,0 +1,34 @@
+===== S5a.lean
+
+FullBSD/S5a.lean:10:20: error(lean.unknownIdentifier): Unknown constant `NumberField.exists_hasMeromorphicContinuation`
+FullBSD/S5a.lean:10:9: error: Tactic `rcases` failed: `x✝ : ?m.9` is not an inductive datatype
+EXIT S5a.lean 1
+===== S5b.lean
+
+FullBSD/S5b.lean:13:2: error: unsolved goals
+case refine_1
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+this : ∀ (x : ℂ), L =ᶠ[nhdsWithin x {x}ᶜ] L
+⊢ (if hf : MeromorphicAt L 1 then
+      ENat.map (fun x => ↑x) (analyticOrderAt (fun z => (z - 1) ^ ⋯.choose * L z) 1) - ↑⋯.choose
+    else 0) =
+    ↑(Module.finrank ℤ E.Point)
+FullBSD/S5b.lean:15:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite ↥E.tateShafarevich
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/S5b.lean:16:2: error: unsolved goals
+case refine_3
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hA : HasAnalyticContinuation E L
+hM : HasMeromorphicContinuation E L
+⊢ (if h₁ : MeromorphicAt L 1 then if h₂ : meromorphicOrderAt L 1 = ⊤ then 0 else ⋯.choose 1 else 0) =
+    ↑(period E) * ↑(Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+      ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+EXIT S5b.lean 1

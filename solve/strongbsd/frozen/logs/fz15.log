@@ -1,0 +1,35 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:60:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PreconnectedSpace ↑Set.univ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FullBSD/FROZEN2_fullBSD_Q.lean:66:8: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+FullBSD/FROZEN2_fullBSD_Q.lean:72:8: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+FullBSD/FROZEN2_fullBSD_Q.lean:73:20: error(lean.unknownIdentifier): Unknown constant `ArithmeticFunction.LSeries_eulerProduct_hasProd`
+FullBSD/FROZEN2_fullBSD_Q.lean:43:2: error: unsolved goals
+case order_eq_rank
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n = ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:85:16: error: Type mismatch
+  E.tateShafarevich
+has type
+  AddSubgroup ↑(continuousCohomology 1 E.galoisRepresentation).toModuleCat
+but is expected to have type
+  Set ?m.290
+FullBSD/FROZEN2_fullBSD_Q.lean:96:39: error: Type mismatch: After simplification, term
+  hL.right
+ has type
+  ∀ (s : ℂ), 3 / 2 < s.re → L s = WeierstrassCurve.LSeries E s
+but is expected to have type
+  Filter.Tendsto (((fun x => x - 1) ^ (meromorphicOrderAt L 1).untop₀)⁻¹ * L) (nhdsWithin 1 {1}ᶜ)
+    (nhds
+      (↑(period E) * ↑(Affine.Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+        ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2))
