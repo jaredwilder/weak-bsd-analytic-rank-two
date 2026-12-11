@@ -90,6 +90,23 @@ the reason in §3: `sha_uniform_exponent` is an `obtain … := ?x` hole and is a
 `selmer_N_finite` (finite Sha[N], via the N-Selmer group) is established mathematics. Rank equality, a
 uniform exponent for Sha, and the leading identity are the conjecture itself.
 
+### The Sha[N] route (`selmer_N_finite`): what has to be built first
+
+FormalConjectures defines Sha as a subgroup of the **continuous** cohomology H¹(G_ℚ, E(ℚ̄)) (discrete
+module). A class is in Sha when its restriction to each completion's absolute Galois group, acting on the
+same module, vanishes. Checked against the pinned Mathlib on 12-11: its continuous cohomology currently
+provides the resolution, the cochain complex, functoriality and the H⁰ isomorphism. It does **not** provide
+an H¹-cocycle description, long exact sequences, inflation–restriction or the Kummer sequence. Mathlib does
+have finiteness of number fields of bounded discriminant (Hermite–Minkowski).
+
+So `selmer_N_finite` is a construction campaign, in this order:
+1. H¹ ≅ continuous crossed homomorphisms modulo principal ones;
+2. the Kummer map E(ℚ)/N → H¹(G_ℚ, E[N]), and the injection Sha[N] ↪ (classes unramified outside S);
+3. finiteness of the unramified-outside-S classes, via Hermite–Minkowski.
+
+Stoll's explicit 2-descent (in `deps/`) proves the finite target for N = 2 without cohomology. Bridging it to
+the cohomological Sha is part of step 2.
+
 ## 3. Measurement warning (HoleProbe, again)
 
 Elaborating a named hole (`?x`) inside a nested `have … := by …` or `obtain … := ?x` can be **silent**: at fz82
