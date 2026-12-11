@@ -60,13 +60,17 @@ The theorem text is character-identical to the frozen statement:
 It was re-frozen on 12-11 against the sorry-free T1 target, with the operator's approval. The last kernel fire
 is `frozen/logs/fz89.log` (it imports `Tower`). The file is **not CLEAN**.
 
-**Every piece of established mathematics inside the theorem is closed** (fz89):
+**Closed inside the theorem** (fz89):
 - finite order of vanishing at s = 1 (T14);
 - regulator ≠ 0 (T18);
 - period ≠ 0 (T19, T20);
 - finite torsion and the denominator.
 
-What is left is the upstream continuation plus the conjecture's own content.
+Two of the remaining holes are known theorems that still need formalizing:
+- `selmer_N_finite`: Sha[N] embeds in the finite N-Selmer group;
+- the upstream continuation, which follows from modularity.
+
+The rest is the conjecture itself: rank equality, a uniform exponent for Sha, and the leading identity.
 
 **The analytic side inside the theorem has no holes left.** As of fz86 the theorem gets a finite order of
 vanishing at s = 1 from T14. That replaced the longer Euler-product logarithm route and its two holes; the
@@ -83,7 +87,8 @@ the reason in §3: `sha_uniform_exponent` is an `obtain … := ?x` hole and is a
 | `sha_uniform_exponent`, `selmer_N_finite` | FROZEN2 Sha branch | Finiteness of Sha. Finite Sha[n] for each n does not imply finite Sha (ℚ/ℤ is a counterexample); a uniform exponent is the real input. |
 | `bsd_leading_identity` | FROZEN2 leading branch | The BSD leading-coefficient identity. |
 
-Rank equality, finiteness of Sha and the leading identity are the conjecture itself.
+`selmer_N_finite` (finite Sha[N], via the N-Selmer group) is established mathematics. Rank equality, a
+uniform exponent for Sha, and the leading identity are the conjecture itself.
 
 ## 3. Measurement warning (HoleProbe, again)
 
