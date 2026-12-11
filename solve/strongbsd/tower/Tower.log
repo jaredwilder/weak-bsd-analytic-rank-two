@@ -1,12 +1,10 @@
-Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
-Have fun!
-FullBSD/Tower.lean:18:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+Tower.lean:18:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-FullBSD/Tower.lean:39:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+Tower.lean:39:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-FullBSD/Tower.lean:55:2: warning: Try this: 
+Tower.lean:55:2: warning: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -14,7 +12,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-FullBSD/Tower.lean:56:2: warning: Try this: 
+Tower.lean:56:2: warning: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -22,16 +20,16 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-FullBSD/Tower.lean:60:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+Tower.lean:60:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-FullBSD/Tower.lean:80:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+Tower.lean:80:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-FullBSD/Tower.lean:102:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+Tower.lean:102:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-FullBSD/Tower.lean:167:10: warning: Try this: 
+Tower.lean:167:10: warning: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -39,53 +37,53 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-FullBSD/Tower.lean:132:10: warning: This simp argument is unused:
+Tower.lean:132:10: warning: This simp argument is unused:
   hX2
 
 Hint: Omit it from the simp argument list.
   [apply] simp [hX2']
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-FullBSD/Tower.lean:132:15: warning: This simp argument is unused:
+Tower.lean:132:15: warning: This simp argument is unused:
   hX2'
 
 Hint: Omit it from the simp argument list.
   [apply] simp [hX2]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-FullBSD/Tower.lean:209:32: warning: this tactic is never executed
+Tower.lean:209:32: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-FullBSD/Tower.lean:210:32: warning: this tactic is never executed
+Tower.lean:210:32: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-FullBSD/Tower.lean:211:13: warning: this tactic is never executed
+Tower.lean:211:13: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-FullBSD/Tower.lean:209:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Tower.lean:209:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-FullBSD/Tower.lean:210:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Tower.lean:210:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-FullBSD/Tower.lean:209:32: warning: Unused tactic linter: `omega` does nothing
+Tower.lean:209:32: warning: Unused tactic linter: `omega` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-FullBSD/Tower.lean:210:32: warning: Unused tactic linter: `omega` does nothing
+Tower.lean:210:32: warning: Unused tactic linter: `omega` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-FullBSD/Tower.lean:211:13: warning: Unused tactic linter: `first
+Tower.lean:211:13: warning: Unused tactic linter: `first
 | linarith
 | omega` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-FullBSD/Tower.lean:213:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+Tower.lean:213:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-FullBSD/Tower.lean:256:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+Tower.lean:256:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-FullBSD/Tower.lean:259:2: warning: Try this: 
+Tower.lean:259:2: warning: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -93,7 +91,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-FullBSD/Tower.lean:260:2: warning: Try this: 
+Tower.lean:260:2: warning: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -101,10 +99,10 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-FullBSD/Tower.lean:268:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+Tower.lean:268:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-FullBSD/Tower.lean:276:2: warning: Try this: 
+Tower.lean:276:2: warning: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -112,6 +110,81 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Tower.lean:282:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Tower.lean:288:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Tower.lean:299:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Tower.lean:371:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+Tower.lean:368:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Tower.lean:401:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Tower.lean:451:24: warning: This simp argument is unused:
+  n1.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tower.lean:451:33: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tower.lean:452:66: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n2, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tower.lean:452:70: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tower.lean:452:83: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tower.lean:458:32: warning: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tower.lean:458:52: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 'FullBSDTower.NumberField.StrongBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.NumberField.bsdQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.residueField_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -126,3 +199,11 @@ Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 'FullBSDTower.two_pow_mul_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.torsion_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.order_top_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.residueField_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.conv_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.prod_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.ofPowerSeries_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.LFunction_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.invOfUnit_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.local_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.residueField_card_symm' depends on axioms: [propext, Classical.choice, Quot.sound]

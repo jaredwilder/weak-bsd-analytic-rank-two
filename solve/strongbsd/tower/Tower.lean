@@ -279,6 +279,190 @@ theorem order_top_everywhere (L : ℂ → ℂ) (hon : MeromorphicOn L Set.univ) 
       {u : (Set.univ : Set ℂ) | meromorphicOrderAt L u = ⊤} := huniv ▸ Set.mem_univ _
   exact h2
 
+/-! ## T9. The residue field at P has exactly p elements (p the rational prime under P) -/
+
+theorem residueField_card_eq
+    (P : IsDedekindDomain.HeightOneSpectrum (_root_.NumberField.RingOfIntegers ℚ)) :
+    Nat.card (IsLocalRing.ResidueField (P.adicCompletionIntegers ℚ)) =
+      (Rat.HeightOneSpectrum.primesEquiv P : ℕ) := by
+  haveI : Fact (Rat.HeightOneSpectrum.primesEquiv P : ℕ).Prime :=
+    ⟨(Rat.HeightOneSpectrum.primesEquiv P).2⟩
+  rw [Nat.card_congr ((IsLocalRing.ResidueField.mapEquiv
+      (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv P).toAlgEquiv.toRingEquiv).trans
+      PadicInt.residueField).toEquiv, Nat.card_zmod]
+
+theorem residueField_card_symm (p : Nat.Primes) :
+    Nat.card (IsLocalRing.ResidueField (((Rat.HeightOneSpectrum.primesEquiv
+      (R := _root_.NumberField.RingOfIntegers ℚ)).symm p).adicCompletionIntegers ℚ)) = p := by
+  rw [residueField_card_eq]; simp
+
+/-! ## T10. Reading one prime's coefficient off an Euler product -/
+
+theorem conv_prime_pow (F G : ArithmeticFunction ℤ) {p : ℕ} (hp : p.Prime) (hG1 : G 1 = 1)
+    (hG : ∀ n, p ∣ n → G n = 0) (k : ℕ) : (F * G) (p ^ k) = F (p ^ k) := by
+  rw [ArithmeticFunction.mul_apply, Finset.sum_eq_single (p ^ k, 1)]
+  · simp [hG1]
+  · rintro ⟨d, e⟩ hx hne
+    rw [Nat.mem_divisorsAntidiagonal] at hx
+    have he : e ∣ p ^ k := Dvd.intro_left d hx.1
+    obtain ⟨j, -, rfl⟩ := (Nat.dvd_prime_pow hp).mp he
+    rcases j with _ | j
+    · exfalso; apply hne
+      simp only [pow_zero, mul_one] at hx
+      simp [hx.1]
+    · rw [hG _ (dvd_pow_self p (Nat.succ_ne_zero j)), mul_zero]
+  · intro h; exfalso; apply h
+    rw [Nat.mem_divisorsAntidiagonal]
+    exact ⟨mul_one _, pow_ne_zero _ hp.ne_zero⟩
+
+theorem prod_vanish {ι : Type*} [DecidableEq ι] (t : Finset ι) (f : ι → ArithmeticFunction ℤ)
+    {p : ℕ} (hp : p.Prime) (h1 : ∀ i ∈ t, f i 1 = 1) (h0 : ∀ i ∈ t, ∀ n, p ∣ n → f i n = 0) :
+    (∏ i ∈ t, f i) 1 = 1 ∧ ∀ n, p ∣ n → (∏ i ∈ t, f i) n = 0 := by
+  induction t using Finset.induction_on with
+  | empty =>
+    refine ⟨by simp, fun n hn => ?_⟩
+    simp only [Finset.prod_empty, ArithmeticFunction.one_apply]
+    rw [if_neg]
+    rintro rfl
+    exact hp.one_lt.ne' (Nat.dvd_one.mp hn)
+  | insert i t hi ih =>
+    obtain ⟨ih1, ih0⟩ := ih (fun j hj => h1 j (Finset.mem_insert_of_mem hj))
+      (fun j hj => h0 j (Finset.mem_insert_of_mem hj))
+    rw [Finset.prod_insert hi]
+    refine ⟨?_, fun n hn => ?_⟩
+    · rw [ArithmeticFunction.mul_apply]
+      simp [ih1, h1 i (Finset.mem_insert_self i t)]
+    · rw [ArithmeticFunction.mul_apply]
+      refine Finset.sum_eq_zero fun x hx => ?_
+      rw [Nat.mem_divisorsAntidiagonal] at hx
+      rcases (Nat.Prime.dvd_mul hp).mp (hx.1 ▸ hn) with hd | hd
+      · rw [h0 i (Finset.mem_insert_self i t) _ hd, zero_mul]
+      · rw [ih0 _ hd, mul_zero]
+
+theorem ofPowerSeries_vanish {q p : ℕ} (hq : q.Prime) (hp : p.Prime) (hne : q ≠ p)
+    (f : PowerSeries ℤ) (n : ℕ) (hn : p ∣ n) : ArithmeticFunction.ofPowerSeries q f n = 0 := by
+  rw [ArithmeticFunction.ofPowerSeries_apply hq.one_lt]
+  by_cases h : ∃ m, q ^ m = n
+  · obtain ⟨m, rfl⟩ := h
+    exfalso
+    exact hne ((Nat.prime_dvd_prime_iff_eq hp hq).mp (hp.dvd_of_dvd_pow hn)).symm
+  · rw [Function.extend_apply' _ _ _ h]
+    rfl
+
+/-- **The p^k-th coefficient of the L-function is the k-th coefficient of the local series at
+the prime over p.** -/
+theorem LFunction_prime_pow (W : WeierstrassCurve ℚ) (p : Nat.Primes) (k : ℕ) :
+    W.LFunction ((p : ℕ) ^ k) = PowerSeries.coeff k
+      ((W.baseChange (((Rat.HeightOneSpectrum.primesEquiv
+          (R := _root_.NumberField.RingOfIntegers ℚ)).symm p).adicCompletion ℚ)).localPowerSeries
+        (((Rat.HeightOneSpectrum.primesEquiv
+          (R := _root_.NumberField.RingOfIntegers ℚ)).symm p).adicCompletionIntegers ℚ)) := by
+  classical
+  set P := (Rat.HeightOneSpectrum.primesEquiv (R := _root_.NumberField.RingOfIntegers ℚ)).symm p
+    with hPdef
+  let q : IsDedekindDomain.HeightOneSpectrum (_root_.NumberField.RingOfIntegers ℚ) → ℕ :=
+    fun P => Nat.card (IsLocalRing.ResidueField (P.adicCompletionIntegers ℚ))
+  let f : IsDedekindDomain.HeightOneSpectrum (_root_.NumberField.RingOfIntegers ℚ) → PowerSeries ℤ :=
+    fun P => (W.baseChange (P.adicCompletion ℚ)).localPowerSeries (P.adicCompletionIntegers ℚ)
+  have hqi : ∀ i, q i = (Rat.HeightOneSpectrum.primesEquiv i : ℕ) := fun i => residueField_card_eq i
+  haveI : Northcott q := ⟨fun b => by
+    have hs : {a | q a ≤ b} = (Rat.HeightOneSpectrum.primesEquiv) ⁻¹'
+        (Subtype.val ⁻¹' (Set.Iic b) : Set Nat.Primes) := by
+      ext a; rw [Set.mem_setOf_eq, hqi a]; exact Iff.rfl
+    rw [hs]
+    exact Set.Finite.preimage (Equiv.injective _).injOn
+      (Set.Finite.preimage Subtype.val_injective.injOn (Set.finite_Iic b))⟩
+  have hconst : ∀ i, (f i).constantCoeff = 1 := fun i => by
+    simp only [f]
+    unfold WeierstrassCurve.localPowerSeries
+    rw [PowerSeries.constantCoeff_invOfUnit]
+    simp
+  have hev := ArithmeticFunction.tendsTo_eulerProduct_ofPowerSeries q f hconst ((p : ℕ) ^ k)
+  obtain ⟨s, hs, hPs⟩ := (hev.and (Filter.eventually_ge_atTop {P})).exists
+  have hL : W.LFunction ((p : ℕ) ^ k) = ArithmeticFunction.eulerProduct
+      (fun i => ArithmeticFunction.ofPowerSeries (q i) (f i)) ((p : ℕ) ^ k) := rfl
+  rw [hL, ← hs, ← Finset.mul_prod_erase s _ (Finset.singleton_subset_iff.mp hPs)]
+  obtain ⟨hG1, hG0⟩ := prod_vanish (s.erase P)
+    (fun i => ArithmeticFunction.ofPowerSeries (q i) (f i)) p.2
+    (fun i _ => by simp [ArithmeticFunction.ofPowerSeries_apply_one, hconst])
+    (fun i hi n hn => by
+      rw [hqi i]
+      refine ofPowerSeries_vanish (Rat.HeightOneSpectrum.primesEquiv i).2 p.2 ?_ (f i) n hn
+      intro h
+      apply (Finset.mem_erase.mp hi).1
+      rw [hPdef, Equiv.eq_symm_apply]
+      exact Subtype.ext h)
+  rw [conv_prime_pow _ _ p.2 hG1 hG0]
+  show ArithmeticFunction.ofPowerSeries (q P) (f P) ((p : ℕ) ^ k) = _
+  have hP : (Rat.HeightOneSpectrum.primesEquiv P : ℕ) = p := by simp [hPdef]
+  rw [hqi P, hP]
+  exact ArithmeticFunction.ofPowerSeries_apply_pow p.2.one_lt _ k
+
+/-! ## T11. The local three-term recurrence -/
+
+theorem invOfUnit_recurrence (φ : PowerSeries ℤ) (h0 : PowerSeries.constantCoeff φ = 1)
+    (h3 : ∀ n, 3 ≤ n → PowerSeries.coeff n φ = 0) (k : ℕ) :
+    PowerSeries.coeff (k + 2) (PowerSeries.invOfUnit φ 1) =
+      - PowerSeries.coeff 1 φ * PowerSeries.coeff (k + 1) (PowerSeries.invOfUnit φ 1)
+      - PowerSeries.coeff 2 φ * PowerSeries.coeff k (PowerSeries.invOfUnit φ 1) := by
+  have h := congrArg (PowerSeries.coeff (k + 2)) (PowerSeries.mul_invOfUnit φ 1 (by simp [h0]))
+  rw [PowerSeries.coeff_mul, PowerSeries.coeff_one, if_neg (by omega),
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at h
+  rw [Finset.sum_range_succ', Finset.sum_range_succ', Finset.sum_range_succ'] at h
+  rw [Finset.sum_eq_zero (fun i _ => by rw [h3 (i + 1 + 1 + 1) (by omega), zero_mul])] at h
+  have hc0 : PowerSeries.coeff 0 φ = 1 := by
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, h0]
+  have e1 : k + 2 - (0 + 1 + 1) = k := by omega
+  have e2 : k + 2 - (0 + 1) = k + 1 := by omega
+  have e3 : k + 2 - 0 = k + 2 := by omega
+  simp only [e1, e2, e3, zero_add, hc0, one_mul] at h
+  linear_combination h
+
+theorem local_recurrence (W : WeierstrassCurve ℚ)
+    (P : IsDedekindDomain.HeightOneSpectrum (_root_.NumberField.RingOfIntegers ℚ)) (k : ℕ) :
+    ∃ ε : ℤ, (ε = 0 ∨ ε = 1) ∧
+      PowerSeries.coeff (k + 2) ((W.baseChange (P.adicCompletion ℚ)).localPowerSeries
+          (P.adicCompletionIntegers ℚ)) =
+        PowerSeries.coeff 1 ((W.baseChange (P.adicCompletion ℚ)).localPowerSeries
+          (P.adicCompletionIntegers ℚ)) *
+        PowerSeries.coeff (k + 1) ((W.baseChange (P.adicCompletion ℚ)).localPowerSeries
+          (P.adicCompletionIntegers ℚ)) -
+        ε * (Nat.card (IsLocalRing.ResidueField (P.adicCompletionIntegers ℚ)) : ℤ) *
+        PowerSeries.coeff k ((W.baseChange (P.adicCompletion ℚ)).localPowerSeries
+          (P.adicCompletionIntegers ℚ)) := by
+  unfold WeierstrassCurve.localPowerSeries
+  have hpoly0 : PowerSeries.constantCoeff
+      ((W.baseChange (P.adicCompletion ℚ)).localPolynomial (P.adicCompletionIntegers ℚ) :
+        PowerSeries ℤ) = 1 := by
+    unfold WeierstrassCurve.localPolynomial
+    split_ifs <;> simp
+  have hpoly3 : ∀ n, 3 ≤ n → PowerSeries.coeff n
+      ((W.baseChange (P.adicCompletion ℚ)).localPolynomial (P.adicCompletionIntegers ℚ) :
+        PowerSeries ℤ) = 0 := by
+    intro n hn
+    have n0 : n ≠ 0 := by omega
+    have n1 : n ≠ 1 := by omega
+    have n2 : n ≠ 2 := by omega
+    rw [Polynomial.coeff_coe]
+    unfold WeierstrassCurve.localPolynomial
+    split_ifs
+    · rw [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_C_mul_X,
+        Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, Polynomial.coeff_one]
+      simp [n0, n1, n2, n1.symm, n2.symm]
+    all_goals simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n2, n1.symm, n2.symm]
+  rw [invOfUnit_recurrence _ hpoly0 hpoly3 k, coeff_one_inv]
+  rw [Polynomial.coeff_coe, Polynomial.coeff_coe]
+  unfold WeierstrassCurve.localPolynomial
+  split_ifs
+  · refine ⟨1, Or.inr rfl, ?_⟩
+    simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+  · refine ⟨0, Or.inl rfl, ?_⟩
+    simp [Polynomial.coeff_one, Polynomial.coeff_X]
+  · refine ⟨0, Or.inl rfl, ?_⟩
+    simp [Polynomial.coeff_one, Polynomial.coeff_X]
+  · refine ⟨0, Or.inl rfl, ?_⟩
+    simp [Polynomial.coeff_one]
+
 end FullBSDTower
 
 #print axioms FullBSDTower.NumberField.StrongBSD
@@ -295,3 +479,11 @@ end FullBSDTower
 #print axioms FullBSDTower.two_pow_mul_le_sq
 #print axioms FullBSDTower.torsion_finite
 #print axioms FullBSDTower.order_top_everywhere
+#print axioms FullBSDTower.residueField_card_eq
+#print axioms FullBSDTower.conv_prime_pow
+#print axioms FullBSDTower.prod_vanish
+#print axioms FullBSDTower.ofPowerSeries_vanish
+#print axioms FullBSDTower.LFunction_prime_pow
+#print axioms FullBSDTower.invOfUnit_recurrence
+#print axioms FullBSDTower.local_recurrence
+#print axioms FullBSDTower.residueField_card_symm

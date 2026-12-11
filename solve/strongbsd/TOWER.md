@@ -26,6 +26,11 @@ on its own, and the receipt is a `#print axioms` line.
 | T6 | `prime_power_growth`, `two_pow_mul_le_sq` | Any sequence obeying the local three-term recurrence c_{j+2} = a·c_{j+1} − ε·p·c_j, with \|a\| ≤ p and ε ∈ {0,1}, satisfies \|c_j\| ≤ 2ʲpʲ ≤ (pʲ)². (The older (j+1)pʲ bound is too weak to carry through the induction; the 2ʲpʲ bound works.) |
 | T7 | `torsion_finite` | E(ℚ)_tors is finite. ℤ is Noetherian, E(ℚ) is finitely generated, and the torsion is finitely generated and all torsion. |
 | T8 | `order_top_everywhere` | Identity theorem: a function meromorphic on ℂ with infinite order at one point has infinite order everywhere. |
+| T9 | `residueField_card_eq`, `residueField_card_symm` | The residue field at P has **exactly p elements**, p the rational prime under P (via 𝒪_P ≅ ℤ_p and ℤ_p/p ≅ ℤ/p). |
+| T10 | `conv_prime_pow`, `prod_vanish`, `ofPowerSeries_vanish`, `LFunction_prime_pow` | **a_{pᵏ} equals the k-th coefficient of the local series at the prime over p.** Read off Mathlib's Euler product: the factors at other primes vanish on multiples of p, so only the factor at P survives at pᵏ. |
+| T11 | `invOfUnit_recurrence`, `local_recurrence` | **The local three-term recurrence:** c_{k+2} = c₁·c_{k+1} − ε·q·c_k, with ε = 1 at good reduction and ε = 0 at bad reduction. It comes from φ·φ⁻¹ = 1 for a local polynomial of degree ≤ 2. |
+
+22 declarations, 0 errors (`tower/Tower.log`).
 
 To reproduce on a FormalConjectures checkout (pin in `deps/FC_SHA.txt`, toolchain and manifest in
 `deps/box_sources/`, with the Stoll port under `deps/box_sources/FormalConjecturesForMathlib/...`):
@@ -39,24 +44,24 @@ lake env lean solve/strongbsd/tower/Tower.lean
 The theorem text is character-identical to the frozen statement:
 `theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E`.
 It was re-frozen on 12-11 against the sorry-free T1 target, with the operator's approval. The last kernel fire
-is `frozen/logs/fz82.log`. The file is **not CLEAN**.
+is `frozen/logs/fz85.log` (it imports `Tower`). The file is **not CLEAN**.
 
-The open obligations at fz82 are listed below. They are taken from the source, not from the error list, for
+**The coefficient side has no holes left.** As of fz85 the whole proof contains a hole-free argument
+that |aₙ| ≤ n² for every n, so the L-series converges absolutely for Re s > 3. The argument uses
+T5, T6, T10 and T11 together with multiplicativity.
+
+The open obligations at fz85 are listed below. They are taken from the source, not from the error list, for
 the reason in §3.
 
 | Obligation | Where | Kind |
 |---|---|---|
 | `HasseWeil.exists_hasMeromorphicContinuation` | upstream FormalConjectures | Prints `sorryAx` upstream. Over ℚ it follows from modularity, which is not yet formalized. |
-| `euler_coeff_at_prime` | FROZEN2 ~l.168 | aₚ = the X-coefficient of the local series at the prime over p. This is Euler-product bookkeeping. |
-| `local_euler_recurrence` | FROZEN2 ~l.300 | a_{p^{j+2}} = aₚ·a_{p^{j+1}} − ε·p·a_{pʲ}, read off the inverse of the local polynomial. |
 | `local_factor_ne_zero`, `log_factor_summable` | FROZEN2 Euler branch | Nonvanishing of the Euler product far to the right. |
 | `order_le_rank_euler_system`, `rank_le_order_regulator` | FROZEN2 order branch | Analytic rank = algebraic rank, in both directions. |
 | `sha_uniform_exponent`, `selmer_N_finite` | FROZEN2 Sha branch | Finiteness of Sha. Finite Sha[n] for each n does not imply finite Sha (ℚ/ℤ is a counterexample); a uniform exponent is the real input. |
 | `regulator_nonzero`, `period_nonzero`, `bsd_leading_identity` | FROZEN2 leading branch | The BSD leading-coefficient identity. |
 
-T5 and T6 together with `euler_coeff_at_prime` and `local_euler_recurrence` give |aₙ| ≤ n², which gives
-absolute convergence for Re s > 3. Those two holes are pure Euler-product bookkeeping. They are the next
-shots.
+The next shots are the two Euler-product nonvanishing holes.
 
 ## 3. Measurement warning (HoleProbe, again)
 

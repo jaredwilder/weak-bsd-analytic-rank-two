@@ -1,0 +1,433 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/FROZEN2_fullBSD_Q.lean:59:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:89:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:92:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:133:20: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:136:20: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:172:60: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?e ((Equiv.symm ?e) ?x)
+in the target expression
+  ↑(Rat.HeightOneSpectrum.primesEquiv (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)) = p
+
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+hinv : ∀ (φ : PowerSeries ℤ), (PowerSeries.coeff 1) (φ.invOfUnit 1) = -(PowerSeries.coeff 1) φ
+⊢ ↑(Rat.HeightOneSpectrum.primesEquiv (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)) = p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨p, hp⟩
+  has type
+    { p // Nat.Prime p }
+  but is expected to have type
+    Nat.Primes
+  in the application
+    Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩
+FullBSD/FROZEN2_fullBSD_Q.lean:230:22: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:317:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?e ((Equiv.symm ?e) ?x)
+in the target expression
+  (PowerSeries.coeff 1)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) *
+        (PowerSeries.coeff (j + 1))
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) -
+      ε * ↑↑(Rat.HeightOneSpectrum.primesEquiv (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)) *
+        (PowerSeries.coeff j)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) =
+    (PowerSeries.coeff 1)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) *
+        (PowerSeries.coeff (j + 1))
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) -
+      ε * ↑p *
+        (PowerSeries.coeff j)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+n : ℕ
+hn : n ≠ 0
+a p k : ℕ
+hp : Nat.Prime p
+hk : ¬p ∣ a
+ha : 0 < k
+ih :
+  ‖↑((ArithmeticFunction.eulerProduct fun p =>
+            localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))
+          a)‖ ≤
+    ↑a ^ 2
+hap : |↑((LFunction E) p)| ≤ ↑p
+j : ℕ
+ihj : ∀ m < j + 1 + 1, ‖↑((LFunction E) (p ^ m))‖ ≤ 2 ^ m * ↑p ^ m
+ε : ℤ
+hε : ε = 0 ∨ ε = 1
+h :
+  (PowerSeries.coeff (j + 2))
+      (localPowerSeries
+        (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+            (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+        E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) =
+    (PowerSeries.coeff 1)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) *
+        (PowerSeries.coeff (j + 1))
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) -
+      ε *
+          ↑(Nat.card
+              (IsLocalRing.ResidueField
+                ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                    (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))) *
+        (PowerSeries.coeff j)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+hc :
+  ∀ (m : ℕ),
+    (LFunction E) (p ^ m) =
+      (PowerSeries.coeff m)
+        (localPowerSeries
+          (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+              (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+          E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+⊢ (PowerSeries.coeff 1)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) *
+        (PowerSeries.coeff (j + 1))
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) -
+      ε * ↑↑(Rat.HeightOneSpectrum.primesEquiv (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)) *
+        (PowerSeries.coeff j)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) =
+    (PowerSeries.coeff 1)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) *
+        (PowerSeries.coeff (j + 1))
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩))) -
+      ε * ↑p *
+        (PowerSeries.coeff j)
+          (localPowerSeries
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩)))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨p, hp⟩
+  has type
+    { p // Nat.Prime p }
+  but is expected to have type
+    Nat.Primes
+  in the application
+    Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩
+FullBSD/FROZEN2_fullBSD_Q.lean:48:45: error: unsolved goals
+case log_factor_summable
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+hmul : (Int.cast ∘ ⇑(LFunction E)) 1 = 1
+habs : Summable fun n => ‖LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n‖
+g : ArithmeticFunction ℂ := { toFun := fun n => LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n, map_zero' := ⋯ }
+hg : g.IsMultiplicative
+hprod : HasProd (fun p => ∑' (e : ℕ), g (↑p ^ e)) (∑' (n : ℕ), g n)
+hfac : ∀ (p : Nat.Primes), ∑' (e : ℕ), g (↑p ^ e) ≠ 0
+⊢ Summable fun p => Complex.log (∑' (e : ℕ), g (↑p ^ e))
+
+case local_factor_ne_zero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hz : ∀ᶠ (z : ℂ) in nhdsWithin 1 {1}ᶜ, L z = 0
+htop2 : meromorphicOrderAt L 10 = ⊤
+hev : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, L z = 0
+hopen : ∀ᶠ (z : ℂ) in nhdsWithin 10 {10}ᶜ, 9 < z.re
+z : ℂ
+hz0 : L z = 0
+hzre : 9 < z.re
+h2 : L z = WeierstrassCurve.LSeries E z
+hz2 : WeierstrassCurve.LSeries E z = 0
+hloc :
+  ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+    (localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ p))
+        (E.baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ p))).IsMultiplicative
+hsum : LSeriesSummable (Int.cast ∘ ⇑(LFunction E)) z
+hmul : (Int.cast ∘ ⇑(LFunction E)) 1 = 1
+habs : Summable fun n => ‖LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n‖
+g : ArithmeticFunction ℂ := { toFun := fun n => LSeries.term (Int.cast ∘ ⇑(LFunction E)) z n, map_zero' := ⋯ }
+hg : g.IsMultiplicative
+hprod : HasProd (fun p => ∑' (e : ℕ), g (↑p ^ e)) (∑' (n : ℕ), g n)
+⊢ ∀ (p : Nat.Primes), ∑' (e : ℕ), g (↑p ^ e) ≠ 0
+FullBSD/FROZEN2_fullBSD_Q.lean:425:4: error: unsolved goals
+case order_le_rank_euler_system
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ n ≤ ↑(Module.finrank ℤ E.Point)
+FullBSD/FROZEN2_fullBSD_Q.lean:429:4: error: unsolved goals
+case rank_le_order_regulator
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hmero : MeromorphicAt L 1
+hne : meromorphicOrderAt L 1 ≠ ⊤
+n : ℤ
+hn : meromorphicOrderAt L 1 = ↑n
+⊢ ↑(Module.finrank ℤ E.Point) ≤ n
+FullBSD/FROZEN2_fullBSD_Q.lean:438:81: error: unsolved goals
+case selmer_N_finite
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+N : ℕ
+hN0 : 0 < N
+hN : ∀ c ∈ E.tateShafarevich, N • c = 0
+⊢ {c | c ∈ E.tateShafarevich ∧ N • c = 0}.Finite
+FullBSD/FROZEN2_fullBSD_Q.lean:465:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:466:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:468:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullBSD/FROZEN2_fullBSD_Q.lean:447:2: error: unsolved goals
+case bsd_leading_identity
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+hreg : Affine.Point.regulator E ≠ 0
+hper : period E ≠ 0
+⊢ meromorphicTrailingCoeffAt L 1 * (↑√|↑(NumberField.discr ℚ)| * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2) =
+    ↑(period E) * ↑(Affine.Point.regulator E) * ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct
+
+case period_nonzero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+hreg : Affine.Point.regulator E ≠ 0
+⊢ period E ≠ 0
+
+case regulator_nonzero
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+L : ℂ → ℂ
+hL : HasMeromorphicContinuation E L
+hlim :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+this✝¹ : IsNoetherian ℤ E.Point
+this✝ : Module.Finite ℤ ↥(AddCommGroup.torsion E.Point)
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+x✝ :
+  Filter.Tendsto ((fun x => x - 1) ^ (-(meromorphicOrderAt L 1).untop₀) • L) (nhdsWithin 1 {1}ᶜ)
+    (nhds (meromorphicTrailingCoeffAt L 1))
+⊢ Affine.Point.regulator E ≠ 0
+FullBSD/FROZEN2_fullBSD_Q.lean:191:22: warning: This simp argument is unused:
+  hX2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullBSD/FROZEN2_fullBSD_Q.lean:191:27: warning: This simp argument is unused:
+  hX2'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullBSD/FROZEN2_fullBSD_Q.lean:492:12: warning: This simp argument is unused:
+  NumberField.discr_rat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

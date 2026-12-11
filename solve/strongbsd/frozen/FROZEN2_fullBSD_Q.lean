@@ -1,5 +1,6 @@
 import FormalConjectures.Millennium.BSD
 import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MordellWeil
+import Tower
 
 /-!
 FROZEN2 (2026-12-11, operator approved "yes" to re-freeze against a fully proved bsdQuotient).
@@ -165,7 +166,11 @@ theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := b
                   Nat.card (IsLocalRing.ResidueField (P.adicCompletionIntegers ℚ)) = (p : ℕ) ∧
                   (E : WeierstrassCurve ℚ).LFunction (p : ℕ) = PowerSeries.coeff 1
                     (((E : WeierstrassCurve ℚ).baseChange (P.adicCompletion ℚ)).localPowerSeries
-                      (P.adicCompletionIntegers ℚ)) := ?euler_coeff_at_prime
+                      (P.adicCompletionIntegers ℚ)) :=
+                ⟨(Rat.HeightOneSpectrum.primesEquiv
+                    (R := _root_.NumberField.RingOfIntegers ℚ)).symm ⟨p, hp⟩,
+                  FullBSDTower.residueField_card_symm ⟨p, hp⟩,
+                  by simpa using FullBSDTower.LFunction_prime_pow (E : WeierstrassCurve ℚ) ⟨p, hp⟩ 1⟩
               rw [hcoef]
               unfold WeierstrassCurve.localPowerSeries
               rw [hinv]
@@ -296,8 +301,20 @@ theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := b
                       (E : WeierstrassCurve ℚ).LFunction ((p : ℕ) ^ (j + 2)) =
                         (E : WeierstrassCurve ℚ).LFunction (p : ℕ) *
                           (E : WeierstrassCurve ℚ).LFunction ((p : ℕ) ^ (j + 1)) -
-                        ε * (p : ℤ) * (E : WeierstrassCurve ℚ).LFunction ((p : ℕ) ^ j) :=
-                    ?local_euler_recurrence
+                        ε * (p : ℤ) * (E : WeierstrassCurve ℚ).LFunction ((p : ℕ) ^ j) := by
+                    -- tower T10 + T11: a_{p^m} is the m-th local coefficient at the prime over p,
+                    -- and the local coefficients obey the three-term recurrence with q = p
+                    obtain ⟨ε, hε, h⟩ := FullBSDTower.local_recurrence (E : WeierstrassCurve ℚ)
+                      ((Rat.HeightOneSpectrum.primesEquiv
+                        (R := _root_.NumberField.RingOfIntegers ℚ)).symm ⟨p, hp⟩) j
+                    refine ⟨ε, hε, ?_⟩
+                    have hc := fun m => FullBSDTower.LFunction_prime_pow (E : WeierstrassCurve ℚ)
+                      ⟨p, hp⟩ m
+                    simp only at hc
+                    rw [show (E : WeierstrassCurve ℚ).LFunction p =
+                        (E : WeierstrassCurve ℚ).LFunction (p ^ 1) by rw [pow_one]]
+                    rw [hc (j + 2), hc (j + 1), hc j, hc 1, h,
+                      FullBSDTower.residueField_card_symm ⟨p, hp⟩]
                   have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.two_le
                   have hB := ihj (j + 1) (by omega)
                   have hC := ihj j (by omega)
