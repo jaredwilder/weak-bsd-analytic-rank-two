@@ -934,6 +934,300 @@ theorem realPeriod_pos (W : WeierstrassCurve ℝ) (hint : MeasureTheory.Integrab
     exact lt_of_lt_of_le (by simp) (MeasureTheory.measure_mono hsub)
   linarith
 
+/-! ## T20. Integrability of the real-period integrand 1/√F -/
+
+theorem rpow_neg_half_of_neg {y : ℝ} (hy : y < 0) : y ^ (-(1 / 2) : ℝ) = 0 := by
+  rw [Real.rpow_def_of_neg hy]
+  have : (-(1 / 2) : ℝ) * Real.pi = -(Real.pi / 2) := by ring
+  rw [this, Real.cos_neg, Real.cos_pi_div_two, mul_zero]
+
+theorem abs_rpow_neg_half_le (x a : ℝ) :
+    |x - a| ^ (-(1 / 2) : ℝ) ≤ (x - a) ^ (-(1 / 2) : ℝ) + (a - x) ^ (-(1 / 2) : ℝ) := by
+  rcases lt_trichotomy x a with h | h | h
+  · rw [abs_of_neg (by linarith), neg_sub, rpow_neg_half_of_neg (y := x - a) (by linarith),
+      zero_add]
+  · subst h; simp [Real.zero_rpow (by norm_num : (-(1 / 2) : ℝ) ≠ 0)]
+  · rw [abs_of_pos (by linarith), rpow_neg_half_of_neg (y := a - x) (by linarith), add_zero]
+
+theorem intervalIntegrable_sub_rpow (a u v : ℝ) :
+    IntervalIntegrable (fun x : ℝ => (x - a) ^ (-(1 / 2) : ℝ)) MeasureTheory.volume u v := by
+  have h := (intervalIntegral.intervalIntegrable_rpow' (r := (-(1 / 2) : ℝ)) (by norm_num)
+    (a := u - a) (b := v - a)).comp_sub_right a
+  simpa using h
+
+theorem intervalIntegrable_rsub_rpow (a u v : ℝ) :
+    IntervalIntegrable (fun x : ℝ => (a - x) ^ (-(1 / 2) : ℝ)) MeasureTheory.volume u v := by
+  have h := (intervalIntegral.intervalIntegrable_rpow' (r := (-(1 / 2) : ℝ)) (by norm_num)
+    (a := a - u) (b := a - v)).comp_sub_left a
+  simpa using h
+
+theorem three_prod_bound (d1 d2 d3 δ : ℝ) (h1 : 0 ≤ d1) (h2 : 0 ≤ d2) (h3 : 0 ≤ d3) (hδ : 0 < δ)
+    (h12 : δ ≤ d1 + d2) (h13 : δ ≤ d1 + d3) (h23 : δ ≤ d2 + d3) :
+    (δ / 2) ^ 2 * min (δ / 2) (min (min d1 d2) d3) ≤ d1 * d2 * d3 := by
+  set m := min (δ / 2) (min (min d1 d2) d3) with hm
+  have hm0 : m ≤ δ / 2 := min_le_left _ _
+  have hm1 : m ≤ d1 := (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_left _ _))
+  have hm2 : m ≤ d2 := (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_right _ _))
+  have hm3 : m ≤ d3 := (min_le_right _ _).trans (min_le_right _ _)
+  have hq : 0 ≤ (δ / 2) ^ 2 := by positivity
+  by_cases c1 : d1 < δ / 2
+  · have e2 : δ / 2 ≤ d2 := by linarith
+    have e3 : δ / 2 ≤ d3 := by linarith
+    calc (δ / 2) ^ 2 * m ≤ (δ / 2) ^ 2 * d1 := mul_le_mul_of_nonneg_left hm1 hq
+      _ = d1 * ((δ / 2) * (δ / 2)) := by ring
+      _ ≤ d1 * (d2 * d3) := mul_le_mul_of_nonneg_left
+          (mul_le_mul e2 e3 (by positivity) h2) h1
+      _ = d1 * d2 * d3 := by ring
+  by_cases c2 : d2 < δ / 2
+  · have e1 : δ / 2 ≤ d1 := by linarith
+    have e3 : δ / 2 ≤ d3 := by linarith
+    calc (δ / 2) ^ 2 * m ≤ (δ / 2) ^ 2 * d2 := mul_le_mul_of_nonneg_left hm2 hq
+      _ = d2 * ((δ / 2) * (δ / 2)) := by ring
+      _ ≤ d2 * (d1 * d3) := mul_le_mul_of_nonneg_left
+          (mul_le_mul e1 e3 (by positivity) h1) h2
+      _ = d1 * d2 * d3 := by ring
+  by_cases c3 : d3 < δ / 2
+  · have e1 : δ / 2 ≤ d1 := by linarith
+    have e2 : δ / 2 ≤ d2 := by linarith
+    calc (δ / 2) ^ 2 * m ≤ (δ / 2) ^ 2 * d3 := mul_le_mul_of_nonneg_left hm3 hq
+      _ = d3 * ((δ / 2) * (δ / 2)) := by ring
+      _ ≤ d3 * (d1 * d2) := mul_le_mul_of_nonneg_left
+          (mul_le_mul e1 e2 (by positivity) h1) h3
+      _ = d1 * d2 * d3 := by ring
+  push_neg at c1 c2 c3
+  calc (δ / 2) ^ 2 * m ≤ (δ / 2) ^ 2 * (δ / 2) := mul_le_mul_of_nonneg_left hm0 hq
+    _ = (δ / 2) * (δ / 2) * (δ / 2) := by ring
+    _ ≤ d1 * d2 * d3 := mul_le_mul (mul_le_mul c1 c2 (by positivity) h1) c3 (by positivity)
+        (mul_nonneg h1 h2)
+
+/-- Over ℂ the 2-division cubic of a curve with Δ ≠ 0 factors with three distinct roots. -/
+theorem psi2Sq_three_roots (W : WeierstrassCurve ℝ) (hΔ : W.Δ ≠ 0) :
+    ∃ x y z : ℂ, x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ ∀ t : ℝ,
+      ((W.Ψ₂Sq.eval t : ℝ) : ℂ) = 4 * ((t : ℂ) - x) * ((t : ℂ) - y) * ((t : ℂ) - z) := by
+  have ha : W.twoTorsionPolynomial.a ≠ 0 := by simp [WeierstrassCurve.twoTorsionPolynomial]
+  have hsplit : (W.twoTorsionPolynomial.toPoly.map Complex.ofRealHom).Splits :=
+    IsAlgClosed.splits _
+  obtain ⟨x, y, z, h3⟩ := (Cubic.splits_iff_roots_eq_three (φ := Complex.ofRealHom) ha).mp hsplit
+  have hd : W.twoTorsionPolynomial.discr ≠ 0 := by
+    rw [WeierstrassCurve.twoTorsionPolynomial_discr]; exact mul_ne_zero (by norm_num) hΔ
+  obtain ⟨hxy, hxz, hyz⟩ := (Cubic.discr_ne_zero_iff_roots_ne ha h3).mp hd
+  refine ⟨x, y, z, hxy, hxz, hyz, fun t => ?_⟩
+  have hp := Cubic.eq_prod_three_roots ha h3
+  have he := congrArg (Polynomial.eval (t : ℂ)) hp
+  rw [Cubic.map_toPoly, Polynomial.eval_map, show (t : ℂ) = Complex.ofRealHom t from rfl,
+    Polynomial.eval₂_at_apply] at he
+  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_sub, Polynomial.eval_X] at he
+  rw [WeierstrassCurve.Ψ₂Sq_eq]
+  have h4 : Complex.ofRealHom W.twoTorsionPolynomial.a = 4 := by
+    simp [WeierstrassCurve.twoTorsionPolynomial]
+  rw [h4] at he
+  exact he
+
+theorem rpow_neg_half_nonneg (y : ℝ) : 0 ≤ y ^ (-(1 / 2) : ℝ) := by
+  rcases lt_or_ge y 0 with h | h
+  · rw [rpow_neg_half_of_neg h]
+  · exact Real.rpow_nonneg h _
+
+theorem inv_sqrt_eq_rpow {v : ℝ} (hv : 0 ≤ v) : (√v)⁻¹ = v ^ (-(1 / 2) : ℝ) := by
+  rw [Real.sqrt_eq_rpow, Real.rpow_neg hv]
+
+theorem psi2Sq_tails (W : WeierstrassCurve ℝ) :
+    ∃ R, 1 < R ∧ (∀ t, R < t → t ^ 3 ≤ W.Ψ₂Sq.eval t) ∧ (∀ t, t < -R → W.Ψ₂Sq.eval t < 0) := by
+  set S := |W.b₂| + 2 * |W.b₄| + |W.b₆| with hS
+  have hS0 : 0 ≤ S := by positivity
+  have key : ∀ u : ℝ, 1 + S < u →
+      |W.b₂| * u ^ 2 + 2 * |W.b₄| * u + |W.b₆| ≤ S * u ^ 2 ∧ S * u ^ 2 ≤ u ^ 3 := by
+    intro u hu
+    have hu1 : 1 ≤ u := by linarith
+    have hu2 : u ≤ u ^ 2 := by nlinarith
+    have hu3 : 1 ≤ u ^ 2 := by nlinarith
+    have a4 : 2 * |W.b₄| * u ≤ 2 * |W.b₄| * u ^ 2 :=
+      mul_le_mul_of_nonneg_left hu2 (by positivity)
+    have a6 : |W.b₆| ≤ |W.b₆| * u ^ 2 := by
+      have := mul_le_mul_of_nonneg_left hu3 (abs_nonneg W.b₆); linarith
+    refine ⟨by rw [hS]; nlinarith, ?_⟩
+    have : S ≤ u := by linarith
+    have := mul_le_mul_of_nonneg_right this (sq_nonneg u)
+    nlinarith
+  refine ⟨2 + S, by linarith, fun t ht => ?_, fun t ht => ?_⟩
+  · simp only [WeierstrassCurve.Ψ₂Sq, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+      Polynomial.eval_pow, Polynomial.eval_X]
+    have ht0 : 0 < t := by linarith
+    obtain ⟨k1, k2⟩ := key t (by linarith)
+    have b2 : -(|W.b₂| * t ^ 2) ≤ W.b₂ * t ^ 2 :=
+      by have := mul_le_mul_of_nonneg_right (neg_abs_le W.b₂) (sq_nonneg t); linarith
+    have b4 : -(2 * |W.b₄| * t) ≤ 2 * W.b₄ * t :=
+      by have := mul_le_mul_of_nonneg_right (neg_abs_le W.b₄) ht0.le; linarith
+    have b6 : -|W.b₆| ≤ W.b₆ := neg_abs_le _
+    nlinarith
+  · simp only [WeierstrassCurve.Ψ₂Sq, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+      Polynomial.eval_pow, Polynomial.eval_X]
+    have hs0 : 0 < -t := by linarith
+    obtain ⟨k1, k2⟩ := key (-t) (by linarith)
+    have b2 : W.b₂ * t ^ 2 ≤ |W.b₂| * (-t) ^ 2 := by
+      have := mul_le_mul_of_nonneg_right (le_abs_self W.b₂) (sq_nonneg t); nlinarith
+    have b4 : 2 * W.b₄ * t ≤ 2 * |W.b₄| * (-t) := by
+      have := mul_le_mul_of_nonneg_right (neg_abs_le W.b₄) hs0.le; linarith
+    have b6 : W.b₆ ≤ |W.b₆| := le_abs_self _
+    have hcube : t ^ 3 = -((-t) ^ 3) := by ring
+    have hpos : 0 < (-t) ^ 3 := by positivity
+    nlinarith
+
+/-- **The real-period integrand 1/√F is integrable on ℝ** for every real curve with Δ ≠ 0. -/
+theorem realPeriodIntegrand_integrable (W : WeierstrassCurve ℝ) (hΔ : W.Δ ≠ 0) :
+    MeasureTheory.Integrable W.realPeriodIntegrand := by
+  open MeasureTheory in
+  obtain ⟨x, y, z, hxy, hxz, hyz, hfac⟩ := psi2Sq_three_roots W hΔ
+  obtain ⟨R, hR1, hright, hleft⟩ := psi2Sq_tails W
+  have hmeas : Measurable W.realPeriodIntegrand := by
+    unfold WeierstrassCurve.realPeriodIntegrand
+    exact (Real.continuous_sqrt.comp (Polynomial.continuous _)).measurable.inv
+  set δ := min (min ‖x - y‖ ‖x - z‖) ‖y - z‖ with hδdef
+  have hδ : 0 < δ := lt_min (lt_min (norm_pos_iff.mpr (sub_ne_zero.mpr hxy))
+    (norm_pos_iff.mpr (sub_ne_zero.mpr hxz))) (norm_pos_iff.mpr (sub_ne_zero.mpr hyz))
+  let g : ℝ → ℝ := fun t => δ⁻¹ * ((√(δ / 2))⁻¹ +
+    (((t - x.re) ^ (-(1 / 2) : ℝ) + (x.re - t) ^ (-(1 / 2) : ℝ)) +
+     ((t - y.re) ^ (-(1 / 2) : ℝ) + (y.re - t) ^ (-(1 / 2) : ℝ)) +
+     ((t - z.re) ^ (-(1 / 2) : ℝ) + (z.re - t) ^ (-(1 / 2) : ℝ))))
+  -- pointwise bound away from the three real parts
+  have hbound : ∀ t, t ≠ x.re → t ≠ y.re → t ≠ z.re → W.realPeriodIntegrand t ≤ g t := by
+    intro t htx hty htz
+    have hg0 : 0 ≤ g t := by
+      simp only [g]
+      exact mul_nonneg (inv_nonneg.mpr hδ.le) (add_nonneg (by positivity)
+        (add_nonneg (add_nonneg (add_nonneg (rpow_neg_half_nonneg _) (rpow_neg_half_nonneg _))
+          (add_nonneg (rpow_neg_half_nonneg _) (rpow_neg_half_nonneg _)))
+          (add_nonneg (rpow_neg_half_nonneg _) (rpow_neg_half_nonneg _))))
+    unfold WeierstrassCurve.realPeriodIntegrand
+    by_cases hF : W.Ψ₂Sq.eval t ≤ 0
+    · rw [Real.sqrt_eq_zero'.mpr hF, inv_zero]; exact hg0
+    push_neg at hF
+    set d1 := ‖(t : ℂ) - x‖
+    set d2 := ‖(t : ℂ) - y‖
+    set d3 := ‖(t : ℂ) - z‖
+    have hFeq : W.Ψ₂Sq.eval t = 4 * (d1 * d2 * d3) := by
+      have h := congrArg (‖·‖) (hfac t)
+      simp only [Complex.norm_real, Real.norm_eq_abs, norm_mul, Complex.norm_ofNat] at h
+      rw [abs_of_pos hF] at h
+      rw [h]; ring
+    have tri : ∀ u v : ℂ, ‖u - v‖ ≤ ‖(t : ℂ) - u‖ + ‖(t : ℂ) - v‖ := fun u v => by
+      have := norm_sub_le ((t : ℂ) - v) ((t : ℂ) - u)
+      rw [show (t : ℂ) - v - ((t : ℂ) - u) = u - v by ring] at this
+      linarith [norm_sub_rev (t : ℂ) u]
+    have h12 : δ ≤ d1 + d2 := (min_le_left _ _).trans ((min_le_left _ _).trans (tri x y))
+    have h13 : δ ≤ d1 + d3 := (min_le_left _ _).trans ((min_le_right _ _).trans (tri x z))
+    have h23 : δ ≤ d2 + d3 := (min_le_right _ _).trans (tri y z)
+    have hprod := three_prod_bound d1 d2 d3 δ (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) hδ
+      h12 h13 h23
+    set μ := min (δ / 2) (min (min d1 d2) d3) with hμ
+    have hpos3 : 0 < d1 * d2 * d3 := by nlinarith
+    have hn1 : 0 ≤ d1 := norm_nonneg _
+    have hn2 : 0 ≤ d2 := norm_nonneg _
+    have hn3 : 0 ≤ d3 := norm_nonneg _
+    have hd1 : 0 < d1 := by
+      by_contra hc; push_neg at hc
+      have : d1 = 0 := le_antisymm hc hn1
+      rw [this] at hpos3; simp at hpos3
+    have hd2 : 0 < d2 := by
+      by_contra hc; push_neg at hc
+      have : d2 = 0 := le_antisymm hc hn2
+      rw [this] at hpos3; simp at hpos3
+    have hd3 : 0 < d3 := by
+      by_contra hc; push_neg at hc
+      have : d3 = 0 := le_antisymm hc hn3
+      rw [this] at hpos3; simp at hpos3
+    have hμpos : 0 < μ := lt_min (by linarith) (lt_min (lt_min hd1 hd2) hd3)
+    -- √F ≥ δ √μ
+    have hsq : δ * √μ ≤ √(W.Ψ₂Sq.eval t) := by
+      rw [hFeq]
+      have : (δ * √μ) ^ 2 ≤ 4 * (d1 * d2 * d3) := by
+        rw [mul_pow, Real.sq_sqrt hμpos.le]
+        nlinarith
+      calc δ * √μ = √((δ * √μ) ^ 2) := (Real.sqrt_sq (by positivity)).symm
+        _ ≤ √(4 * (d1 * d2 * d3)) := Real.sqrt_le_sqrt this
+    have step1 : (√(W.Ψ₂Sq.eval t))⁻¹ ≤ δ⁻¹ * (√μ)⁻¹ := by
+      rw [← mul_inv]
+      exact inv_anti₀ (by positivity) hsq
+    -- (√μ)⁻¹ ≤ sum of the four candidates
+    have hre : ∀ (r : ℂ), 0 < |t - r.re| → (√‖(t : ℂ) - r‖)⁻¹ ≤
+        (t - r.re) ^ (-(1 / 2) : ℝ) + (r.re - t) ^ (-(1 / 2) : ℝ) := by
+      intro r hr
+      have hle : |t - r.re| ≤ ‖(t : ℂ) - r‖ := by
+        have := Complex.abs_re_le_norm ((t : ℂ) - r)
+        simpa using this
+      calc (√‖(t : ℂ) - r‖)⁻¹ ≤ (√|t - r.re|)⁻¹ :=
+            inv_anti₀ (Real.sqrt_pos.mpr hr) (Real.sqrt_le_sqrt hle)
+        _ = |t - r.re| ^ (-(1 / 2) : ℝ) := inv_sqrt_eq_rpow (abs_nonneg _)
+        _ ≤ _ := abs_rpow_neg_half_le t r.re
+    have e1 := hre x (abs_pos.mpr (sub_ne_zero.mpr htx))
+    have e2 := hre y (abs_pos.mpr (sub_ne_zero.mpr hty))
+    have e3 := hre z (abs_pos.mpr (sub_ne_zero.mpr htz))
+    have n1 := rpow_neg_half_nonneg (t - x.re)
+    have n1' := rpow_neg_half_nonneg (x.re - t)
+    have n2 := rpow_neg_half_nonneg (t - y.re)
+    have n2' := rpow_neg_half_nonneg (y.re - t)
+    have n3 := rpow_neg_half_nonneg (t - z.re)
+    have n3' := rpow_neg_half_nonneg (z.re - t)
+    have n0 : 0 ≤ (√(δ / 2))⁻¹ := by positivity
+    have hμsum : (√μ)⁻¹ ≤ (√(δ / 2))⁻¹ +
+        (((t - x.re) ^ (-(1 / 2) : ℝ) + (x.re - t) ^ (-(1 / 2) : ℝ)) +
+         ((t - y.re) ^ (-(1 / 2) : ℝ) + (y.re - t) ^ (-(1 / 2) : ℝ)) +
+         ((t - z.re) ^ (-(1 / 2) : ℝ) + (z.re - t) ^ (-(1 / 2) : ℝ))) := by
+      rcases min_choice (δ / 2) (min (min d1 d2) d3) with h | h <;> rw [hμ, h]
+      · linarith
+      rcases min_choice (min d1 d2) d3 with h' | h' <;> rw [h']
+      · rcases min_choice d1 d2 with h'' | h'' <;> rw [h''] <;> linarith
+      · linarith
+    calc (√(W.Ψ₂Sq.eval t))⁻¹ ≤ δ⁻¹ * (√μ)⁻¹ := step1
+      _ ≤ g t := mul_le_mul_of_nonneg_left hμsum (by positivity)
+  -- the three pieces
+  have hmid : IntegrableOn W.realPeriodIntegrand (Set.Icc (-R) R) := by
+    have hgi : IntervalIntegrable g volume (-R) R := by
+      simp only [g]
+      refine (IntervalIntegrable.const_mul ?_ _)
+      refine ((intervalIntegrable_const).add ?_)
+      refine (((IntervalIntegrable.add ?_ ?_).add (IntervalIntegrable.add ?_ ?_)).add
+        (IntervalIntegrable.add ?_ ?_))
+      all_goals first
+        | exact intervalIntegrable_sub_rpow _ _ _
+        | exact intervalIntegrable_rsub_rpow _ _ _
+    have hgi' := (intervalIntegrable_iff_integrableOn_Icc_of_le (by linarith)).mp hgi
+    refine hgi'.mono' hmeas.aestronglyMeasurable ?_
+    have hnot : ∀ᵐ t ∂volume, t ∉ ({x.re, y.re, z.re} : Set ℝ) :=
+      Set.Countable.ae_notMem (Set.toFinite _).countable volume
+    refine ae_restrict_of_ae ?_
+    filter_upwards [hnot] with t ht
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at ht
+    rw [Real.norm_eq_abs, abs_of_nonneg (by unfold WeierstrassCurve.realPeriodIntegrand; positivity)]
+    exact hbound t ht.1 ht.2.1 ht.2.2
+  have hrt : IntegrableOn W.realPeriodIntegrand (Set.Ioi R) := by
+    refine (integrableOn_Ioi_rpow_of_lt (a := (-(3 / 2) : ℝ)) (by norm_num) (by linarith)).mono'
+      hmeas.aestronglyMeasurable ?_
+    refine (ae_restrict_iff' measurableSet_Ioi).mpr (Filter.Eventually.of_forall fun t ht => ?_)
+    have ht0 : 0 < t := by simp only [Set.mem_Ioi] at ht; linarith
+    have hF := hright t ht
+    unfold WeierstrassCurve.realPeriodIntegrand
+    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    calc (√(W.Ψ₂Sq.eval t))⁻¹ ≤ (√(t ^ 3))⁻¹ :=
+          inv_anti₀ (Real.sqrt_pos.mpr (by positivity)) (Real.sqrt_le_sqrt hF)
+      _ = t ^ (-(3 / 2) : ℝ) := by
+          rw [inv_sqrt_eq_rpow (by positivity), ← Real.rpow_natCast, ← Real.rpow_mul ht0.le]
+          norm_num
+  have hlt : IntegrableOn W.realPeriodIntegrand (Set.Iio (-R)) := by
+    refine (integrableOn_zero).congr_fun (fun t ht => ?_) measurableSet_Iio
+    unfold WeierstrassCurve.realPeriodIntegrand
+    rw [Real.sqrt_eq_zero'.mpr (hleft t ht).le, inv_zero]
+  have hall : Set.univ = Set.Iio (-R) ∪ Set.Icc (-R) R ∪ Set.Ioi R := by
+    ext t
+    simp only [Set.mem_univ, Set.mem_union, Set.mem_Iio, Set.mem_Icc, Set.mem_Ioi, true_iff]
+    by_cases h1 : t < -R
+    · exact Or.inl (Or.inl h1)
+    by_cases h2 : t ≤ R
+    · exact Or.inl (Or.inr ⟨by linarith, h2⟩)
+    · exact Or.inr (by linarith)
+  rw [← integrableOn_univ, hall]
+  exact (hlt.union hmid).union hrt
+
 /-- **period ≠ 0 over ℚ, given integrability of the real-period integrand.** -/
 theorem period_ne_zero_of_integrable (E : Affine ℚ) [E.IsElliptic]
     (hint : ∀ φ : ℚ →+* ℝ,
@@ -946,6 +1240,12 @@ theorem period_ne_zero_of_integrable (E : Affine ℚ) [E.IsElliptic]
   have hv : v.IsReal := Subsingleton.elim Rat.infinitePlace v ▸ Rat.isReal_infinitePlace
   rw [dif_pos hv]
   exact (realPeriod_pos _ (hint _)).ne'
+
+/-- **The period of every elliptic curve over ℚ is nonzero.** -/
+theorem period_ne_zero (E : Affine ℚ) [E.IsElliptic] : (E : WeierstrassCurve ℚ).period ≠ 0 :=
+  period_ne_zero_of_integrable E fun φ => realPeriodIntegrand_integrable _ (by
+    rw [WeierstrassCurve.map_Δ]
+    exact (map_ne_zero φ).mpr (E : WeierstrassCurve ℚ).isUnit_Δ.ne_zero)
 
 end FullBSDTower
 
@@ -1002,3 +1302,12 @@ end FullBSDTower
 #print axioms FullBSDTower.psi2Sq_pos_eventually
 #print axioms FullBSDTower.realPeriod_pos
 #print axioms FullBSDTower.period_ne_zero_of_integrable
+#print axioms FullBSDTower.rpow_neg_half_of_neg
+#print axioms FullBSDTower.abs_rpow_neg_half_le
+#print axioms FullBSDTower.intervalIntegrable_sub_rpow
+#print axioms FullBSDTower.intervalIntegrable_rsub_rpow
+#print axioms FullBSDTower.three_prod_bound
+#print axioms FullBSDTower.psi2Sq_three_roots
+#print axioms FullBSDTower.psi2Sq_tails
+#print axioms FullBSDTower.realPeriodIntegrand_integrable
+#print axioms FullBSDTower.period_ne_zero

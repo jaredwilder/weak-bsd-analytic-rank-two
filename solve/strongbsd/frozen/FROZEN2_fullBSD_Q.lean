@@ -111,12 +111,8 @@ theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := b
     refine ⟨fun _ => ?_, fun _ => hlim⟩
     -- BSD formula: trailingCoeff · |E_tors|² = Ω · Reg · |Sha| · ∏c_p, cleared of the denominator
     have hreg : Affine.Point.regulator E ≠ 0 := FullBSDTower.regulator_ne_zero E
-    -- tower T19: period ≠ 0 from the discriminant factor and the real period, given integrability of
-    -- the real-period integrand 1/√F (F the 2-division cubic, simple roots since Δ ≠ 0)
-    have hint : ∀ φ : ℚ →+* ℝ,
-        MeasureTheory.Integrable ((E : WeierstrassCurve ℚ).map φ).realPeriodIntegrand :=
-      ?real_period_integrable
-    have hper : E.period ≠ 0 := FullBSDTower.period_ne_zero_of_integrable E hint
+    -- tower T19 + T20: period ≠ 0 (discriminant factor > 0, real period > 0, 1/√F integrable)
+    have hper : E.period ≠ 0 := FullBSDTower.period_ne_zero E
     -- over ℚ the field discriminant is 1, so the √|disc| factor is 1 ≠ 0
     -- apply eq_div_iff by unification (no syntactic rewrite): the denominator side-goal is
     -- √|disc ℚ|·|E_tors|² ≠ 0, i.e. 1·|E_tors|² ≠ 0

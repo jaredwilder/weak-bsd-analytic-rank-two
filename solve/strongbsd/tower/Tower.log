@@ -253,6 +253,51 @@ Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 Tower.lean:883:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Tower.lean:937:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Tower.lean:949:19: warning: This simp argument is unused:
+  Real.zero_rpow (by norm_num : (-(1 / 2) : ℝ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tower.lean:997:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Tower.lean:1104:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Tower.lean:1128:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Tower.lean:1132:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Tower.lean:1136:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
 'FullBSDTower.NumberField.StrongBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.NumberField.bsdQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.residueField_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -306,3 +351,12 @@ Note: This linter can be disabled with `set_option linter.style.moduleDocstring 
 'FullBSDTower.psi2Sq_pos_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.realPeriod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.period_ne_zero_of_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.rpow_neg_half_of_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.abs_rpow_neg_half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.intervalIntegrable_sub_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.intervalIntegrable_rsub_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.three_prod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.psi2Sq_three_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.psi2Sq_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.realPeriodIntegrand_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.period_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
