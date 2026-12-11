@@ -1,0 +1,27 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FullBSD/ShaH1.lean:69:31: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+FullBSD/ShaH1.lean:67:0: warning: automatically included section variable(s) unused in theorem `FullBSDSha.crossedHom_one`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullBSD/ShaH1.lean:78:0: warning: automatically included section variable(s) unused in theorem `FullBSDSha.cochainOf_apply`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullBSD/ShaH1.lean:159:52: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+'FullBSDSha.d1_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDSha.mem_ker_d1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDSha.cochain1_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDSha.crossedHom_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDSha.cochainOf_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDSha.kerD1Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDSha.mem_range_d0_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

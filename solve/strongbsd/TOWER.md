@@ -107,6 +107,14 @@ So `selmer_N_finite` is a construction campaign, in this order:
 Stoll's explicit 2-descent (in `deps/`) proves the finite target for N = 2 without cohomology. Bridging it to
 the cohomological Sha is part of step 2.
 
+**Step 1 is done** (`sha/ShaH1.lean`, `sha/ShaH1.log`: 7 declarations, 0 errors, standard axioms only),
+for any topological group G and any continuous representation X:
+- `d1_apply`: the degree-1 differential of Mathlib's homogeneous complex is
+  (dΦ)(x)(y)(z) = Φ(y)(z) − Φ(x)(z) + Φ(x)(y);
+- `mem_ker_d1_iff`, `cochain1_invariant`: 1-cocycles in plain terms (cocycle identity, G-invariance);
+- `kerD1Equiv`: **degree-1 cocycles ≃ₗ continuous crossed homomorphisms** f(gh) = f(g) + g·f(h), via Φ ↦ Φ(1);
+- `mem_range_d0_iff`: **a cocycle is a coboundary iff its crossed homomorphism is principal**, f(g) = g·m − m.
+
 ## 3. Measurement warning (HoleProbe, again)
 
 Elaborating a named hole (`?x`) inside a nested `have … := by …` or `obtain … := ?x` can be **silent**: at fz82
