@@ -136,12 +136,27 @@ explicit kernel/cokernel homology data for topological modules:
 - `classOf_eq_zero_iff`: a class is zero iff its cocycle is a coboundary;
 - `classOf_add`, `classOf_nsmul`: the class map is additive.
 
-Chained together: a class c with 2c = 0 comes from a cocycle with 2·cocycle a coboundary. Its crossed
-homomorphism then shifts, by a principal one, to an E[2]-valued crossed homomorphism. **Next:**
-1. identify Mathlib's degree-1 short complex with the `d 1 2` used in step 1, to join `classOf` with
-   `kerD1Equiv`;
-2. instantiate M = E(ℚ̄) through FormalConjectures' `galoisRepresentation`;
-3. the local conditions.
+**Step 2c** (`sha/ShaJoin.lean`, `sha/ShaJoin.log`: 7 declarations, 0 errors). The short complex is taken with
+explicit indices `sc' 0 1 2`, so its maps are literally `d 0 1` and `d 1 2`, joined to step 1:
+- `classOfCrossed_surjective`: **every H¹ class is the class of a continuous crossed homomorphism**;
+- `classOfCrossed_eq_zero_iff`: **the class is zero iff the crossed homomorphism is principal**;
+- `classOfCrossed_sub`, `classOfCrossed_nsmul`: additivity;
+- `torsion_class_lift`: given N-divisibility and continuous orbit maps, **every N-torsion H¹ class is the
+  class of an M[N]-valued crossed homomorphism**.
+
+**Step 2d** (`sha/ShaOrbit.lean`, `sha/ShaOrbit.log`: 3 declarations, 0 errors), for FormalConjectures'
+Galois module `galoisRepresentation`:
+- `stabilizer_open`, `orbit_continuous`: σ ↦ σ(P) is continuous for every point of E(K̄). σ fixes P
+  whenever it fixes the finite extension K(x, y), whose fixing subgroup is open in the Krull topology.
+- `two_torsion_class_lift`: **every 2-torsion H¹ class of E(K̄) is the class of a continuous crossed
+  homomorphism with values in E[2].**
+
+Measured along the way: the file has to use `open scoped Classical`. FormalConjectures builds the Galois
+module with classical decidable equality, and point addition depends on that instance.
+
+**Next for Sha[2]:** the local conditions (classes in Sha restrict to zero at every place) and finiteness
+of the resulting E[2]-valued classes. That means bounding them to extensions unramified outside 2Δ∞, then
+Hermite–Minkowski.
 
 What blocks odd N: Mathlib defines the division polynomials but does not yet prove x(nP) = Φₙ/Ψₙ² (an
 open TODO in Mathlib). N-divisibility of E(K̄) for odd N needs that formula first. The 2-part goes ahead
