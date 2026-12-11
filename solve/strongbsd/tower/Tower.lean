@@ -554,6 +554,196 @@ theorem order_ne_top (W : WeierstrassCurve ℚ) (L : ℂ → ℂ) (hL : HasMerom
   filter_upwards [Filter.eventually_gt_atTop 3] with x hx
   exact hall x hx
 
+/-! ## T15. The canonical (Néron–Tate) height over ℚ: Tate's limit exists and is a quadratic form
+
+FormalConjectures defines `canonicalHeight P = limUnder atTop (n ↦ h(2ⁿP)/4ⁿ)`. Stoll's port gives the
+approximate parallelogram law for the same naive height; Tate's telescoping turns it into a genuine
+limit, an exact parallelogram law, ĥ(nP) = n²ĥ(P), and ĥ(P) = 0 ⇒ P torsion (Northcott). -/
+
+section Heights
+
+open Filter Topology
+
+variable (E : Affine ℚ) [E.IsElliptic]
+
+theorem naiveHeight_eq_mw (P : E.Point) : P.naiveHeight = P.mwNaiveHeight := by
+  rw [Affine.Point.naiveHeight_eq_logHeight₁]
+  cases P with
+  | zero => simp [Affine.Point.naiveHeight, Affine.Point.xRep]
+  | some x y h => simp [Affine.Point.naiveHeight, Affine.Point.xRep]
+
+theorem naiveHeight_nonneg (P : E.Point) : 0 ≤ P.naiveHeight := by
+  rw [naiveHeight_eq_mw, Affine.Point.naiveHeight_eq_logHeight]
+  positivity
+
+theorem naiveHeight_zero : (0 : E.Point).naiveHeight = 0 := rfl
+
+theorem naive_parallelogram : ∃ C, ∀ P Q : E.Point,
+    |(P + Q).naiveHeight + (P - Q).naiveHeight - 2 * (P.naiveHeight + Q.naiveHeight)| ≤ C := by
+  obtain ⟨C, hC⟩ := Affine.approx_parallelogram_law E
+  exact ⟨C, fun P Q => by simpa only [naiveHeight_eq_mw] using hC P Q⟩
+
+theorem dup_bound : ∃ C, 0 ≤ C ∧ ∀ P : E.Point, |(2 • P).naiveHeight - 4 * P.naiveHeight| ≤ C := by
+  obtain ⟨C, hC⟩ := naive_parallelogram E
+  refine ⟨C, (abs_nonneg _).trans (hC 0 0), fun P => ?_⟩
+  have h := hC P P
+  rw [sub_self, naiveHeight_zero, ← two_nsmul] at h
+  have e : (2 • P).naiveHeight + 0 - 2 * (P.naiveHeight + P.naiveHeight) =
+      (2 • P).naiveHeight - 4 * P.naiveHeight := by ring
+  rwa [e] at h
+
+theorem tate_step (C : ℝ) (hC : ∀ P : E.Point, |(2 • P).naiveHeight - 4 * P.naiveHeight| ≤ C)
+    (P : E.Point) (n : ℕ) :
+    dist ((2 ^ n • P).naiveHeight / 4 ^ n) ((2 ^ (n + 1) • P).naiveHeight / 4 ^ (n + 1)) ≤
+      C / 4 * (1 / 4) ^ n := by
+  have hX := hC (2 ^ n • P)
+  rw [pow_succ', mul_smul, Real.dist_eq]
+  have h4 : (0 : ℝ) < 4 ^ n := by positivity
+  have e : (2 ^ n • P).naiveHeight / 4 ^ n - (2 • 2 ^ n • P).naiveHeight / 4 ^ (n + 1) =
+      -((2 • 2 ^ n • P).naiveHeight - 4 * (2 ^ n • P).naiveHeight) / (4 * 4 ^ n) := by
+    rw [pow_succ]; field_simp; ring
+  rw [e, abs_div, abs_neg, abs_of_pos (by positivity : (0 : ℝ) < 4 * 4 ^ n)]
+  calc |(2 • 2 ^ n • P).naiveHeight - 4 * (2 ^ n • P).naiveHeight| / (4 * 4 ^ n)
+      ≤ C / (4 * 4 ^ n) := by gcongr
+    _ = C / 4 * (1 / 4) ^ n := by rw [one_div_pow]; field_simp
+
+/-- **Tate's limit**: h(2ⁿP)/4ⁿ converges to `canonicalHeight P`, which is within C/3 of h(P). -/
+theorem canonical_spec : ∃ C, ∀ P : E.Point,
+    Tendsto (fun n : ℕ => (2 ^ n • P).naiveHeight / 4 ^ n) atTop (𝓝 P.canonicalHeight) ∧
+      |P.canonicalHeight - P.naiveHeight| ≤ C / 3 := by
+  obtain ⟨C, hC0, hC⟩ := dup_bound E
+  refine ⟨C, fun P => ?_⟩
+  have hstep := tate_step E C hC P
+  have hcauchy : CauchySeq (fun n : ℕ => (2 ^ n • P).naiveHeight / 4 ^ n) :=
+    cauchySeq_of_le_geometric (1 / 4) (C / 4) (by norm_num) hstep
+  obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete hcauchy
+  have hcan : P.canonicalHeight = L := by
+    unfold Affine.Point.canonicalHeight
+    exact hL.limUnder_eq
+  refine ⟨hcan ▸ hL, ?_⟩
+  have hd := dist_le_of_le_geometric_of_tendsto₀ (1 / 4) (C / 4) (by norm_num) hstep hL
+  rw [hcan]
+  simp only [pow_zero, one_smul, div_one, Real.dist_eq] at hd
+  rw [abs_sub_comm]
+  calc |P.naiveHeight - L| ≤ C / 4 / (1 - 1 / 4) := hd
+    _ = C / 3 := by norm_num; ring
+
+theorem canonicalHeight_nonneg (P : E.Point) : 0 ≤ P.canonicalHeight := by
+  obtain ⟨C, hC⟩ := canonical_spec E
+  exact ge_of_tendsto' (hC P).1 fun n => div_nonneg (naiveHeight_nonneg E _) (by positivity)
+
+/-- **The exact parallelogram law** for the canonical height. -/
+theorem canonical_parallelogram (P Q : E.Point) :
+    (P + Q).canonicalHeight + (P - Q).canonicalHeight =
+      2 * P.canonicalHeight + 2 * Q.canonicalHeight := by
+  obtain ⟨C, hC⟩ := canonical_spec E
+  obtain ⟨D, hD⟩ := naive_parallelogram E
+  let a : E.Point → ℕ → ℝ := fun R n => (2 ^ n • R).naiveHeight / 4 ^ n
+  have hlim : Tendsto (fun n => a (P + Q) n + a (P - Q) n - 2 * (a P n + a Q n)) atTop
+      (𝓝 ((P + Q).canonicalHeight + (P - Q).canonicalHeight -
+        2 * (P.canonicalHeight + Q.canonicalHeight))) :=
+    (((hC (P + Q)).1.add (hC (P - Q)).1).sub (((hC P).1.add (hC Q).1).const_mul 2))
+  have hzero : Tendsto (fun n => a (P + Q) n + a (P - Q) n - 2 * (a P n + a Q n)) atTop (𝓝 0) := by
+    refine squeeze_zero_norm (a := fun n : ℕ => D * (1 / 4) ^ n) (fun n => ?_) ?_
+    · have h := hD (2 ^ n • P) (2 ^ n • Q)
+      have e : a (P + Q) n + a (P - Q) n - 2 * (a P n + a Q n) =
+          ((2 ^ n • P + 2 ^ n • Q).naiveHeight + (2 ^ n • P - 2 ^ n • Q).naiveHeight -
+            2 * ((2 ^ n • P).naiveHeight + (2 ^ n • Q).naiveHeight)) / 4 ^ n := by
+        simp only [a, nsmul_add, nsmul_sub]; ring
+      rw [Real.norm_eq_abs, e, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 4 ^ n), one_div_pow,
+        mul_one_div]
+      gcongr
+    · simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1 / 4)
+        (by norm_num)).const_mul D
+  have := tendsto_nhds_unique hlim hzero
+  linarith
+
+theorem canonicalHeight_zero : (0 : E.Point).canonicalHeight = 0 := by
+  have h := canonical_parallelogram E 0 0
+  simp only [add_zero, sub_zero] at h
+  linarith
+
+theorem canonicalHeight_neg (P : E.Point) : (-P).canonicalHeight = P.canonicalHeight := by
+  have h := canonical_parallelogram E 0 P
+  rw [zero_add, zero_sub, canonicalHeight_zero] at h
+  linarith
+
+/-- ĥ(nP) = n² ĥ(P). -/
+theorem canonicalHeight_nsmul (P : E.Point) (n : ℕ) :
+    (n • P).canonicalHeight = (n : ℝ) ^ 2 * P.canonicalHeight := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    rcases n with _ | _ | n
+    · simp [canonicalHeight_zero]
+    · simp
+    · have h := canonical_parallelogram E ((n + 1) • P) P
+      rw [← succ_nsmul, show (n + 1) • P - P = n • P by rw [succ_nsmul, add_sub_cancel_right],
+        ih (n + 1) (by omega)] at h
+      rw [ih n (by omega)] at h
+      push_cast at h ⊢
+      linarith
+
+/-- ĥ(P) = 0 ⇒ P is torsion (Northcott). -/
+theorem torsion_of_canonicalHeight_eq_zero (P : E.Point) (h0 : P.canonicalHeight = 0) :
+    IsOfFinAddOrder P := by
+  obtain ⟨C, hC⟩ := canonical_spec E
+  have hbound : ∀ n : ℕ, n • P ∈ {Q : E.Point | Q.mwNaiveHeight ≤ C / 3} := by
+    intro n
+    have h := (hC (n • P)).2
+    rw [canonicalHeight_nsmul, h0, mul_zero, zero_sub, abs_neg,
+      abs_of_nonneg (naiveHeight_nonneg E _)] at h
+    simpa [Set.mem_setOf_eq, ← naiveHeight_eq_mw] using h
+  have hfin := Affine.finite_naiveHeight_le E (C / 3)
+  haveI := hfin.to_subtype
+  obtain ⟨m, n, hmn, heq⟩ := Finite.exists_ne_map_eq_of_infinite
+    (fun k : ℕ => (⟨k • P, hbound k⟩ : {Q : E.Point | Q.mwNaiveHeight ≤ C / 3}))
+  have heq' : m • P = n • P := congrArg Subtype.val heq
+  rcases Nat.lt_or_gt_of_ne hmn with h | h
+  · refine isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨n - m, by omega, ?_⟩
+    have : (n - m) • P + m • P = n • P := by rw [← add_nsmul, Nat.sub_add_cancel h.le]
+    rw [heq'] at this
+    simpa using this
+  · refine isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨m - n, by omega, ?_⟩
+    have : (m - n) • P + n • P = m • P := by rw [← add_nsmul, Nat.sub_add_cancel h.le]
+    rw [heq'] at this
+    simpa using this
+
+/-- The three-variable identity behind bilinearity (from the parallelogram law alone). -/
+theorem canonical_three (x y z : E.Point) :
+    (x + y + z).canonicalHeight + x.canonicalHeight + y.canonicalHeight + z.canonicalHeight =
+      (x + y).canonicalHeight + (x + z).canonicalHeight + (y + z).canonicalHeight := by
+  have h0 := canonical_parallelogram E (x + y) z
+  have h1 := canonical_parallelogram E (x + z) y
+  have h2 := canonical_parallelogram E (y + z) x
+  have h3 := canonical_parallelogram E x (y - z)
+  have h4 := canonical_parallelogram E y z
+  rw [show x + z + y = x + y + z by abel, show x + z - y = x - y + z by abel] at h1
+  rw [show y + z + x = x + y + z by abel] at h2
+  rw [show x + (y - z) = x + y - z by abel, show x - (y - z) = x - y + z by abel] at h3
+  linarith
+
+/-- The Néron–Tate pairing is additive in its first argument. -/
+theorem neronTate_add_left (x x' y : E.Point) :
+    (x + x').neronTatePairing y = x.neronTatePairing y + x'.neronTatePairing y := by
+  unfold Affine.Point.neronTatePairing
+  have h := canonical_three E x x' y
+  linarith
+
+theorem neronTate_comm (x y : E.Point) : x.neronTatePairing y = y.neronTatePairing x := by
+  unfold Affine.Point.neronTatePairing
+  rw [add_comm x y]; ring
+
+theorem neronTate_add_right (x y y' : E.Point) :
+    x.neronTatePairing (y + y') = x.neronTatePairing y + x.neronTatePairing y' := by
+  rw [neronTate_comm, neronTate_add_left, neronTate_comm E y, neronTate_comm E y']
+
+theorem neronTate_self (x : E.Point) : x.neronTatePairing x = x.canonicalHeight := by
+  unfold Affine.Point.neronTatePairing
+  rw [← two_nsmul, canonicalHeight_nsmul]
+  push_cast; ring
+
+end Heights
+
 end FullBSDTower
 
 #print axioms FullBSDTower.NumberField.StrongBSD
@@ -584,3 +774,18 @@ end FullBSDTower
 #print axioms FullBSDTower.abscissa_le_three
 #print axioms FullBSDTower.LSeries_not_eventually_zero
 #print axioms FullBSDTower.order_ne_top
+#print axioms FullBSDTower.naiveHeight_eq_mw
+#print axioms FullBSDTower.dup_bound
+#print axioms FullBSDTower.tate_step
+#print axioms FullBSDTower.canonical_spec
+#print axioms FullBSDTower.canonicalHeight_nonneg
+#print axioms FullBSDTower.canonical_parallelogram
+#print axioms FullBSDTower.canonicalHeight_zero
+#print axioms FullBSDTower.canonicalHeight_neg
+#print axioms FullBSDTower.canonicalHeight_nsmul
+#print axioms FullBSDTower.torsion_of_canonicalHeight_eq_zero
+#print axioms FullBSDTower.canonical_three
+#print axioms FullBSDTower.neronTate_add_left
+#print axioms FullBSDTower.neronTate_comm
+#print axioms FullBSDTower.neronTate_add_right
+#print axioms FullBSDTower.neronTate_self

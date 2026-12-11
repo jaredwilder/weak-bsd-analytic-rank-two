@@ -34,7 +34,11 @@ on its own, and the receipt is a `#print axioms` line.
 | T13 | `LSeries_not_eventually_zero` | L(E, x) is not eventually zero as real x → ∞, because it tends to a₁ = 1 (Mathlib's `LSeries_eventually_eq_zero_iff'`). |
 | T14 | `order_ne_top` | **Every meromorphic continuation of L(E, s) has finite order at s = 1.** If the order were infinite, the identity theorem would kill L everywhere; continuity on the convergence half-plane would then force L(E, x) = 0 for all real x > 3, contradicting T13. |
 
-28 declarations, 0 errors (`tower/Tower.log`).
+| T15 | `naiveHeight_eq_mw`, `naive_parallelogram`, `dup_bound`, `tate_step`, `canonical_spec`, `canonicalHeight_nonneg` | **The canonical height exists.** FormalConjectures' `canonicalHeight` (a `limUnder` of h(2ⁿP)/4ⁿ) is a real limit, ≥ 0, and within a constant of the naive height (Tate telescoping on Stoll's approximate parallelogram law). |
+| T16 | `canonical_parallelogram`, `canonicalHeight_zero`, `canonicalHeight_neg`, `canonicalHeight_nsmul`, `torsion_of_canonicalHeight_eq_zero` | **The exact parallelogram law**, ĥ(−P) = ĥ(P), ĥ(nP) = n²ĥ(P), and **ĥ(P) = 0 ⇒ P is torsion** (Northcott). |
+| T17 | `canonical_three`, `neronTate_add_left`, `neronTate_add_right`, `neronTate_comm`, `neronTate_self` | **The Néron–Tate pairing is symmetric and bilinear**, with ⟨P, P⟩ = ĥ(P). This is the pairing whose Gram determinant is the regulator. |
+
+43 declarations, 0 errors (`tower/Tower.log`).
 
 To reproduce on a FormalConjectures checkout (pin in `deps/FC_SHA.txt`, toolchain and manifest in
 `deps/box_sources/`, with the Stoll port under `deps/box_sources/FormalConjecturesForMathlib/...`):
@@ -65,8 +69,10 @@ the reason in §3: `sha_uniform_exponent` is an `obtain … := ?x` hole and is a
 | `sha_uniform_exponent`, `selmer_N_finite` | FROZEN2 Sha branch | Finiteness of Sha. Finite Sha[n] for each n does not imply finite Sha (ℚ/ℤ is a counterexample); a uniform exponent is the real input. |
 | `regulator_nonzero`, `period_nonzero`, `bsd_leading_identity` | FROZEN2 leading branch | The BSD leading-coefficient identity. |
 
-Next are the arithmetic shots. Of these, regulator ≠ 0 (Néron–Tate positive-definiteness via
-Northcott) and period ≠ 0 are established mathematics that still needs formalizing. Rank equality, finiteness
+Next are the arithmetic shots. Of these, regulator ≠ 0 and period ≠ 0 are established mathematics that
+still needs formalizing. For the regulator, T15–T17 cover everything except one step. That step is the
+positive-definiteness of the Gram matrix over ℝ: a real null direction would give infinitely many integer
+combinations of bounded height, which Northcott forbids. Then det ≠ 0 follows. Rank equality, finiteness
 of Sha and the leading identity are the conjecture itself.
 
 ## 3. Measurement warning (HoleProbe, again)
