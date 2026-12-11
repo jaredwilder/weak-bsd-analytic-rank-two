@@ -38,7 +38,9 @@ on its own, and the receipt is a `#print axioms` line.
 | T16 | `canonical_parallelogram`, `canonicalHeight_zero`, `canonicalHeight_neg`, `canonicalHeight_nsmul`, `torsion_of_canonicalHeight_eq_zero` | **The exact parallelogram law**, ĥ(−P) = ĥ(P), ĥ(nP) = n²ĥ(P), and **ĥ(P) = 0 ⇒ P is torsion** (Northcott). |
 | T17 | `canonical_three`, `neronTate_add_left`, `neronTate_add_right`, `neronTate_comm`, `neronTate_self` | **The Néron–Tate pairing is symmetric and bilinear**, with ⟨P, P⟩ = ĥ(P). This is the pairing whose Gram determinant is the regulator. |
 
-43 declarations, 0 errors (`tower/Tower.log`).
+| T18 | `neronTate_sum_left`, `canonical_lincomb`, `quad_shift`, `quad_bound`, `regulator_ne_zero` | **The regulator of every elliptic curve over ℚ is nonzero.** ĥ(Σ vᵢPᵢ) = vᵀGv for integer v. If det G = 0, take a null vector w; the lattice points Σ round(t·wᵢ)Pᵢ then have canonical height ≤ Σ\|Gᵢⱼ\| for every t, so Northcott leaves only finitely many. But they are pairwise distinct once t is spaced by 2/\|w_{i₀}\|. This needs no positivity argument. |
+
+48 declarations, 0 errors (`tower/Tower.log`).
 
 To reproduce on a FormalConjectures checkout (pin in `deps/FC_SHA.txt`, toolchain and manifest in
 `deps/box_sources/`, with the Stoll port under `deps/box_sources/FormalConjecturesForMathlib/...`):
@@ -52,14 +54,16 @@ lake env lean solve/strongbsd/tower/Tower.lean
 The theorem text is character-identical to the frozen statement:
 `theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E`.
 It was re-frozen on 12-11 against the sorry-free T1 target, with the operator's approval. The last kernel fire
-is `frozen/logs/fz86.log` (it imports `Tower`). The file is **not CLEAN**.
+is `frozen/logs/fz87.log` (it imports `Tower`). The file is **not CLEAN**.
+
+**Regulator ≠ 0 is closed inside the theorem** (fz87, from T18).
 
 **The analytic side inside the theorem has no holes left.** As of fz86 the theorem gets a finite order of
 vanishing at s = 1 from T14. That replaced the longer Euler-product logarithm route and its two holes; the
 older route is kept in the git history and in the S-series. What remains is upstream continuation plus the
 arithmetic core.
 
-The open obligations at fz86 are listed below. They are taken from the source, not from the error list, for
+The open obligations at fz87 are listed below. They are taken from the source, not from the error list, for
 the reason in §3: `sha_uniform_exponent` is an `obtain … := ?x` hole and is again missing from the error list.
 
 | Obligation | Where | Kind |
@@ -67,13 +71,11 @@ the reason in §3: `sha_uniform_exponent` is an `obtain … := ?x` hole and is a
 | `HasseWeil.exists_hasMeromorphicContinuation` | upstream FormalConjectures | Prints `sorryAx` upstream. Over ℚ it follows from modularity, which is not yet formalized. |
 | `order_le_rank_euler_system`, `rank_le_order_regulator` | FROZEN2 order branch | Analytic rank = algebraic rank, in both directions. |
 | `sha_uniform_exponent`, `selmer_N_finite` | FROZEN2 Sha branch | Finiteness of Sha. Finite Sha[n] for each n does not imply finite Sha (ℚ/ℤ is a counterexample); a uniform exponent is the real input. |
-| `regulator_nonzero`, `period_nonzero`, `bsd_leading_identity` | FROZEN2 leading branch | The BSD leading-coefficient identity. |
+| `period_nonzero`, `bsd_leading_identity` | FROZEN2 leading branch | The real period, and the BSD leading-coefficient identity. |
 
-Next are the arithmetic shots. Of these, regulator ≠ 0 and period ≠ 0 are established mathematics that
-still needs formalizing. For the regulator, T15–T17 cover everything except one step. That step is the
-positive-definiteness of the Gram matrix over ℝ: a real null direction would give infinitely many integer
-combinations of bounded height, which Northcott forbids. Then det ≠ 0 follows. Rank equality, finiteness
-of Sha and the leading identity are the conjecture itself.
+Next are the arithmetic shots. Period ≠ 0 is established mathematics that still needs formalizing; it is an
+integral over the real points, so how hard it is depends on how FormalConjectures defines `period`. Rank
+equality, finiteness of Sha and the leading identity are the conjecture itself.
 
 ## 3. Measurement warning (HoleProbe, again)
 

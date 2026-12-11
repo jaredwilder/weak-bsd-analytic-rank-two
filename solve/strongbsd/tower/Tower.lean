@@ -742,6 +742,142 @@ theorem neronTate_self (x : E.Point) : x.neronTatePairing x = x.canonicalHeight 
   rw [← two_nsmul, canonicalHeight_nsmul]
   push_cast; ring
 
+/-! ## T18. The regulator is nonzero -/
+
+open Matrix
+
+theorem neronTate_sum_left {ι : Type*} [Fintype ι] (y : E.Point) (x : ι → E.Point) (v : ι → ℤ) :
+    (∑ i, v i • x i).neronTatePairing y = ∑ i, (v i : ℝ) * (x i).neronTatePairing y := by
+  let L : E.Point →+ ℝ :=
+    AddMonoidHom.mk' (fun z => z.neronTatePairing y) (fun a c => neronTate_add_left E a c y)
+  have hL : ∀ z, z.neronTatePairing y = L z := fun _ => rfl
+  simp only [hL, map_sum, map_zsmul, zsmul_eq_mul]
+
+/-- ĥ(Σ vᵢPᵢ) = vᵀ G v for integer v, G the Néron–Tate Gram matrix. -/
+theorem canonical_lincomb {ι : Type*} [Fintype ι] (P : ι → E.Point) (v : ι → ℤ) :
+    (∑ i, v i • P i).canonicalHeight =
+      (fun i => (v i : ℝ)) ⬝ᵥ (Affine.Point.neronTateMatrix P *ᵥ fun i => (v i : ℝ)) := by
+  rw [← neronTate_self, neronTate_sum_left]
+  simp only [dotProduct, Matrix.mulVec]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [neronTate_comm, neronTate_sum_left]
+  congr 1
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [neronTate_comm, mul_comm]
+  rfl
+
+theorem quad_shift {n : Type*} [Fintype n] (G : Matrix n n ℝ) (hG : Gᵀ = G) (w : n → ℝ)
+    (hw : G *ᵥ w = 0) (e : n → ℝ) (t : ℝ) :
+    (e + t • w) ⬝ᵥ (G *ᵥ (e + t • w)) = e ⬝ᵥ (G *ᵥ e) := by
+  rw [Matrix.mulVec_add, Matrix.mulVec_smul, hw, smul_zero, add_zero, add_dotProduct,
+    smul_dotProduct]
+  have h0 : w ⬝ᵥ (G *ᵥ e) = 0 := by
+    rw [dotProduct_mulVec, ← Matrix.mulVec_transpose, hG, hw, zero_dotProduct]
+  rw [h0, smul_zero, add_zero]
+
+theorem quad_bound {n : Type*} [Fintype n] (G : Matrix n n ℝ) (e : n → ℝ) (he : ∀ i, |e i| ≤ 1) :
+    |e ⬝ᵥ (G *ᵥ e)| ≤ ∑ i, ∑ j, |G i j| := by
+  simp only [dotProduct, Matrix.mulVec]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  rw [abs_mul]
+  have hrow : |∑ j, G i j * e j| ≤ ∑ j, |G i j| :=
+    (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => by
+      rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (he j))
+  calc |e i| * |∑ j, G i j * e j| ≤ 1 * ∑ j, |G i j| :=
+        mul_le_mul (he i) hrow (abs_nonneg _) zero_le_one
+    _ = ∑ j, |G i j| := one_mul _
+
+/-- **The regulator of every elliptic curve over ℚ is nonzero.** If the Néron–Tate Gram matrix of a
+basis of E(ℚ)/torsion had a null vector w, the lattice points Σ round(t·wᵢ)Pᵢ would have bounded
+canonical height for every t, hence (Northcott) finitely many of them, contradicting that they are
+distinct for t spaced by 2/|w_{i₀}|. -/
+theorem regulator_ne_zero : Affine.Point.regulator E ≠ 0 := by
+  classical
+  obtain ⟨C, hC⟩ := canonical_spec E
+  unfold Affine.Point.regulator
+  rw [ne_eq, abs_eq_zero]
+  intro hdet
+  set b := Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) with hb
+  set P : Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → E.Point :=
+    Quotient.out ∘ b with hP
+  set G := Affine.Point.neronTateMatrix P with hGdef
+  obtain ⟨w, hw0, hGw⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+  have hGsym : Gᵀ = G := by
+    ext i j
+    show (P j).neronTatePairing (P i) = (P i).neronTatePairing (P j)
+    exact neronTate_comm E _ _
+  obtain ⟨i0, hi0⟩ : ∃ i, w i ≠ 0 := by
+    by_contra h
+    push_neg at h
+    exact hw0 (funext h)
+  have hwpos : 0 < |w i0| := abs_pos.mpr hi0
+  set c : ℝ := 2 / |w i0| with hc
+  have hcpos : 0 < c := by positivity
+  let v : ℕ → Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → ℤ :=
+    fun k i => round (((k : ℝ) * c) * w i)
+  let f : ℕ → E.Point := fun k => ∑ i, v k i • P i
+  set B := ∑ i, ∑ j, |G i j| with hB
+  have hbound : ∀ k, (f k).mwNaiveHeight ≤ B + C / 3 := by
+    intro k
+    have hq := canonical_lincomb E P (v k)
+    set e : Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → ℝ :=
+      fun i => (v k i : ℝ) - ((k : ℝ) * c) * w i with he_def
+    have hv : (fun i => (v k i : ℝ)) = e + ((k : ℝ) * c) • w := by
+      ext i; simp [he_def]
+    rw [hv, quad_shift G hGsym w hGw e _] at hq
+    have he : ∀ i, |e i| ≤ 1 := fun i => by
+      have := abs_sub_round (((k : ℝ) * c) * w i)
+      simp only [he_def]
+      rw [abs_sub_comm]
+      linarith
+    have h1 := quad_bound G e he
+    have h2 := (abs_le.mp (hC (f k)).2).1
+    have h3 : (f k).canonicalHeight ≤ B := by
+      show (∑ i, v k i • P i).canonicalHeight ≤ B
+      rw [hq]
+      exact (le_abs_self _).trans h1
+    rw [← naiveHeight_eq_mw]
+    linarith
+  have hfin := Affine.finite_naiveHeight_le E (B + C / 3)
+  haveI := hfin.to_subtype
+  obtain ⟨k, k', hkk, heq⟩ := Finite.exists_ne_map_eq_of_infinite
+    (fun k : ℕ => (⟨f k, hbound k⟩ : {Q : E.Point | Q.mwNaiveHeight ≤ B + C / 3}))
+  have hfk : f k = f k' := congrArg Subtype.val heq
+  have hmk : ∀ i, (Submodule.torsion ℤ E.Point).mkQ (P i) = b i := fun i =>
+    Submodule.Quotient.mk_out _
+  have hsum : ∑ i, (v k i - v k' i) • b i = 0 := by
+    have h := congrArg (Submodule.torsion ℤ E.Point).mkQ (sub_eq_zero.mpr hfk)
+    simp only [f, map_sub, map_zero, map_sum, map_zsmul, hmk] at h
+    rw [← h, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ => sub_smul _ _ _
+  have hv0 := Fintype.linearIndependent_iff.mp b.linearIndependent _ hsum i0
+  have hround : round (((k : ℝ) * c) * w i0) = round (((k' : ℝ) * c) * w i0) :=
+    sub_eq_zero.mp hv0
+  have r1 := abs_sub_round (((k : ℝ) * c) * w i0)
+  have r2 := abs_sub_round (((k' : ℝ) * c) * w i0)
+  rw [hround] at r1
+  have hdist : |((k : ℝ) - k') * (c * w i0)| ≤ 1 := by
+    have e : ((k : ℝ) - k') * (c * w i0) =
+        (((k : ℝ) * c) * w i0 - round (((k' : ℝ) * c) * w i0)) -
+          (((k' : ℝ) * c) * w i0 - round (((k' : ℝ) * c) * w i0)) := by ring
+    rw [e]
+    calc _ ≤ |((k : ℝ) * c) * w i0 - round (((k' : ℝ) * c) * w i0)| +
+          |((k' : ℝ) * c) * w i0 - round (((k' : ℝ) * c) * w i0)| := abs_sub _ _
+      _ ≤ 1 / 2 + 1 / 2 := add_le_add r1 r2
+      _ = 1 := by norm_num
+  have hcw : |c * w i0| = 2 := by
+    rw [abs_mul, abs_of_pos hcpos, hc]; field_simp
+  have hkk' : (1 : ℝ) ≤ |(k : ℝ) - k'| := by
+    rcases Nat.lt_or_gt_of_ne hkk with h | h
+    · have : (k : ℝ) + 1 ≤ k' := by exact_mod_cast h
+      rw [abs_sub_comm, abs_of_nonneg (by linarith)]
+      linarith
+    · have : (k' : ℝ) + 1 ≤ k := by exact_mod_cast h
+      rw [abs_of_nonneg (by linarith)]
+      linarith
+  rw [abs_mul, hcw] at hdist
+  linarith
+
 end Heights
 
 end FullBSDTower
@@ -789,3 +925,8 @@ end FullBSDTower
 #print axioms FullBSDTower.neronTate_comm
 #print axioms FullBSDTower.neronTate_add_right
 #print axioms FullBSDTower.neronTate_self
+#print axioms FullBSDTower.neronTate_sum_left
+#print axioms FullBSDTower.canonical_lincomb
+#print axioms FullBSDTower.quad_shift
+#print axioms FullBSDTower.quad_bound
+#print axioms FullBSDTower.regulator_ne_zero

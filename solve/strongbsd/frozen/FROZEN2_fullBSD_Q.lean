@@ -110,7 +110,7 @@ theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := b
     -- the goal is (limit statement) ↔ (trailingCoeff = BSD quotient); the left side is hlim
     refine ⟨fun _ => ?_, fun _ => hlim⟩
     -- BSD formula: trailingCoeff · |E_tors|² = Ω · Reg · |Sha| · ∏c_p, cleared of the denominator
-    have hreg : Affine.Point.regulator E ≠ 0 := ?regulator_nonzero
+    have hreg : Affine.Point.regulator E ≠ 0 := FullBSDTower.regulator_ne_zero E
     have hper : E.period ≠ 0 := ?period_nonzero
     -- over ℚ the field discriminant is 1, so the √|disc| factor is 1 ≠ 0
     -- apply eq_div_iff by unification (no syntactic rewrite): the denominator side-goal is
