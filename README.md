@@ -192,13 +192,15 @@ finiteness of Sha, and the exact leading coefficient Ω·Reg·|Sha|·∏c_p / |E
 - **A sorry-free strong-BSD target.** FormalConjectures' `StrongBSD` inherits an unproved Mordell–Weil
   instance. The estate rebuilds it word for word on Stoll's proved Mordell–Weil, and the kernel prints only the
   three standard axioms for it.
-- **22 standalone kernel-clean declarations** (`tower/Tower.lean`, zero errors):
+- **28 standalone kernel-clean declarations** (`tower/Tower.lean`, zero errors):
   - finite prime-power residue fields at every prime;
   - multiplicative local Euler factors and L-function, with a₁ = 1;
   - multiplicative twisted coefficients;
   - **|aₚ| ≤ q at every prime for every curve**, by a point count on the reduced curve: 1 ≤ #Ẽ(𝔽_q) ≤ 2q+1;
   - prime-power growth |a_{pʲ}| ≤ 2ʲpʲ from the local recurrence;
   - a_{pᵏ} read off the Euler product as the local coefficient, and the local three-term recurrence itself;
+  - |aₙ| ≤ n² and absolute convergence for Re s > 3;
+  - **every meromorphic continuation of L(E, s) has finite order at s = 1**;
   - finite rational torsion;
   - the identity theorem for infinite order.
 - **The frozen whole proof** `fullBSD_Q` is worked branch by branch on the kernel (fires fz2–fz82). Its remaining

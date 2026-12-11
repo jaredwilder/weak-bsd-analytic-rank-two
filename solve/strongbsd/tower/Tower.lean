@@ -463,6 +463,97 @@ theorem local_recurrence (W : WeierstrassCurve ℚ)
   · refine ⟨0, Or.inl rfl, ?_⟩
     simp [Polynomial.coeff_one]
 
+/-! ## T12. |aₙ| ≤ n² for every n, so the L-series converges absolutely for Re s > 3 -/
+
+theorem abs_LFunction_prime_pow_le (W : WeierstrassCurve ℚ) (p : Nat.Primes) (k : ℕ) :
+    |(W.LFunction ((p : ℕ) ^ k) : ℝ)| ≤ (2 : ℝ) ^ k * (p : ℝ) ^ k := by
+  set P := (Rat.HeightOneSpectrum.primesEquiv (R := _root_.NumberField.RingOfIntegers ℚ)).symm p
+    with hPdef
+  set c : ℕ → ℤ := fun j => PowerSeries.coeff j
+    ((W.baseChange (P.adicCompletion ℚ)).localPowerSeries (P.adicCompletionIntegers ℚ)) with hcdef
+  have hc : ∀ j, W.LFunction ((p : ℕ) ^ j) = c j := fun j => LFunction_prime_pow W p j
+  rw [hc]
+  have hcard := residueField_card_symm p
+  refine prime_power_growth (c 1) p p.2.two_le ?_ c ?_ rfl ?_ k
+  · have h := abs_local_ap_le W P
+    rw [hcard] at h
+    exact h
+  · simp only [hcdef]
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply]
+    unfold WeierstrassCurve.localPowerSeries
+    rw [PowerSeries.constantCoeff_invOfUnit]
+    simp
+  · intro j
+    obtain ⟨ε, hε, h⟩ := local_recurrence W P j
+    rw [hcard] at h
+    exact ⟨ε, hε, h⟩
+
+theorem abs_LFunction_le_sq (W : WeierstrassCurve ℚ) (n : ℕ) :
+    |(W.LFunction n : ℝ)| ≤ (n : ℝ) ^ 2 := by
+  induction n using Nat.recOnPrimePow with
+  | zero => simp
+  | one => simp [LFunction_one]
+  | prime_pow_mul a p k hp hk ha ih =>
+    rw [(LFunction_isMultiplicative W).map_mul_of_coprime
+      (Nat.Coprime.pow_left k ((Nat.Prime.coprime_iff_not_dvd hp).mpr hk))]
+    push_cast
+    rw [abs_mul, mul_pow]
+    have h1 := abs_LFunction_prime_pow_le W ⟨p, hp⟩ k
+    have h2 := two_pow_mul_le_sq p k hp.two_le
+    exact mul_le_mul (h1.trans h2) ih (abs_nonneg _) (by positivity)
+
+theorem LSeriesSummable_of_three_lt (W : WeierstrassCurve ℚ) {s : ℂ} (hs : 3 < s.re) :
+    LSeriesSummable ((↑) ∘ W.LFunction) s := by
+  refine LSeriesSummable_of_le_const_mul_rpow (x := 3) hs ⟨1, fun n _ => ?_⟩
+  rw [one_mul, show ((3 : ℝ) - 1) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  simp only [Function.comp_apply, Complex.norm_intCast]
+  exact_mod_cast abs_LFunction_le_sq W n
+
+theorem abscissa_le_three (W : WeierstrassCurve ℚ) :
+    LSeries.abscissaOfAbsConv ((↑) ∘ W.LFunction) ≤ (3 : ℝ) :=
+  LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable fun y hy =>
+    LSeriesSummable_of_three_lt W (by simpa using hy)
+
+/-! ## T13. The L-series is not eventually zero along the real axis (it tends to a₁ = 1) -/
+
+theorem LSeries_not_eventually_zero (W : WeierstrassCurve ℚ) :
+    ¬ (fun x : ℝ => LSeries ((↑) ∘ W.LFunction) x) =ᶠ[Filter.atTop] 0 := by
+  rw [LSeries_eventually_eq_zero_iff']
+  rintro (h | h)
+  · have := h 1 one_ne_zero
+    simp [LFunction_one] at this
+  · have := abscissa_le_three W
+    rw [h] at this
+    simp at this
+
+/-! ## T14. Every meromorphic continuation of L(E, s) has finite order at s = 1 -/
+
+theorem order_ne_top (W : WeierstrassCurve ℚ) (L : ℂ → ℂ) (hL : HasMeromorphicContinuation W L) :
+    meromorphicOrderAt L 1 ≠ ⊤ := by
+  intro htop
+  have hall : ∀ x : ℝ, 3 < x → LSeries ((↑) ∘ W.LFunction) x = 0 := by
+    intro x hx
+    have hx' := order_top_everywhere L (fun z _ => hL.1 z) 1 x htop
+    have hev := meromorphicOrderAt_eq_top_iff.mp hx'
+    have hre : ∀ᶠ z in nhds (x : ℂ), (3 : ℝ) < z.re :=
+      (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by simpa using hx)
+    have hnear : ∀ᶠ z in nhdsWithin (x : ℂ) {(x : ℂ)}ᶜ, LSeries ((↑) ∘ W.LFunction) z = 0 := by
+      filter_upwards [hev, nhdsWithin_le_nhds hre] with z hz hzr
+      have := hL.2 z (by linarith)
+      rw [hz] at this
+      exact this.symm
+    have hmem : LSeries.abscissaOfAbsConv ((↑) ∘ W.LFunction) < (x : ℂ).re := by
+      refine lt_of_le_of_lt (abscissa_le_three W) ?_
+      simpa using hx
+    have hcont : ContinuousAt (LSeries ((↑) ∘ W.LFunction)) (x : ℂ) :=
+      ((LSeries_differentiableOn _).differentiableAt
+        ((Complex.isOpen_re_gt_EReal _).mem_nhds hmem)).continuousAt
+    exact tendsto_nhds_unique (hcont.tendsto.mono_left nhdsWithin_le_nhds)
+      (tendsto_const_nhds.congr' (hnear.mono fun z hz => hz.symm))
+  apply LSeries_not_eventually_zero W
+  filter_upwards [Filter.eventually_gt_atTop 3] with x hx
+  exact hall x hx
+
 end FullBSDTower
 
 #print axioms FullBSDTower.NumberField.StrongBSD
@@ -487,3 +578,9 @@ end FullBSDTower
 #print axioms FullBSDTower.invOfUnit_recurrence
 #print axioms FullBSDTower.local_recurrence
 #print axioms FullBSDTower.residueField_card_symm
+#print axioms FullBSDTower.abs_LFunction_prime_pow_le
+#print axioms FullBSDTower.abs_LFunction_le_sq
+#print axioms FullBSDTower.LSeriesSummable_of_three_lt
+#print axioms FullBSDTower.abscissa_le_three
+#print axioms FullBSDTower.LSeries_not_eventually_zero
+#print axioms FullBSDTower.order_ne_top

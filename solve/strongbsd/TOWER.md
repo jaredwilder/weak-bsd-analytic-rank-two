@@ -30,7 +30,11 @@ on its own, and the receipt is a `#print axioms` line.
 | T10 | `conv_prime_pow`, `prod_vanish`, `ofPowerSeries_vanish`, `LFunction_prime_pow` | **a_{pᵏ} equals the k-th coefficient of the local series at the prime over p.** Read off Mathlib's Euler product: the factors at other primes vanish on multiples of p, so only the factor at P survives at pᵏ. |
 | T11 | `invOfUnit_recurrence`, `local_recurrence` | **The local three-term recurrence:** c_{k+2} = c₁·c_{k+1} − ε·q·c_k, with ε = 1 at good reduction and ε = 0 at bad reduction. It comes from φ·φ⁻¹ = 1 for a local polynomial of degree ≤ 2. |
 
-22 declarations, 0 errors (`tower/Tower.log`).
+| T12 | `abs_LFunction_prime_pow_le`, `abs_LFunction_le_sq`, `LSeriesSummable_of_three_lt`, `abscissa_le_three` | **\|aₙ\| ≤ n² for every n**, so the L-series of every E/ℚ converges absolutely for Re s > 3. |
+| T13 | `LSeries_not_eventually_zero` | L(E, x) is not eventually zero as real x → ∞, because it tends to a₁ = 1 (Mathlib's `LSeries_eventually_eq_zero_iff'`). |
+| T14 | `order_ne_top` | **Every meromorphic continuation of L(E, s) has finite order at s = 1.** If the order were infinite, the identity theorem would kill L everywhere; continuity on the convergence half-plane would then force L(E, x) = 0 for all real x > 3, contradicting T13. |
+
+28 declarations, 0 errors (`tower/Tower.log`).
 
 To reproduce on a FormalConjectures checkout (pin in `deps/FC_SHA.txt`, toolchain and manifest in
 `deps/box_sources/`, with the Stoll port under `deps/box_sources/FormalConjecturesForMathlib/...`):
@@ -44,24 +48,26 @@ lake env lean solve/strongbsd/tower/Tower.lean
 The theorem text is character-identical to the frozen statement:
 `theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E`.
 It was re-frozen on 12-11 against the sorry-free T1 target, with the operator's approval. The last kernel fire
-is `frozen/logs/fz85.log` (it imports `Tower`). The file is **not CLEAN**.
+is `frozen/logs/fz86.log` (it imports `Tower`). The file is **not CLEAN**.
 
-**The coefficient side has no holes left.** As of fz85 the whole proof contains a hole-free argument
-that |aₙ| ≤ n² for every n, so the L-series converges absolutely for Re s > 3. The argument uses
-T5, T6, T10 and T11 together with multiplicativity.
+**The analytic side inside the theorem has no holes left.** As of fz86 the theorem gets a finite order of
+vanishing at s = 1 from T14. That replaced the longer Euler-product logarithm route and its two holes; the
+older route is kept in the git history and in the S-series. What remains is upstream continuation plus the
+arithmetic core.
 
-The open obligations at fz85 are listed below. They are taken from the source, not from the error list, for
-the reason in §3.
+The open obligations at fz86 are listed below. They are taken from the source, not from the error list, for
+the reason in §3: `sha_uniform_exponent` is an `obtain … := ?x` hole and is again missing from the error list.
 
 | Obligation | Where | Kind |
 |---|---|---|
 | `HasseWeil.exists_hasMeromorphicContinuation` | upstream FormalConjectures | Prints `sorryAx` upstream. Over ℚ it follows from modularity, which is not yet formalized. |
-| `local_factor_ne_zero`, `log_factor_summable` | FROZEN2 Euler branch | Nonvanishing of the Euler product far to the right. |
 | `order_le_rank_euler_system`, `rank_le_order_regulator` | FROZEN2 order branch | Analytic rank = algebraic rank, in both directions. |
 | `sha_uniform_exponent`, `selmer_N_finite` | FROZEN2 Sha branch | Finiteness of Sha. Finite Sha[n] for each n does not imply finite Sha (ℚ/ℤ is a counterexample); a uniform exponent is the real input. |
 | `regulator_nonzero`, `period_nonzero`, `bsd_leading_identity` | FROZEN2 leading branch | The BSD leading-coefficient identity. |
 
-The next shots are the two Euler-product nonvanishing holes.
+Next are the arithmetic shots. Of these, regulator ≠ 0 (Néron–Tate positive-definiteness via
+Northcott) and period ≠ 0 are established mathematics that still needs formalizing. Rank equality, finiteness
+of Sha and the leading identity are the conjecture itself.
 
 ## 3. Measurement warning (HoleProbe, again)
 

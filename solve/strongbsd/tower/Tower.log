@@ -1,3 +1,5 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
 Tower.lean:18:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
@@ -185,6 +187,15 @@ Hint: Omit it from the simp argument list.
   [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Tower.lean:466:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Tower.lean:517:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Tower.lean:529:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
 'FullBSDTower.NumberField.StrongBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.NumberField.bsdQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.residueField_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -207,3 +218,9 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 'FullBSDTower.invOfUnit_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.local_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FullBSDTower.residueField_card_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.abs_LFunction_prime_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.abs_LFunction_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.LSeriesSummable_of_three_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.abscissa_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.LSeries_not_eventually_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDTower.order_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
