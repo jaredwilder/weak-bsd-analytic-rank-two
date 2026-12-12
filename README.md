@@ -6,36 +6,41 @@
 
 A research program to formalize the Birch and Swinnerton-Dyer conjecture over the rationals, from explicit elliptic curves and exact analytic-rank certificates to the unrestricted strong conjecture. The repository brings together the mathematical results, source code, kernel receipts, computational certificates and full development history.
 
-| **11,432** | **20** | **5** | **135** |
+| **11,432** | **21** | **6** | **135** |
 |:---:|:---:|:---:|:---:|
-| recorded distinct standard-axiom declarations | unconditional weak BSD curve closures | analytic-rank-two closures | weak BSD declarations |
-| [Theorem counter](oracle/evidence/lts-arena-20261128/weakbsd/solve/count_clean_theorems.log) | [Curve proofs](#weak-bsd--twenty-curves) | [Rank-two receipts](#rank-two) | [Corpus inventory](stage1/2026-12-02/index/PASS1_SUMMARY.json) |
+| historical standard-axiom declaration count | unconditional weak BSD curves across the estate | analytic-rank-two closures | historical weak BSD declarations |
+| [Theorem counter](oracle/evidence/lts-arena-20261128/weakbsd/solve/count_clean_theorems.log) | [Curve proofs](#weak-bsd--twenty-one-curves) | [Rank-two receipts](#rank-two) | [Corpus inventory](stage1/2026-12-02/index/PASS1_SUMMARY.json) |
 
 **Research record:** November 28 – December 12, 2026. The historical weak-BSD count is preserved separately from the later strong-BSD session inventory.
 
-[Weak BSD](#weak-bsd--twenty-curves) · [General theorems](#general-theorems) · [Certificate engine](#exact-certification) · [Strong BSD](#strong-bsd--the-universal-target) · [Research archive](#research-archive) · [Replay](#replay)
+[Weak BSD](#weak-bsd--twenty-one-curves) · [General theorems](#general-theorems) · [Certificate engine](#exact-certification) · [Strong BSD](#strong-bsd--the-universal-target) · [Research archive](#research-archive) · [Replay](#replay)
 
-## Weak BSD — twenty curves
+## Weak BSD — twenty-one curves
 
 For an elliptic curve $E/\mathbb{Q}$, the formal statement establishes meromorphic continuation of the Hasse–Weil L-function and the equality
 
 $$\operatorname{ord}_{s=1} L(E,s)=\operatorname{rank}_{\mathbb{Z}} E(\mathbb{Q}).$$
 
-The twenty curve closures cover ranks 0, 1 and 2, including two complete isogeny classes. Their final theorem statements have no additional mathematical hypotheses and their recorded axiom dependencies are the three standard Lean foundations.
+The twenty-one curve closures cover ranks 0, 1 and 2, including two complete isogeny classes. The December 3 E34 native closure joins the twenty curves in the historical vault. Their final theorem statements have no additional mathematical hypotheses and their recorded axiom dependencies are the three standard Lean foundations.
 
 ### Rank two
 
-For $E_n: y^2=x^3-n^2x$, the following five final theorems establish analytic and algebraic rank two. The proof and compiler output for each are linked directly.
+For $E_n: y^2=x^3-n^2x$, the following six final theorems establish analytic and algebraic rank two. The proof and compiler output for each are linked directly.
 
 | $n$ | Final theorem | Lean source | Kernel receipt |
 |---:|---|---|---|
+| 34 | `E34Cert.actual_E34_weakBSD` | [Proof](evidence/bsd-e34-full-close-20261203/E34FullClose.lean) | [Shared replay](evidence/bsd-e34-full-close-20261203/receipts/final_shared_replay.log) |
 | 41 | `E41_weakBSD_final` | [Proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E41Final6.lean) | [Axioms](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E41Final6.log.box) |
 | 137 | `E137_weakBSD_final` | [Proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/e137final/E137Final_c.lean) | [Clean · 32 s](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/e137final/E137Final_c.log) |
 | 257 | `E257_weakBSD_final` | [Proof](solve/gapiso/rank2final/E257Final.lean) | [Clean · 39 s](solve/gapiso/rank2final/E257Final.log) |
 | 313 | `E313_weakBSD_final` | [Proof](solve/gapiso/rank2final/E313Final.lean) | [Clean · 43 s](solve/gapiso/rank2final/E313Final.log) |
 | 353 | `E353_weakBSD_final` | [Proof](solve/gapiso/rank2final/E353Final.lean) | [Clean · 48 s](solve/gapiso/rank2final/E353Final.log) |
 
-Each receipt prints `[propext, Classical.choice, Quot.sound]` for the final declaration. The E137, E257 and E313 proofs also have historical replay records. The remaining rank-two work includes the E34 native close reported in PR #8, and the E457/E761 final files and Farey certificates; their full replay statuses are tracked in the [historical record](docs/HISTORICAL_README_2026-12-11.md).
+Each final declaration has a recorded transitive axiom report containing only `[propext, Classical.choice, Quot.sound]`. E137, E257 and E313 have additional [fresh source-replay receipts](stage2/2026-12-03/PASS6_FRESH_KERNEL_REPLAYS.md); E34 has both its [original compilation](evidence/bsd-e34-full-close-20261203/receipts/fullclose.log) and its [shared replay](evidence/bsd-e34-full-close-20261203/receipts/final_shared_replay.log).
+
+**E34: exact second Mellin moment.** The proof of weak BSD for $y^2=x^3-1156x$ uses 300 verified native Hasse–Weil coefficients, 30 coefficient shards, 22 node bounds, 21 signed integration panels and a nonnegative infinite tail. The kernel establishes the normalized second half-Mellin integral's lower bound $6821/100$ and analytic order exactly two. [Complete 80-module release](evidence/bsd-e34-full-close-20261203) · [Certificate](evidence/bsd-e34-full-close-20261203/certificate.json) · [Manifest](evidence/bsd-e34-full-close-20261203/MANIFEST.json).
+
+E457 and E761 have exact algebraic rank two and their Farey certificates; their final weak-BSD builds remain separately tracked in the historical record.
 
 ### Rank one
 
@@ -60,7 +65,7 @@ These are all primes congruent to 5 modulo 8 below 65. The E5 source alone conta
 | $y^2=x^3-27$ (also in 36a) | `C27_weakBSD` | [Separate proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/c27_weakBSD_CLEAN.lean) |
 | $y^2=x^3-9x$ | `E9_weakBSD_v4` | [Proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.lean) · [Output](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.log) |
 
-The two complete isogeny classes contribute eight distinct curves; the congruent-number curve $E_3$ contributes the ninth. The separate C27 proof is counted once in the twenty-curve total.
+The two complete isogeny classes contribute eight distinct curves; the congruent-number curve $E_3$ contributes the ninth. The separate C27 proof is counted once in the twenty-one-curve total.
 
 ## General theorems
 
@@ -99,6 +104,22 @@ In the 403-curve sweep, 239 certificates were found (205 rank one and 34 rank tw
 
 [Certificate source and experiments](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/farey41) · [Theta series](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/F32Theta.lean) · [Q-expansion](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/F32QExp.lean) · [Detailed method and novelty review](stage2/2026-12-02/DEEP_ESTATE_NOVELTY_REVIEW.md)
 
+## Research atlas
+
+The full December 3–5 research stack is preserved on this branch alongside the original vault. It includes 14 proof packages with exact source, certificate data, dependency manifests, replay scripts and compiler receipts.
+
+| Research direction | Main mathematical outputs |
+|---|---|
+| Universal continuation | Subquadratic growth of every native elliptic q-series; all-cusp decay and continuation from the genuine weight-two slash law; finite-generator criterion. |
+| E34 | Exact central zero, native Fricke functional equation, second moment and unconditional weak BSD. |
+| Frobenius and Kummer theory | Absolute arithmetic Frobenius in arbitrary Galois extensions; arbitrarily large auxiliary primes, full-vector mod-3 detection and inertia triviality for independent rational Kummer classes on E2605. |
+| Native quadratic base change | All good and exceptional local Euler fibres, global Dirichlet-convolution identity, analytic product and central-order rank gate over $\\mathbb Q(\\sqrt{-31})$. |
+| Modular parametrization | Native E2605 cusp form, nonconstant normalized complex point map, real CM trace and rational-cusp analytic charts. |
+| Complex multiplication | Algebraic models of all three literal discriminant −31 CM lattices; integral j-invariants; exact cubic minimal polynomial and degree-six generated field. |
+| Arithmetic descent | Explicit eta-coordinate equations and algebraic primitive lifts at algebraic j-values, including all three unshifted conductor-level CM inputs. |
+
+[Explore every research package and its receipts](docs/RESEARCH_ATLAS.md) · [Original master estate synthesis](stage2/2026-12-03/MASTER_ESTATE_SYNTHESIS.md) · [Proof-route compiler](stage2/2026-12-03/bsd-route-compiler)
+
 ## Strong BSD — the universal target
 
 The strong-BSD campaign fixes the full statement for **every** elliptic curve over $\mathbb Q$:
@@ -132,7 +153,7 @@ $$
 | Rational torsion | Finiteness of $E(\mathbb Q)_{\mathrm{tors}}$. |
 | Continuous Galois cohomology | Degree-one cocycles, continuous crossed homomorphisms, and the identification of coboundaries with principal cocycles. [Source](solve/strongbsd/sha/ShaH1.lean) · [Receipt](solve/strongbsd/sha/ShaH1.log) |
 
-The tower has 62 archived standard-axiom declarations with zero errors. The December 12 session extends this into the all-prime descent, with dedicated developments for cohomology classes, torsion lifts, Kummer theory, scalar multiplication and Galois orbits.
+The tower has 62 archived standard-axiom declarations with zero errors. Five continuous-cohomology and Kummer modules are now available directly in [sha/](solve/strongbsd/sha). Their receipts contain 29 selected declaration-level standard-foundation reports. The December 12 session extends this into the all-prime descent.
 
 ### December 12 — all-prime descent
 
@@ -142,11 +163,17 @@ The tower has 62 archived standard-axiom declarations with zero errors. The Dece
 | Division polynomials and elliptic multiplication | Five integrated modules, 2,295 lines and 257 theorem/lemma declarations, with clean compiler receipts. Upstream PRs 13782 and 41197 are credited. |
 | Number fields and discriminants | Six standalone extraction candidates, including the bound $v_\ell(\lvert\operatorname{disc}K\rvert)\le [K:\mathbb Q](1+[K:\mathbb Q])$. |
 | Prime-torsion descent | Arbitrary-prime point divisibility, common-root exclusion for division polynomials, torsion-valued cohomology, cocycle kernel fields and degree bounds, ramification control and finite-level torsion induction. |
-| Unrestricted strong-BSD proof development | Latest source: `TB15_284Q4_fullBSD_Q.lean`, 2,372 lines. |
+| Unrestricted strong-BSD proof development | Latest vaulted source: [`TB15_285R1_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261212/TB15_285R1_fullBSD_Q.lean), 2,386 lines. [Compiler log](solve/strongbsd/fullbsd-20261212/TB15_285R1_fullBSD_Q.fire.log). |
 
 [December 12 research inventory](docs/strong-bsd-2026-12-12/README.md) · [Declaration and receipt ledger](docs/strong-bsd-2026-12-12/SESSION_INVENTORY.md) · [Archived December 11 tower](solve/strongbsd/TOWER.md)
 
-The universal conjecture remains the active proof objective. The latest whole-proof source retains the uniform Sha exponent, local decomposition, rank equality and leading-coefficient obligations, along with the continuation dependency. The completed tower and independently useful descent developments retain their own theorem-level records.
+### Complete strong-BSD proof history
+
+The December 12 vault preserves **608 whole-proof shots and their compiler logs**, the latest frozen target, the full build-tool collection and the exact proof-state ledger.
+
+[Latest full proof source](solve/strongbsd/fullbsd-20261212/TB15_285R1_fullBSD_Q.lean) · [Compiler output](solve/strongbsd/fullbsd-20261212/TB15_285R1_fullBSD_Q.fire.log) · [608-shot archive](solve/strongbsd/fullbsd-20261212/all-shots.tar.gz) · [Proof state](solve/strongbsd/fullbsd-20261212/STATE.md)
+
+The latest compiler reports five diagnostics. Source-level open obligations also include the uniform Sha exponent and local decomposition, alongside the rank and leading-coefficient branches and the upstream continuation dependency. The independent completed developments are catalogued separately; the unrestricted strong conjecture is the active proof objective.
 
 ## Research archive
 
@@ -156,12 +183,13 @@ The historical scan indexes **914 campaigns, 39,846 source files, 11,862 Lean fi
 |---|---|
 | [Historical research record](docs/HISTORICAL_README_2026-12-11.md) | Complete prior README, mathematical results, source fingerprints, boundaries and provenance. |
 | [Stage 1 corpus index](stage1/2026-12-02/index/PASS1_SUMMARY.json) | Historical inventory and source-level indexing. |
-| [Stage 2 research audits](stage2/2026-12-02) | Endpoint and release ledgers, exact Farey results, novelty review and audit scripts. |
+| [Stage 2 research audits](stage2/2026-12-02) · [December 3 master ledger](stage2/2026-12-03) | Endpoint and release ledgers, exact Farey results, source reconciliation, fresh replays and proof-route compiler. |
+| [Research atlas](docs/RESEARCH_ATLAS.md) · [Proof packages](evidence) | Fourteen complete source-and-receipt collections from the December 3–5 research stack. |
 | [Weak-BSD race](oracle/evidence/lts-arena-20261128/weakbsd/race) | Complete curve proofs and the modular/analytic development. |
 | [Weak-BSD solve campaigns](oracle/evidence/lts-arena-20261128/weakbsd/solve) | Generalizations, certificates, isogeny classes, rank and whole-proof work. |
 | [Universal weak BSD](solve/gapiso/whole) | Whole-proof generations and kernel logs. |
 | [Positive-rank family campaign](oracle/evidence/bsd-positive-rank-20261130) | Family functional-equation work. |
-| [Strong BSD](solve/strongbsd) | Frozen target, tower, dependencies, source history, receipts and reviews. |
+| [Strong BSD](solve/strongbsd) | Frozen target, tower, five Sha modules, dependencies, latest whole proof and all 608 archived shots. |
 | [December 12 inventory](docs/strong-bsd-2026-12-12/README.md) | Source/receipt manifest and the later descent work. |
 | [Data manifest](DATA-MANIFEST.json) · [File manifest](FILES-MANIFEST.json) | Corpus provenance and fingerprints. |
 

@@ -1,0 +1,23 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/SplitBad.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/SplitBad.lean:17:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/SplitBad.lean:19:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'BSDExcept.split_bad_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.split_bad_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.split_bad_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.split_bad_521' depends on axioms: [propext, Classical.choice, Quot.sound]

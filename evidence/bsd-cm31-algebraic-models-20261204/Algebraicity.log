@@ -1,0 +1,66 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALGEBRAIC_MODELS_20261204/Algebraicity.lean:19:64: warning: This simp argument is unused:
+  if_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, if_pos, show (2 : ℕ) ≠ 3 by decide,
+    show (0 : ℕ) ≠ 3 by decide, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALGEBRAIC_MODELS_20261204/Algebraicity.lean:19:71: warning: This simp argument is unused:
+  show (2 : ℕ) ≠ 3 by decide
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, if_pos, if_neg, show (0 : ℕ) ≠ 3 by decide, mul_zero,
+    add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALGEBRAIC_MODELS_20261204/Algebraicity.lean:19:94: warning: This simp argument is unused:
+  show (0 : ℕ) ≠ 3 by decide
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, if_pos, if_neg, show (2 : ℕ) ≠ 3 by decide, mul_zero,
+    add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALGEBRAIC_MODELS_20261204/Algebraicity.lean:19:117: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, if_pos, if_neg, show (2 : ℕ) ≠ 3 by decide,
+    show (0 : ℕ) ≠ 3 by decide, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALGEBRAIC_MODELS_20261204/Algebraicity.lean:19:126: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, if_pos, if_neg, show (2 : ℕ) ≠ 3 by decide,
+    show (0 : ℕ) ≠ 3 by decide, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALGEBRAIC_MODELS_20261204/Algebraicity.lean:36:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALGEBRAIC_MODELS_20261204/Algebraicity.lean:57:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALGEBRAIC_MODELS_20261204/Algebraicity.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'BSDCM.triangle_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDCM.CM31_j_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]

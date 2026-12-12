@@ -1,0 +1,23 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_MODULAR_PARAM_20261204/Cusp2605.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_MODULAR_PARAM_20261204/Cusp2605.lean:46:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_MODULAR_PARAM_20261204/Cusp2605.lean:50:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'BSDTwist.actual_slash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDTwist.cusp2605' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDTwist.cusp_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDTwist.cusp_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]

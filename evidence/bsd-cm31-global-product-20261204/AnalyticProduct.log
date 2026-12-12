@@ -1,0 +1,36 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AnalyticProduct.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AnalyticProduct.lean:24:29: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LSeries.convolution, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AnalyticProduct.lean:24:38: warning: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LSeries.convolution, map_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AnalyticProduct.lean:33:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AnalyticProduct.lean:34:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'BSDExcept.coeff_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.native_global_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.native_global_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]

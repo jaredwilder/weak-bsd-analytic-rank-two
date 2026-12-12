@@ -65,3 +65,9 @@ See the [detailed declaration and receipt inventory](SESSION_INVENTORY.md) for i
 An import-ready, byte-deduplicated package of the December 12 session has been built and validated against its original source archive: **4,436 original source/receipt paths and 2,082 distinct file contents**, including all 738 distinct Lean snapshots. Its per-file manifest maps every included original path to its preserved file and SHA-256. It also contains the original 770-entry and 851-entry CSV indexes, along with the detailed axiom ledger.
 
 The package excludes raw session transcripts, runtime state and unrelated temporary files. Its integrity and import destination are recorded in [IMPORT_MANIFEST.json](IMPORT_MANIFEST.json). The ZIP has been prepared separately; it has not yet been copied into this repository. Its root is a repository-relative tree under `solve/strongbsd/session-2026-12-12/`.
+
+## Second-pass vault recovery
+
+The December 12 strong-BSD branch already preserved a newer whole-proof generation. Its complete original Git tree has now been brought onto main: [TB15_285R1 source](../../solve/strongbsd/fullbsd-20261212/TB15_285R1_fullBSD_Q.lean), [compiler log](../../solve/strongbsd/fullbsd-20261212/TB15_285R1_fullBSD_Q.fire.log), [608 proof shots and logs](../../solve/strongbsd/fullbsd-20261212/all-shots.tar.gz), and [proof-state ledger](../../solve/strongbsd/fullbsd-20261212/STATE.md). The four additional Sha modules and their receipts from PR #25 are now directly under [sha/](../../solve/strongbsd/sha). This supersedes the earlier snapshot as the latest vaulted whole proof; the earlier session ZIP inventory remains a separate preserved record.
+
+The broader mathematical research stack is now indexed in the [research atlas](../RESEARCH_ATLAS.md).

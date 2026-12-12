@@ -1,0 +1,44 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/AllInert.lean:17:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/AllInert.lean:19:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/AllInert.lean:23:99: warning: Unused tactic linter: `(try dsimp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/AllInert.lean:27:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/AllInert.lean:28:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/AllInert.lean:30:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/AllInert.lean:54:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'BSDLift.discEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLift.inert_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLift.all_inert_residue' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_NATIVE_EULER_20261204/Quartic.lean:9:0: warning: automatically included section variable(s) unused in theorem `BSDPure.card_quad`:
+  [DecidableEq F]
+  [Fact (∀ (r : F), r ^ 2 ≠ a + b * r)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] [Fact (∀ (r : F), r ^ 2 ≠ a + b * r)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'BSDPure.base_fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDPure.quartic_trivial_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDPure.quadratic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDPure.quartic_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

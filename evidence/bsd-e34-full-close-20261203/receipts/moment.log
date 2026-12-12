@@ -1,0 +1,19 @@
+/root/work/bsd-e34-close/E34Moment.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/root/work/bsd-e34-close/E34Moment.lean:58:10: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'E34Moment.rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E34Moment.second_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E34Moment.weakBSD_of_positive_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
