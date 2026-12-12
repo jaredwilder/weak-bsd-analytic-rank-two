@@ -183,6 +183,10 @@ The December 12 vault preserves **608 whole-proof shots and their compiler logs*
 
 The latest compiler reports five diagnostics. Source-level open obligations also include the uniform Sha exponent and local decomposition, alongside the rank and leading-coefficient branches and the upstream continuation dependency. The independent completed developments are catalogued separately; the unrestricted strong conjecture is the active proof objective.
 
+## Fifth-pass recovered source
+
+The separate December 12 elliptic-divisibility and Weierstrass multiplication source package is recovered: **five original Lean modules, 2,295 lines, archived clean compiler receipts and two standard-axiom multiplication endpoints**. The exact source hashes, authorship, original proof reports and deterministic extraction script are in the [fifth-pass source audit](docs/FIFTH_PASS_2026-12-12.md). The recoverable source release has been delivered separately; a full raw copy is not yet committed into GitHub.
+
 ## Search the theorem estate
 
 [Selected mathematical theorems](docs/SELECTED_THEOREMS.md) presents sixteen exact Lean theorem headers with direct source-line and compiler-receipt links, from unconditional E34 weak BSD to native base change, CM arithmetic, Frobenius, canonical-height and cohomology results.
