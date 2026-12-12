@@ -187,6 +187,10 @@ The latest compiler reports five diagnostics. Source-level open obligations also
 
 The separate December 12 elliptic-divisibility and Weierstrass multiplication source package is recovered: **five original Lean modules, 2,295 lines, archived clean compiler receipts and two standard-axiom multiplication endpoints**. The exact source hashes, authorship, original proof reports and deterministic extraction script are in the [fifth-pass source audit](docs/FIFTH_PASS_2026-12-12.md). The recoverable source release has been delivered separately; a full raw copy is not yet committed into GitHub.
 
+### Congruent-number valuation and descent branch
+
+The separate S12 research branch develops a **general 2-adic doubling law** for \(E_n:y^2=x^3-n^2x\), proves \(v_2(x(2^{k+1}P))=-4-2k\) for \(P=(-4,6)\) on \(E_5\), derives its infinite order and rank lower bound, and establishes the general finite-abelian-group inequality \(2^{\mathrm{rank}M}|T_2|\le |M/2M|\). [Exact mathematics, original source positions and proof provenance](docs/CONGRUENT_NUMBER_VALUATION_RESEARCH.md). The full historical S12 source and its parent compiler diagnostics are included in a separate recovery package.
+
 ## Search the theorem estate
 
 [Selected mathematical theorems](docs/SELECTED_THEOREMS.md) presents sixteen exact Lean theorem headers with direct source-line and compiler-receipt links, from unconditional E34 weak BSD to native base change, CM arithmetic, Frobenius, canonical-height and cohomology results.
