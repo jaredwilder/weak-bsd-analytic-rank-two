@@ -17,19 +17,19 @@ The curve results have archived Lean compiler outputs reporting only the standar
 
 ## Curve-specific weak BSD
 
-For an elliptic curve `E` over \(\mathbb Q\), the formal weak-BSD result establishes meromorphic continuation of the Hasse–Weil \(L\)-function and
+For an elliptic curve `E` over $\mathbb Q$, the formal weak-BSD result establishes meromorphic continuation of the Hasse–Weil $L$-function and
 
-\[
+$
 \boxed{\operatorname{ord}_{s=1}L(E,s)=\operatorname{rank}E(\mathbb Q).}
-\]
+$
 
 The repository records **21 unconditional curve-specific closures** across analytic ranks zero, one and two. Every curve has a source-and-receipt entry in the [complete proof register](docs/CURVE_RECEIPTS.md).
 
 ### Analytic rank two
 
-For the congruent-number family \(E_n:y^2=x^3-n^2x\), six final Lean theorems establish analytic and algebraic rank exactly two.
+For the congruent-number family $E_n:y^2=x^3-n^2x$, six final Lean theorems establish analytic and algebraic rank exactly two.
 
-| \(n\) | Final theorem | Lean proof | Original compiler receipt |
+| $n$ | Final theorem | Lean proof | Original compiler receipt |
 |---:|---|---|---|
 | **34** | `E34Cert.actual_E34_weakBSD` | [E34FullClose.lean](evidence/bsd-e34-full-close-20261203/E34FullClose.lean) | [Final replay](evidence/bsd-e34-full-close-20261203/receipts/final_shared_replay.log) |
 | **41** | `E41_weakBSD_final` | [E41Final6.lean](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E41Final6.lean) | [Axiom report](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E41Final6.log.box) |
@@ -38,11 +38,11 @@ For the congruent-number family \(E_n:y^2=x^3-n^2x\), six final Lean theorems es
 | **313** | `E313_weakBSD_final` | [E313Final.lean](solve/gapiso/rank2final/E313Final.lean) | [Compilation](solve/gapiso/rank2final/E313Final.log) |
 | **353** | `E353_weakBSD_final` | [E353Final.lean](solve/gapiso/rank2final/E353Final.lean) | [Compilation](solve/gapiso/rank2final/E353Final.log) |
 
-**The E34 certificate.** The proof for \(y^2=x^3-1156x\) uses 300 certified Hasse–Weil coefficients, 22 quadrature nodes and 21 signed panels to establish a positive second half-Mellin moment, with a bound of \(6821/100\). Together with the central vanishing and the rank argument, this gives analytic order exactly two. [Full 80-module proof package](evidence/bsd-e34-full-close-20261203) · [Exact certificate](evidence/bsd-e34-full-close-20261203/certificate.json) · [Original build](evidence/bsd-e34-full-close-20261203/receipts/fullclose.log).
+**The E34 certificate.** The proof for $y^2=x^3-1156x$ uses 300 certified Hasse–Weil coefficients, 22 quadrature nodes and 21 signed panels to establish a positive second half-Mellin moment, with a bound of $6821/100$. Together with the central vanishing and the rank argument, this gives analytic order exactly two. [Full 80-module proof package](evidence/bsd-e34-full-close-20261203) · [Exact certificate](evidence/bsd-e34-full-close-20261203/certificate.json) · [Original build](evidence/bsd-e34-full-close-20261203/receipts/fullclose.log).
 
 ### Analytic rank one
 
-| Curve parameter \(n\) | Theorem(s) | Proof and receipt |
+| Curve parameter $n$ | Theorem(s) | Proof and receipt |
 |---:|---|---|
 | **5** | `E5_weakBSD` | [Lean source](oracle/evidence/lts-arena-20261128/weakbsd/race/E5_weakBSD_CLEAN.lean) · [Compiler output](oracle/evidence/lts-arena-20261128/weakbsd/race/E5_weakBSD_CLEAN.out) |
 | **13** | `E13_weakBSD` | [Lean source](oracle/evidence/lts-arena-20261128/weakbsd/solve/e13close/e13close.lean) · [Compiler output](oracle/evidence/lts-arena-20261128/weakbsd/solve/e13close/e13close.lean.out) |
@@ -57,9 +57,9 @@ Two full isogeny classes and a separate congruent-number curve contribute nine f
 
 | Curves | Formal result | Proof and receipt |
 |---|---|---|
-| Four curves in **32a** | `W32_weakBSD`, `E32_weakBSD`, `W33_weakBSD`, `W34_weakBSD` | [Proof register](docs/CURVE_RECEIPTS.md#the-36a-class) · [32a1 compiler output](oracle/evidence/lts-arena-20261128/weakbsd/race/W32a1_weakBSD_CLEAN.out) |
+| Four curves in **32a** | `W32_weakBSD`, `E32_weakBSD`, `W33_weakBSD`, `W34_weakBSD` | [Proof register](docs/CURVE_RECEIPTS.md) · [32a1 compiler output](oracle/evidence/lts-arena-20261128/weakbsd/race/W32a1_weakBSD_CLEAN.out) |
 | Four curves in **36a** | `class36_weakBSD` (four-curve conjunction) | [Class proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/class36_weakBSD_CLEAN.lean) · [Compiler output](docs/receipts/36a/class36_close2.log) |
-| \(E_3:y^2=x^3-9x\) | `E9_weakBSD_v4` | [Lean source](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.lean) · [Compiler output](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.log) |
+| $E_3:y^2=x^3-9x$ | `E9_weakBSD_v4` | [Lean source](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.lean) · [Compiler output](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.log) |
 
 The [curve register](docs/CURVE_RECEIPTS.md) links all four individual 32a proofs, the independent C27/C36 developments, and the complete 36a evidence without double-counting curves.
 
@@ -72,8 +72,8 @@ The curve closures sit inside a wider library of formal statements, many formula
 | **Arbitrary-rank descent** | `weakBSD_rank_of_descent` turns analytic order, rational 2-torsion and an exact descent quotient bound into weak BSD for arbitrary rank. |
 | **Rank-two bridge** | `weakBSD_rank_two_of_bridge_descent` connects central vanishing, second-derivative nonvanishing and algebraic descent to exact rank two. |
 | **Modularity and transfer** | `weakBSD_of_cuspForm`, `weakBSD_transfer`, `weakBSD_E32_of_minimal` and isogeny-class transfer principles. |
-| **Universal reduction** | `Rat_weakBSD_of_modularity1_rank` reduces weak BSD for general elliptic curves over \(\mathbb Q\) to its stated period-one modularity and rank-equality inputs. [Proof source](solve/gapiso/whole/FullProofS105.lean). |
-| **Exact rank** | Algebraic rank-two proofs for \(n=34,41,137,257,313,353,457,761\), and additional rank-zero congruent-number cases \(n=11,19,43,59,67\). |
+| **Universal reduction** | `Rat_weakBSD_of_modularity1_rank` reduces weak BSD for general elliptic curves over $\mathbb Q$ to its stated period-one modularity and rank-equality inputs. [Proof source](solve/gapiso/whole/FullProofS105.lean). |
+| **Exact rank** | Algebraic rank-two proofs for $n=34,41,137,257,313,353,457,761$, and additional rank-zero congruent-number cases $n=11,19,43,59,67$. |
 | **Modular specification** | Formal analysis of the period-normalization defect in a pinned modularity specification, with a corrected period-one formulation. [Source](solve/gapiso/whole/FullProofS105.lean). |
 
 [Selected theorem signatures](docs/SELECTED_THEOREMS.md) · [Universal weak-BSD development](solve/gapiso/whole) · [Full mathematical atlas](docs/RESEARCH_ATLAS.md)
@@ -84,9 +84,9 @@ The rank-two approach combines weight-two modular forms, eta products, theta ide
 
 For the 48-coset modular-symbol calculation, the **48 × 96 integer relation matrix** has rank 39 and 39 unit Smith factors. Thus
 
-\[
+$
 \mathbb Z^{48}/\operatorname{im}(A)\cong\mathbb Z^9.
-\]
+$
 
 | Computation | Recorded agreement | Evidence |
 |---|---:|---|
@@ -102,35 +102,35 @@ The research program has produced a substantial collection of formal arithmetic 
 
 | Area | Mathematical results | Sources |
 |---|---|---|
-| **Elliptic \(L\)-functions** | Local and global Euler factors, coefficient multiplicativity and recurrences, \(\lvert a_n\rvert\le n^2\), convergence and meromorphic-order arguments. | [Strong-BSD tower](solve/strongbsd/tower/Tower.lean) · [Analytic releases](docs/FOUNDATIONAL_RELEASES.md) |
-| **Canonical heights and regulators** | Exact Néron–Tate polarization, parallelogram law, Northcott finiteness, height transport, nondegeneracy and \(\operatorname{Reg}(E)\ne0\). | [Tower](solve/strongbsd/tower/Tower.lean) · [Height formalizations](docs/FOUNDATIONAL_RELEASES.md) |
-| **Real elliptic periods** | Integrability for the real-period differential and nonvanishing of \(\Omega_E\). | [Source and receipt](solve/strongbsd/tower/Tower.lean) · [Tower log](solve/strongbsd/tower/Tower.log) |
+| **Elliptic $L$-functions** | Local and global Euler factors, coefficient multiplicativity and recurrences, $\lvert a_n\rvert\le n^2$, convergence and meromorphic-order arguments. | [Strong-BSD tower](solve/strongbsd/tower/Tower.lean) · [Analytic releases](docs/FOUNDATIONAL_RELEASES.md) |
+| **Canonical heights and regulators** | Exact Néron–Tate polarization, parallelogram law, Northcott finiteness, height transport, nondegeneracy and $\operatorname{Reg}(E)\ne0$. | [Tower](solve/strongbsd/tower/Tower.lean) · [Height formalizations](docs/FOUNDATIONAL_RELEASES.md) |
+| **Real elliptic periods** | Integrability for the real-period differential and nonvanishing of $\Omega_E$. | [Source and receipt](solve/strongbsd/tower/Tower.lean) · [Tower log](solve/strongbsd/tower/Tower.log) |
 | **Galois cohomology and Kummer theory** | Continuous degree-one cohomology, cocycle classes, torsion lifts, point-halving, Galois orbits and descent. | [Five Sha modules](solve/strongbsd/sha) · [Receipt index](docs/receipt-index/DIRECT_RELEASES.md) |
 | **Elliptic divisibility and scalar multiplication** | Division polynomials, universal multiplication laws and elliptic divisibility sequences used in the descent infrastructure. Upstream PRs 13782 and 41197 are credited. | [Source provenance and extraction](docs/FIFTH_PASS_2026-12-12.md) |
 | **Frobenius and auxiliary primes** | Absolute arithmetic Frobenius in Galois extensions and arbitrary independent-pair Kummer separation at auxiliary primes. | [Frobenius release](evidence/bsd-absolute-frobenius-local-20261204) · [Auxiliary prime theorem](evidence/bsd-auxiliary-prime-full-vector-20261204) |
-| **Native quadratic base change** | Local Euler-factor identities and the global \(L\)-function product over \(\mathbb Q(\sqrt{-31})\). | [Global-product proof](evidence/bsd-cm31-global-product-20261204) |
-| **Complex multiplication and class fields** | Exact order seven of the ideal class of \((2,\omega)\) for \(\omega^2-\omega+18=0\); a CM cubic minimal polynomial and degree-six generated field for discriminant \(-31\). | [CM−71 arithmetic](docs/FOUNDATIONAL_RELEASES.md) · [Exact CM field](evidence/bsd-cm31-exact-class-field-20261205) |
+| **Native quadratic base change** | Local Euler-factor identities and the global $L$-function product over $\mathbb Q(\sqrt{-31})$. | [Global-product proof](evidence/bsd-cm31-global-product-20261204) |
+| **Complex multiplication and class fields** | Exact order seven of the ideal class of $(2,\omega)$ for $\omega^2-\omega+18=0$; a CM cubic minimal polynomial and degree-six generated field for discriminant $-31$. | [CM−71 arithmetic](docs/FOUNDATIONAL_RELEASES.md) · [Exact CM field](evidence/bsd-cm31-exact-class-field-20261205) |
 | **Modular parametrization** | Native weight-two cusp forms, nonconstant normalized elliptic point maps, real CM traces and rational-cusp charts. | [Modular map](evidence/bsd-e2605-modular-param-20261204) · [Real cusp descent](evidence/bsd-e2605-real-cusp-descent-20261204) |
 | **Rankin–Selberg and symmetric square** | Local factors, global Dirichlet-convolution identities and the Tate-prime half-residue development. | [Foundational register](docs/FOUNDATIONAL_RELEASES.md) |
-| **Congruent-number arithmetic** | General 2-adic doubling law, infinite-order criterion for \((-4,6)\) on \(y^2=x^3-25x\), and a finitely generated abelian-group descent bound. | [Valuation and descent mathematics](docs/CONGRUENT_NUMBER_VALUATION_RESEARCH.md) |
+| **Congruent-number arithmetic** | General 2-adic doubling law, infinite-order criterion for $(-4,6)$ on $y^2=x^3-25x$, and a finitely generated abelian-group descent bound. | [Valuation and descent mathematics](docs/CONGRUENT_NUMBER_VALUATION_RESEARCH.md) |
 
 There are also complete formal developments of eta-product transformation laws, native analytic continuation from cusp conditions, algebraic CM primitives and number-field discriminant estimates. The [research atlas](docs/RESEARCH_ATLAS.md) presents each release with its original Lean source and compiler record.
 
 **Selected exact identities**
 
-\[
+$
 (2,\omega)^7=(\omega+10),\qquad \omega^2-\omega+18=0
-\]
+$
 
-\[
+$
 L(E/\mathbb Q(\sqrt{-31}),s)=L(E/\mathbb Q,s)\,L(E^{\mathrm{twist}}/\mathbb Q,s)
-\]
+$
 
 [Sixteen theorem signatures in Lean](docs/SELECTED_THEOREMS.md) · [Earlier formal releases](docs/FOUNDATIONAL_RELEASES.md) · [Complete release-level receipt index](docs/receipt-index/DIRECT_RELEASES.md)
 
 ## Unrestricted strong BSD
 
-The universal research target is the **full strong Birch and Swinnerton-Dyer conjecture for every elliptic curve over \(\mathbb Q\)**:
+The universal research target is the **full strong Birch and Swinnerton-Dyer conjecture for every elliptic curve over $\mathbb Q$**:
 
 ```lean
 theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] :
@@ -139,13 +139,13 @@ theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] :
 
 This statement includes the analytic/algebraic rank equality, finiteness of the Tate–Shafarevich group and the full leading-coefficient formula
 
-\[
+$
 \lim_{s\to1}\frac{L(E,s)}{(s-1)^r}
 =\frac{\Omega_E\operatorname{Reg}(E)\,|\Sha(E)|\prod_p c_p}
 {|E(\mathbb Q)_{\mathrm{tors}}|^2}.
-\]
+$
 
-The strong-BSD library develops the analytic and arithmetic constituents: elliptic \(L\)-function bounds, canonical heights, regulator and period theory, continuous Galois cohomology, Kummer theory, prime-torsion arguments, cocycle kernel fields, ramification and discriminant control.
+The strong-BSD library develops the analytic and arithmetic constituents: elliptic $L$-function bounds, canonical heights, regulator and period theory, continuous Galois cohomology, Kummer theory, prime-torsion arguments, cocycle kernel fields, ramification and discriminant control.
 
 The universal theorem remains an **active proof development**. Its unrestricted statement is retained in the source; the completed subordinate theorems have independent source and compiler records.
 
