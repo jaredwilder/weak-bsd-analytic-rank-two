@@ -59,3 +59,9 @@ The top-level auxiliary candidates are `trace_idem_local_aux`, `zmod_rank_ne_zer
 The earlier congruent-number campaign in the session includes a general 2-adic doubling law, infinite-order proof for $(-4,6)$ on $E_5$, a general finitely generated abelian-group bound $2^{\mathrm{rank}(M)}|T_2|\le |M/2M|$, and square-class descent identities.
 
 See the [detailed declaration and receipt inventory](SESSION_INVENTORY.md) for individual evidence. It is an offline inventory of the source archive. Independent Lean replay and global deduplication are separate operations.
+
+## Source-preservation package
+
+An import-ready, byte-deduplicated package of the December 12 session has been built and validated against its original source archive: **4,436 original source/receipt paths and 2,082 distinct file contents**, including all 738 distinct Lean snapshots. Its per-file manifest maps every included original path to its preserved file and SHA-256. It also contains the original 770-entry and 851-entry CSV indexes, along with the detailed axiom ledger.
+
+The package excludes raw session transcripts, runtime state and unrelated temporary files. Its integrity and import destination are recorded in [IMPORT_MANIFEST.json](IMPORT_MANIFEST.json). The ZIP has been prepared separately; it has not yet been copied into this repository. Its root is a repository-relative tree under `solve/strongbsd/session-2026-12-12/`.
