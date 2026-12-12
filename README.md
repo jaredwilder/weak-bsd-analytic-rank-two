@@ -19,9 +19,9 @@ The curve results have archived Lean compiler outputs reporting only the standar
 
 For an elliptic curve `E` over $\mathbb Q$, the formal weak-BSD result establishes meromorphic continuation of the Hasse–Weil $L$-function and
 
-$
+$$
 \boxed{\operatorname{ord}_{s=1}L(E,s)=\operatorname{rank}E(\mathbb Q).}
-$
+$$
 
 The repository records **21 unconditional curve-specific closures** across analytic ranks zero, one and two. Every curve has a source-and-receipt entry in the [complete proof register](docs/CURVE_RECEIPTS.md).
 
@@ -84,9 +84,9 @@ The rank-two approach combines weight-two modular forms, eta products, theta ide
 
 For the 48-coset modular-symbol calculation, the **48 × 96 integer relation matrix** has rank 39 and 39 unit Smith factors. Thus
 
-$
+$$
 \mathbb Z^{48}/\operatorname{im}(A)\cong\mathbb Z^9.
-$
+$$
 
 | Computation | Recorded agreement | Evidence |
 |---|---:|---|
@@ -118,13 +118,13 @@ There are also complete formal developments of eta-product transformation laws, 
 
 **Selected exact identities**
 
-$
+$$
 (2,\omega)^7=(\omega+10),\qquad \omega^2-\omega+18=0
-$
+$$
 
-$
+$$
 L(E/\mathbb Q(\sqrt{-31}),s)=L(E/\mathbb Q,s)\,L(E^{\mathrm{twist}}/\mathbb Q,s)
-$
+$$
 
 [Sixteen theorem signatures in Lean](docs/SELECTED_THEOREMS.md) · [Earlier formal releases](docs/FOUNDATIONAL_RELEASES.md) · [Complete release-level receipt index](docs/receipt-index/DIRECT_RELEASES.md)
 
@@ -139,11 +139,11 @@ theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] :
 
 This statement includes the analytic/algebraic rank equality, finiteness of the Tate–Shafarevich group and the full leading-coefficient formula
 
-$
+$$
 \lim_{s\to1}\frac{L(E,s)}{(s-1)^r}
 =\frac{\Omega_E\operatorname{Reg}(E)\,|\Sha(E)|\prod_p c_p}
 {|E(\mathbb Q)_{\mathrm{tors}}|^2}.
-$
+$$
 
 The strong-BSD library develops the analytic and arithmetic constituents: elliptic $L$-function bounds, canonical heights, regulator and period theory, continuous Galois cohomology, Kummer theory, prime-torsion arguments, cocycle kernel fields, ramification and discriminant control.
 
