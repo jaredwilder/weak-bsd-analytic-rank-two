@@ -22,6 +22,8 @@ The estate records **21 unconditional weak-BSD curve proofs**, six of analytic r
 
 ## The fourteen research packages
 
+[Direct declaration and receipt register](receipt-index/DIRECT_RELEASES.md) — 459 distinct release-scoped names reconstructed from the individual module compiler logs, with all source and log locators checked. The same index covers 90 names from the strong-BSD tower and Sha modules.
+
 ### Unconditional E34 weak BSD
 
 Exact rank two; lower bound 6821/100 on normalized second half-Mellin moment; 300 verified coefficients, 22 nodes and 21 panels.

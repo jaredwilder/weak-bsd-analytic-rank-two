@@ -185,6 +185,8 @@ The latest compiler reports five diagnostics. Source-level open obligations also
 
 ## Search the theorem estate
 
+**Direct compiler evidence:** [549 named declarations across fourteen later releases and the strong-BSD tower/Sha modules](docs/receipt-index/DIRECT_RELEASES.md), with 556 standard-foundation prints, original source paths and original log links. Earlier releases have their own [229-entry declaration register](docs/FOUNDATIONAL_RELEASES.md).
+
 The historical axiom logs are now available as a [searchable receipt index](docs/receipt-index/README.md), with original theorem names, printed foundations, log status, source hashes and archived file locators. [Theorem-name index](docs/receipt-index/THEOREM_NAMES.tsv) · [Curve closures](docs/CURVE_RECEIPTS.md) · [Foundational releases](docs/FOUNDATIONAL_RELEASES.md).
 
 ## Research archive
