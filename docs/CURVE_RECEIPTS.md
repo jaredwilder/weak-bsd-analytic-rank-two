@@ -1,10 +1,10 @@
 # Curve proof and compiler-receipt register
 
-**December 12, 2026 · second-pass consolidation**
+**December 12, 2026 · third-pass consolidation**
 
 The historical vault lists 20 distinct curves; E34 from the December 3 research stack adds one distinct rank-two curve. The combined register has nine rank-zero, six rank-one and six rank-two curves. The separate C27 proof belongs to the four-curve 36a class and is not counted twice.
 
-The 17 individually named curve endpoints below have directly inspected archived final standard-axiom prints. The four-curve 36a conjunction is preserved in its original source and historical verification record. All compiler evidence is archived evidence, not a new local Lean invocation.
+All 21 curve closures are now covered by directly inspected archived final standard-axiom prints: 17 individual endpoints and the four-curve 36a conjunction. All compiler evidence is archived evidence, not a new local Lean invocation.
 
 For every directly inspected final theorem, the printed set is `[propext, Classical.choice, Quot.sound]`.
 
@@ -27,11 +27,11 @@ For every directly inspected final theorem, the printed set is `[propext, Classi
 | 0 | 32a3 | `W33_weakBSD` | [Lean](../oracle/evidence/lts-arena-20261128/weakbsd/race/W32a3_weakBSD_CLEAN.lean) | [Record](../oracle/evidence/lts-arena-20261128/weakbsd/race/W32a3_weakBSD_CLEAN.out) | Exit 0 |
 | 0 | 32a4 | `W34_weakBSD` | [Lean](../oracle/evidence/lts-arena-20261128/weakbsd/race/W32a4_weakBSD_CLEAN.lean) | [Record](../oracle/evidence/lts-arena-20261128/weakbsd/race/W32a4_weakBSD_CLEAN.out) | Exit 0 |
 | 0 | 3 | `E9_weakBSD_v4` | [Lean](../oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.lean) | [Record](../oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.log) | Final axiom output; no compiler errors |
-| 0 | 36a (4 curves) | `class36_weakBSD` | [Lean](../oracle/evidence/lts-arena-20261128/weakbsd/solve/class36_weakBSD_CLEAN.lean) | [Record](../docs/HISTORICAL_README_2026-12-11.md) | Four-conjunct unconditional source inspected; historical receipt classification; separate raw log not located in this pass |
+| 0 | 36a (4 curves) | `class36_weakBSD` | [Lean](../oracle/evidence/lts-arena-20261128/weakbsd/solve/class36_weakBSD_CLEAN.lean) | [Final log](receipts/36a/class36_close2.log) · [Class replay](receipts/36a/c36class.log) | Four-conjunct unconditional source and two original standard-axiom reports; zero compiler errors |
 
 ## The 36a class
 
-The terminal source establishes a conjunction of the four actual `WeakBSD` predicates, for the curves with equations $y^2=x^3+1$, $y^2=x^3-27$, $y^2=x^3-15x+22$, and $y^2=x^3-135x-594$. It contains the final `#print axioms class36_weakBSD` command. The separate [C27 proof](../oracle/evidence/lts-arena-20261128/weakbsd/solve/c27_weakBSD_CLEAN.lean) is also preserved.
+The terminal source establishes a conjunction of the four actual `WeakBSD` predicates, for the curves with equations $y^2=x^3+1$, $y^2=x^3-27$, $y^2=x^3-15x+22$, and $y^2=x^3-135x-594$. It contains the final `#print axioms class36_weakBSD` command. The separate [C27 proof](../oracle/evidence/lts-arena-20261128/weakbsd/solve/c27_weakBSD_CLEAN.lean) and [C36 proof](../oracle/evidence/lts-arena-20261128/weakbsd/solve/c36_weakBSD_CLEAN.lean) have their [original C27 receipt](receipts/36a/c27_close.log) and [original C36 receipt](receipts/36a/c36_close.log). [Receipt provenance](receipts/36a/README.md).
 
 ## Additional source replays
 

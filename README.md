@@ -8,12 +8,12 @@ A research program to formalize the Birch and Swinnerton-Dyer conjecture over th
 
 | **11,432** | **21** | **6** | **135** |
 |:---:|:---:|:---:|:---:|
-| historical standard-axiom declaration count | unconditional weak BSD curves across the estate | analytic-rank-two closures | historical weak BSD declarations |
+| historical estate-wide standard-axiom count | unconditional weak BSD curves across the estate | analytic-rank-two closures | historical weak BSD declarations |
 | [Theorem counter](oracle/evidence/lts-arena-20261128/weakbsd/solve/count_clean_theorems.log) | [Curve proofs](#weak-bsd--twenty-one-curves) | [Rank-two receipts](#rank-two) | [Corpus inventory](stage1/2026-12-02/index/PASS1_SUMMARY.json) |
 
-**Research record:** November 28 – December 12, 2026. The historical weak-BSD count is preserved separately from the later strong-BSD session inventory.
+**Research record:** November 28 – December 12, 2026. The historical estate-wide count is preserved separately from the later strong-BSD session inventory. The original scan included other LeftToSolve work; the BSD-specific mathematical release and curve registers below identify the actual BSD results.
 
-[Weak BSD](#weak-bsd--twenty-one-curves) · [General theorems](#general-theorems) · [Certificate engine](#exact-certification) · [Research atlas](docs/RESEARCH_ATLAS.md) · [Strong BSD](#strong-bsd--the-universal-target) · [Research archive](#research-archive) · [Replay](#replay)
+[Weak BSD](#weak-bsd--twenty-one-curves) · [General theorems](#general-theorems) · [Certificate engine](#exact-certification) · [Research atlas](docs/RESEARCH_ATLAS.md) · [Foundational releases](docs/FOUNDATIONAL_RELEASES.md) · [Strong BSD](#strong-bsd--the-universal-target) · [Research archive](#research-archive) · [Replay](#replay)
 
 ## Weak BSD — twenty-one curves
 
@@ -61,8 +61,8 @@ These are all primes congruent to 5 modulo 8 below 65. The E5 source alone conta
 | 32a2 | `E32_weakBSD` | [Proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/s7t4_E32_weakBSD_CLEAN.lean) · [E5 compiler output](oracle/evidence/lts-arena-20261128/weakbsd/race/E5_weakBSD_CLEAN.out) |
 | 32a3 | `W33_weakBSD` | [Proof](oracle/evidence/lts-arena-20261128/weakbsd/race/W32a3_weakBSD_CLEAN.lean) · [Output](oracle/evidence/lts-arena-20261128/weakbsd/race/W32a3_weakBSD_CLEAN.out) |
 | 32a4 | `W34_weakBSD` | [Proof](oracle/evidence/lts-arena-20261128/weakbsd/race/W32a4_weakBSD_CLEAN.lean) · [Output](oracle/evidence/lts-arena-20261128/weakbsd/race/W32a4_weakBSD_CLEAN.out) |
-| 36a, all four curves | `class36_weakBSD` | [Class proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/class36_weakBSD_CLEAN.lean) |
-| $y^2=x^3-27$ (also in 36a) | `C27_weakBSD` | [Separate proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/c27_weakBSD_CLEAN.lean) |
+| 36a, all four curves | `class36_weakBSD` | [Class proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/class36_weakBSD_CLEAN.lean) · [Final log](docs/receipts/36a/class36_close2.log) · [Class replay](docs/receipts/36a/c36class.log) |
+| $y^2=x^3-27$ (also in 36a) | `C27_weakBSD` | [Separate proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/c27_weakBSD_CLEAN.lean) · [Receipt](docs/receipts/36a/c27_close.log) |
 | $y^2=x^3-9x$ | `E9_weakBSD_v4` | [Proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.lean) · [Output](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.log) |
 
 The two complete isogeny classes contribute eight distinct curves; the congruent-number curve $E_3$ contributes the ninth. The separate C27 proof is counted once in the twenty-one-curve total. [Curve proof and compiler-receipt register](docs/CURVE_RECEIPTS.md).
@@ -103,6 +103,14 @@ The rank-two construction connects modular forms, theta identities, quadratic tw
 In the 403-curve sweep, 239 certificates were found (205 rank one and 34 rank two in PARI), with 164 obstructions (all rank zero in PARI). These are measured computational results. The seven Farey instances formalized in Lean are indexed under [fareylink](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/fareylink).
 
 [Certificate source and experiments](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/farey41) · [Theta series](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/F32Theta.lean) · [Q-expansion](oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/F32QExp.lean) · [Detailed method and novelty review](stage2/2026-12-02/DEEP_ESTATE_NOVELTY_REVIEW.md)
+
+## Foundational mathematical releases
+
+Eight December 2 releases preserve **86 production modules and 184 named standard-axiom endpoints**, including native heights over number fields, exact Néron–Tate polarization, actual E2605 height transport, CM−71 order-seven ideal-class arithmetic, Galois/Kummer/Frobenius, and native E34 continuation. The December 1 symmetric-square and Rankin–Selberg coefficient engine separately records **45 audited declarations**, including the actual Tate-prime half-residue.
+
+The 48×96 integral Manin relation matrix has rank 39 and Smith factors consisting of 39 units and nine zeros: its quotient is ℤ⁹ without torsion. The historical independent audit recomputed seven exact witnesses, 62 full obstruction vectors and 403 finite classification tests. [Exact arithmetic audit](stage2/2026-12-02/PASS4_LEDGER_AND_NOVELTY.md).
+
+[Complete declaration register for the earlier releases](docs/FOUNDATIONAL_RELEASES.md) · [112 campaign directories and handoffs](docs/CAMPAIGN_DIRECTORY.md) · [Curve receipt register](docs/CURVE_RECEIPTS.md).
 
 ## Research atlas
 
@@ -177,10 +185,11 @@ The latest compiler reports five diagnostics. Source-level open obligations also
 
 ## Research archive
 
-The historical scan indexes **914 campaigns, 39,846 source files, 11,862 Lean files, 20,352 distinct source hashes and 2,562,787 declaration occurrences** across revisions. The later session inventory adds a separate research history of 6,829 archive entries and 738 byte-distinct Lean snapshots; overlap with the historical corpus has not been summed into a new unique-theorem total.
+The original bounded estate-wide scan indexes **914 campaign groups, 39,846 files, 11,862 Lean paths, 20,352 distinct source hashes and 2,562,787 declaration occurrences** across revisions. The December 3 master reconciliation extends that bounded universe to **41,146 file occurrences, 12,585 Lean paths and 12,387 distinct Lean SHA-256 identities**, recovering 1,300 omitted arena files. The [master synthesis](stage2/2026-12-03/MASTER_ESTATE_SYNTHESIS.md) distinguishes BSD work from other LeftToSolve work. The later session inventory adds a separate research history of 6,829 archive entries and 738 byte-distinct Lean snapshots; overlap with the historical corpus has not been summed into a new unique-theorem total.
 
 | Collection | Contents |
 |---|---|
+| [Foundational release register](docs/FOUNDATIONAL_RELEASES.md) · [Campaign directory](docs/CAMPAIGN_DIRECTORY.md) | Earlier mathematical engines, 184 named endpoint rows, 45 Cowboy endpoint rows and original handoffs. |
 | [Historical research record](docs/HISTORICAL_README_2026-12-11.md) | Complete prior README, mathematical results, source fingerprints, boundaries and provenance. |
 | [Stage 1 corpus index](stage1/2026-12-02/index/PASS1_SUMMARY.json) | Historical inventory and source-level indexing. |
 | [Stage 2 research audits](stage2/2026-12-02) · [December 3 master ledger](stage2/2026-12-03) | Endpoint and release ledgers, exact Farey results, source reconciliation, fresh replays and proof-route compiler. |

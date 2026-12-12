@@ -14,6 +14,12 @@ The estate records **21 unconditional weak-BSD curve proofs**, six of analytic r
 - [E34 source](../evidence/bsd-e34-full-close-20261203/E34FullClose.lean) · [Shared replay](../evidence/bsd-e34-full-close-20261203/receipts/final_shared_replay.log) · [Exact certificate](../evidence/bsd-e34-full-close-20261203/certificate.json)
 - [Fresh E137/E257/E313 source replays](../stage2/2026-12-03/PASS6_FRESH_KERNEL_REPLAYS.md)
 
+## Foundational research releases (December 1–2)
+
+[Eight source-pinned releases and 184 exact declaration names](FOUNDATIONAL_RELEASES.md) cover 86 production modules, including five native height releases (31 modules, 82 endpoints), genuine CM−71 ideal-class arithmetic, Galois/Frobenius, and native E34 continuation. The same register includes the separate 45-endpoint symmetric-square/Rankin–Selberg coefficient engine and Tate-prime half-residue development.
+
+[112 archived campaign directories and original handoffs](CAMPAIGN_DIRECTORY.md) · [All 21 curve receipt records](CURVE_RECEIPTS.md).
+
 ## The fourteen research packages
 
 ### Unconditional E34 weak BSD
