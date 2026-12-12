@@ -6,6 +6,8 @@
 
 This index brings together the mathematical packages preserved in the stacked research branches and the December 12 vault. The source and receipt directories were copied as original Git tree objects onto main; their contents are unchanged. Counts are the release manifests' local modules and audited endpoint labels, not an additive unique theorem count. The release-specific README and theorem declarations supply exact hypotheses and scope.
 
+[Selected theorem signatures and direct receipts](SELECTED_THEOREMS.md) · [Fourth-pass audit](FOURTH_PASS_2026-12-12.md)
+
 ## Curve-specific BSD proofs
 
 The estate records **21 unconditional weak-BSD curve proofs**, six of analytic rank two. E34 is the sixth rank-two result, recovered from the research stack and now preserved on main. Its two direct final compiler outputs list only the standard Lean foundations for both native and original-curve targets.

@@ -13,7 +13,7 @@ A research program to formalize the Birch and Swinnerton-Dyer conjecture over th
 
 **Research record:** November 28 – December 12, 2026. The historical estate-wide count is preserved separately from the later strong-BSD session inventory. The original scan included other LeftToSolve work; the BSD-specific mathematical release and curve registers below identify the actual BSD results.
 
-[Weak BSD](#weak-bsd--twenty-one-curves) · [General theorems](#general-theorems) · [Certificate engine](#exact-certification) · [Research atlas](docs/RESEARCH_ATLAS.md) · [Foundational releases](docs/FOUNDATIONAL_RELEASES.md) · [Strong BSD](#strong-bsd--the-universal-target) · [Research archive](#research-archive) · [Replay](#replay)
+[Weak BSD](#weak-bsd--twenty-one-curves) · [General theorems](#general-theorems) · [Certificate engine](#exact-certification) · [Selected theorems](docs/SELECTED_THEOREMS.md) · [Research atlas](docs/RESEARCH_ATLAS.md) · [Foundational releases](docs/FOUNDATIONAL_RELEASES.md) · [Strong BSD](#strong-bsd--the-universal-target) · [Research archive](#research-archive) · [Replay](#replay)
 
 ## Weak BSD — twenty-one curves
 
@@ -161,7 +161,7 @@ $$
 | Rational torsion | Finiteness of $E(\mathbb Q)_{\mathrm{tors}}$. |
 | Continuous Galois cohomology | Degree-one cocycles, continuous crossed homomorphisms, and the identification of coboundaries with principal cocycles. [Source](solve/strongbsd/sha/ShaH1.lean) · [Receipt](solve/strongbsd/sha/ShaH1.log) |
 
-The tower has 62 archived standard-axiom declarations with zero errors. Five continuous-cohomology and Kummer modules are now available directly in [sha/](solve/strongbsd/sha). Their receipts contain 29 selected declaration-level standard-foundation reports. The December 12 session extends this into the all-prime descent.
+The tower has 62 archived standard-axiom declarations with zero errors. Five continuous-cohomology and Kummer modules are now available directly in [sha/](solve/strongbsd/sha). The five directly retrieved logs contain 28 distinct standard-foundation prints; the separate session inventory records 29 selected reports. The December 12 session extends this into the all-prime descent.
 
 ### December 12 — all-prime descent
 
@@ -184,6 +184,8 @@ The December 12 vault preserves **608 whole-proof shots and their compiler logs*
 The latest compiler reports five diagnostics. Source-level open obligations also include the uniform Sha exponent and local decomposition, alongside the rank and leading-coefficient branches and the upstream continuation dependency. The independent completed developments are catalogued separately; the unrestricted strong conjecture is the active proof objective.
 
 ## Search the theorem estate
+
+[Selected mathematical theorems](docs/SELECTED_THEOREMS.md) presents sixteen exact Lean theorem headers with direct source-line and compiler-receipt links, from unconditional E34 weak BSD to native base change, CM arithmetic, Frobenius, canonical-height and cohomology results.
 
 **Direct compiler evidence:** [549 named declarations across fourteen later releases and the strong-BSD tower/Sha modules](docs/receipt-index/DIRECT_RELEASES.md), with 556 standard-foundation prints, original source paths and original log links. Earlier releases have their own [229-entry declaration register](docs/FOUNDATIONAL_RELEASES.md).
 

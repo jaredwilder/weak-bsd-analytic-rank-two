@@ -17,3 +17,7 @@ A content-hash object locator refers to the original archived object named by th
 The Stage 1 scope includes other LeftToSolve work; the count is not an exclusive BSD theorem count. The BSD-specific [curve register](../CURVE_RECEIPTS.md), [foundational release register](../FOUNDATIONAL_RELEASES.md), and [research atlas](../RESEARCH_ATLAS.md) give the mathematical classification.
 
 Original compressed records: [Stage 1](../../stage1/2026-12-02/index/HISTORICAL_AXIOM_PRINTS.tsv.gz) · [High-signal subset](../../stage2/2026-12-03/RECEIPT_HIGH_SIGNAL_LEDGER.tsv.gz) · [Arena extension](../../stage2/2026-12-03/ARENA_SOLVE_ADDITIONAL_REPLAY_ENTRIES.tsv.gz).
+
+## Direct later releases
+
+[549-name direct module-log register](DIRECT_RELEASES.md) · [Selected theorem signatures](../SELECTED_THEOREMS.md) · [Fourth-pass integrity report](../FOURTH_PASS_2026-12-12.md).
