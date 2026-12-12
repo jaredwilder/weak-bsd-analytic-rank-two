@@ -13,7 +13,7 @@ A research program to formalize the Birch and Swinnerton-Dyer conjecture over th
 
 **Research record:** November 28 – December 12, 2026. The historical weak-BSD count is preserved separately from the later strong-BSD session inventory.
 
-[Weak BSD](#weak-bsd--twenty-one-curves) · [General theorems](#general-theorems) · [Certificate engine](#exact-certification) · [Strong BSD](#strong-bsd--the-universal-target) · [Research archive](#research-archive) · [Replay](#replay)
+[Weak BSD](#weak-bsd--twenty-one-curves) · [General theorems](#general-theorems) · [Certificate engine](#exact-certification) · [Research atlas](docs/RESEARCH_ATLAS.md) · [Strong BSD](#strong-bsd--the-universal-target) · [Research archive](#research-archive) · [Replay](#replay)
 
 ## Weak BSD — twenty-one curves
 
@@ -65,7 +65,7 @@ These are all primes congruent to 5 modulo 8 below 65. The E5 source alone conta
 | $y^2=x^3-27$ (also in 36a) | `C27_weakBSD` | [Separate proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/c27_weakBSD_CLEAN.lean) |
 | $y^2=x^3-9x$ | `E9_weakBSD_v4` | [Proof](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.lean) · [Output](oracle/evidence/lts-arena-20261128/weakbsd/solve/e9g/e9g_full.log) |
 
-The two complete isogeny classes contribute eight distinct curves; the congruent-number curve $E_3$ contributes the ninth. The separate C27 proof is counted once in the twenty-one-curve total.
+The two complete isogeny classes contribute eight distinct curves; the congruent-number curve $E_3$ contributes the ninth. The separate C27 proof is counted once in the twenty-one-curve total. [Curve proof and compiler-receipt register](docs/CURVE_RECEIPTS.md).
 
 ## General theorems
 
@@ -106,14 +106,14 @@ In the 403-curve sweep, 239 certificates were found (205 rank one and 34 rank tw
 
 ## Research atlas
 
-The full December 3–5 research stack is preserved on this branch alongside the original vault. It includes 14 proof packages with exact source, certificate data, dependency manifests, replay scripts and compiler receipts.
+The full December 3–5 research stack is preserved on this branch alongside the original vault. It includes **14 proof packages, 539 files, 203 Lean sources and 226 compiler logs**, with exact certificate data, dependency manifests and replay scripts.
 
 | Research direction | Main mathematical outputs |
 |---|---|
 | Universal continuation | Subquadratic growth of every native elliptic q-series; all-cusp decay and continuation from the genuine weight-two slash law; finite-generator criterion. |
 | E34 | Exact central zero, native Fricke functional equation, second moment and unconditional weak BSD. |
 | Frobenius and Kummer theory | Absolute arithmetic Frobenius in arbitrary Galois extensions; arbitrarily large auxiliary primes, full-vector mod-3 detection and inertia triviality for independent rational Kummer classes on E2605. |
-| Native quadratic base change | All good and exceptional local Euler fibres, global Dirichlet-convolution identity, analytic product and central-order rank gate over $\\mathbb Q(\\sqrt{-31})$. |
+| Native quadratic base change | All good and exceptional local Euler fibres, global Dirichlet-convolution identity, analytic product and central-order rank gate over $\mathbb Q(\sqrt{-31})$. |
 | Modular parametrization | Native E2605 cusp form, nonconstant normalized complex point map, real CM trace and rational-cusp analytic charts. |
 | Complex multiplication | Algebraic models of all three literal discriminant −31 CM lattices; integral j-invariants; exact cubic minimal polynomial and degree-six generated field. |
 | Arithmetic descent | Explicit eta-coordinate equations and algebraic primitive lifts at algebraic j-values, including all three unshifted conductor-level CM inputs. |
