@@ -1,0 +1,42 @@
+{
+  "baseline": "f0dface1514b6dd42226e6c5b960f929adb8ece4",
+  "datasets": {
+    "stage1": {
+      "rows": 14633,
+      "clean": 13849,
+      "standard_with_flags": 339,
+      "nonstandard": 445,
+      "source_path_matches": 0,
+      "log_path_matches": 0,
+      "log_hash_object_matches": 0,
+      "source_hash_object_matches": 0,
+      "distinct_names": 11567
+    },
+    "high_signal": {
+      "rows": 2613,
+      "clean": 2443,
+      "standard_with_flags": 39,
+      "nonstandard": 131,
+      "source_path_matches": 2302,
+      "log_path_matches": 0,
+      "log_hash_object_matches": 0,
+      "source_hash_object_matches": 156,
+      "distinct_names": 1316
+    },
+    "arena": {
+      "rows": 6498,
+      "clean": 904,
+      "standard_with_flags": 4995,
+      "nonstandard": 599,
+      "source_path_matches": 419,
+      "log_path_matches": 1257,
+      "log_hash_object_matches": 1257,
+      "source_hash_object_matches": 46,
+      "distinct_names": 462
+    }
+  },
+  "stage1_arena_combined_names": 12010,
+  "names_with_at_least_one_clean_log": 11432,
+  "names_with_both_clean_and_nonstandard": 89,
+  "high_signal_is_subset_not_additive": true
+}

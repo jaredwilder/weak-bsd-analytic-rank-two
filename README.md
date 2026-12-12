@@ -183,6 +183,10 @@ The December 12 vault preserves **608 whole-proof shots and their compiler logs*
 
 The latest compiler reports five diagnostics. Source-level open obligations also include the uniform Sha exponent and local decomposition, alongside the rank and leading-coefficient branches and the upstream continuation dependency. The independent completed developments are catalogued separately; the unrestricted strong conjecture is the active proof objective.
 
+## Search the theorem estate
+
+The historical axiom logs are now available as a [searchable receipt index](docs/receipt-index/README.md), with original theorem names, printed foundations, log status, source hashes and archived file locators. [Theorem-name index](docs/receipt-index/THEOREM_NAMES.tsv) · [Curve closures](docs/CURVE_RECEIPTS.md) · [Foundational releases](docs/FOUNDATIONAL_RELEASES.md).
+
 ## Research archive
 
 The original bounded estate-wide scan indexes **914 campaign groups, 39,846 files, 11,862 Lean paths, 20,352 distinct source hashes and 2,562,787 declaration occurrences** across revisions. The December 3 master reconciliation extends that bounded universe to **41,146 file occurrences, 12,585 Lean paths and 12,387 distinct Lean SHA-256 identities**, recovering 1,300 omitted arena files. The [master synthesis](stage2/2026-12-03/MASTER_ESTATE_SYNTHESIS.md) distinguishes BSD work from other LeftToSolve work. The later session inventory adds a separate research history of 6,829 archive entries and 738 byte-distinct Lean snapshots; overlap with the historical corpus has not been summed into a new unique-theorem total.
