@@ -11,7 +11,7 @@ This is a formal mathematics program working on the Birch and Swinnerton-Dyer co
 | Unconditional weak-BSD curve theorems | Curves of analytic rank two | Kernel-checked source modules in the 14 research packages | Endpoints in those packages with a transitive `#print axioms` receipt | Distinct names with standard-axiom receipts in the wider historical estate |
 | [All curve receipts](docs/CURVE_RECEIPTS.md) | [Rank-two proofs](#analytic-rank-two) | [Package table](#research-packages) | [Trust and replay](#proofs-and-reproducibility) | [Historical theorem index](docs/receipt-index/README.md) |
 
-Every curve theorem and every package endpoint has a transitive axiom report that lists only `propext`, `Classical.choice` and `Quot.sound`. No report lists `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`, so no `native_decide` appears anywhere in their dependency cones. The 11,432-name count covers the broader historical corpus, which includes work outside BSD. It is not a count of BSD-specific results.
+The final declaration of every curve theorem, and every package endpoint, has a transitive axiom report that lists only `propext`, `Classical.choice` and `Quot.sound`. None of them depends on `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`, so no `native_decide` appears anywhere in their dependency cones. A few development receipts also print superseded variants that do depend on `sorryAx`; for example, the E5 output lists `E5_weakBSD_B2` beside the clean final `E5_weakBSD`. Those variants are kept as history and are not counted. The 11,432-name count covers the broader historical corpus, which includes work outside BSD. It is not a count of BSD-specific results.
 
 **Explore:** [Status](#status-at-a-glance) · [Curve theorems](#curve-specific-weak-bsd) · [How E34 closes](#how-e34-closes) · [General theorems](#general-theorems) · [Exact certificates](#exact-analytic-certificates) · [Mathematical library](#mathematical-library) · [Research packages](#research-packages) · [Strong BSD](#unrestricted-strong-bsd) · [Reproducibility](#proofs-and-reproducibility) · [Credits](#credits-and-provenance) · [Citing](#citing-this-work)
 
@@ -53,7 +53,7 @@ For $n = 41, 137, 257, 313, 353$, the certificate is `logsq_pos_of_cert` in each
 
 The proof for $E_{34}: y^2 = x^3 - 1156x$ is the most self-contained rank-two closure in the repository. It is split across the [central-strike package](evidence/bsd-e34-central-strike-20261203) (5 modules, 17 audited endpoints) and the [full-close package](evidence/bsd-e34-full-close-20261203) (80 modules, 115 audited endpoints).
 
-- **No Tunnell or Waldspurger theorem is assumed.** The central value $L(E_{34},1)=0$ is proved exactly. `E34FareyLink.quadraticCharacter136_boundary_sum_vanishes` shows that the 136-term sum $\sum_{a \bmod 136}\chi_{136}(a)\,\big(B(a/136)-B_\infty\big)$ vanishes for every period function $B$ satisfying the period law. The input is the certified conductor-136 complex Farey data. `E34Central.actual_E34_central_zero` turns this into `actualE34AnalyticL 1 = 0`.
+- **No Tunnell or Waldspurger theorem is assumed.** The central value $L(E_{34},1)=0$ is proved exactly. `E34FareyLink.quadraticCharacter136_boundary_sum_vanishes` shows that the 136-term sum $\sum_{a=0}^{135}\chi_{136}(a)\,(B(a/136)-B_\infty)$ vanishes for every period function $B$ satisfying the period law. The input is the certified conductor-136 complex Farey data. `E34Central.actual_E34_central_zero` turns this into `actualE34AnalyticL 1 = 0`.
 - **$L'(E_{34},1)=0$ is proved, not assumed.** `E34Fricke.W_fricke` proves the explicit conductor-136 Fricke transformation $W(-1/(136^2z)) = -(136z)^2\,W(z)$ by a quarter-shift permutation argument. `E34Fricke.completed_FE` gives the completed functional equation $\Lambda(s)=\Lambda(2-s)$. `E34Fricke.completed_deriv_zero` gives the vanishing first derivative, and `E34Lower.analytic_rank_ge_two` concludes analytic order at least two.
 - **$L''(E_{34},1)\neq0$ comes from a kernel-checked certificate.** `E34Cert.certified_second_moment` proves the certified **lower** bound
   $$
@@ -145,7 +145,7 @@ The program has produced a large body of formal arithmetic geometry, algebraic n
 
 [`bsd-native-cusp-strike`](evidence/bsd-native-cusp-strike-20261204): 4 modules, 13 endpoints.
 
-- **Unconditional subquadratic growth for every rational elliptic curve.** For every $E/\mathbb Q$, the native Hasse–Weil $q$-series satisfies $\lVert F(E,z)\rVert \le M/(\mathrm{Im}\,z)^{7/4}$ on the whole upper half-plane (`BSDNative.subquadratic_growth`). The proof uses `GapDConv1.LFc_summable` at $s=7/4$ and $x^{7/4}e^{-x}\le2$.
+- **Unconditional subquadratic growth for every rational elliptic curve.** For every $E/\mathbb Q$, the native Hasse–Weil $q$-series satisfies $|F(E,z)| \le M/(\mathrm{Im}\,z)^{7/4}$ on the whole upper half-plane (`BSDNative.subquadratic_growth`). The proof uses `GapDConv1.LFc_summable` at $s=7/4$ and $x^{7/4}e^{-x}\le2$.
 - **All-cusp vanishing from the slash law alone.** Given the weight-two slash law at some level $N$ (`SlashLaw E N`), the form vanishes at every cusp (`BSDNative.all_cusps_of_invariance`), with no separate decay hypothesis. This argument replaces an invalid step in the S105 attempt, which inferred $\mathrm{Im}(gz)\ge1$ from $\mathrm{Im}\,z\ge1$; that step fails for $g=S$, which sends $iy$ to $i/y$.
 - **Conditional on that slash law**, the package builds an exact native `CuspForm`, equality of every Fourier coefficient with $a_n(E)$ (`BSDNative.native_coeff`), and an entire continuation agreeing with `E.LSeries` on $\mathrm{Re}(s)>3/2$ (`BSDNative.entire_of_slashLaw`). It uses no eigenform premise and no exceptional Euler correction.
 - **Finite-generator reduction.** $\Gamma_0(N)$ is finitely generated, so the slash law reduces to finitely many functional identities (`BSDNative.gamma0_finite_generators`, `entire_of_generator_checks`).
@@ -158,7 +158,7 @@ The program has produced a large body of formal arithmetic geometry, algebraic n
 - **Jacobi sums of lifted characters, without Davenport–Hasse.** `BSDLift.jacobi_lift` proves $J_{\mathrm{lift}} = -J^2$ for norm-lifted characters over a quadratic extension. The proof uses complementary square fibres, two explicit coordinate bijections and finite sums.
 - **Point counts over quadratic extensions.** `BSDLift.quadratic_point_count` proves
   $$
-  \#E(\mathbb F_{q^2}) = (q+1)^2 - \big(q+1-\#E(\mathbb F_q)\big)^2
+  \#E(\mathbb F_{q^2}) = (q+1)^2 - (q+1-\#E(\mathbb F_q))^2
   $$
   for $y^2=x^3-n^2x$, every odd finite field and every $n\neq0$, in both the ordinary and supersingular cases.
 - **Residue fields at every finite place of every number field.** `BSDLift.residueEquiv` gives the canonical ring equivalence $(\mathcal O_K/v) \simeq \mathrm{ResidueField}(\mathcal O_{K,v})$ between the quotient and the completion's residue field.
@@ -172,7 +172,7 @@ The program has produced a large body of formal arithmetic geometry, algebraic n
 
 [`bsd-cm31-algebraic-models`](evidence/bsd-cm31-algebraic-models-20261204) (8 modules, 26 endpoints) · [`bsd-cm31-integral-j`](evidence/bsd-cm31-integral-j-20261205) (3 modules, 10 endpoints) · [`bsd-cm31-exact-class-field`](evidence/bsd-cm31-exact-class-field-20261205) (9 modules, 29 endpoints).
 
-- **Nonzero discriminant for an arbitrary period lattice.** The Weierstrass $\wp$ function is surjective, by Liouville (`BSDCM.wp_surj`). The cubic has no double root, by uniqueness for the elliptic ODE (`BSDCM.no_double_root`). Hence the discriminant is nonzero (`BSDCM.disc_ne`).
+- **Nonzero discriminant for an arbitrary period lattice.** The Weierstrass ℘ function is surjective, by Liouville (`BSDCM.wp_surj`). The cubic has no double root, by uniqueness for the elliptic ODE (`BSDCM.no_double_root`). Hence the discriminant is nonzero (`BSDCM.disc_ne`).
 - **The classical degree-2 modular polynomial**, $\Phi_2(j(L), j(2L)) = 0$, is proved from scratch on true complex Weierstrass invariants (`BSDCM.Phi_two`), with no modular-polynomial premise.
 - **Algebraicity from an odd cycle.** Any triangle of complex $j$-values satisfying $\Phi_2$ is algebraic. A transcendental value would embed $\mathbb Q[X]$; specializing the integral closure at $X=0$ forces both neighbours to $54000$, contradicting $\Phi_2(54000,54000)\neq0$ (`BSDCM.triangle_algebraic`).
 - **Integrality.** A multiplication-matrix cubic norm identity (`CubicNorm`) and a degree-40 elimination polynomial whose factorization is verified by Lean `ring` (`CMAnnihilator`) give a monic degree-13 polynomial $P_{\mathrm{cm}}\in\mathbb Z[X]$ that annihilates the three actual CM $j$-values. Hence each value is `IsIntegral ℤ` (`BSDCM.actual_CM_integral`, `Pcm_degree`).
@@ -198,7 +198,7 @@ The program has produced a large body of formal arithmetic geometry, algebraic n
 
 - **Absolute arithmetic Frobenius for arbitrary Galois extensions.** For every Galois extension $L/\mathbb Q$, possibly infinite, and every prime $P$ of $\mathcal O_L$, `BSDAbsolute.absolute_arithmetic_frobenius` produces an automorphism satisfying all Frobenius congruences at once. The proof uses compactness of the Krull topology and the finite intersection property, with no chosen lifts and no compatibility hypothesis.
 - **Prescribed lifts and the residue field.** A prescribed unramified finite Frobenius lifts (`AbsolutePrescribed`). The residue field $\mathcal O_L/P$ is algebraically closed (`BSDAbsolute.residue_algClosed`), with exact localized Frobenius power identities (`BSDAbsolute.localized_frobenius`).
-- **$p\equiv11\pmod{12}$ read from $E_{2605}[3]$.** The 3-torsion coordinates $(x,y)$ and $(-x,iy)$, together with the two $x^2$ branches, produce $i$ and $\zeta_3$ directly (`BSDCyclo.torsion_controls_i`, `torsion_controls_zeta3`). Complex conjugation then forces $p\equiv3\pmod4$ and $p\equiv2\pmod3$, with **no Weil pairing and no Chebotarev** (`TorsionCyclo`, `CycloFrob`).
+- **$p\equiv11$ (mod 12) read from $E_{2605}[3]$.** The 3-torsion coordinates $(x,y)$ and $(-x,iy)$, together with the two $x^2$ branches, produce $i$ and $\zeta_3$ directly (`BSDCyclo.torsion_controls_i`, `torsion_controls_zeta3`). Complex conjugation then forces $p\equiv3$ (mod 4) and $p\equiv2$ (mod 3), with **no Weil pairing and no Chebotarev** (`TorsionCyclo`, `CycloFrob`).
 - **Full-vector Kummer detection for any independent pair.** For any pair of rational points whose mod-3 Kummer classes are independent, there are arbitrarily large primes $p > 2605$ at which one cocycle is nonzero and the other vanishes on the full vector. Both cocycles vanish on the entire inertia subgroup (`BSDCyclo.E2605_any_independent_pair_aux_prime`, `InertiaBridge`, `BSDCyclo.E2605_any_pair_unramified_full_detection`). *Next step:* the global reciprocity and Selmer bound.
 
 ### Earlier foundations
@@ -239,7 +239,7 @@ Every package contains its Lean sources, a per-module compiler log with transiti
 | [`bsd-e34-central-strike-20261203`](evidence/bsd-e34-central-strike-20261203) | 5 | 17 | `E34Lower.analytic_rank_ge_two` | Closed by the full-close package |
 | [`bsd-e34-full-close-20261203`](evidence/bsd-e34-full-close-20261203) | 80 | 115 | `E34Cert.actual_E34_weakBSD` | None: weak BSD for $E_{34}$ is closed |
 | [`bsd-native-cusp-strike-20261204`](evidence/bsd-native-cusp-strike-20261204) | 4 | 13 | `BSDNative.subquadratic_growth`, `entire_of_slashLaw` | The native slash law at an explicit level |
-| [`bsd-cm31-native-euler-20261204`](evidence/bsd-cm31-native-euler-20261204) | 7 | 17 | Inert local factor $(1+pX)^2$ for $p\equiv11 \pmod{372}$ | Extended by the all-good-primes package |
+| [`bsd-cm31-native-euler-20261204`](evidence/bsd-cm31-native-euler-20261204) | 7 | 17 | Inert local factor $(1+pX)^2$ for $p\equiv11$ (mod 372) | Extended by the all-good-primes package |
 | [`bsd-cm31-all-good-primes-20261204`](evidence/bsd-cm31-all-good-primes-20261204) | 14 | 36 | `BSDLift.all_good_native`, `jacobi_lift` | Extended by the global-product package |
 | [`bsd-cm31-global-product-20261204`](evidence/bsd-cm31-global-product-20261204) | 21 | 61 | `BSDExcept.native_global_LFunction`, `true_native_rank3_gate` | $\mathrm{deriv}\,L\,1 = 0$ for $E_{2605}/K$ |
 | [`bsd-cm31-algebraic-models-20261204`](evidence/bsd-cm31-algebraic-models-20261204) | 8 | 26 | `BSDCM.all_actual_CM_j_algebraic`, `Phi_two` | Algebraicity of the target CM images |
