@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "scope": "Research concept graph, not an extracted Lean import or proof dependency graph",
+  "repo_base_commit": "0420c99ca3e6a17d4c9e93852cb0c741e65968bf",
+  "evidence_conventions": [
+    "S=source",
+    "H=historic Lean axioms only",
+    "I=independent finite computation",
+    "R=fresh end-to-end Lean replay (mostly still missing)"
+  ],
+  "anti_overclaim": "Edges are literature/research prerequisite hypotheses or specifically labeled relationships. They do not prove that the formal Lean theorem imports the edge source.",
+  "nodes": [
+    {
+      "id": "TARGET",
+      "title": "Universal rational weak BSD",
+      "track": "global",
+      "status": "OPEN",
+      "evidence": "pinned upstream theorem contains sorry",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E41Frozen12.lean",
+      "notes": "Universal Rat.weakBSD theorem is not solved"
+    },
+    {
+      "id": "JTP",
+      "title": "Jacobi/Gauss and q-series identity",
+      "track": "analytic",
+      "status": "historical-source-and-kernel-record",
+      "evidence": "original Lean source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/jtp/JacobiGauss.lean",
+      "notes": "Theta series construction and coefficient identities"
+    },
+    {
+      "id": "PERIOD32",
+      "title": "Γ0(32) rational-cusp period law",
+      "track": "analytic",
+      "status": "historical-source-and-kernel-record",
+      "evidence": "original Lean source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/prim32/Per32.lean",
+      "notes": "Original modular form primitive period law"
+    },
+    {
+      "id": "E32_THETA",
+      "title": "E32 modular form theta realization",
+      "track": "analytic",
+      "status": "historical-source-and-kernel-record",
+      "evidence": "original Lean source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/F32Theta.lean",
+      "notes": "Transforms Jacobi/Gauss identities to modular coefficients"
+    },
+    {
+      "id": "TWIST_LINK",
+      "title": "Character twisted L-value ↔ Farey link",
+      "track": "analytic",
+      "status": "historical-source-and-kernel-record",
+      "evidence": "original Lean source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/link41/Link41B.lean",
+      "notes": "Crucial translation from L-function to integer combinatorics"
+    },
+    {
+      "id": "MANIN_MATRIX",
+      "title": "Γ0(32) integer Manin relation presentation",
+      "track": "certificate",
+      "status": "independently-exact-integer-checked",
+      "evidence": "source plus Stage2 Pass4 Smith form",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/farey41/genN.py",
+      "notes": "Full quotient rank9, no torsion; NOT a 2D modular symbol space"
+    },
+    {
+      "id": "FAREY_CERT",
+      "title": "Exact Farey integer certificates for twists",
+      "track": "certificate",
+      "status": "seven-independently-checked",
+      "evidence": "seven immutable saved witnesses",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/farey41/cert41.json",
+      "notes": "Seven saved certificates independently pass exact relation checks"
+    },
+    {
+      "id": "TUNNELL_FAMILY",
+      "title": "403 classification tests + sparse obstruction",
+      "track": "certificate",
+      "status": "finite-sample-independently-verified",
+      "evidence": "403 archived labels and 62 stored vectors",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/farey41/sweepK.log",
+      "notes": "403/403 counts classification, 62/62 exact vectors; general formula open"
+    },
+    {
+      "id": "FAREY_LEAN",
+      "title": "Lean χ-weighted Farey boundary theorems",
+      "track": "formal-analytic",
+      "status": "historical-kernel-record",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/fareylink/EFareyLink_137.lean",
+      "notes": "Bridges certificate combinatorics to formal analytic goals"
+    },
+    {
+      "id": "RANK2_DESCENT",
+      "title": "Explicit rank-two 2-descent + independent points",
+      "track": "arithmetic",
+      "status": "historical-kernel-record",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E41Rank.lean",
+      "notes": "Mordell-Weil rank exactly 2 for special curves"
+    },
+    {
+      "id": "E137_BRIDGE_OLD",
+      "title": "E137 analytic bridge initial archived version",
+      "track": "analytic",
+      "status": "historical-source-version",
+      "evidence": "source SHA frozen in repo",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/claude-solve/bridgefam/E137Bridge.lean",
+      "notes": "This older version differs byte-for-byte from later Claude source"
+    },
+    {
+      "id": "E137_BRIDGE_LATE",
+      "title": "E137 analytic bridge later variant",
+      "track": "analytic",
+      "status": "source-preserved-exact-bytes",
+      "evidence": "later original source SHA",
+      "source": "stage2/2026-12-03/late-bridgefam/E137Bridge.lean",
+      "notes": "Later coefficient verification extensions; no fresh Lean compile in Pass5"
+    },
+    {
+      "id": "E41_BSD",
+      "title": "E41 full rank-two weak BSD",
+      "track": "formal-curve-close",
+      "status": "source-plus-historic-standard-axiom-log",
+      "evidence": "original terminal Lean source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E41Final6.lean",
+      "notes": "Actual curve-specific final WeakBSD statement, not universal theorem"
+    },
+    {
+      "id": "E137_BSD",
+      "title": "E137 full rank-two weak BSD",
+      "track": "formal-curve-close",
+      "status": "source-plus-historic-standard-axiom-log",
+      "evidence": "original terminal Lean source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/e137final/E137Final_c.lean",
+      "notes": "Actual curve-specific final WeakBSD statement, not universal theorem"
+    },
+    {
+      "id": "RANK0_32",
+      "title": "32a rank-zero elliptic isogeny class",
+      "track": "formal-curve-close",
+      "status": "README-claimed-plus-source-inspected",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/race/W32a1_weakBSD_CLEAN.lean",
+      "notes": "Four-curve isogeny class"
+    },
+    {
+      "id": "RANK0_36",
+      "title": "36a rank-zero elliptic isogeny class",
+      "track": "formal-curve-close",
+      "status": "README-claimed-plus-source-inspected",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/class36_weakBSD_CLEAN.lean",
+      "notes": "Four-curve isogeny class"
+    },
+    {
+      "id": "RANK1_E5",
+      "title": "E5 rank-one weak BSD",
+      "track": "formal-curve-close",
+      "status": "README-claimed-plus-source-inspected",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/race/E5_weakBSD_CLEAN.lean",
+      "notes": "One rank-one concrete case; inspect exact terminal log for each"
+    },
+    {
+      "id": "RANK1_E13",
+      "title": "E13 rank-one weak BSD",
+      "track": "formal-curve-close",
+      "status": "README-claimed-plus-source-inspected",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/e13close/e13close.lean",
+      "notes": "One rank-one concrete case; inspect exact terminal log"
+    },
+    {
+      "id": "RANK1_E29E37",
+      "title": "E29/E37 rank-one weak BSD",
+      "track": "formal-curve-close",
+      "status": "README-claimed-plus-source-inspected",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/close2937/close2937.lean",
+      "notes": "Rank-one formal family examples"
+    },
+    {
+      "id": "RANK1_E53E61",
+      "title": "E53/E61 rank-one weak BSD",
+      "track": "formal-curve-close",
+      "status": "README-claimed-plus-source-inspected",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/close5361/close5361.lean",
+      "notes": "Rank-one formal family examples"
+    },
+    {
+      "id": "E34_RANK",
+      "title": "E34 exact algebraic rank-two result",
+      "track": "arithmetic",
+      "status": "source-inspected-historical",
+      "evidence": "source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E34Full.lean",
+      "notes": "Descent/points; does not by itself prove E34 weak BSD"
+    },
+    {
+      "id": "E34_HW",
+      "title": "E34 true Hasse-Weil analytic continuation",
+      "track": "analytic",
+      "status": "source-pinned-historical-lean-axioms",
+      "evidence": "Pass4 archived original verified",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/GPT6_E34_LOCAL2_TRUE_REDUCTION_20261202_2038/E34ActualHasseWeilAnalyticContinuation.lean",
+      "notes": "Native local factor at 2; theta/Mellin, central vanishing remains open"
+    },
+    {
+      "id": "E34_ORDER2",
+      "title": "E34 central zero and nonzero second derivative",
+      "track": "analytic",
+      "status": "OPEN",
+      "evidence": "absence documented in original E34 release",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/GPT6_E34_LOCAL2_TRUE_REDUCTION_20261202_2038/E34ActualHasseWeilAnalyticContinuation.lean",
+      "notes": "Missing analytic order-two step"
+    },
+    {
+      "id": "E34_BSD",
+      "title": "E34 special rank-two weak BSD",
+      "track": "formal-curve-close",
+      "status": "OPEN",
+      "evidence": "requires both native continuation and exact order and rank",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/solve/gapiso/E34Full.lean",
+      "notes": "No final weak BSD endpoint claimed"
+    },
+    {
+      "id": "NATIVE_HEIGHT",
+      "title": "Native Weierstrass canonical height and Néron–Tate pairing",
+      "track": "arithmetic-infrastructure",
+      "status": "source-pinned-historic-standard-axiom-log",
+      "evidence": "five original source-sealed releases",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/FULL_BSD_NERON_TATE_GZ_NORMALIZED_20261202_1948/NormalizedNeronTateHeegnerHeight.lean",
+      "notes": "31 production modules, 82 distinct recorded axioms endpoints across 5 releases"
+    },
+    {
+      "id": "K31_E2605_HEIGHT",
+      "title": "Actual E2605 over K31 normalized pairing transport",
+      "track": "arithmetic-infrastructure",
+      "status": "source-pinned-historic-standard-axiom-log",
+      "evidence": "exact SHA checked",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/FULL_BSD_NERON_TATE_GZ_NORMALIZED_20261202_1948/ActualPeerK31E2605HeightTransport.lean",
+      "notes": "Real curve transport; does NOT establish Gross–Zagier formula"
+    },
+    {
+      "id": "CM71_CLASS",
+      "title": "Actual discriminant -71 ideal-class arithmetic",
+      "track": "arithmetic-infrastructure",
+      "status": "source-pinned-historic-standard-axiom-log",
+      "evidence": "original release source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/GPT6_MORNING_SELMER_P3_CM71_20261202_1530/CM71PrimeClassSeven.lean",
+      "notes": "Order-seven ideal class arithmetic and CM norm direction"
+    },
+    {
+      "id": "FROBENIUS",
+      "title": "Galois/Kummer Frobenius prime realization",
+      "track": "arithmetic-infrastructure",
+      "status": "source-pinned-historic-standard-axiom-log",
+      "evidence": "original release source",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/GPT62_GALOIS_FROB_CLOSE_20261202/K71ActualNatPrime.lean",
+      "notes": "Chebotarev/Frobenius prerequisites, not global Kolyvagin bound"
+    },
+    {
+      "id": "GZK_GLOBAL",
+      "title": "Global Gross–Zagier/Kolyvagin + Selmer rank control",
+      "track": "global",
+      "status": "OPEN",
+      "evidence": "negative root attempts and release boundaries",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/GPT6_H1_GZK_UNRESTRICTED_DIRECT_20261202_1857/negative/UniversalAllGoldBothSignsRefire.lean",
+      "notes": "Actual derivative and global Euler system not formally closed"
+    },
+    {
+      "id": "E2605_BSD",
+      "title": "E2605 special rank-three weak BSD",
+      "track": "global",
+      "status": "OPEN",
+      "evidence": "requires global H1/GZK/analytic order proof",
+      "source": "oracle/evidence/lts-arena-20261128/weakbsd/box-src/root/work/shared/weakbsd-solve-gpt/GPT6_H1_GZK_UNRESTRICTED_DIRECT_20261202_1857/negative/UniversalAllGoldBothSignsRefire.lean",
+      "notes": "No unrestricted weak BSD proof"
+    },
+    {
+      "id": "NOVELTY_AUDIT",
+      "title": "Novelty & priority against external published formal work",
+      "track": "scholarship",
+      "status": "PARTIAL",
+      "evidence": "prior Stage2 reviews + 21-claim register",
+      "source": "stage2/2026-12-02/PASS4_RESEARCH_CLAIMS.csv",
+      "notes": "External earliest-date, exact theorem and method comparisons unfinished"
+    },
+    {
+      "id": "FRESH_BUILD",
+      "title": "Clean pinned Lean trust-boundary audit",
+      "track": "verification",
+      "status": "OPEN",
+      "evidence": "historic logs checked; clean full estate rebuild not attempted",
+      "source": "stage2/2026-12-02/PASS4_ENDPOINT_LEDGER.csv",
+      "notes": "Need all transitive imports and proof-axiom checks from fresh environment"
+    }
+  ],
+  "edges": [
+    {
+      "from": "JTP",
+      "to": "E32_THETA",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "PERIOD32",
+      "to": "TWIST_LINK",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "E32_THETA",
+      "to": "TWIST_LINK",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "TWIST_LINK",
+      "to": "FAREY_LEAN",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "MANIN_MATRIX",
+      "to": "FAREY_CERT",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "MANIN_MATRIX",
+      "to": "TUNNELL_FAMILY",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "FAREY_CERT",
+      "to": "FAREY_LEAN",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "TUNNELL_FAMILY",
+      "to": "NOVELTY_AUDIT",
+      "relation": "candidate-publication-priority"
+    },
+    {
+      "from": "FAREY_LEAN",
+      "to": "E137_BSD",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "RANK2_DESCENT",
+      "to": "E41_BSD",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "RANK2_DESCENT",
+      "to": "E137_BSD",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "E137_BRIDGE_OLD",
+      "to": "E137_BRIDGE_LATE",
+      "relation": "same-source-family-version-descendant-NOT-Git-history"
+    },
+    {
+      "from": "E137_BRIDGE_LATE",
+      "to": "E137_BSD",
+      "relation": "source-contribution-candidate-NOT-confirmed-import"
+    },
+    {
+      "from": "TWIST_LINK",
+      "to": "E41_BSD",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "E32_THETA",
+      "to": "RANK0_32",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "NATIVE_HEIGHT",
+      "to": "K31_E2605_HEIGHT",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "K31_E2605_HEIGHT",
+      "to": "GZK_GLOBAL",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "CM71_CLASS",
+      "to": "GZK_GLOBAL",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "FROBENIUS",
+      "to": "GZK_GLOBAL",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "GZK_GLOBAL",
+      "to": "E2605_BSD",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "E34_RANK",
+      "to": "E34_BSD",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "E34_HW",
+      "to": "E34_BSD",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "E34_ORDER2",
+      "to": "E34_BSD",
+      "relation": "conceptual-mathematical-prerequisite"
+    },
+    {
+      "from": "E41_BSD",
+      "to": "TARGET",
+      "relation": "specific-cases-do-not-imply-universal"
+    },
+    {
+      "from": "E137_BSD",
+      "to": "TARGET",
+      "relation": "specific-cases-do-not-imply-universal"
+    },
+    {
+      "from": "E2605_BSD",
+      "to": "TARGET",
+      "relation": "specific-cases-do-not-imply-universal"
+    },
+    {
+      "from": "RANK1_E5",
+      "to": "NOVELTY_AUDIT",
+      "relation": "scholarly-evaluation"
+    },
+    {
+      "from": "NATIVE_HEIGHT",
+      "to": "NOVELTY_AUDIT",
+      "relation": "scholarly-evaluation"
+    },
+    {
+      "from": "E34_HW",
+      "to": "NOVELTY_AUDIT",
+      "relation": "scholarly-evaluation"
+    },
+    {
+      "from": "CM71_CLASS",
+      "to": "NOVELTY_AUDIT",
+      "relation": "scholarly-evaluation"
+    },
+    {
+      "from": "FROBENIUS",
+      "to": "NOVELTY_AUDIT",
+      "relation": "scholarly-evaluation"
+    },
+    {
+      "from": "E41_BSD",
+      "to": "FRESH_BUILD",
+      "relation": "needs-independent-replay"
+    },
+    {
+      "from": "E137_BSD",
+      "to": "FRESH_BUILD",
+      "relation": "needs-independent-replay"
+    },
+    {
+      "from": "E34_HW",
+      "to": "FRESH_BUILD",
+      "relation": "needs-independent-replay"
+    },
+    {
+      "from": "NATIVE_HEIGHT",
+      "to": "FRESH_BUILD",
+      "relation": "needs-independent-replay"
+    }
+  ]
+}

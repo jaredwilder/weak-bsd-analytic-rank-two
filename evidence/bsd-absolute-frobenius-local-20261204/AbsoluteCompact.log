@@ -1,0 +1,52 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/AbsoluteCompact.lean:11:0: warning: automatically included section variable(s) unused in theorem `BSDAbsolute.integral_preimage`:
+  [IsGalois ℚ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois ℚ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/AbsoluteCompact.lean:25:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/AbsoluteCompact.lean:28:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/AbsoluteCompact.lean:29:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/AbsoluteCompact.lean:42:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/AbsoluteCompact.lean:43:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/AbsoluteCompact.lean:53:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/AbsoluteCompact.lean:66:45: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+'BSDAbsolute.integral_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDAbsolute.finite_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDAbsolute.constraint_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDAbsolute.absolute_arithmetic_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]

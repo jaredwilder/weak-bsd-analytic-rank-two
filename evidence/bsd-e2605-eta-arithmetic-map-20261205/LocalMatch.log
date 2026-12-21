@@ -1,0 +1,36 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_ETA_ARITHMETIC_MAP_20261205/LocalMatch.lean:30:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_ETA_ARITHMETIC_MAP_20261205/LocalMatch.lean:54:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_ETA_ARITHMETIC_MAP_20261205/LocalMatch.lean:54:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_ETA_ARITHMETIC_MAP_20261205/LocalMatch.lean:60:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_ETA_ARITHMETIC_MAP_20261205/LocalMatch.lean:60:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_ETA_ARITHMETIC_MAP_20261205/LocalMatch.lean:82:41: warning: This simp argument is unused:
+  U
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.sub_apply, V, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_ETA_ARITHMETIC_MAP_20261205/LocalMatch.lean:89:43: warning: This simp argument is unused:
+  V
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.sub_apply, U, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BSDArith.initial_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDArith.local_match' depends on axioms: [propext, Classical.choice, Quot.sound]

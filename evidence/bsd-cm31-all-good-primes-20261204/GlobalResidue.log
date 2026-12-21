@@ -1,0 +1,18 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/GlobalResidue.lean:99:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/GlobalResidue.lean:112:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'BSDLift.integral_local_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLift.residueEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]

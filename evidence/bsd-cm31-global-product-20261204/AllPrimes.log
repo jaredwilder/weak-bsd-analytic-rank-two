@@ -1,0 +1,32 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AllPrimes.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AllPrimes.lean:12:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AllPrimes.lean:26:76: warning: This simp argument is unused:
+  C_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_zero, zero_mul, sub_zero, add_comp, mul_comp, pow_comp, one_comp, X_comp, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_GLOBAL_PRODUCT_20261204/AllPrimes.lean:51:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'BSDExcept.trace_three_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.three_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.bad_split_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.three_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.ram_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDExcept.every_prime_native' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_REAL_CUSP_DESCENT_20261204/CMConjMatrices.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_REAL_CUSP_DESCENT_20261204/CMConjMatrices.lean:21:75: warning: This simp argument is unused:
+  sub_neg_eq_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_im, one_im, neg_zero, zero_mul, neg_re, one_re, neg_mul, one_mul, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_E2605_REAL_CUSP_DESCENT_20261204/CMConjMatrices.lean:21:90: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_im, one_im, neg_zero, zero_mul, neg_re, one_re, neg_mul, one_mul, sub_neg_eq_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BSDReal.mat_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDReal.mat_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDReal.matrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDReal.cm_conj_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDReal.cm_trace_real' depends on axioms: [propext, Classical.choice, Quot.sound]

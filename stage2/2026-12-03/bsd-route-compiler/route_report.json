@@ -1,0 +1,168 @@
+{
+  "accepted_edges": [
+    {
+      "id": "assemble",
+      "inputs": [
+        "CONT",
+        "LOWER",
+        "UPPER"
+      ],
+      "output": "BSD",
+      "theorem": "BSDRoute.assemble"
+    },
+    {
+      "id": "decompose_cont",
+      "inputs": [
+        "BSD"
+      ],
+      "output": "CONT",
+      "theorem": "BSDRoute.decompose"
+    },
+    {
+      "id": "decompose_lower",
+      "inputs": [
+        "BSD"
+      ],
+      "output": "LOWER",
+      "theorem": "BSDRoute.decompose"
+    },
+    {
+      "id": "decompose_upper",
+      "inputs": [
+        "BSD"
+      ],
+      "output": "UPPER",
+      "theorem": "BSDRoute.decompose"
+    },
+    {
+      "id": "corrected_modularity",
+      "inputs": [
+        "MOD1"
+      ],
+      "output": "CONT",
+      "theorem": "BSDRoute.cont_of_modularity"
+    }
+  ],
+  "blocked_or_unverified": [
+    {
+      "blocked": "known malformed modularity formulation",
+      "id": "old_modularity",
+      "inputs": [
+        "MOD_FC",
+        "BAD_PRIME_FACTOR",
+        "RANK_EQUALITY"
+      ],
+      "output": "BSD",
+      "theorem": "Rat_weakBSD_of_inputs"
+    }
+  ],
+  "candidate_routes": [
+    {
+      "debt": [
+        "LOWER",
+        "MOD1",
+        "UPPER"
+      ],
+      "edges": [
+        "assemble",
+        "corrected_modularity"
+      ],
+      "formalization_debt": [
+        "MOD1"
+      ],
+      "research_debt": [
+        "LOWER",
+        "UPPER"
+      ],
+      "unconditional": false
+    },
+    {
+      "debt": [
+        "CONT",
+        "LOWER",
+        "UPPER"
+      ],
+      "edges": [
+        "assemble"
+      ],
+      "formalization_debt": [
+        "CONT"
+      ],
+      "research_debt": [
+        "LOWER",
+        "UPPER"
+      ],
+      "unconditional": false
+    }
+  ],
+  "closed": false,
+  "kernel_probes": [
+    {
+      "applied": true,
+      "candidate": "BSDRoute.assemble",
+      "receipt_sha256": "210fd4dda719a4cdbcc7bb3e472f326ece4b1b384bb686a3c2ac13bb72d92fc6",
+      "residual_goals": [
+        "BSDRoute.Cont E",
+        "BSDRoute.Lower E",
+        "BSDRoute.Upper E"
+      ],
+      "unresolved": true,
+      "vacuous_fc_premise": false
+    },
+    {
+      "applied": true,
+      "candidate": "BSDRoute.assemble_modularity",
+      "receipt_sha256": "210fd4dda719a4cdbcc7bb3e472f326ece4b1b384bb686a3c2ac13bb72d92fc6",
+      "residual_goals": [
+        "modularity1 E",
+        "BSDRoute.Lower E",
+        "BSDRoute.Upper E"
+      ],
+      "unresolved": true,
+      "vacuous_fc_premise": false
+    },
+    {
+      "applied": true,
+      "candidate": "Rat_weakBSD_of_inputs",
+      "receipt_sha256": "210fd4dda719a4cdbcc7bb3e472f326ece4b1b384bb686a3c2ac13bb72d92fc6",
+      "residual_goals": [
+        "ModularityConjecture.modularityConjecture E",
+        "∀ (N : ℕ+) (f : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma0 ↑N)) 2),\n  ModularityConjecture.IsNormalisedEigenform f →\n    ∀ (S : Finset ℕ),\n      (∀ (n : ℕ), (∀ p ∈ S, ¬p ∣ n) → (LFc E) n = (cuspAF f) n) →\n        ∃ R, Meromorphic R ∧ ∀ (s : ℂ), 3 / 2 < s.re → ModularForm.L ⋯ f s * R s = WeierstrassCurve.LSeries E s",
+        "∀ (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)"
+      ],
+      "unresolved": true,
+      "vacuous_fc_premise": true
+    },
+    {
+      "applied": true,
+      "candidate": "fc_route_collapses",
+      "receipt_sha256": "210fd4dda719a4cdbcc7bb3e472f326ece4b1b384bb686a3c2ac13bb72d92fc6",
+      "residual_goals": [
+        "ModularityConjecture.modularityConjecture E"
+      ],
+      "unresolved": true,
+      "vacuous_fc_premise": true
+    },
+    {
+      "applied": true,
+      "candidate": "BSDRoute.assemble_witness",
+      "receipt_sha256": "210fd4dda719a4cdbcc7bb3e472f326ece4b1b384bb686a3c2ac13bb72d92fc6",
+      "residual_goals": [
+        "HasseWeil.HasMeromorphicContinuation E ?L",
+        "↑(Module.finrank ℤ E.Point) ≤ meromorphicOrderAt ?L 1",
+        "meromorphicOrderAt ?L 1 ≤ ↑(Module.finrank ℤ E.Point)",
+        "ℂ → ℂ"
+      ],
+      "unresolved": true,
+      "vacuous_fc_premise": false
+    },
+    {
+      "applied": false,
+      "candidate": "BSDRoute.decompose",
+      "receipt_sha256": "210fd4dda719a4cdbcc7bb3e472f326ece4b1b384bb686a3c2ac13bb72d92fc6",
+      "unresolved": false,
+      "vacuous_fc_premise": false
+    }
+  ],
+  "target": "BSD"
+}

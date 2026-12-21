@@ -1,0 +1,46 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_AUXILIARY_PRIME_FULL_VECTOR_20261204/CycloFrob.lean:8:0: warning: automatically included section variable(s) unused in theorem `BSDCyclo.root4_integral`:
+  [Algebra ℚ L]
+  [IsGalois ℚ L]
+  [IsAlgClosed L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ L] [IsGalois ℚ L] [IsAlgClosed L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/work/shared/weakbsd-solve-gpt/BSD_AUXILIARY_PRIME_FULL_VECTOR_20261204/CycloFrob.lean:12:0: warning: automatically included section variable(s) unused in theorem `BSDCyclo.root3_integral`:
+  [Algebra ℚ L]
+  [IsGalois ℚ L]
+  [IsAlgClosed L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ L] [IsGalois ℚ L] [IsAlgClosed L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/work/shared/weakbsd-solve-gpt/BSD_AUXILIARY_PRIME_FULL_VECTOR_20261204/CycloFrob.lean:19:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_AUXILIARY_PRIME_FULL_VECTOR_20261204/CycloFrob.lean:16:0: warning: automatically included section variable(s) unused in theorem `BSDCyclo.cast_nonzero`:
+  [IsAlgClosed L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsAlgClosed L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/work/shared/weakbsd-solve-gpt/BSD_AUXILIARY_PRIME_FULL_VECTOR_20261204/CycloFrob.lean:29:15: warning: This simp argument is unused:
+  RingOfIntegers.coe_eq_algebraMap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_pow, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_AUXILIARY_PRIME_FULL_VECTOR_20261204/CycloFrob.lean:64:15: warning: This simp argument is unused:
+  RingOfIntegers.coe_eq_algebraMap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_pow, map_add, map_one, map_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BSDCyclo.frob_root4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDCyclo.frob_root3' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/SplitProduct.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/SplitProduct.lean:7:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/SplitProduct.lean:15:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/SplitProduct.lean:24:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/SplitProduct.lean:38:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/SplitProduct.lean:58:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_ALL_GOOD_PRIMES_20261204/SplitProduct.lean:58:16: warning: Unused tactic linter: `exact RingHom.ext_int _ _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'BSDLift.trace_twist_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLift.split_native_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDLift.split_product_native' depends on axioms: [propext, Classical.choice, Quot.sound]

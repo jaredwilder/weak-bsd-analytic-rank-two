@@ -1,0 +1,11 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_CM31_NATIVE_EULER_20261204/CubicCount.lean:13:0: warning: automatically included section variable(s) unused in theorem `BSDPure.qc_apply`:
+  [Fintype F]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'BSDPure.qc_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDPure.qc_nontriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDPure.sum_square_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDPure.cubic_sum_complex' depends on axioms: [propext, Classical.choice, Quot.sound]

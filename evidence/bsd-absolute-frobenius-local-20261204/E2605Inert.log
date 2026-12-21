@@ -1,0 +1,42 @@
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/E2605Inert.lean:57:12: warning: This simp argument is unused:
+  Polynomial.aeval_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow_two, w71_sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/E2605Inert.lean:61:13: warning: This simp argument is unused:
+  RingOfIntegers.coe_eq_algebraMap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_pow, map_neg, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/E2605Inert.lean:74:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/E2605Inert.lean:75:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/work/shared/weakbsd-solve-gpt/BSD_ABSOLUTE_FROBENIUS_LOCAL_20261204/E2605Inert.lean:76:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'BSDAbsolute.same_restriction_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDAbsolute.outside_w71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDAbsolute.integralW71_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDAbsolute.nonsquare_of_outside_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
