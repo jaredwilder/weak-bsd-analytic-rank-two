@@ -24,3 +24,13 @@ Contents:
 - `tools/` holds the fire and build scripts (`fire_full.py` fires K files in parallel at the Lean box).
 - `brief-20261212-fullbsd-take-it.md` is the outside-model brief. Gemini (gemini-4-carbon) returned empty
   answers at 8k and 32k max tokens because hidden reasoning used the whole budget. There is no answer to report.
+
+## Open inputs that the five-error list does not show (added 2026-12-21)
+
+Lean can drop a named hole inside a nested `have` or `obtain` from its error list, so these are listed by hand:
+
+| line | open input | what it is |
+|---|---|---|
+| 269 | `?sha_uniform_exponent` | one N > 0 that kills every class of Sha, for an arbitrary curve over ℚ |
+| 1899 | `?local_decomposition_root` | the root condition at the decomposition group, used in the finiteness of Sha[p] |
+| 260 | `HasseWeil.exists_hasMeromorphicContinuation` | imported from FormalConjectures, where its proof is a `sorry` |
