@@ -115,6 +115,53 @@ for any topological group G and any continuous representation X:
 - `kerD1Equiv`: **degree-1 cocycles ≃ₗ continuous crossed homomorphisms** f(gh) = f(g) + g·f(h), via Φ ↦ Φ(1);
 - `mem_range_d0_iff`: **a cocycle is a coboundary iff its crossed homomorphism is principal**, f(g) = g·m − m.
 
+**Step 2, first pieces** (`sha/ShaKummer2.lean`, `sha/ShaKummer2.log`: 5 declarations, 0 errors; the Kummer
+algebra uses only `propext`):
+- `exists_two_smul_eq`: **every point of an elliptic curve over an algebraically closed field is twice a
+  point.** Solve the quartic N(x) = x₀·D(x), then the Weierstrass quadratic. Coprimality of N and D rules out
+  a 2-torsion root, and the sign of y is fixed at the end.
+- `kummer_crossed`, `kummer_add`, `kummer_torsion`, `kummer_principal_iff`: for any group acting on an
+  abelian group, σ ↦ σQ − Q is an additive crossed homomorphism into M[N]. It is principal inside M[N]
+  **iff** P is N times an invariant point. This is the injectivity of E(K)/N → H¹(G_K, E[N]).
+
+- `lift_torsion`, `lift_torsion_crossed`: if N·f is the principal crossed homomorphism of m and m = N·m',
+  then f minus the principal crossed homomorphism of m' is still crossed and takes values in M[N]. For
+  N = 2, `exists_two_smul_eq` supplies m' in E(K̄).
+
+**Step 2b** (`sha/ShaH1Class.lean`, `sha/ShaH1Class.log`: 5 declarations, 0 errors, standard axioms only).
+FormalConjectures' Sha sits in the abstract homology object `continuousCohomology 1 A`. Reusing Mathlib's
+explicit kernel/cokernel homology data for topological modules:
+- `classOf`: the H¹ class of a degree-1 cocycle;
+- `classOf_surjective`: every class comes from a cocycle;
+- `classOf_eq_zero_iff`: a class is zero iff its cocycle is a coboundary;
+- `classOf_add`, `classOf_nsmul`: the class map is additive.
+
+**Step 2c** (`sha/ShaJoin.lean`, `sha/ShaJoin.log`: 7 declarations, 0 errors). The short complex is taken with
+explicit indices `sc' 0 1 2`, so its maps are literally `d 0 1` and `d 1 2`, joined to step 1:
+- `classOfCrossed_surjective`: **every H¹ class is the class of a continuous crossed homomorphism**;
+- `classOfCrossed_eq_zero_iff`: **the class is zero iff the crossed homomorphism is principal**;
+- `classOfCrossed_sub`, `classOfCrossed_nsmul`: additivity;
+- `torsion_class_lift`: given N-divisibility and continuous orbit maps, **every N-torsion H¹ class is the
+  class of an M[N]-valued crossed homomorphism**.
+
+**Step 2d** (`sha/ShaOrbit.lean`, `sha/ShaOrbit.log`: 3 declarations, 0 errors), for FormalConjectures'
+Galois module `galoisRepresentation`:
+- `stabilizer_open`, `orbit_continuous`: σ ↦ σ(P) is continuous for every point of E(K̄). σ fixes P
+  whenever it fixes the finite extension K(x, y), whose fixing subgroup is open in the Krull topology.
+- `two_torsion_class_lift`: **every 2-torsion H¹ class of E(K̄) is the class of a continuous crossed
+  homomorphism with values in E[2].**
+
+Measured along the way: the file has to use `open scoped Classical`. FormalConjectures builds the Galois
+module with classical decidable equality, and point addition depends on that instance.
+
+**Next for Sha[2]:** the local conditions (classes in Sha restrict to zero at every place) and finiteness
+of the resulting E[2]-valued classes. That means bounding them to extensions unramified outside 2Δ∞, then
+Hermite–Minkowski.
+
+What blocks odd N: Mathlib defines the division polynomials but does not yet prove x(nP) = Φₙ/Ψₙ² (an
+open TODO in Mathlib). N-divisibility of E(K̄) for odd N needs that formula first. The 2-part goes ahead
+now; the odd part is an infrastructure build of its own.
+
 ## 3. Measurement warning (HoleProbe, again)
 
 Elaborating a named hole (`?x`) inside a nested `have … := by …` or `obtain … := ?x` can be **silent**: at fz82
