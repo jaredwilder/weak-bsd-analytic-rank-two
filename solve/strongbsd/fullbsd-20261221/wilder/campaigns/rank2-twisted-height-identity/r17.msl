@@ -1,7 +1,8 @@
 MSL_DIALECT v2.2
 MSL_PROFILE MSL-F
-NODE ROUTE round 17 hypothesis-free arithmetic pieces E34/E41 ; batch12 receipts
-LEAN_RESULT batch12 see batch12.log
-WORLD_RESULT P1 c=2 E34,E41 ; Omega34=Gamma(1/4)^2/sqrt(68 pi) ; Omega41=Gamma(1/4)^2/(2 sqrt(82 pi)) RECEIPT gp-local
-NODE WALL leading_ratio_rational_every_rank OPEN ; no hypothesis-free route
-NEXT_MOVE round 18
+LEAN_RESULT FullBSDQ.Frontier.E34_rank2_leading_rational ENV.FAIL x4 in /root/oai/lean ; unreadable Foyer olean each run (Autograph, Engagement, CurtainCall) RECEIPT close_run.log
+NODE DIAG truncated Foyer outputs keep valid .hash files ; lake marks them up to date ; rebuild cannot rewrite them
+WORLD_RESULT box rebuild stopped at 16252/16435 (7000 s timeout) ; disk 3.2G free ; no build running RECEIPT build.log
+REQUEST KIND COMPUTE delete corrupt Foyer outputs, free 10G+, rebuild OAI.NumberTheory.BSD.WeakBSD to completion
+NODE WALL leading_ratio_rational_every_rank E34 OPEN
+NEXT_MOVE on a clean build : fire_close.sh
