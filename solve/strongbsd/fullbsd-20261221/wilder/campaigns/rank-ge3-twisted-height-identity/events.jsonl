@@ -1,0 +1,16 @@
+{"utc": "2026-12-22T03:09:21Z", "event": "OPENED", "wp": "oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-rank-ge3-twisted-height-identity.md", "cap": 20, "solved_when": [["ORE", "P1"], ["LEAN", "FullBSDQ.Frontier.E5077_twisted_height_identity|HARD"], ["LEAN", "FullBSDQ.Frontier.E5077_rank3_leading_rational|HARD"]]}
+{"utc": "2026-12-22T03:09:21Z", "event": "TWO_PASS_GATE", "accepted": false, "operator_quote": "WILDER CAMPAIGNS APPROVED"}
+{"utc": "2026-12-22T03:10:24Z", "event": "BOX_SHARED", "batch": "gpu-20261222T031003Z", "src": "wilder-bsd-rank2-twisted-height-identity", "ip": null}
+{"utc": "2026-12-22T03:13:24Z", "event": "BOX_DETACHED", "batch": "gpu-20261222T031003Z", "still_used_by": ["wilder-bsd-padic-archimedean-leading-term", "wilder-bsd-rank2-twisted-height-identity"]}
+{"utc": "2026-12-22T03:17:57Z", "event": "BOX_SHARED", "batch": "gpu-20261222T031744Z", "src": "wilder-bsd-rank2-twisted-height-identity", "ip": null}
+{"utc": "2026-12-22T03:19:35Z", "event": "MARRIAGE_REFUSED", "why": "no new DMSL step receipt since the last accepted round"}
+{"utc": "2026-12-22T03:21:28Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and every new MSL steer was REJECTED by the absorb gate (1) - DMSL learned nothing; steer again until one is ABSORBED"}
+{"utc": "2026-12-22T03:23:02Z", "event": "ROUND", "round": 1, "cap": 20, "chars": 685}
+{"utc": "2026-12-22T03:23:31Z", "event": "BOX_READY", "ip": "ssh2.vast.ai:14146", "batch": "gpu-20261222T031744Z", "has": "CPU only, 8 cores / 32 GB, NO GPU, NO torch/transformers. Lean + Mathlib at /root/proofs (lake env lean). Python venv /root/venv: numpy, sympy, networkx. Repo files under /root/job. Model runs need a GPU box: name the job as an IOU for the operator, do not hunt for one."}
+{"utc": "2026-12-22T03:23:34Z", "event": "EXEC", "cmd": "which gp sage; python3 -c 'import cypari2' 2>&1 | tail -1", "rc": 0}
+{"utc": "2026-12-22T03:24:06Z", "event": "EXEC", "cmd": "(apt-get install -y -q pari-gp >/dev/null 2>&1 || /root/venv/bin/pip install -q cypari2 2>&1|tail -1); which gp", "rc": 0}
+{"utc": "2026-12-22T03:24:18Z", "event": "EXEC", "cmd": "cat > /tmp/p1.gp <<'X'\ndefault(realprecision,60); default(parisize,2*10^9);\nE=ellinit([0,0,1,-7,6]); print(\"gp \",version());\nL3=lfun(E,1,3)/6; Om=E.omega[1]*(if(E.disc>0,2,1)); \nr=ellrank(E); P=ellsat", "rc": 0}
+{"utc": "2026-12-22T03:26:45Z", "event": "KERNEL_SUBMITTED", "id": "wilder-bsd-r3-twist-decouple", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\kernel_jobs\\wilder-bsd-r3-twist-decouple.20261222T032645Z.json"}
+{"utc": "2026-12-22T03:27:37Z", "event": "EXEC", "cmd": "cat > /tmp/p1.gp <<'X'\ndefault(realprecision,60); default(parisize,2*10^9);\nE=ellinit([0,0,1,-7,6]); print(\"gp \",version());\nL3=lfun(E,1,3)/6; Om=E.omega[1]*(if(E.disc>0,2,1));\nP=[[0,2],[1,0],[2,0]]; ", "rc": 0}
+{"utc": "2026-12-22T03:27:42Z", "event": "KERNEL", "id": "wilder-bsd-r3-twist-decouple", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T03:29:50Z", "event": "KERNEL_COLLECTED", "id": "wilder-bsd-r3-twist-decouple", "status": "KERNEL_CHECKED", "rc": 0}

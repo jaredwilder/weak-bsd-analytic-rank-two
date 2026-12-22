@@ -552,7 +552,7 @@
    "declaration": "WeierstrassCurve.period_pos, Affine.Point.regulator_pos (assumed by S2)",
    "receipt": "no declaration found",
    "date": "open",
-   "note": "Short from the ≠ 0 lemmas plus nonnegativity, but not banked as declarations.",
+   "note": "Short from the ≠ 0 lemmas plus nonnegativity. 12-21: Reg nonnegativity is now kernel-accepted inside T46a (gram_det_nonneg via PSD, in FullBSDTower.gram_index_sq_any_rank, which has no holes, logs/T46a_fullBSD_Q.log); still OPEN until a standalone #print axioms receipt + regulator_pos / period_pos declarations.",
    "frontier": false,
    "superseded": false,
    "layout": [

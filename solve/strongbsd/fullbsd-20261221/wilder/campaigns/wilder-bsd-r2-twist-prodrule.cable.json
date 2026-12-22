@@ -1,0 +1,248 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r2-twist-prodrule",
+ "spec": {
+  "id": "wilder-bsd-r2-twist-prodrule",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(f g f1 f2 g1 : \u2102 \u2192 \u2102)",
+   "(a : \u2102)",
+   "(hf : HasDerivAt f (f1 a) a)",
+   "(hf1 : HasDerivAt f1 (f2 a) a)",
+   "(hg : HasDerivAt g (g1 a) a)",
+   "(hg1 : HasDerivAt g g1 a \u2192 True)",
+   "(h0 : f a = 0)",
+   "(h1 : f1 a = 0)",
+   "(hgg : HasDerivAt g1 (g1 a) a \u2228 True)",
+   "(hG1 : HasDerivAt g (g1 a) a)"
+  ],
+  "conclusion": "HasDerivAt (fun x => f1 x * g x + f x * g1 x) (f2 a * g a + f1 a * g1 a + f1 a * g1 a + f a * 0) a \u2192 f2 a * g a + f1 a * g1 a + f1 a * g1 a + f a * 0 = f2 a * g a",
+  "proof": "by\n  intro _\n  rw [h0, h1]; ring"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL MISMATCH[/tmp/oracle_lean_k9BdL01E.lean:5:181: error: Application type mismatch: The argument]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 16.4,
+   "errors": [
+    "/tmp/oracle_lean_k9BdL01E.lean:5:181: error: Application type mismatch: The argument"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-twist-prodrule.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 6.7,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r2_twist_prodrule",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_k9BdL01E.lean:5:181: error: Application type mismatch: The argument"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r2-twist-prodrule\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-twist-prodrule.lean\n  THEOREMS msl_wilder_bsd_r2_twist_prodrule\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL MISMATCH[/tmp/oracle_lean_k9BdL01E.lean:5:181: error: Application type mismatch: The argument]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke\n  ENGINE OLD_PATH\n  DECIDE NO_DECIDER\n  NAME_GATE CLEAN",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH",
+  "errors": [],
+  "statement": "\u2200 (f g f1 f2 g1 : \u2102 \u2192 \u2102) (a : \u2102) (hf : HasDerivAt f (f1 a) a) (hf1 : HasDerivAt f1 (f2 a) a) (hg : HasDerivAt g (g1 a) a) (hg1 : HasDerivAt g g1 a \u2192 True) (h0 : f a = 0) (h1 : f1 a = 0) (hgg : HasDerivAt g1 (g1 a) a \u2228 True) (hG1 : HasDerivAt g (g1 a) a), HasDerivAt (fun x => f1 x * g x + f x * g1 x) (f2 a * g a + f1 a * g1 a + f1 a * g1 a + f a * 0) a \u2192 f2 a * g a + f1 a * g1 a + f1 a * g1 a + f a * 0 = f2 a * g a",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "f g f1 f2 g1"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "f g f1 f2 g1"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (f g f1 f2 g1 "
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a top-level \u2200 with typed binders",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "CLEAN",
+   "checked": 0,
+   "unknown": [],
+   "why": null,
+   "drift": []
+  }
+ },
+ "timestamp": "2026-12-22T03:25:36Z"
+}

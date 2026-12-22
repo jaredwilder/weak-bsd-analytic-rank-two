@@ -1,0 +1,16 @@
+LEAN_RESULT wilder-bsd-r2-twist-prodrule
+  FORMAL_STATUS KERNEL_FAILED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-twist-prodrule.lean
+  THEOREMS msl_wilder_bsd_r2_twist_prodrule
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext, sorryAx
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_FAILED
+  FAILURE ((supplied proof)) TYPE.FAIL MISMATCH[/tmp/oracle_lean_k9BdL01E.lean:5:181: error: Application type mismatch: The argument]
+  LAW KERNEL_FAILED does not refute the claim — the FAILURE line names what actually broke
+  ENGINE OLD_PATH
+  DECIDE NO_DECIDER
+  NAME_GATE CLEAN
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\wilder-bsd-r2-twist-prodrule.cable.json
+
+EVENT KERNEL {"id": "wilder-bsd-r2-twist-prodrule", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}

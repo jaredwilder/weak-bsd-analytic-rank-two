@@ -1,0 +1,18 @@
+{"utc": "2026-12-22T03:09:10Z", "event": "OPENED", "wp": "oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-rank2-twisted-height-identity.md", "cap": 20, "solved_when": [["ORE", "P1"], ["LEAN", "FullBSDQ.Frontier.E34_twisted_height_identity|HARD"], ["LEAN", "FullBSDQ.Frontier.E34_rank2_leading_rational|HARD"]]}
+{"utc": "2026-12-22T03:09:10Z", "event": "TWO_PASS_GATE", "accepted": false, "operator_quote": "WILDER CAMPAIGNS APPROVED"}
+{"utc": "2026-12-22T03:10:15Z", "event": "BOX_RENTING", "batch": "gpu-20261222T031003Z", "type": "vast", "budget_min": 240}
+{"utc": "2026-12-22T03:10:28Z", "event": "BOX_PROBE_FAILED", "ip": "ssh1.vast.ai:39078", "batch": "gpu-20261222T031003Z", "why": "ssh: connect to host ssh1.vast.ai port 39078: Connection refused"}
+{"utc": "2026-12-22T03:13:28Z", "event": "BOX_STOP_SENT", "batch": "gpu-20261222T031003Z"}
+{"utc": "2026-12-22T03:17:57Z", "event": "BOX_RENTING", "batch": "gpu-20261222T031744Z", "type": "vast", "budget_min": 240}
+{"utc": "2026-12-22T03:19:35Z", "event": "MARRIAGE_REFUSED", "why": "no new DMSL step receipt since the last accepted round"}
+{"utc": "2026-12-22T03:19:45Z", "event": "BOX_READY", "ip": "ssh2.vast.ai:14146", "batch": "gpu-20261222T031744Z", "has": "CPU only, 8 cores / 32 GB, NO GPU, NO torch/transformers. Lean + Mathlib at /root/proofs (lake env lean). Python venv /root/venv: numpy, sympy, networkx. Repo files under /root/job. Model runs need a GPU box: name the job as an IOU for the operator, do not hunt for one."}
+{"utc": "2026-12-22T03:21:28Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and every new MSL steer was REJECTED by the absorb gate (1) - DMSL learned nothing; steer again until one is ABSORBED"}
+{"utc": "2026-12-22T03:23:02Z", "event": "ROUND", "round": 1, "cap": 20, "chars": 1029}
+{"utc": "2026-12-22T03:23:51Z", "event": "KERNEL_SUBMITTED", "id": "wilder-bsd-r2-twist-prodrule", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank2-twisted-height-identity\\kernel_jobs\\wilder-bsd-r2-twist-prodrule.20261222T032351Z.json"}
+{"utc": "2026-12-22T03:24:01Z", "event": "KERNEL_SUBMITTED", "id": "wilder-bsd-r2-twist-secondderiv", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank2-twisted-height-identity\\kernel_jobs\\wilder-bsd-r2-twist-secondderiv.20261222T032401Z.json"}
+{"utc": "2026-12-22T03:25:36Z", "event": "KERNEL", "id": "wilder-bsd-r2-twist-prodrule", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T03:26:02Z", "event": "KERNEL", "id": "wilder-bsd-r2-twist-secondderiv", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T03:28:14Z", "event": "KERNEL_COLLECTED", "id": "wilder-bsd-r2-twist-prodrule", "status": "KERNEL_FAILED", "rc": 0}
+{"utc": "2026-12-22T03:28:14Z", "event": "KERNEL_COLLECTED", "id": "wilder-bsd-r2-twist-secondderiv", "status": "KERNEL_CHECKED", "rc": 0}
+{"utc": "2026-12-22T03:29:17Z", "event": "KERNEL_SUBMITTED", "id": "wilder-bsd-r2-E34-twisted-of-rat", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank2-twisted-height-identity\\kernel_jobs\\wilder-bsd-r2-E34-twisted-of-rat.20261222T032917Z.json"}
+{"utc": "2026-12-22T03:29:53Z", "event": "ROUND", "round": 2, "cap": 20, "chars": 1285}

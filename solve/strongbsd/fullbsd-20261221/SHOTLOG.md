@@ -90,3 +90,7 @@ Wilder slug: none. Inside /solve, the attack IS the campaign (the /solve door: "
 - T43a: 13 errors, 0 seams. One any-rank lemma FullBSDTower.gram_index_sq_any_rank wired at r2 and r3; its assembly (regulator = |det| = det, n = |d|, (n:R)^2 = d^2) kernel-checked. Gram_index_sq_r2/r3 replaced by two shared classical holes gram_change_of_basis (A) and gram_det_nonneg (B). Count 11 -> 13 only because the combined GZ+Gram error at each rank split into separate errors; holes by kind: same, now shared.
 - shot.py 19:17 (63s): T44a_fullBSD_Q.lean errors=12 seams=0
 - T44a: 12 errors, 0 seams. gram_det_nonneg PROVED inside fullBSD_Q: Gram symmetric (neronTate_comm), x^T G x >= 0 for every real x (round K x, canonical_lincomb + canonicalHeight_nonneg, K^2 q + 2KA + B >= 0 forces q >= 0), then PosSemidef.det_nonneg. First shot.
+- shot.py 19:21 (66s): T45a_fullBSD_Q.lean errors=12 seams=1
+- shot.py 19:22 (64s): T46a_fullBSD_Q.lean errors=11 seams=0
+- T45a/T46a: gram_change_of_basis PROVED (torsion-blind pairing via canonicalHeight_add_torsion; P i = Sum_j M i j Q j mod tors by Basis.sum_repr + finCongr reindex; Gram(P) = M G M^T entrywise; det M != 0 from independence via exists_vecMul_eq_zero_iff; det reindex by det_submatrix_equiv_self). New finrank_quotient_torsion lemma. Rank-2 call chains hr2. T46a = 11 errors, 0 seams: Gram_index_sq closed at EVERY rank, no holes inside gram_index_sq_any_rank.
+- shot.py 19:27 (65s): RS1_fullBSD_Q.lean errors=11 seams=0
