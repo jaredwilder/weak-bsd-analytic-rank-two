@@ -55,4 +55,7 @@ for f in "$@"; do
   e=$(grep -cE ': error(\([^)]*\))?:' logs/$s.log)
   echo "== $s errors=$e $(tail -1 logs/$s.log) holes: $(grep -oE '^case [A-Za-z0-9_]+' logs/$s.log | sort -u | tr '\n' ' ')"
   grep -m1 -E ': error(\([^)]*\))?:' logs/$s.log | cut -c1-300
+  # 12-22 /kbk process r1 (step 17): the verdict in one block - real (non-goal) errors with their lines, and CLOSED/NEW
+  # holes against OM_BASE (a base log) when set; replaces the grep pipeline typed after ~40 fires (99 *_err.txt files)
+  PYTHONUTF8=1 python graph/hole_diff.py logs/$s.log ${OM_BASE:+$OM_BASE} 2>/dev/null
 done

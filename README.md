@@ -181,14 +181,21 @@ Two other shots reached the same verdict:
 
 The single-error record [OM5](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean) stands beside it. OM5 holds the formula as one error with six cases; ALC1h holds it as six classical statements with modularity proved inside.
 
-**Manin–Drinfeld, piece by piece, on OpenAI's modular symbols.** [`ALC1l_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1l_fullBSD_Q.lean) is again the frozen theorem with exactly the six named statements open ([log](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1l_fullBSD_Q.log)). It now also proves the following, every theorem on `[propext, Classical.choice, Quot.sound]`:
+**The Manin identity and Manin–Drinfeld integrality are kernel-checked.** [`ALC1w_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1w_fullBSD_Q.lean) is the frozen theorem with exactly the six named statements open ([log](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1w_fullBSD_Q.log)). For every newform $f$ with trivial character, and for the newform of **every elliptic curve over $\mathbb Q$**, it proves the following. Every theorem is on `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`:
 
 | Formalizer contract | Lean theorem | What it says |
 |---|---|---|
-| `lem:mellin`, first piece | `Eichler.eichler_at_zero_symbol`, `Eichler.eichler_at_zero_of_curve` | For the newform of every elliptic curve over $\mathbb Q$, the Eichler integral along $iy$ tends to the modular symbol $\{0,i\infty\}_f$ (OpenAI's `symbol S f`) as $y\to0^+$ |
+| `lem:mellin`, first piece | `Eichler.eichler_at_zero_symbol`, `Eichler.eichler_at_zero_of_curve` | The Eichler integral along $iy$ tends to the modular symbol $\{0,i\infty\}_f$ (OpenAI's `symbol S f`) as $y\to0^+$ |
 | `prop:hasse` | `Hasse.holds` | $p+1-a_p>0$ at every good prime, from OpenAI's Hasse bound |
-| `def:lattice`, lattice half of `lem:integral` | `Lattice.period_add`, `period_pow`, `lattice_nsmul`, `curve_period_add` | The closed $\Gamma_1(N)$-periods of the newform of every elliptic curve over $\mathbb Q$ add and scale: $\Lambda_f$ is a group |
-| `lem:hecke` | `Lattice.HeckeOnSymbol` (stated) | The Manin identity: $(p+1-a_p)\{0,i\infty\}_f$ is a $\mathbb Z$-combination of closed periods |
+| `def:lattice` | `Lattice.period_add`, `period_pow`, `lattice_nsmul`, `curve_period_add` | The closed $\Gamma_1(N)$-periods add and scale: $\Lambda_f$ is a group |
+| `lem:eigen` | `Manin.hecke_prime` | $a_p a_m=a_{pm}+p\,a_{m/p}$ at every prime $p\nmid N$ |
+| — | `Manin.sum_exp_filter` | $\sum_{j<p}e^{2\pi i jd/p}=p$ if $p\mid d$, and $0$ otherwise |
+| `lem:hecke`, analytic core | `Manin.hecke_eichler` | $\sum_{j<p}F\big(\tfrac{z+j}{p}\big)+F(pz)=a_p\,F(z)$ for the Eichler primitive $F$, on the whole upper half-plane |
+| `lem:hecke` | `ManinCusps.manin_cusps`, `manin_cusps_of_curve` | **The Manin identity:** $\sum_{j<p}J(j/p)+\{0,i\infty\}_f=a_p\,\{0,i\infty\}_f$ |
+| — | `MD.inv_gamma0`, `MD.J_zero`, `MD.delta_exists`, `MD.J_shift` | Trivial character gives $\Gamma_0(N)$-invariance; $J(0)=\{0,i\infty\}_f$; each cusp $j/p$ is $\delta_j(0)$ with $\delta_j\in\Gamma_0(N)$ (by Bézout); $J(j/p)=\{0,i\infty\}_f+\{\delta_j\}_f$ |
+| `lem:integral` | `MD.integrality`, `MD.integrality_of_curve` | **Manin–Drinfeld integrality:** $(p+1-a_p)\,\{0,i\infty\}_f=-\sum_{1\le j<p}\{\delta_j\}_f$, with every $\delta_j\in\Gamma_0(N)$ |
+
+With `Hasse.holds` ($p+1-a_p>0$), integrality puts a positive integer multiple of $\{0,i\infty\}_f$, and so of $L(E,1)$, inside the closed-period lattice of $f$. The one step between this and rank-0 rationality is the **lattice comparison** (`lem:compare`): the real closed periods of $f$ are a rational multiple of $\Omega_E$. The same integrality theorem applied to the twist $E^D$ gives the Manin–Drinfeld half of both twist pairs.
 
 The other statements were measured with PARI on Cremona's table ([ideas346.out](solve/strongbsd/fullbsd-20261221/wilder/measured/ideas346.out), [rank3.out](solve/strongbsd/fullbsd-20261221/wilder/measured/twist-pair/rank3.out)):
 - **Rank 3:** the twist pair and the analytic Sha hold on 5 of 5 curves: 5077a1, 11197a1, 11642a1, 12279a1 and 13766a1.
