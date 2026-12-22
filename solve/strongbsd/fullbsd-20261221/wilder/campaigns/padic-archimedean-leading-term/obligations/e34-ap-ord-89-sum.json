@@ -1,0 +1,1 @@
+{"id": "e34-ap-ord-89-sum", "imports": "Mathlib", "hypotheses": [], "conclusion": "(∑ x : ZMod 89, (Finset.univ.filter (fun y : ZMod 89 => y^2 = x^3 - 1156*x)).card) = 79", "proof": "by\n  set_option maxRecDepth 200000 in decide"}

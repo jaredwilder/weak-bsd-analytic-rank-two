@@ -133,3 +133,55 @@ Wilder slug: none. Inside /solve, the attack IS the campaign (the /solve door: "
 - shot.py 20:36 (63s): RS21a_fullBSD_Q.lean errors=8 seams=7; RS21b_fullBSD_Q.lean errors=8 seams=7
 - shot.py 20:38 (65s): RS22a_fullBSD_Q.lean errors=3 seams=0; RS22b_fullBSD_Q.lean errors=3 seams=0
 - RS20-RS22 (restart step 12 thinkbigger): addXYZ_ne_zero_of_map proved (two nonsingular inequivalent K-points: their sum is nonsingular, zero vector never is); nonsingularity over K read off P, Q (nonsingularLift_iff + convert + congr + Subsingleton, one-line blocks). RS22a 3 errors 0 seams, lint clean; tangent case = Q4a_tangent_nonsingular only.
+- shot.py 20:41 (65s): RS23a_fullBSD_Q.lean errors=3 seams=0; RS23b_fullBSD_Q.lean errors=3 seams=0
+- RS23a/b (restart step 12 refire): nonsingular_iff_wGrad PROVED (Mathlib Nonsingular = wPoly 0 + wGrad nonzero); tangent nonsingular goal now runs THROUGH nonsingular_of_line_on_cubic with q1, q2 smoothness from n1, n2; RS23a 3 errors 0 seams, holes = the reduced chord line and its incidences (VII.2.1 inputs). shot.py: hole scan window 400 lines -> to next error (RS23a hid 4 holes from the summary).
+- shot.py 20:49 (66s): RS24a_fullBSD_Q.lean errors=6 seams=3; RS24b_fullBSD_Q.lean errors=6 seams=3
+- shot.py 20:51 (65s): RS24a_fullBSD_Q.lean errors=5 seams=2; RS24b_fullBSD_Q.lean errors=5 seams=2
+- RS24a/b (kbk rapid r1): holes 14 -> 7. Chord-incidence holes folded into Q4aProof.nonsingular_third_of_tangent; wPoly_of_addXYZ_eq_smul COMPILES (primitive sum on the integral cubic); RS24b: dot3_cross3_negVec_addXYZ COMPILES (third chord point on the chord = polynomial identity, sympy D==0, rs24/chord_identity.py). Seams: orbit hu beta form at 2035; r-on-cubic closer at 2516. One local hole: Q4a_third_on_tangent.
+- shot.py 20:54 (75s): RS25a_fullBSD_Q.lean errors=4 seams=1; RS25b_fullBSD_Q.lean errors=4 seams=1; RS25c_fullBSD_Q.lean errors=4 seams=1
+- RS25a/b/c (kbk r1 redo, 3 ideas 3 files): orbit fix WORKS, nonsingular_third_of_tangent compiles; 4 errors 1 seam each (was 5/2); r-on-cubic closer still the one seam (exact wPoly_map_eq_zero not accepted, likely the instance mismatch on W) .
+- shot.py 20:59 (77s): RS26a_fullBSD_Q.lean errors=3 seams=0; RS26b_fullBSD_Q.lean errors=5 seams=1; RS26c_fullBSD_Q.lean errors=3 seams=0
+- shot.py 21:01 (79s): RS26a_fullBSD_Q.lean errors=3 seams=0; RS26b_fullBSD_Q.lean errors=4 seams=0; RS26c_fullBSD_Q.lean errors=3 seams=0
+- RS26a/b/c (step 14 thinkbigger): RS26a = 3 errors 0 seams 7 holes (r-on-cubic seam CLOSED by convert/Subsingleton). RS26c: residue_d_eq_zero_of_tangent compiles (chord scale d in the maximal ideal). RS26b: third_on_tangent_of_chord compiles; wiring has 1 app type mismatch at 2595:64; holes there = chord_nonzero + reduced_chord_is_tangent.
+- shot.py 21:08 (126s): RS27a_fullBSD_Q.lean errors=3 seams=0; RS27b_fullBSD_Q.lean errors=3 seams=0; RS27c_fullBSD_Q.lean errors=3 seams=0; RS27d_fullBSD_Q.lean errors=3 seams=0; RS27e_fullBSD_Q.lean errors=3 seams=0; RS27f_fullBSD_Q.lean errors=3 seams=0; RS27g_fullBSD_Q.lean errors=3 seams=0; RS27h_fullBSD_Q.lean errors=3 seams=0
+- RS27a-h (step 15 jspace, 8 routes, 1 wide fire 125.8 s): ALL 0 seams. RS27e = 3 errors, 0 seams, 4 holes (reduced_chord_is_tangent, component_group_finite, p-part, rationality). Proved in-file: equiv_of_cross3_eq_zero, cross3_ne_zero_of_map (chord nonzero), taylor_tangent_dvd, tangent_of_direction, residue_d_eq_zero_of_tangent; hchord wiring via convert.
+- shot.py 21:14 (76s): RS28a_fullBSD_Q.lean errors=2 seams=0; RS28b_fullBSD_Q.lean errors=2 seams=0; RS28c_fullBSD_Q.lean errors=2 seams=0
+- RS28a/b/c (step 16 thinkbigger): reduced_chord_is_tangent (VII.2.1 tangent line: BAC-CAB split + Taylor + e in m + tangent_of_direction) COMPILED FIRST FIRE. RS28a = 2 errors, 0 seams, 3 holes: Q4a_component_group_finite, Q2a_p_part_every_prime, leading_ratio_rational_every_rank. The E0 subgroup (closure under addition, tangent and chord cases) is now kernel-checked.
+- shot.py 21:19 (67s): RS29a_fullBSD_Q.lean errors=2 seams=0; RS29b_fullBSD_Q.lean errors=4 seams=1
+- shot.py 21:23 (75s): RS30a_fullBSD_Q.lean errors=3 seams=1; RS30b_fullBSD_Q.lean errors=4 seams=1; RS30c_fullBSD_Q.lean errors=3 seams=1
+- shot.py 21:25 (76s): RS31a_fullBSD_Q.lean errors=2 seams=0; RS31b_fullBSD_Q.lean errors=3 seams=0; RS31c_fullBSD_Q.lean errors=2 seams=0
+- shot.py 21:27 (57s): RS32a_fullBSD_Q.lean errors=2 seams=0
+- RS30-32 (step 18 thinkbigger): E0_all_of_good + smooth_of_good + finite_E0_quotient COMPILE; RS32a = 2 errors, 0 seams; component-group hole now ¬IsUnit Δ -> Finite (bad primes only). Good reduction (Tamagawa factor 1) kernel-checked.
+- shot.py 21:30 (67s): RS33a_fullBSD_Q.lean errors=2 seams=0; RS33b_fullBSD_Q.lean errors=2 seams=0
+- shot.py 21:33 (103s): RS34a_fullBSD_Q.lean errors=6 seams=0; RS34b_fullBSD_Q.lean errors=2 seams=0; RS34c_fullBSD_Q.lean errors=6 seams=0; RS34d_fullBSD_Q.lean errors=3 seams=0; RS34e_fullBSD_Q.lean errors=2 seams=0
+- RS34a-e (step 19 impossible, 5 routes, 102.6 s): RS34e = 2 errors, 0 seams, 2 holes: Q4a_component_group_finite_bad + Q2a_bsd_leading_formula (c = #Sha*prod c_p/#tors^2 * Omega * Reg as one statement; p-part then rfl). RS34a rank split = 6 holes (M8a, GZ r1/r2/r3); RS34b bad primes -> quartet; RS34d p-part reduced to supported primes (placeholder seam-free hole).
+- shot.py 21:37 (77s): RS35a_fullBSD_Q.lean errors=2 seams=0; RS35b_fullBSD_Q.lean errors=2 seams=0; RS35c_fullBSD_Q.lean errors=2 seams=0
+- shot.py 21:38 (67s): RS36b_fullBSD_Q.lean errors=3 seams=0; RS36c_fullBSD_Q.lean errors=3 seams=0
+- shot.py 21:41 (76s): RS37a_fullBSD_Q.lean errors=2 seams=0; RS37b_fullBSD_Q.lean errors=6 seams=4; RS37c_fullBSD_Q.lean errors=3 seams=0
+- RS37a/b/c (step 21 kbk rapid r1): lane DVR section compiles clean INSIDE the whole proof (RS37a 2 err 0 seams) after Finset.isClosed_biUnion -> isClosed_biUnion_finset; full lane inside RS37b: 4 seams (lane 6 -> 4 with smooth_of_good fix); RS37c DVR + rank-0 split clean (3 holes).
+- shot.py 21:43 (59s): RS38b_fullBSD_Q.lean errors=5 seams=2
+- shot.py 21:46 (78s): RS39a_fullBSD_Q.lean errors=6 seams=4; RS39b_fullBSD_Q.lean errors=8 seams=4; RS39c_fullBSD_Q.lean errors=7 seams=4
+- shot.py 21:50 (131s): RS40a_fullBSD_Q.lean errors=10 seams=6; RS40b_fullBSD_Q.lean errors=6 seams=2; RS40c_fullBSD_Q.lean errors=12 seams=8; RS40d_fullBSD_Q.lean errors=8 seams=6; RS40e_fullBSD_Q.lean errors=9 seams=6; RS40f_fullBSD_Q.lean errors=10 seams=6; RS40g_fullBSD_Q.lean errors=8 seams=6; RS40h_fullBSD_Q.lean errors=11 seams=6
+- RS40a-h (step 23 jspace, 8 lane variants, 130.9 s): fix A (SK subtype proofs) clears 3 placeholder seams, exposes instance mismatch 3058:10; fix B (unfold projTop) clears the rewrite, exposes shiftPts fun_prop/anon-ctor seams 3072-3083. Best: RS40b (A only, wired) = 2 seams, holes sep_continuous_add, E0_open, leading formula.
+- shot.py 21:53 (77s): RS41a_fullBSD_Q.lean errors=8 seams=4; RS41b_fullBSD_Q.lean errors=6 seams=4; RS41c_fullBSD_Q.lean errors=9 seams=4
+- shot.py 21:55 (59s): RS42a_fullBSD_Q.lean errors=27 seams=21
+- RS42a (step 25 kbk process r1): projTop letI in second bullet of intTop_eq_projTop REGRESSES to 21 placeholder seams (27 errors); revert that line. reply_check.py built (gate idea_list on drafts, 3/3).
+- shot.py 21:57 (60s): RS43a_fullBSD_Q.lean errors=27 seams=21
+- shot.py 22:00 (80s): RS44a_fullBSD_Q.lean errors=27 seams=21; RS44b_fullBSD_Q.lean errors=4 seams=0; RS44c_fullBSD_Q.lean errors=5 seams=0
+- RS44a/b/c (step 26 thinkbigger): RS44b = lane trimmed to compactness (DVR + intTop, compactSpace_intTop, t2Space_intTop, isClosedMap_toPtR) compiles with 0 SEAMS inside the whole proof, bad primes wired; only CompactSpace (adicCompletionIntegers Q v) instance missing + sep_continuous_add, E0_open, leading formula. RS44a explicit @Continuous.comp still 21 placeholders (intTop_eq_projTop dropped instead).
+- shot.py 22:02 (59s): RS44d_fullBSD_Q.lean errors=4 seams=0
+- shot.py 22:06 (131s): RS45a_fullBSD_Q.lean errors=4 seams=0; RS45b_fullBSD_Q.lean errors=4 seams=0; RS45c_fullBSD_Q.lean errors=5 seams=0; RS45d_fullBSD_Q.lean errors=6 seams=0; RS45e_fullBSD_Q.lean errors=6 seams=0; RS45f_fullBSD_Q.lean errors=6 seams=0; RS45g_fullBSD_Q.lean errors=6 seams=0; RS45h_fullBSD_Q.lean errors=5 seams=0
+- RS45a-h (step 27 jspace, 8 routes, 131.4 s): Z_p compactness supplied by (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v).toHomeomorph.symm.compactSpace - accepted (RS45h control without it fails on CompactSpace). Next instance: IsElliptic of the mapped integral model (my haveI term did not match the goal spelling).
+- shot.py 22:09 (69s): RS46a_fullBSD_Q.lean errors=2 seams=0; RS46b_fullBSD_Q.lean errors=5 seams=0
+- shot.py 22:12 (79s): RS47a_fullBSD_Q.lean errors=5 seams=0; RS47b_fullBSD_Q.lean errors=3 seams=0; RS47c_fullBSD_Q.lean errors=4 seams=0
+- shot.py 22:14 (58s): RS47d_fullBSD_Q.lean errors=2 seams=0
+- RS47a-d (step 28 thinkbigger): residue field of O_v finite PROVED in-proof (Finite.of_equiv (ZMod p) via ResidueField.mapEquiv padicIntEquiv + PadicInt.residueField, Fact prime from primesEquiv v .2): RS47d = 2 errors 0 seams, holes mapped_elliptic, sep_continuous_add, E0_open, leading formula. Mapped-elliptic via baseChange_integralModel_eq rewrite: no progress (RS47b).
+- shot.py 22:16 (77s): RS48a_fullBSD_Q.lean errors=3 seams=0; RS48b_fullBSD_Q.lean errors=3 seams=0; RS48c_fullBSD_Q.lean errors=3 seams=0
+- shot.py 22:18 (77s): RS49a_fullBSD_Q.lean errors=3 seams=0; RS49b_fullBSD_Q.lean errors=3 seams=0; RS49c_fullBSD_Q.lean errors=3 seams=0
+- shot.py 22:20 (77s): RS50a_fullBSD_Q.lean errors=2 seams=0; RS50b_fullBSD_Q.lean errors=2 seams=0; RS50c_fullBSD_Q.lean errors=2 seams=0
+- shot.py 22:22 (61s): RS51a_fullBSD_Q.lean errors=2 seams=0
+- shot.py 22:29 (81s): RS52a_fullBSD_Q.lean errors=3 seams=1; RS52b_fullBSD_Q.lean errors=3 seams=0; RS52c_fullBSD_Q.lean errors=2 seams=0
+- shot.py 22:31 (78s): RS53a_fullBSD_Q.lean errors=2 seams=0; RS53b_fullBSD_Q.lean errors=4 seams=1; RS53c_fullBSD_Q.lean errors=4 seams=1
+- shot.py 22:33 (68s): RS54b_fullBSD_Q.lean errors=2 seams=0; RS54c_fullBSD_Q.lean errors=2 seams=0
+- shot.py 22:35 (59s): RS55a_fullBSD_Q.lean errors=2 seams=0
+- 12-22 steps 29-31: RS48-RS50 mapped model elliptic closed (variableChange_Δ + map_Δ); RS51a E0 open -> preimage; RS53a E0 open PROVED (e0_open2.lean); RS54c sep add -> translation; RS52c/RS54c leading formula -> Tendsto (s-1)^(-r) L at 1; RS55a translation -> pairs of lifts. RS55a = 2 errors 0 seams, holes Q4a_translate_lift_pairs + Q2a_limit_at_one. Box 67198644 destroyed (files home box-final/).

@@ -55,6 +55,8 @@ ROUTE = [  # (hole regex, class, ready file or None, cost, closer)
      "M8b2_of_twisted_identity (proved) leaves ONE input: number-field higher Gross-Zagier for L''(E_K,1); target E34"),
     (r"^leading_ratio_rational", "FRONTIER", None, "FRONTIER",
      "Route Q rationality at every rank: classical at r=0 (Manin-Drinfeld) and r=1 (Gross-Zagier); open at r>=2 (rank-2/rank-3 campaigns)"),
+    (r"^Q4a_component_group_finite|^Q4a_good_reduction_smooth", "CLASSIC", "topo_lane.lean", "M",
+     "E(K_v)/E0(K_v) finite = open subgroup of a compact group: topo_lane.lean (DVR clean, TopCurve 15 errors left, graph/lane_fire.py)"),
     (r"^Q4a_K_equiv_reduces", "CLASSIC", "gemini_q4a_fire_v2.lean", "S",
      "K-equivalence of primitive q1,q2 reduces: primitivity (a unit coordinate) from n1/n2 nonsingular reductions"),
     (r"^Q4a_tangent_reflect", "CLASSIC", "gemini_q4a_fire_v2.lean", "M",

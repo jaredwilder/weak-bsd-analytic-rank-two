@@ -1,0 +1,124 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "e34-P2-comparison-shape",
+ "spec": {
+  "id": "e34-P2-comparison-shape",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(p : \u2115) [Fact p.Prime]",
+   "(Lstar Reg E Sha tam tors q : \u211a)",
+   "(hReg : Reg \u2260 0) (hE : E \u2260 0) (hSha : Sha \u2260 0) (htam : tam \u2260 0) (htors : tors \u2260 0)",
+   "(hRubinPR : padicValRat p Lstar = padicValRat p E + padicValRat p Reg + padicValRat p Sha + padicValRat p tam - 2 * padicValRat p tors)",
+   "(hCompare : padicValRat p q = padicValRat p Lstar - padicValRat p E - padicValRat p Reg)"
+  ],
+  "conclusion": "padicValRat p q = padicValRat p Sha + padicValRat p tam - 2 * padicValRat p tors",
+  "proof": "by rw [hCompare, hRubinPR]; ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(decider grind_wrap certificate)",
+   "status": "VERIFIED",
+   "seconds": 35.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_SEALED"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "cid": "dance-cable-e34-P2-comparison--dance_cable_e34_P2_comparison_shape-20261222T011338",
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-e34-P2-comparison--dance_cable_e34_P2_comparison_shape-20261222T011338\\dance_cable_e34_P2_comparison_shape.lean"
+ },
+ "lean_result_block": "LEAN_RESULT e34-P2-comparison-shape\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_e34-P2-comparison-shape.lean\n  THEOREMS msl_e34_P2_comparison_shape\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (decider grind_wrap certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_SEALED\n  DECIDE PROVED via grind_wrap trust TRUSTED\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_e34_P2_comparison_shape.lean\n  SPEAKER_WORK NONE (the grind_wrap decider settled it; the speaker proof was not used)",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_SEALED",
+  "errors": [],
+  "statement": "\u2200 (p : \u2115) [Fact p.Prime] (Lstar Reg E Sha tam tors q : \u211a) (hReg : Reg \u2260 0) (hE : E \u2260 0) (hSha : Sha \u2260 0) (htam : tam \u2260 0) (htors : tors \u2260 0) (hRubinPR : padicValRat p Lstar = padicValRat p E + padicValRat p Reg + padicValRat p Sha + padicValRat p tam - 2 * padicValRat p tors) (hCompare : padicValRat p q = padicValRat p Lstar - padicValRat p E - padicValRat p Reg), padicValRat p q = padicValRat p Sha + padicValRat p tam - 2 * padicValRat p tors",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "grind_wrap",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  grind"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (p : \u2115) [Fact p.Prime] (Lstar Reg E Sha tam tors q : \u211a) (hReg : Reg \u2260 0) (hE : E \u2260 0) (hSha : Sha \u2260 0) (htam : tam \u2260 0) (htors : tors \u2260 0) (hRubinPR : padicValRat p Lstar = padicValRat p E + padicValRat p Reg + padicValRat p Sha + padicValRat p tam - 2 * padicValRat p tors) (hCompare : padicValRat p q = padicValRat p Lstar - padicValRat p E - padicValRat p Reg), padicValRat p q = padicValRat p Sha + padicValRat p tam - 2 * padicValRat p tors",
+   "library_row": {
+    "declaration": "dance_cable_e34_P2_comparison_shape",
+    "statement": "dance target cable-e34-P2-comparison-shape || LEAN: \u2200 (p : \u2115) [Fact p.Prime] (Lstar Reg E Sha tam tors q : \u211a) (hReg : Reg \u2260 0) (hE : E \u2260 0) (hSha : Sha \u2260 0) (htam : tam \u2260 0) (htors : tors \u2260 0) (hRubinPR : padicValRat p Lstar = padicValRat p E + padicValRat p Reg + padicValRat p Sha + padicValRat p tam - 2 * padicValRat p tors) (hCompare : padicValRat p q = padicValRat p Lstar - padicValRat p E - padicValRat p Reg), padicValRat p q = padicValRat p Sha + padicValRat p tam - 2 * padicValRat p tors",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-e34-P2-comparison--dance_cable_e34_P2_comparison_shape-20261222T011338",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_e34_P2_comparison_shape.lean",
+    "banked_at": "2026-12-22T09:13:53Z",
+    "sha": "86500cc8c24634c63b938fe26ae614669c7ce1b99e73e0073a23fe30a6819fe1"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-e34-P2-comparison--dance_cable_e34_P2_comparison_shape-20261222T011338",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-e34-P2-comparison--dance_cable_e34_P2_comparison_shape-20261222T011338\\dance_cable_e34_P2_comparison_shape.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-e34-P2-comparison--dance_cable_e34_P2_comparison_shape-20261222T011338\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  },
+  "speaker_work": "NONE (the grind_wrap decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-12-22T09:13:55Z"
+}

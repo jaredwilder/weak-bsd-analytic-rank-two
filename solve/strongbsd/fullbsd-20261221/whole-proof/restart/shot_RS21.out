@@ -1,0 +1,25 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS21a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS21b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS21a_fullBSD_Q.lean errors=8 seams=7 EXIT 1
+  HOLES (2): Q2a_p_part_every_prime leading_ratio_rational_every_rank
+  SEAM RS21a_fullBSD_Q.lean:2427:63: unexpected identifier; expected ')', ',' or ':'
+  SEAM RS21a_fullBSD_Q.lean:2411:77: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro
+  SEAM RS21a_fullBSD_Q.lean:2411:78: Application type mismatch: The argument
+  SEAM RS21a_fullBSD_Q.lean:2413:19: Tactic `rcases` failed: `hP : ?m.2692 P` is not an inductive datatype
+  SEAM RS21a_fullBSD_Q.lean:2411:93: Application type mismatch: The argument
+  SEAM RS21a_fullBSD_Q.lean:2394:24: unsolved goals
+  SEAM RS21a_fullBSD_Q.lean:2447:56: unexpected identifier; expected command
+KERNEL: `RS21a_fullBSD_Q.lean:2427:63: error: unexpected identifier; expected ')', ',' or ':'`
+== RS21b_fullBSD_Q.lean errors=8 seams=7 EXIT 1
+  HOLES (2): Q2a_p_part_every_prime leading_ratio_rational_every_rank
+  SEAM RS21b_fullBSD_Q.lean:2427:63: unexpected identifier; expected ')', ',' or ':'
+  SEAM RS21b_fullBSD_Q.lean:2411:77: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro
+  SEAM RS21b_fullBSD_Q.lean:2411:78: Application type mismatch: The argument
+  SEAM RS21b_fullBSD_Q.lean:2413:19: Tactic `rcases` failed: `hP : ?m.2692 P` is not an inductive datatype
+  SEAM RS21b_fullBSD_Q.lean:2411:93: Application type mismatch: The argument
+  SEAM RS21b_fullBSD_Q.lean:2394:24: unsolved goals
+  SEAM RS21b_fullBSD_Q.lean:2447:56: unexpected identifier; expected command
+KERNEL: `RS21b_fullBSD_Q.lean:2427:63: error: unexpected identifier; expected ')', ',' or ':'`
+WALL 62.9s for 2 files

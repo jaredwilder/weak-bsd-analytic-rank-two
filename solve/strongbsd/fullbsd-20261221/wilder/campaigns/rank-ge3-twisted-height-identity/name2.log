@@ -1,0 +1,16 @@
+LEAN_RESULT name-meromorphicTrailingCoeffAt-probe
+  FORMAL_STATUS KERNEL_CHECKED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_name-meromorphicTrailingCoeffAt-probe.lean
+  THEOREMS msl_name_meromorphicTrailingCoeffAt_probe
+  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)
+  AXIOMS Classical.choice, Quot.sound, propext
+  TACTIC (decider grind_wrap certificate)
+  BUDGET 900s:KERNEL_CHECKED
+  FAILURE NONE
+  ENGINE DECIDER_SEALED
+  DECIDE PROVED via grind_wrap trust TRUSTED
+  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_name_meromorphicTrailingCoeffAt_probe.lean
+  SPEAKER_WORK NONE (the grind_wrap decider settled it; the speaker proof was not used)
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\name-meromorphicTrailingCoeffAt-probe.cable.json
+
+EVENT KERNEL {"id": "name-meromorphicTrailingCoeffAt-probe", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}

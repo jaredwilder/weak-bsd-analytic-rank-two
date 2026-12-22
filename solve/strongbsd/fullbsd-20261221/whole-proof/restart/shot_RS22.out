@@ -1,0 +1,11 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS22a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS22b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS22a_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (7): Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS22a_fullBSD_Q.lean:2418:12: error: unsolved goals ⊢ (Projective.map`
+== RS22b_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (7): Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS22b_fullBSD_Q.lean:2417:12: error: unsolved goals ⊢ (Projective.map`
+WALL 64.5s for 2 files

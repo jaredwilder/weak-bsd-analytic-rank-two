@@ -58,3 +58,19 @@
 {"utc": "2026-12-22T04:31:02Z", "event": "ORE", "round": 10, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 10}
 {"utc": "2026-12-22T04:31:13Z", "event": "EXEC", "cmd": "ls -la /root/oai-stack.DONE 2>&1; ls /root/oai/lean/.lake/build/lib 2>/dev/null | head -3", "rc": 0}
 {"utc": "2026-12-22T04:31:53Z", "event": "EXEC", "cmd": "cat > /tmp/p3d.gp <<'X'\ndefault(realprecision,30);\nE=ellinit([0,0,1,-7,6]); n=0;\nforstep(d=-121,-300,-1, if(isfundamental(d), Ed=ellinit(ellminimalmodel(ellinit(elltwist(E,d)))); if(ellrootno(Ed)==1, ", "rc": 0}
+{"utc": "2026-12-22T04:59:50Z", "event": "EXEC", "cmd": "ls -la /root/oai-stack.DONE 2>&1; ps aux | grep -c '[l]ake'", "rc": 0}
+{"utc": "2026-12-22T04:59:59Z", "event": "EXEC", "cmd": "for i in $(seq 1 170); do [ -e /root/oai-stack.DONE ] && { echo STACKDONE; break; }; sleep 10; done; [ -e /root/oai-stack.DONE ] || echo NOTYET", "rc": 0}
+{"utc": "2026-12-22T05:01:58Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:21:02Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; ps aux | grep -c '[l]ean'; find /root/oai/lean/.lake/build -name '*.olean' 2>/dev/null | wc -l; ls -t /root/*.log 2>/dev/null | head -2", "rc": 0}
+{"utc": "2026-12-22T05:21:10Z", "event": "EXEC", "cmd": "tail -c 600 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:29:41Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -c 400 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:40:23Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -c 300 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:48:54Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -c 300 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:57:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -c 300 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:58:49Z", "event": "EXEC", "cmd": "for i in $(seq 1 340); do [ -e /root/oai-stack.DONE ] && { echo STACKDONE; break; }; sleep 10; done; [ -e /root/oai-stack.DONE ] || echo NOTYET", "rc": 0}
+{"utc": "2026-12-22T06:00:31Z", "event": "EXEC", "cmd": "cd /root/oai/lean; grep -rn 'def IsLFunction\\|structure IsLFunction' OAI | head -3; ls .lake/build/lib/lean/OAI/NumberTheory/EllipticRank/ 2>/dev/null | head -5", "rc": 0}
+{"utc": "2026-12-22T06:00:40Z", "event": "EXEC", "cmd": "cd /root/oai/lean; sed -n 1,60p OAI/NumberTheory/EllipticRank/Statement.lean; ls .lake/build/lib/lean/OAI/NumberTheory/EllipticRank/Statement.olean", "rc": 0}
+{"utc": "2026-12-22T06:02:11Z", "event": "EXEC", "cmd": "cat > /root/oai/lean/E5077_min.lean <<'X'\nimport Mathlib\nimport OAI.NumberTheory.EllipticRank.Statement\nnoncomputable section\n\nnamespace WeierstrassCurve\n\nopen NumberField IsDedekindDomain\n\nvariable {", "rc": 0}
+{"utc": "2026-12-22T06:05:41Z", "event": "KERNEL", "id": "name-meromorphicTrailingCoeffAt-probe", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T06:06:18Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T06:06:36Z", "event": "ROUND", "round": 11, "cap": 20, "chars": 669}

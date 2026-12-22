@@ -1,0 +1,10 @@
+/root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_real2.lean:62:12: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'conj_symm_of_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'iteratedDeriv_real_of_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

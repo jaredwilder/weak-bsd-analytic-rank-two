@@ -1,0 +1,26 @@
+/root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_pos.lean:41:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_pos.lean:51:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_pos.lean:63:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_pos.lean:144:12: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_pos.lean:197:12: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_eq_mul, Complex.ofReal_zpow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_pos.lean:197:40: warning: This simp argument is unused:
+  Complex.ofReal_zpow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'trailing_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

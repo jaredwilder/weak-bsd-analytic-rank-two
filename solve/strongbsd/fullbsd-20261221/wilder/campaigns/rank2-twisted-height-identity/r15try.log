@@ -1,0 +1,2 @@
+EVENT MARRIAGE_REFUSED {"why": "no new DMSL step receipt since the last accepted round"}
+REFUSED (marriage): no new DMSL step receipt since the last accepted round. DMSL FIRST: python oracle/dmsl/marriage.py step --target "wilder:wilder-bsd-rank2-twisted-height-identity" ; on STUCK, emit ONE directive and python oracle/dmsl/marriage.py steer --target "wilder:wilder-bsd-rank2-twisted-height-identity" --kind lemma|route --json '<directive>' ; then resubmit the round.
