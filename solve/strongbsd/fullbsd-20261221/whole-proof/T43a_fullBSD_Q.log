@@ -1,0 +1,1386 @@
+warning: belyi: repository '/root/oai/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/root/oai/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/root/oai/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/root/oai/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/root/oai/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/root/oai/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/root/oai/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/root/oai/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/root/oai/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/root/oai/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/root/oai/lean/.lake/packages/iut' has local changes
+warning: TauCeti: repository '/root/oai/lean/.lake/packages/TauCeti' has local changes
+T43a_fullBSD_Q.lean:129:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:130:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:194:70: warning: `if_false` has been deprecated: Use `ite_false` instead
+T43a_fullBSD_Q.lean:214:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:179:10: warning: This simp argument is unused:
+  hX2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:179:15: warning: This simp argument is unused:
+  hX2'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:256:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:257:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:258:13: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:256:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+T43a_fullBSD_Q.lean:257:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+T43a_fullBSD_Q.lean:256:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:257:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:258:13: warning: Unused tactic linter: `first
+| linarith
+| omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:304:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:339:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T43a_fullBSD_Q.lean:385:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+T43a_fullBSD_Q.lean:382:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:403:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+T43a_fullBSD_Q.lean:427:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+T43a_fullBSD_Q.lean:469:24: warning: This simp argument is unused:
+  n1.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:469:33: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:470:66: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n2, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:470:70: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:470:83: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:476:32: warning: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:476:52: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:528:0: warning: automatically included section variable(s) unused in theorem `_private.T43a_fullBSD_Q.0.FullBSDTower.naiveHeight_eq_mw`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T43a_fullBSD_Q.lean:531:0: warning: automatically included section variable(s) unused in theorem `_private.T43a_fullBSD_Q.0.FullBSDTower.naiveHeight_zero`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T43a_fullBSD_Q.lean:549:0: warning: automatically included section variable(s) unused in theorem `_private.T43a_fullBSD_Q.0.FullBSDTower.tate_step`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T43a_fullBSD_Q.lean:650:0: warning: automatically included section variable(s) unused in theorem `_private.T43a_fullBSD_Q.0.FullBSDTower.neronTate_comm`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T43a_fullBSD_Q.lean:722:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:755:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+T43a_fullBSD_Q.lean:756:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:755:15: warning: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [naiveHeight_eq_mw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:808:0: warning: automatically included section variable(s) unused in theorem `_private.T43a_fullBSD_Q.0.FullBSDTower.naiveHeight_nonneg`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+T43a_fullBSD_Q.lean:850:133: error: unsolved goals
+case gram_change_of_basis
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+r : ℕ
+P : Fin r → E.Point
+hPind : ∀ (v : Fin r → ℤ), IsOfFinAddOrder (∑ i, v i • P i) → v = 0
+⊢ ∃ d,
+    d ≠ 0 ∧
+      (Affine.Point.neronTateMatrix P).det =
+        ↑d ^ 2 *
+          (Affine.Point.neronTateMatrix
+              (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det
+T43a_fullBSD_Q.lean:853:130: error: unsolved goals
+case gram_det_nonneg
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+r : ℕ
+P : Fin r → E.Point
+hPind : ∀ (v : Fin r → ℤ), IsOfFinAddOrder (∑ i, v i • P i) → v = 0
+d : ℤ
+hd : d ≠ 0
+hG :
+  (Affine.Point.neronTateMatrix P).det =
+    ↑d ^ 2 *
+      (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det
+⊢ 0 ≤ (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det
+T43a_fullBSD_Q.lean:873:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:964:19: warning: This simp argument is unused:
+  Real.zero_rpow (by norm_num : (-(1 / 2) : ℝ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:1012:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:1127:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:1151:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:1155:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:1159:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:1293:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+T43a_fullBSD_Q.lean:1298:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+T43a_fullBSD_Q.lean:1345:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+T43a_fullBSD_Q.lean:1398:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1398:46: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1410:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+T43a_fullBSD_Q.lean:1418:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1418:45: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1435:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1436:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1437:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1442:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1443:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1444:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1435:8: warning: Unused tactic linter: `linear_combination -e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1436:8: warning: Unused tactic linter: `linear_combination e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1437:8: warning: Unused tactic linter: `linear_combination -e0 - W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1442:8: warning: Unused tactic linter: `linear_combination -e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1443:8: warning: Unused tactic linter: `linear_combination e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1444:8: warning: Unused tactic linter: `linear_combination -e2 - W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1504:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:1592:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1593:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1615:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1628:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1660:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1660:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1661:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1661:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1684:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1685:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1686:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+T43a_fullBSD_Q.lean:1555:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+T43a_fullBSD_Q.lean:1592:8: warning: Unused tactic linter: `exact (mul_eq_zero.mp this).resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1593:8: warning: Unused tactic linter: `exact this.resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1615:12: warning: Unused tactic linter: `exact (mul_eq_zero.mp hvℓ).resolve_left h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1628:10: warning: Unused tactic linter: `first
+| done
+| ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1660:36: warning: Unused tactic linter: `exact absurd h1 h1'` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1660:58: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1661:43: warning: Unused tactic linter: `exact absurd ‹ℓ' 1 = 0› h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1661:72: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1684:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1685:12: warning: Unused tactic linter: `linear_combination (-(p' 0 ^ 2) * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+T43a_fullBSD_Q.lean:1686:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2 * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private.T43a_fullBSD_Q.0.Q4aProof.nonsingular_of_line_on_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+T43a_fullBSD_Q.lean:1863:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:1862:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:1881:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:1905:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+T43a_fullBSD_Q.lean:1898:62: error: unsolved goals
+case M8a_twisted_leading_identity
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+hr : Module.finrank ℤ E.Point = 0
+hReg : Affine.Point.regulator E = 1
+hLa : AnalyticAt ℂ L 1
+h0 : meromorphicOrderAt L 1 = 0
+hL1 : L 1 ≠ 0
+hΩ : 0 < period E
+hΩc : ↑(period E) ≠ 0
+hL1im : (L 1).im = 0
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T43a_fullBSD_Q.lean:2001:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:1980:6: error: unsolved goals
+case GZ_on_OAI_points_r1
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+hr : Module.finrank ℤ E.Point > 0
+h1 : Module.finrank ℤ E.Point < 2
+hLa : AnalyticAt ℂ L 1
+hAr : analyticOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+g : ℂ → ℂ
+hg : AnalyticAt ℂ g 1
+hg1 : g 1 ≠ 0
+hLg : ∀ᶠ (z : ℂ) in nhds 1, L z = (z - 1) ^ Module.finrank ℤ E.Point • g z
+hct : meromorphicTrailingCoeffAt L 1 = g 1
+P : Fin (Module.finrank ℤ E.Point) → (toAffine E).Point
+hPind : ∀ (v : Fin (Module.finrank ℤ E.Point) → ℤ), IsOfFinAddOrder (∑ i, v i • P i) → v = 0
+n : ℕ
+hn : 0 < n
+hGram : (Affine.Point.neronTateMatrix P).det = ↑n ^ 2 * Affine.Point.regulator E
+⊢ ∃ LD,
+    AnalyticAt ℂ LD 1 ∧
+      LD 1 ≠ 0 ∧
+        ∃ c,
+          meromorphicTrailingCoeffAt (L * LD) 1 * ↑n ^ 2 =
+            ↑c * ↑(period E) * ↑(Affine.Point.neronTateMatrix P).det * LD 1
+T43a_fullBSD_Q.lean:2042:8: error: unsolved goals
+case GZ_on_OAI_points_r2
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+hr : Module.finrank ℤ E.Point > 0
+h2 : Module.finrank ℤ E.Point ≥ 2
+h2' : Module.finrank ℤ E.Point < 3
+hLa : AnalyticAt ℂ L 1
+hr2 : Module.finrank ℤ E.Point = 2
+hA2 : analyticOrderAt L 1 = 2
+hc2 : meromorphicTrailingCoeffAt L 1 = deriv (deriv L) 1 / 2
+hit : ∀ i < 2, iteratedDeriv i L 1 = 0
+h0 : L 1 = 0
+h1 : deriv L 1 = 0
+P : Fin 2 → (toAffine E).Point
+hPind : ∀ (v : Fin 2 → ℤ), IsOfFinAddOrder (∑ i, v i • P i) → v = 0
+n : ℕ
+hn : 0 < n
+hGram : (Affine.Point.neronTateMatrix P).det = ↑n ^ 2 * Affine.Point.regulator E
+⊢ ∃ LD,
+    Differentiable ℂ LD ∧
+      LD 1 ≠ 0 ∧
+        ∃ c, deriv (deriv (L * LD)) 1 * ↑n ^ 2 = ↑c * ↑(period E) * ↑(Affine.Point.neronTateMatrix P).det * LD 1
+T43a_fullBSD_Q.lean:2108:8: error: unsolved goals
+case GZ_on_OAI_points_r3
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+hr : Module.finrank ℤ E.Point > 0
+h2 : Module.finrank ℤ E.Point ≥ 2
+h3 : Module.finrank ℤ E.Point ≥ 3
+hLa : AnalyticAt ℂ L 1
+hAr : analyticOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+g : ℂ → ℂ
+hg : AnalyticAt ℂ g 1
+hg1 : g 1 ≠ 0
+hLg : ∀ᶠ (z : ℂ) in nhds 1, L z = (z - 1) ^ Module.finrank ℤ E.Point • g z
+hct : meromorphicTrailingCoeffAt L 1 = g 1
+P : Fin (Module.finrank ℤ E.Point) → (toAffine E).Point
+hPind : ∀ (v : Fin (Module.finrank ℤ E.Point) → ℤ), IsOfFinAddOrder (∑ i, v i • P i) → v = 0
+n : ℕ
+hn : 0 < n
+hGram : (Affine.Point.neronTateMatrix P).det = ↑n ^ 2 * Affine.Point.regulator E
+⊢ ∃ LD,
+    AnalyticAt ℂ LD 1 ∧
+      LD 1 ≠ 0 ∧
+        ∃ c,
+          meromorphicTrailingCoeffAt (L * LD) 1 * ↑n ^ 2 =
+            ↑c * ↑(period E) * ↑(Affine.Point.neronTateMatrix P).det * LD 1
+T43a_fullBSD_Q.lean:2151:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:2174:12: error: unsolved goals
+case Q4a_add_coords_reduce'
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+p : ℕ
+hp' : Nat.Prime p
+this : Fact (Nat.Prime p)
+hS : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hT : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+P Q :
+  (Projective.baseChange
+      (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+        (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+q1 : Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
+h1 :
+  P.point =
+    ⟦fun x =>
+      (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+        (q1 x)⟧
+n1 :
+  (Projective.map
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+    fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q1 x)
+q2 : Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
+h2 :
+  Q.point =
+    ⟦fun x =>
+      (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+        (q2 x)⟧
+n2 :
+  (Projective.map
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+    fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q2 x)
+i : Fin 3
+⊢ (Projective.baseChange
+          (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+              ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).add
+      (fun x =>
+        (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+          (q1 x))
+      (fun x =>
+        (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+          (q2 x))
+      i =
+    (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+      (Projective.add
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        q1 q2 i)
+T43a_fullBSD_Q.lean:2183:14: error: unsolved goals
+case Q4a_reduction_of_sum_tangent'
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+p : ℕ
+hp' : Nat.Prime p
+this : Fact (Nat.Prime p)
+hS : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hT : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+P Q :
+  ((integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+        (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (toProjective
+              E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+              v)))⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+q1 : Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
+h1 :
+  P.point =
+    ⟦fun x =>
+      (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+        (q1 x)⟧
+n1 :
+  (Projective.map
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (toProjective E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))
+        (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+    fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q1 x)
+q2 : Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
+h2 :
+  Q.point =
+    ⟦fun x =>
+      (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+        (q2 x)⟧
+n2 :
+  (Projective.map
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (toProjective E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))
+        (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+    fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q2 x)
+x✝ : Fin 3
+hc :
+  ¬(⇑(IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) ∘ q1 ≈
+        ⇑(IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) ∘ q2 →
+      q1 ≈ q2)
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+      (Projective.add
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (toProjective E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))
+        q1 q2 x✝) =
+    (Projective.map
+          (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+              (toProjective E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))
+          (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).add
+      (fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q1 x))
+      (fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q2 x)) x✝
+T43a_fullBSD_Q.lean:2196:16: error: unsolved goals
+case Q4a_topology'
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+p : ℕ
+hp' : Nat.Prime p
+this : Fact (Nat.Prime p)
+hS : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hT : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ TopologicalSpace
+    (Projective.baseChange
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+
+case Q4a_sep_continuous_add'
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+p : ℕ
+hp' : Nat.Prime p
+this : Fact (Nat.Prime p)
+hS : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hT : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ SeparatelyContinuousAdd
+    (Projective.baseChange
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+
+case Q4a_compact'
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+p : ℕ
+hp' : Nat.Prime p
+this : Fact (Nat.Prime p)
+hS : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hT : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ CompactSpace
+    (Projective.baseChange
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+
+case Q4a_E0_open'
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+p : ℕ
+hp' : Nat.Prime p
+this : Fact (Nat.Prime p)
+hS : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hT : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ IsOpen
+    ↑{
+        carrier := fun P =>
+          ∃ q,
+            P.point =
+                ⟦fun x =>
+                  (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+                    (q x)⟧ ∧
+              (Projective.map
+                    (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+                      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+                        ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+                    (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+                fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q x),
+        add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+T43a_fullBSD_Q.lean:2217:16: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+T43a_fullBSD_Q.lean:2209:71: error: unsolved goals
+case Q2a_bsd_leading_formula
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+p : ℕ
+hp' : Nat.Prime p
+this : Fact (Nat.Prime p)
+hS : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hT : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+hC : ↑(toProjective E).tamagawaProduct ≠ 0
+halg :
+  padicValRat p R =
+    ↑(padicValNat p (Nat.card ↥E.tateShafarevich)) + ↑(padicValNat p (toProjective E).tamagawaProduct) -
+      2 * ↑(padicValNat p (Nat.card ↥(AddCommGroup.torsion E.Point)))
+hΩ' : 0 < period E
+hmul : ↑(period E) * ↑(Affine.Point.regulator E) ≠ 0
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T43a_fullBSD_Q.lean:2294:14: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:2296:14: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:2298:14: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:2339:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:2412:14: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+T43a_fullBSD_Q.lean:2446:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+T43a_fullBSD_Q.lean:2475:12: error: unsolved goals
+case Q4a_add_coords_reduce
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hp : ∀ (p : ℕ), Nat.Prime p → padicValRat p q = padicValRat p R
+hqpos : 0 < q
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+P Q :
+  (Projective.baseChange
+      (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+        (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+q1 : Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
+h1 :
+  P.point =
+    ⟦fun x =>
+      (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+        (q1 x)⟧
+n1 :
+  (Projective.map
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+    fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q1 x)
+q2 : Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
+h2 :
+  Q.point =
+    ⟦fun x =>
+      (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+        (q2 x)⟧
+n2 :
+  (Projective.map
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+    fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q2 x)
+i : Fin 3
+⊢ (Projective.baseChange
+          (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+              ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).add
+      (fun x =>
+        (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+          (q1 x))
+      (fun x =>
+        (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+          (q2 x))
+      i =
+    (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+      (Projective.add
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        q1 q2 i)
+T43a_fullBSD_Q.lean:2484:14: error: unsolved goals
+case Q4a_reduction_of_sum_tangent
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hp : ∀ (p : ℕ), Nat.Prime p → padicValRat p q = padicValRat p R
+hqpos : 0 < q
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+P Q :
+  ((integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+        (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (toProjective
+              E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+              v)))⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+q1 : Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
+h1 :
+  P.point =
+    ⟦fun x =>
+      (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+        (q1 x)⟧
+n1 :
+  (Projective.map
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (toProjective E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))
+        (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+    fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q1 x)
+q2 : Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
+h2 :
+  Q.point =
+    ⟦fun x =>
+      (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+        (q2 x)⟧
+n2 :
+  (Projective.map
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (toProjective E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))
+        (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+    fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q2 x)
+x✝ : Fin 3
+hc :
+  ¬(⇑(IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) ∘ q1 ≈
+        ⇑(IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) ∘ q2 →
+      q1 ≈ q2)
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+      (Projective.add
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (toProjective E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))
+        q1 q2 x✝) =
+    (Projective.map
+          (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+              (toProjective E)⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)))
+          (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).add
+      (fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q1 x))
+      (fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q2 x)) x✝
+T43a_fullBSD_Q.lean:2497:16: error: unsolved goals
+case Q4a_topology
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hp : ∀ (p : ℕ), Nat.Prime p → padicValRat p q = padicValRat p R
+hqpos : 0 < q
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ TopologicalSpace
+    (Projective.baseChange
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+
+case Q4a_sep_continuous_add
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hp : ∀ (p : ℕ), Nat.Prime p → padicValRat p q = padicValRat p R
+hqpos : 0 < q
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ SeparatelyContinuousAdd
+    (Projective.baseChange
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+
+case Q4a_compact
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hp : ∀ (p : ℕ), Nat.Prime p → padicValRat p q = padicValRat p R
+hqpos : 0 < q
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ CompactSpace
+    (Projective.baseChange
+        (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+          (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+            ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v)).Point
+
+case Q4a_E0_open
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+q : ℚ
+hq : meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef :
+  R =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hp : ∀ (p : ℕ), Nat.Prime p → padicValRat p q = padicValRat p R
+hqpos : 0 < q
+key : ∀ {ι : Type} (f : ι → ℕ), (∀ (i : ι), 0 < f i) → 0 < ∏ᶠ (i : ι), f i
+v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)
+⊢ IsOpen
+    ↑{
+        carrier := fun P =>
+          ∃ q,
+            P.point =
+                ⟦fun x =>
+                  (algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))
+                    (q x)⟧ ∧
+              (Projective.map
+                    (integralModel (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+                      (minimal (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+                        ((toProjective E).baseChange (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v))))
+                    (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))).Nonsingular
+                fun x => (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) (q x),
+        add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+T43a_fullBSD_Q.lean:2505:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:2514:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:2523:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:2535:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+T43a_fullBSD_Q.lean:1947:24: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.conj_conj, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:1947:43: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:2272:18: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.conj_conj, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:2272:37: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:2442:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im,
+    mul_zero, sub_zero] at hre
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:2542:37: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, Complex.ofReal_one, Nat.cast_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:2542:66: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+T43a_fullBSD_Q.lean:2542:80: warning: This simp argument is unused:
+  inv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'_private.T43a_fullBSD_Q.0.FullBSDQ.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT 1

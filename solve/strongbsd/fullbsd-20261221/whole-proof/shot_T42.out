@@ -1,0 +1,46 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE T42a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== T42a_fullBSD_Q.lean errors=14 seams=1 EXIT 1
+T42a_fullBSD_Q.lean:843:94: error: unexpected token '/--'; expected 'lemma'
+  [SEAM]
+T42a_fullBSD_Q.lean:851:133: error: unsolved goals
+  [HOLE gram_change_of_basis]
+⊢ ∃ d,
+T42a_fullBSD_Q.lean:854:130: error: unsolved goals
+  [HOLE gram_det_nonneg]
+⊢ 0 ≤ (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point
+T42a_fullBSD_Q.lean:1897:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T42a_fullBSD_Q.lean:1979:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+T42a_fullBSD_Q.lean:2041:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2]
+⊢ ∃ LD,
+T42a_fullBSD_Q.lean:2107:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3]
+⊢ ∃ LD,
+T42a_fullBSD_Q.lean:2173:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+T42a_fullBSD_Q.lean:2182:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T42a_fullBSD_Q.lean:2195:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+T42a_fullBSD_Q.lean:2208:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T42a_fullBSD_Q.lean:2474:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+T42a_fullBSD_Q.lean:2483:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T42a_fullBSD_Q.lean:2496:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `T42a_fullBSD_Q.lean:843:94: error: unexpected token '/--'; expected 'lemma'`
+WALL 64.4s for 1 files

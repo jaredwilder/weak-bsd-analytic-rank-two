@@ -1,0 +1,38 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE T41a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== T41a_fullBSD_Q.lean errors=11 seams=0 EXIT 1
+T41a_fullBSD_Q.lean:1876:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T41a_fullBSD_Q.lean:1958:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+T41a_fullBSD_Q.lean:2020:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2,Gram_index_sq_r2]
+⊢ ∃ LD,
+T41a_fullBSD_Q.lean:2085:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3,Gram_index_sq_r3]
+⊢ ∃ LD,
+T41a_fullBSD_Q.lean:2150:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+T41a_fullBSD_Q.lean:2159:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T41a_fullBSD_Q.lean:2172:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+T41a_fullBSD_Q.lean:2185:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T41a_fullBSD_Q.lean:2451:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+T41a_fullBSD_Q.lean:2460:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T41a_fullBSD_Q.lean:2473:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `T41a_fullBSD_Q.lean:1876:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+WALL 62.3s for 1 files
