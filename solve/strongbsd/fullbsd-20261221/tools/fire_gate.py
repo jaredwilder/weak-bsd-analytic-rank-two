@@ -66,6 +66,15 @@ def check(text):
         nxt = lines[i + 1] if i + 1 < len(lines) else ""
         if re.search(r"first\s*\|\s*ring\s*\|", l) or (re.match(r"^\s*\|\s*ring\s*$", l) and re.match(r"^\s*\|", nxt)):
             warn.append(f"RING-IN-FIRST line {i + 1}: `ring` never fails (falls back to ring_nf), so later `first` alternatives never run - use ring1")
+    # 12-22 /kbk process: a named ?Hole reached through `exact` or `obtain ... :=` inside a nested `(by ...)` cost two
+    # shot generations - OM2/OM3 lost the enclosing `have hreal` ("Unknown identifier `hreal`"), OM6A/B got "don't know
+    # how to synthesize placeholder". `refine` (OM6C) or term-mode Exists.elim + congrArg (OM5) keep the hole a goal.
+    nested = re.compile(r"\(by\b.*?\b(exact\s+[^;|]*?\?[A-Z]\w+|obtain\b[^;|]*?:=\s*\?[A-Z]\w+)")
+    for i, l in enumerate(lines):
+        m = nested.search(l)
+        if m:
+            warn.append(f"NESTED-HOLE line {i + 1}: `{m.group(1)[:60]}` inside a nested by - use `refine` or term-mode "
+                        f"Exists.elim/congrArg (OM2/OM3 lost `hreal`; OM6A/B: synthesize placeholder)")
     holes = set(re.findall(r"\?([A-Z]\w+)", body))
     for f, (hole_prefix, keys) in KEY.items():
         if any(h.startswith(hole_prefix) for h in holes) and not any(k in body for k in keys):
@@ -90,8 +99,14 @@ def selftest():
     ok_ = "theorem e_f : True := trivial\ntheorem c_d : True := e_f\n-- e_f mentioned in a comment above? fine\n"
     rdy = "theorem t : True := by\n  refine ?Q4a_add_formula_reduces\n"
     r1, _ = check(dup); r2, _ = check(ubd); r3, w3 = check(ok_); r4, w4 = check(rdy)
+    nh_bad = "theorem t : True := by\n  have h : P := (by obtain ⟨t, ht⟩ : Q := ?Q2a_x; exact ht); exact h\n"
+    nh_bad2 = "theorem t : True := by\n  have h : P := (by rw [a]; exact Exists.elim (?Q2a_y : Q) (fun t ht => ?Q2a_z)); exact h\n"
+    nh_ok = "theorem t : True := by\n  have h : P := (by rw [a]; refine Exists.elim (?Q2a_y : Q) (fun t ht => ?Q2a_z)); exact h\n"
+    nh_alt = "theorem t : True := by\n  refine f (by first | exact g | refine ?Q4a_Zp_inducing) x\n"   # OM6C:4189 false hit
+    _, w5 = check(nh_bad); _, w6 = check(nh_bad2); _, w7 = check(nh_ok + nh_alt)
     ok = [any("DUPLICATE" in x for x in r1), any("USE-BEFORE-DECL e_f" in x for x in r2), not r3 and not w3,
-          not r4 and any("READY-FILE" in x for x in w4)]
+          not r4 and any("READY-FILE" in x for x in w4),
+          any("NESTED-HOLE" in x for x in w5), any("NESTED-HOLE" in x for x in w6), not any("NESTED-HOLE" in x for x in w7)]
     print(f"selftest {sum(ok)}/{len(ok)}")
     return all(ok)
 

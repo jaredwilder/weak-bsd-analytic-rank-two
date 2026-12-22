@@ -1,0 +1,370 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r28-rankr",
+ "spec": {
+  "id": "wilder-bsd-r28-rankr",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(g LD : \u2102 \u2192 \u2102)",
+   "(hg : AnalyticAt \u2102 g 1)",
+   "(hgne : g 1 \u2260 0)",
+   "(hD : AnalyticAt \u2102 LD 1)",
+   "(hne : LD 1 \u2260 0)",
+   "(r : \u2115)"
+  ],
+  "conclusion": "meromorphicTrailingCoeffAt ((fun z : \u2102 => (z - 1) ^ r) * g * LD) 1 = g 1 * LD 1",
+  "proof": "by\n  classical\n  have hl : MeromorphicAt (fun z : \u2102 => z - 1) 1 := (analyticAt_id.sub analyticAt_const).meromorphicAt\n  have hp : \u2200 n : \u2115, MeromorphicAt (fun z : \u2102 => (z - 1) ^ n) 1 := fun n => ((analyticAt_id.sub analyticAt_const).pow n).meromorphicAt\n  have tc : \u2200 n : \u2115, meromorphicTrailingCoeffAt (fun z : \u2102 => (z - 1) ^ n) 1 = 1 := by\n    intro n\n    induction n with\n    | zero => simp [meromorphicTrailingCoeffAt_const]\n    | succ k ih =>\n      have e : (fun z : \u2102 => (z - 1) ^ (k + 1)) = (fun z : \u2102 => (z - 1) ^ k) * (fun z : \u2102 => z - 1) := by\n        funext z; simp [pow_succ]\n      rw [e, MeromorphicAt.meromorphicTrailingCoeffAt_mul (hp k) hl, ih, meromorphicTrailingCoeffAt_id_sub_const]\n      simp\n  rw [MeromorphicAt.meromorphicTrailingCoeffAt_mul ((hp r).mul hg.meromorphicAt) hD.meromorphicAt, MeromorphicAt.meromorphicTrailingCoeffAt_mul (hp r) hg.meromorphicAt, tc r, AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero hg hgne, AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero hD hne]\n  simp"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 17.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r28-rankr.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 10.2,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r28_rankr",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r28-rankr\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r28-rankr.lean\n  THEOREMS msl_wilder_bsd_r28_rankr\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r28_rankr.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "\u2200 (g LD : \u2102 \u2192 \u2102) (hg : AnalyticAt \u2102 g 1) (hgne : g 1 \u2260 0) (hD : AnalyticAt \u2102 LD 1) (hne : LD 1 \u2260 0) (r : \u2115), meromorphicTrailingCoeffAt ((fun z : \u2102 => (z - 1) ^ r) * g * LD) 1 = g 1 * LD 1",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "g LD"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "g LD"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (g LD : \u2102 \u2192 \u2102)"
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NO_COUNTEREXAMPLE_FOUND",
+     "reason": "plausible found none (evidence, not proof)",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 7,
+   "unknown": [
+    "analyticAt_id.sub",
+    "analyticAt_const",
+    "meromorphicTrailingCoeffAt_const",
+    "pow_succ",
+    "MeromorphicAt.meromorphicTrailingCoeffAt_mul",
+    "meromorphicTrailingCoeffAt_id_sub_const",
+    "AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero"
+   ],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (g LD : \u2102 \u2192 \u2102) (hg : AnalyticAt \u2102 g 1) (hgne : g 1 \u2260 0) (hD : AnalyticAt \u2102 LD 1) (hne : LD 1 \u2260 0) (r : \u2115), meromorphicTrailingCoeffAt ((fun z : \u2102 => (z - 1) ^ r) * g * LD) 1 = g 1 * LD 1",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r28_rankr",
+    "statement": "dance target cable-wilder-bsd-r28-rankr || LEAN: \u2200 (g LD : \u2102 \u2192 \u2102) (hg : AnalyticAt \u2102 g 1) (hgne : g 1 \u2260 0) (hD : AnalyticAt \u2102 LD 1) (hne : LD 1 \u2260 0) (r : \u2115), meromorphicTrailingCoeffAt ((fun z : \u2102 => (z - 1) ^ r) * g * LD) 1 = g 1 * LD 1",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r28-ran-dance_cable_wilder_bsd_r28_rankr-20261222T040254",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r28_rankr.lean",
+    "banked_at": "2026-12-22T12:03:12Z",
+    "sha": "6cdd86335a49fbde34d5bba3373664c1c94d7e63122dc0dae81e2f4d19c446ca"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r28-ran-dance_cable_wilder_bsd_r28_rankr-20261222T040254",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r28-ran-dance_cable_wilder_bsd_r28_rankr-20261222T040254\\dance_cable_wilder_bsd_r28_rankr.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r28-ran-dance_cable_wilder_bsd_r28_rankr-20261222T040254\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "analyticAt_id.sub",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_weil_gauss_at_zero_exp_sub",
+        "hyR_analytic",
+        "hyK_analytic",
+        "hyT_analytic"
+       ]
+      },
+      {
+       "name": "analyticAt_const",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "hyR_analytic",
+        "hyK_analytic",
+        "hyT_analytic",
+        "conjA_analytic"
+       ]
+      },
+      {
+       "name": "meromorphicTrailingCoeffAt_const",
+       "line": 10,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name_meromorphicTrailingCoeffAt_probe",
+        "dance_cable_wilder_bsd_r12_trailing_mul",
+        "sq_T_rpos_complex_cos_zero_cos_zero_tendsto_const",
+        "sq_T_sqT_tsum_nonneg_terms_sqT_tsum_nonneg_const_one"
+       ]
+      },
+      {
+       "name": "pow_succ",
+       "line": 13,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_bd_alt_binom_general_alt_binom_neg_one_pow_succ",
+        "sq_T_bd_alt_binom_general_alt_binom_neg_one_pow_succ_neg",
+        "sq_T_bd_alt_binom_general_alt_binom_neg_one_pow_succ_neg1",
+        "one_add_pow_le"
+       ]
+      },
+      {
+       "name": "MeromorphicAt.meromorphicTrailingCoeffAt_mul",
+       "line": 14,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name_meromorphicTrailingCoeffAt_probe",
+        "dance_cable_wilder_bsd_r12_trailing_mul",
+        "sq_T_box_strip_at_1_spec_mul_self",
+        "sq_T_box_strip_at_1_spec_inv_mul_one"
+       ]
+      },
+      {
+       "name": "meromorphicTrailingCoeffAt_id_sub_const",
+       "line": 14,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name_meromorphicTrailingCoeffAt_probe",
+        "sq_T_weil_gauss_at_zero_exp_sub",
+        "dance_cable_wilder_bsd_r12_trailing_mul",
+        "sq_T_sqT_conj_cos_sqT_star_real_id"
+       ]
+      },
+      {
+       "name": "AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero",
+       "line": 16,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name_meromorphicTrailingCoeffAt_probe",
+        "sq_T_bd_zeta2_ne_c0_coeff_ne_zero",
+        "sq_T_bd_zeta2_ne_c0_coeff_eq_inv_zeta_two",
+        "sq_T_weil_gauss_at_zero_exp_ge_one_of_nonneg"
+       ]
+      }
+     ],
+     "checked": 7
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-22T12:03:14Z"
+}

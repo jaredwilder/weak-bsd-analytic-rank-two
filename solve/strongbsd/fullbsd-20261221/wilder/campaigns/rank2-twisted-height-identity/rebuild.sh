@@ -1,0 +1,1 @@
+cd /root/oai/lean && timeout 7000 lake build OAI.NumberTheory.BSD.WeakBSD OAI.NumberTheory.ShaFiniteness.Comparator TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated > /root/e34-rebuild.log 2>&1; echo BUILD_EXIT=$?; tail -5 /root/e34-rebuild.log

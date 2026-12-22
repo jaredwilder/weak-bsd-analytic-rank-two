@@ -1,0 +1,32 @@
+LEAN_RESULT FullBSDQ.Frontier.E34_twisted_height_identity
+  FORMAL_STATUS KERNEL_CHECKED_WITH_DECLARED_SORRY
+  FILE oracle/frontier_formalizer/cable/theorems/msl_FullBSDQ.Frontier.E34_twisted_height_identity.lean
+  THEOREMS msl_FullBSDQ.Frontier.E34_twisted_height_identity
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext, sorryAx
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_FAILED
+  FAILURE SORRY.DECLARED STUBBED[msl_FullBSDQ.Frontier.E34_twisted_height_identity]; SORRY.DECLARED CLEAN[0 declaration(s)]; LAW a stubbed declaration proves NOTHING; a clean one beside it is kernel-checked. Read the per-declaration footprint, never this line alone.
+  ENGINE OLD_PATH
+  DECIDE NO_DECIDER
+  NAME_GATE CLEAN
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\FullBSDQ.Frontier.E34_twisted_height_identity.cable.json
+
+EVENT KERNEL {"id": "FullBSDQ.Frontier.E34_twisted_height_identity", "status": "KERNEL_CHECKED_WITH_DECLARED_SORRY", "backend": "root@ssh2.vast.ai"}
+LEAN_RESULT FullBSDQ.Frontier.E34_rank2_leading_rational
+  FORMAL_STATUS KERNEL_FAILED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_FullBSDQ.Frontier.E34_rank2_leading_rational.lean
+  THEOREMS msl_FullBSDQ.Frontier.E34_rank2_leading_rational
+  BACKEND windows
+  AXIOMS -
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_FAILED
+  FAILURE ((supplied proof)) TYPE.FAIL NEED[WeierstrassCurve.Affine]; ((supplied proof)) TYPE.FAIL NEED[msl_FullBSDQ.Frontier.E34_rank2_leading_rational]
+  LAW KERNEL_FAILED does not refute the claim — the FAILURE line names what actually broke
+  ENGINE OLD_PATH
+  DECIDE NOT_IN_CLASS
+  NAME_GATE SKIPPED
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\FullBSDQ.Frontier.E34_rank2_leading_rational.cable.json
+
+TRANSPORT FAILURE for FullBSDQ.Frontier.E34_rank2_leading_rational: KERNEL_FAILED with no Lean error line -> UNDECIDED_RESOURCE (not cached; resubmit runs it again)
+EVENT KERNEL {"id": "FullBSDQ.Frontier.E34_rank2_leading_rational", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}

@@ -1,0 +1,1 @@
+F=/root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/EllipticRank/Ambient/Foyer/Autograph.olean.private; ls -la $F; head -c 16 $F | od -c | head -2; find /root/oai/lean/.lake/build/lib/lean -name "*.olean*" -size 0 | wc -l

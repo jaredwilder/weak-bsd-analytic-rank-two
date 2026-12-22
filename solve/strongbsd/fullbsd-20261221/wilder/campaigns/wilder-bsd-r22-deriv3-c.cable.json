@@ -1,0 +1,310 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r22-deriv3-c",
+ "spec": {
+  "id": "wilder-bsd-r22-deriv3-c",
+  "imports": "Mathlib",
+  "hypotheses": [],
+  "conclusion": "iteratedDeriv 3 (fun z : \u2102 => (z - 1) ^ 3) 1 = 6",
+  "proof": "by\n  have h1 : deriv (fun z : \u2102 => (z - 1) ^ 3) = fun z => 3 * (z - 1) ^ 2 := by\n    funext z\n    have := ((hasDerivAt_id z).sub_const (1:\u2102)).pow 3\n    simpa using this.deriv\n  have h2 : deriv (fun z : \u2102 => 3 * (z - 1) ^ 2) = fun z => 6 * (z - 1) := by\n    funext z\n    have := (((hasDerivAt_id z).sub_const (1:\u2102)).pow 2).const_mul (3:\u2102)\n    convert this.deriv using 1 <;> first | rfl | (simp; try ring) | ring\n  have h3 : deriv (fun z : \u2102 => 6 * (z - 1)) = fun _ => 6 := by\n    funext z\n    have := ((hasDerivAt_id z).sub_const (1:\u2102)).const_mul (6:\u2102)\n    convert this.deriv using 1 <;> first | rfl | (simp; try ring) | ring\n  rw [iteratedDeriv_succ, iteratedDeriv_succ, iteratedDeriv_one, h1, h2, h3]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 34.3,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r22-deriv3-c.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 17.8,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r22_deriv3_c",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r22-deriv3-c\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r22-deriv3-c.lean\n  THEOREMS msl_wilder_bsd_r22_deriv3_c\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r22_deriv3_c.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "iteratedDeriv 3 (fun z : \u2102 => (z - 1) ^ 3) 1 = 6",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "EXPECTED_:",
+     "token": "iteratedDeriv"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "EXPECTED_:",
+     "token": "iteratedDeriv"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "iteratedDeriv 3 "
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a top-level \u2200 with typed binders",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 3,
+   "unknown": [
+    "hasDerivAt_id",
+    "iteratedDeriv_succ",
+    "iteratedDeriv_one"
+   ],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "iteratedDeriv 3 (fun z : \u2102 => (z - 1) ^ 3) 1 = 6",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r22_deriv3_c",
+    "statement": "dance target cable-wilder-bsd-r22-deriv3-c || LEAN: iteratedDeriv 3 (fun z : \u2102 => (z - 1) ^ 3) 1 = 6",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r22-der-dance_cable_wilder_bsd_r22_deriv3_c-20261222T032516",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r22_deriv3_c.lean",
+    "banked_at": "2026-12-22T11:25:50Z",
+    "sha": "2fd7bdbc5c6a2f3e1a17b691d8102bae8e00e252852c22be72fb14d2016c623c"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r22-der-dance_cable_wilder_bsd_r22_deriv3_c-20261222T032516",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r22-der-dance_cable_wilder_bsd_r22_deriv3_c-20261222T032516\\dance_cable_wilder_bsd_r22_deriv3_c.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r22-der-dance_cable_wilder_bsd_r22_deriv3_c-20261222T032516\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "hasDerivAt_id",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "hyR_hasDerivAt",
+        "hyB_hasMellin",
+        "sq_T_sqT_conj_cos_sqT_star_real_id"
+       ]
+      },
+      {
+       "name": "iteratedDeriv_succ",
+       "line": 15,
+       "exists_nearby": [],
+       "suggest": [
+        "zH_deriv_cont",
+        "hyR_hasDerivAt"
+       ]
+      },
+      {
+       "name": "iteratedDeriv_one",
+       "line": 15,
+       "exists_nearby": [],
+       "suggest": [
+        "zH_deriv_cont",
+        "hyR_hasDerivAt"
+       ]
+      }
+     ],
+     "checked": 3
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-22T11:25:53Z"
+}

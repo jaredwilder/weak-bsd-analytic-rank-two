@@ -1389,3 +1389,18 @@ Statement, DRIFT and WEAKEN are unchanged (no new parent shot this round).
 5. **INVENTED NAMES:** none (no unknown identifiers in either lane).
 6. **SPEED:** the box is held for the TauCeti build (`graph/BOX-HOLD`; the box is destroyed at 06:29 PST once the hold is lifted, hard ceiling 10:29 PST).
 7. **ORDER:** once the TauCeti cone is built, fire **RS57b first**, not RS56a. RS57b carries everything RS56 does plus the literature-form limit. The expected result is 1 error = `Q2a_real_derivative_form`. Then the `#print axioms fullBSD_Q` line is the receipt that F7 (Tamagawa ≠ 0, through `finite_E0_quotient_bad3`) and the topology quartet are in the kernel with only the BSD formula outstanding. The rank-2 and rank-3 Wilder campaigns are the attack on that formula; the p-adic campaign was closed by Jared at 50/50 (E34-only results).
+
+---
+## Round 92 · 2026-12-22 02:45
+
+1. **The box is ready for RS57b now.** `/root/tauceti-build.log` reads "Build completed successfully (3983 jobs)" at 10:39 UTC, including `…Isogeny.MulByInt.KernelCard`, and 15 GB is free. Nothing has fired since RS55a (22:35). **ORDER, unchanged: fire RS57b first.** Predicted: 1 error, `?Q2a_real_derivative_form`.
+2. **Campaigns restarted on the live kernel.**
+   - rank-2 had been silent since round 14 (08:08 UTC); its agent got the MSL order.
+   - rank-3's agent had ended at round 11 (06:06 UTC); it was relaunched on its approved brief (rounds 12-20).
+   - The silent pacer is armed over both. These two are the attack on the last hole.
+3. **Close-rate, hand-read.** `M8b1_twisted_leading_identity` (V3b:1928) and `M8b2c_twisted_higher_GZ` (V1b:1996) are frontier statements that were DROPPED at the V→W route change (18:34-18:36), not proved. They are recorded in `graph/close_rate_overrides.json`, which the counter now reads. Honest count: **13 PROVED of 123 gone**, every one classical.
+4. **ORDER after RS57b lands:** split `?Q2a_real_derivative_form` by rank into three named frontier holes, so the kernel shows which campaign owns which piece:
+   - `?Q2a_rank0_formula`: L(E,1)/Ω = |Sha|·∏c_p/|tors|² (Reg = 1 is already inline at R1a0).
+   - `?Q2a_rank1_formula`: L′(E,1) = Ω·ĥ(P)·|Sha|·∏c_p/|tors|².
+   - `?Q2a_rank_ge2_formula`: owned by wilder-bsd-rank2 / wilder-bsd-rank-ge3.
+   The split is honest bookkeeping (`Nat.lt_or_ge` on the finrank). It weakens nothing, because the three holes together are exactly the formula at every rank.

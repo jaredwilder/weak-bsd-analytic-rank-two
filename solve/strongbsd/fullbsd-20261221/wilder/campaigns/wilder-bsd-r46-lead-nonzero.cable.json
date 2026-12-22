@@ -1,0 +1,343 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r46-lead-nonzero",
+ "spec": {
+  "id": "wilder-bsd-r46-lead-nonzero",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(L LD : \u2102 \u2192 \u2102)",
+   "(hL : AnalyticAt \u2102 L 1)",
+   "(h3 : analyticOrderAt L 1 = 3)",
+   "(hD : AnalyticAt \u2102 LD 1)",
+   "(hne : LD 1 \u2260 0)"
+  ],
+  "conclusion": "meromorphicTrailingCoeffAt (L * LD) 1 = meromorphicTrailingCoeffAt L 1 * LD 1 \u2227 meromorphicTrailingCoeffAt (L * LD) 1 \u2260 0",
+  "proof": "by\n  obtain \u27e8g, hg, hg0, hev\u27e9 := (hL.analyticOrderAt_eq_natCast (n := 3)).mp (by exact_mod_cast h3)\n  have hl : meromorphicTrailingCoeffAt L 1 = g 1 := AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE (n := 3) hg hg0 (hev.filter_mono nhdsWithin_le_nhds)\n  have hm : meromorphicTrailingCoeffAt (L * LD) 1 = meromorphicTrailingCoeffAt L 1 * LD 1 := by\n    rw [MeromorphicAt.meromorphicTrailingCoeffAt_mul hL.meromorphicAt hD.meromorphicAt, AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero hD hne]\n  refine \u27e8hm, ?_\u27e9\n  rw [hm, hl]\n  exact mul_ne_zero hg0 hne"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 26.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r46-lead-nonzero.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 17.9,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r46_lead_nonzero",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r46-lead-nonzero\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r46-lead-nonzero.lean\n  THEOREMS msl_wilder_bsd_r46_lead_nonzero\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r46_lead_nonzero.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "\u2200 (L LD : \u2102 \u2192 \u2102) (hL : AnalyticAt \u2102 L 1) (h3 : analyticOrderAt L 1 = 3) (hD : AnalyticAt \u2102 LD 1) (hne : LD 1 \u2260 0), meromorphicTrailingCoeffAt (L * LD) 1 = meromorphicTrailingCoeffAt L 1 * LD 1 \u2227 meromorphicTrailingCoeffAt (L * LD) 1 \u2260 0",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "L LD"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "L LD"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (L LD : \u2102 \u2192 \u2102)"
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "ENGINE_ERROR",
+     "reason": "ValueError: invalid literal for int() with base 10: '\u2102)(h:AnalyticAt\u21021)(h3:analyticOrderAt1'"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NO_COUNTEREXAMPLE_FOUND",
+     "reason": "plausible found none (evidence, not proof)",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 5,
+   "unknown": [
+    "AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE",
+    "nhdsWithin_le_nhds",
+    "MeromorphicAt.meromorphicTrailingCoeffAt_mul",
+    "AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero",
+    "mul_ne_zero"
+   ],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (L LD : \u2102 \u2192 \u2102) (hL : AnalyticAt \u2102 L 1) (h3 : analyticOrderAt L 1 = 3) (hD : AnalyticAt \u2102 LD 1) (hne : LD 1 \u2260 0), meromorphicTrailingCoeffAt (L * LD) 1 = meromorphicTrailingCoeffAt L 1 * LD 1 \u2227 meromorphicTrailingCoeffAt (L * LD) 1 \u2260 0",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r46_lead_nonzero",
+    "statement": "dance target cable-wilder-bsd-r46-lead-nonzero || LEAN: \u2200 (L LD : \u2102 \u2192 \u2102) (hL : AnalyticAt \u2102 L 1) (h3 : analyticOrderAt L 1 = 3) (hD : AnalyticAt \u2102 LD 1) (hne : LD 1 \u2260 0), meromorphicTrailingCoeffAt (L * LD) 1 = meromorphicTrailingCoeffAt L 1 * LD 1 \u2227 meromorphicTrailingCoeffAt (L * LD) 1 \u2260 0",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r46-lea-dance_cable_wilder_bsd_r46_lead_nonzero-20261222T052344",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r46_lead_nonzero.lean",
+    "banked_at": "2026-12-22T13:24:12Z",
+    "sha": "c2e8c371f96e950d98ab898d59b5e604290a8d028bbbcd1f3537821be0df8c89"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r46-lea-dance_cable_wilder_bsd_r46_lead_nonzero-20261222T052344",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r46-lea-dance_cable_wilder_bsd_r46_lead_nonzero-20261222T052344\\dance_cable_wilder_bsd_r46_lead_nonzero.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r46-lea-dance_cable_wilder_bsd_r46_lead_nonzero-20261222T052344\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name_meromorphicTrailingCoeffAt_probe",
+        "sq_T_bd_zeta2_ne_c0_coeff_eq_inv_zeta_two",
+        "sq_T_bd_zeta2_ne_c0_coeff_ne_zero",
+        "sq_T_bd_zeta2_ne_zeta2_eq_of_eq"
+       ]
+      },
+      {
+       "name": "nhdsWithin_le_nhds",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_zle_s5_within_1bit",
+        "dance_cable_wp_cm_p4_head_within_g",
+        "dance_cable_wp_da_within_user_overlap",
+        "RM49_le"
+       ]
+      },
+      {
+       "name": "MeromorphicAt.meromorphicTrailingCoeffAt_mul",
+       "line": 7,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name_meromorphicTrailingCoeffAt_probe",
+        "dance_cable_wilder_bsd_r12_trailing_mul",
+        "sq_T_box_strip_at_1_spec_mul_self",
+        "sq_T_box_strip_at_1_spec_inv_mul_one"
+       ]
+      },
+      {
+       "name": "AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero",
+       "line": 7,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name_meromorphicTrailingCoeffAt_probe",
+        "sq_T_bd_zeta2_ne_c0_coeff_ne_zero",
+        "sq_T_bd_zeta2_ne_c0_coeff_eq_inv_zeta_two",
+        "sq_T_weil_gauss_at_zero_exp_ge_one_of_nonneg"
+       ]
+      },
+      {
+       "name": "mul_ne_zero",
+       "line": 10,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_zeta_mul_self_ne_zero",
+        "sq_T_bd_mul_inv_one_L_norm_ne_zero",
+        "sq_T_bd_mul_inv_one_inv_two_ne_zero"
+       ]
+      }
+     ],
+     "checked": 5
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-22T13:24:14Z"
+}

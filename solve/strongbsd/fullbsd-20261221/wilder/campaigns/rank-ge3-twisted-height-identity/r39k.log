@@ -1,0 +1,17 @@
+LEAN_RESULT wilder-bsd-r39-uniform-c-b
+  FORMAL_STATUS KERNEL_CHECKED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r39-uniform-c-b.lean
+  THEOREMS msl_wilder_bsd_r39_uniform_c_b
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_CHECKED
+  FAILURE NONE
+  ENGINE OLD_PATH+SEAL
+  DECIDE NO_DECIDER
+  NAME_GATE UNKNOWN_NAMES
+  SEAL NOT_SEALED LIBRARY -
+  SEAL_WHY ['/tmp/oracle_lean_PpeSZSZG.lean:38:13: error(lean.unknownIdentifier): Unknown identifier `hDs`', '/tmp/oracle_lean_PpeSZSZG.lean:36:388: error: unsolved goals']
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\wilder-bsd-r39-uniform-c-b.cable.json
+
+EVENT KERNEL {"id": "wilder-bsd-r39-uniform-c-b", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}

@@ -478,3 +478,99 @@
 {"utc": "2026-12-22T10:35:19Z", "event": "EXEC", "cmd": "tail -1 /root/lane_zp_lane.log", "rc": 0}
 {"utc": "2026-12-22T10:35:22Z", "event": "EXEC", "cmd": "gzip -c /root/lane_zp_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
 {"utc": "2026-12-22T10:35:25Z", "event": "EXEC", "cmd": "cut -c 1-408 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T10:40:27Z", "event": "EXEC", "cmd": "bash -s", "rc": 2}
+{"utc": "2026-12-22T10:42:53Z", "event": "EXEC", "cmd": "df -h / | tail -1; ls /root/*.log | head; for f in /root/oai-stack.log /root/tauceti*.log /root/rs5*.log; do [ -f $f ] && { echo == $f; tail -c 400 $f; echo; }; done; ps aux | grep -c '[l]ean'; ps aux", "rc": 0}
+{"utc": "2026-12-22T10:50:34Z", "event": "EXEC", "cmd": "bash -s", "rc": 2}
+{"utc": "2026-12-22T10:53:39Z", "event": "KERNEL", "id": "FullBSDQ.Frontier.E34_twisted_height_identity", "status": "KERNEL_CHECKED_WITH_DECLARED_SORRY", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T10:53:48Z", "event": "KERNEL", "id": "FullBSDQ.Frontier.E34_rank2_leading_rational", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T10:54:24Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T10:55:35Z", "event": "ROUND", "round": 15, "cap": 20, "chars": 602}
+{"utc": "2026-12-22T10:55:35Z", "event": "MINE_DETACHED", "round": 15}
+{"utc": "2026-12-22T10:55:36Z", "event": "ORE", "round": 15, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank2-twisted-height-identity\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 15}
+{"utc": "2026-12-22T11:05:46Z", "event": "EXEC", "cmd": "bash -s", "rc": 2}
+{"utc": "2026-12-22T11:05:57Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:11:01Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:16:05Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:21:09Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:26:13Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:31:17Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:36:21Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:41:25Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:46:30Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:51:34Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T11:56:38Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T12:01:42Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T12:06:45Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T12:11:50Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T12:16:53Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T12:21:57Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T12:27:01Z", "event": "EXEC", "cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}
+{"utc": "2026-12-22T12:37:11Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T12:37:21Z", "event": "EXEC", "cmd": "bash -s", "rc": 2}
+{"utc": "2026-12-22T12:37:33Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T12:38:34Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T12:38:46Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T12:42:08Z", "event": "KERNEL", "id": "FullBSDQ.Frontier.E34_twisted_height_identity", "status": "KERNEL_CHECKED_WITH_DECLARED_SORRY", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:42:25Z", "event": "ROUND", "round": 16, "cap": 20, "chars": 517}
+{"utc": "2026-12-22T12:46:13Z", "event": "PUSH", "files": 1, "bytes": 3969, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T12:46:16Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T12:46:39Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T12:46:42Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T12:46:45Z", "event": "EXEC", "cmd": "cut -c 1-820 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T12:47:35Z", "event": "PUSH", "files": 1, "bytes": 5296, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T12:47:38Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T12:48:01Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T12:48:05Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T12:48:08Z", "event": "EXEC", "cmd": "cut -c 1-668 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T12:53:08Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T13:01:24Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T13:01:57Z", "event": "EXEC", "cmd": "bash -s --question-lock oracle/evidence/msl-machine/campaigns/wilder-wilder-bsd-rank2-twisted-height-identity/QUESTION-LOCK.json", "rc": 127}
+{"utc": "2026-12-22T13:21:48Z", "event": "PUSH", "files": 1, "bytes": 8145, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T13:21:51Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T13:22:14Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:22:38Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:22:41Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:22:44Z", "event": "EXEC", "cmd": "cut -c 1-688 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:22:56Z", "event": "PUSH", "files": 1, "bytes": 8136, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T13:23:00Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T13:23:23Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:23:47Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:23:51Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:23:54Z", "event": "EXEC", "cmd": "cut -c 1-668 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:30:31Z", "event": "PUSH", "files": 1, "bytes": 13137, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T13:30:35Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T13:31:01Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:31:26Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:31:34Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:31:43Z", "event": "EXEC", "cmd": "cut -c 1-668 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:43:44Z", "event": "PUSH", "files": 1, "bytes": 16082, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T13:43:49Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T13:47:19Z", "event": "EXEC", "cmd": "bash -s", "rc": 255}
+{"utc": "2026-12-22T13:48:24Z", "event": "PUSH", "files": 1, "bytes": 16082, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T13:48:27Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T13:48:51Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:49:15Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:49:19Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:49:23Z", "event": "EXEC", "cmd": "cut -c 1-672 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:51:06Z", "event": "PUSH", "files": 1, "bytes": 22143, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T13:51:09Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T13:51:32Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:51:55Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:51:58Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:52:01Z", "event": "EXEC", "cmd": "cut -c 1-812 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:52:17Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T13:52:19Z", "event": "PUSH", "files": 1, "bytes": 22159, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T13:52:23Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T13:52:46Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:53:10Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:53:13Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:53:16Z", "event": "EXEC", "cmd": "cut -c 1-1040 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:53:32Z", "event": "PUSH", "files": 1, "bytes": 22354, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean"], "pip": []}
+{"utc": "2026-12-22T13:53:35Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_period_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/period_lane.lean > /root/lane_period_lane.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T13:53:58Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:54:21Z", "event": "EXEC", "cmd": "tail -1 /root/lane_period_lane.log", "rc": 0}
+{"utc": "2026-12-22T13:54:24Z", "event": "EXEC", "cmd": "gzip -c /root/lane_period_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T13:54:27Z", "event": "EXEC", "cmd": "cut -c 1-580 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T14:02:24Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T14:02:41Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T14:09:45Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}

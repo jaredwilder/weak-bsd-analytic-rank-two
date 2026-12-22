@@ -1,0 +1,17 @@
+LEAN_RESULT wilder-bsd-r30-rankr-full
+  FORMAL_STATUS KERNEL_CHECKED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r30-rankr-full.lean
+  THEOREMS msl_wilder_bsd_r30_rankr_full
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_CHECKED
+  FAILURE NONE
+  ENGINE OLD_PATH+SEAL
+  DECIDE NO_DECIDER
+  NAME_GATE UNKNOWN_NAMES
+  SEAL NOT_SEALED LIBRARY -
+  SEAL_WHY ['/tmp/oracle_lean_5WMnIZlf.lean:58:13: error(lean.unknownIdentifier): Unknown identifier `g`', '/tmp/oracle_lean_5WMnIZlf.lean:58:20: error(lean.unknownIdentifier): Unknown identifier `q`', '/tmp/oracle_lean_5WMnIZlf.lean:58:29: error(lean.unknownIdentifier): Unknown identifier `Om`']
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\wilder-bsd-r30-rankr-full.cable.json
+
+EVENT KERNEL {"id": "wilder-bsd-r30-rankr-full", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}

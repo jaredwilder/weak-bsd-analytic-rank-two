@@ -1,0 +1,4 @@
+WEAKBSD_OLEAN_PRESENT
+overlay          40G   38G  2.7G  94% /
+Have fun!
+EVENT EXEC {"cmd": "test -f /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean && echo WEAKBSD_OLEAN_PRESENT; df -h / | tail -1; test -f /root/oai-stack.FAILED && echo STACK_FAILED_MARK", "rc": 1}

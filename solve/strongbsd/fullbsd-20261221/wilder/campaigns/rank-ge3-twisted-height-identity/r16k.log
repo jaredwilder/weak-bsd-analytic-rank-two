@@ -1,0 +1,16 @@
+LEAN_RESULT wilder-bsd-r16-order3-coeff
+  FORMAL_STATUS KERNEL_CHECKED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r16-order3-coeff.lean
+  THEOREMS msl_wilder_bsd_r16_order3_coeff
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_CHECKED
+  FAILURE NONE
+  ENGINE OLD_PATH+SEAL
+  DECIDE NO_DECIDER
+  NAME_GATE UNKNOWN_NAMES
+  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r16_order3_coeff.lean
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\wilder-bsd-r16-order3-coeff.cable.json
+
+EVENT KERNEL {"id": "wilder-bsd-r16-order3-coeff", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}

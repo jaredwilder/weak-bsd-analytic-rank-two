@@ -1,0 +1,247 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r23-deriv3-g-c",
+ "spec": {
+  "id": "wilder-bsd-r23-deriv3-g-c",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(g : \u2102 \u2192 \u2102)",
+   "(hg : Differentiable \u2102 g)",
+   "(d1 : Differentiable \u2102 (deriv g))",
+   "(d2 : Differentiable \u2102 (deriv (deriv g)))"
+  ],
+  "conclusion": "iteratedDeriv 3 (fun z : \u2102 => (z - 1) ^ 3 * g z) 1 = 6 * g 1",
+  "proof": "by\n  have s : \u2200 z : \u2102, HasDerivAt (fun x : \u2102 => x - 1) 1 z := fun z => (hasDerivAt_id z).sub_const 1\n  have h1 : deriv (fun z : \u2102 => (z - 1) ^ 3 * g z) = fun z => 3 * (z - 1) ^ 2 * g z + (z - 1) ^ 3 * deriv g z := by\n    funext z\n    apply HasDerivAt.deriv\n    convert (((s z).pow 3).mul (hg z).hasDerivAt) using 1\n    simp; ring\n  have h2 : deriv (fun z : \u2102 => 3 * (z - 1) ^ 2 * g z + (z - 1) ^ 3 * deriv g z) = fun z => 6 * (z - 1) * g z + 6 * (z - 1) ^ 2 * deriv g z + (z - 1) ^ 3 * deriv (deriv g) z := by\n    funext z\n    apply HasDerivAt.deriv\n    convert (((((s z).pow 2).const_mul (3:\u2102)).mul (hg z).hasDerivAt).add (((s z).pow 3).mul (d1 z).hasDerivAt)) using 1\n    simp; ring\n  have h3 : deriv (fun z : \u2102 => 6 * (z - 1) * g z + 6 * (z - 1) ^ 2 * deriv g z + (z - 1) ^ 3 * deriv (deriv g) z) 1 = 6 * g 1 := by\n    apply HasDerivAt.deriv\n    convert (((((s 1).const_mul (6:\u2102)).mul (hg 1).hasDerivAt).add ((((s 1).pow 2).const_mul (6:\u2102)).mul (d1 1).hasDerivAt)).add (((s 1).pow 3).mul (d2 1).hasDerivAt)) using 1\n    simp\n  rw [iteratedDeriv_succ, iteratedDeriv_succ, iteratedDeriv_one, h1, h2, h3]"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[/tmp/oracle_lean_rYYIgNVj.lean:11:10: error: No goals to be solved]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 35.8,
+   "errors": [
+    "/tmp/oracle_lean_rYYIgNVj.lean:11:10: error: No goals to be solved"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r23-deriv3-g-c.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 17.5,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r23_deriv3_g_c",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_rYYIgNVj.lean:11:10: error: No goals to be solved"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r23-deriv3-g-c\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r23-deriv3-g-c.lean\n  THEOREMS msl_wilder_bsd_r23_deriv3_g_c\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[/tmp/oracle_lean_rYYIgNVj.lean:11:10: error: No goals to be solved]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke\n  ENGINE OLD_PATH\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH",
+  "errors": [],
+  "statement": "\u2200 (g : \u2102 \u2192 \u2102) (hg : Differentiable \u2102 g) (d1 : Differentiable \u2102 (deriv g)) (d2 : Differentiable \u2102 (deriv (deriv g))), iteratedDeriv 3 (fun z : \u2102 => (z - 1) ^ 3 * g z) 1 = 6 * g 1",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "VARIABLE_TYPE_OUTSIDE_CLASS",
+     "token": "\u2102"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "VARIABLE_TYPE_OUTSIDE_CLASS",
+     "token": "\u2102"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (g : \u2102 \u2192 \u2102) (h"
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a top-level \u2200 with typed binders",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 4,
+   "unknown": [
+    "hasDerivAt_id",
+    "HasDerivAt.deriv",
+    "iteratedDeriv_succ",
+    "iteratedDeriv_one"
+   ],
+   "why": null,
+   "drift": []
+  }
+ },
+ "timestamp": "2026-12-22T11:35:01Z"
+}

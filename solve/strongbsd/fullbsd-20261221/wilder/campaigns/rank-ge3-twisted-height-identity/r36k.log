@@ -1,0 +1,17 @@
+LEAN_RESULT wilder-bsd-r36-rational-ratio
+  FORMAL_STATUS KERNEL_CHECKED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r36-rational-ratio.lean
+  THEOREMS msl_wilder_bsd_r36_rational_ratio
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_CHECKED
+  FAILURE NONE
+  ENGINE OLD_PATH+SEAL
+  DECIDE NO_DECIDER
+  NAME_GATE UNKNOWN_NAMES
+  SEAL NOT_SEALED LIBRARY -
+  SEAL_WHY ['/tmp/oracle_lean_Wbw5Tk7J.lean:37:9: error: Invalid `⟨...⟩` notation: The expected type', '/tmp/oracle_lean_Wbw5Tk7J.lean:38:2: error: No goals to be solved']
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\wilder-bsd-r36-rational-ratio.cable.json
+
+EVENT KERNEL {"id": "wilder-bsd-r36-rational-ratio", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
