@@ -1,0 +1,41 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS12a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS12b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS12c_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS12d_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS12e_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS12f_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS12g_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS12h_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS12a_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (8): Q4a_res_equiv_lifts Q4a_res_inequiv_lifts Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS12a_fullBSD_Q.lean:2303:12: error: unsolved goals ⊢ ⇑(IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) ∘ q1 ≈`
+== RS12b_fullBSD_Q.lean errors=4 seams=0 EXIT 1
+  HOLES (6): Q4a_K_equiv_reduces Q4a_tangent_reflect Q4a_sep_continuous_add Q4a_compact Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS12b_fullBSD_Q.lean:2309:12: error: unsolved goals ⊢ ⇑(algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))`
+== RS12c_fullBSD_Q.lean errors=4 seams=0 EXIT 1
+  HOLES (6): Q4a_K_equiv_reduces Q4a_tangent_reflect Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS12c_fullBSD_Q.lean:2309:12: error: unsolved goals ⊢ ⇑(algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))`
+== RS12d_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (8): Q4a_K_equiv_reduces Q4a_tangent_reflect Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS12d_fullBSD_Q.lean:2309:12: error: unsolved goals ⊢ ⇑(algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))`
+== RS12e_fullBSD_Q.lean errors=7 seams=0 EXIT 1
+  HOLES (11): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_K_equiv_reduces Q4a_tangent_reflect Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime
+KERNEL: `RS12e_fullBSD_Q.lean:2090:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== RS12f_fullBSD_Q.lean errors=7 seams=0 EXIT 1
+  HOLES (11): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_res_equiv_lifts Q4a_res_inequiv_lifts Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime
+KERNEL: `RS12f_fullBSD_Q.lean:2090:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== RS12g_fullBSD_Q.lean errors=8 seams=0 EXIT 1
+  HOLES (9): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_K_equiv_reduces Q4a_tangent_reflect Q4a_sep_continuous_add Q4a_compact Q2a_p_part_every_prime
+KERNEL: `RS12g_fullBSD_Q.lean:2090:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== RS12h_fullBSD_Q.lean errors=7 seams=0 EXIT 1
+  HOLES (11): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_res_equiv_lifts Q4a_res_inequiv_lifts Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime
+KERNEL: `RS12h_fullBSD_Q.lean:2091:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+WALL 133.5s for 8 files

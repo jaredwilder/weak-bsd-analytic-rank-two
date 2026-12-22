@@ -1,0 +1,95 @@
+module
+public import OAI.NumberTheory.EllipticRank.Statement
+
+/-!
+# The rank form of Birch and Swinnerton-Dyer over the rationals
+
+The point group, Euler factors at all primes and entire continuation come from
+the frozen EllipticRank statement. Both ranks are compared with a finite natural
+number. In particular no conversion can turn an infinite order into zero.
+-/
+
+@[expose] public section
+set_option autoImplicit false
+namespace OAI.NumberTheory.BSD
+
+/-- The rank identity, including existence and uniqueness of the L-function. -/
+def MainStatement : Prop :=
+  ∀ E : WeierstrassCurve ℚ, E.IsElliptic →
+    (∃! L : ℂ → ℂ, EllipticRank.IsLFunction E L) ∧
+    ∀ L : ℂ → ℂ, EllipticRank.IsLFunction E L →
+      ∃ a : ℕ, analyticOrderAt L 1 = (a : ℕ∞) ∧
+        EllipticRank.pointRank E = (a : Cardinal)
+
+/-- A sufficient form of the new direction on the same curve and L-function. -/
+def Lower : Prop :=
+  ∀ E : WeierstrassCurve ℚ, E.IsElliptic →
+    ∀ L : ℂ → ℂ, EllipticRank.IsLFunction E L →
+      ∀ m : ℕ, (m : ℕ∞) ≤ analyticOrderAt L 1 →
+        (m : Cardinal) ≤ EllipticRank.pointRank E
+
+end OAI.NumberTheory.BSD
+end OAI.NumberTheory.BSD
+
+@[expose] public section
+
+namespace HasseWeil
+
+variable {K : Type*} [Field K] [NumberField K]
+
+/-- The $L$-series of `E` has the meromorphic continuation `L` if `L` is meromorphic on
+$\mathbb{C}$ and agrees with `E.LSeries` on $\operatorname{Re} s > 3/2$, where the series
+converges absolutely. -/
+def HasMeromorphicContinuation (E : WeierstrassCurve K) (L : ℂ → ℂ) : Prop :=
+  Meromorphic L ∧ ∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s
+
+end HasseWeil
+
+namespace WeierstrassCurve.Affine
+
+open HasseWeil
+
+namespace NumberField
+
+variable {K : Type*} [Field K] [NumberField K] [DecidableEq K] (E : Affine K)
+
+/-- Weak BSD asserts that the L-series admits a meromorphic continuation
+whose order at one equals the Mordell–Weil rank. -/
+def WeakBSD : Prop :=
+  ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point
+
+end NumberField
+
+namespace Rat
+
+variable (E : Affine ℚ) [E.IsElliptic]
+
+/-- The **weak Birch and Swinnerton-Dyer conjecture** over `ℚ`, a Clay Millennium Prize Problem. -/
+theorem weakBSD : NumberField.WeakBSD E := by
+  obtain ⟨hex, hrank⟩ := OAI.NumberTheory.BSD.RADCOM.main E inferInstance
+  obtain ⟨L, hL, _⟩ := hex
+  obtain ⟨a, ha, hr⟩ := hrank L hL
+  refine ⟨L, ⟨fun z => (hL.1.analyticAt z).meromorphicAt, OAI.NumberTheory.BSD.lSeries_eq E hL⟩, ?_⟩
+    (b : Module.Basis ι ℤ (PointModTorsion W)) (b' : Module.Basis ι' ℤ (PointModTorsion W)) :
+    |(neronTateGramMatrix W b').det| = |(neronTateGramMatrix W b).det| := by
+  simp only [neronTateGramMatrix_eq_toMatrix₂Aux]
+  exact congrArg abs
+    (LinearMap.det_toMatrix₂Aux_eq_det_toMatrix₂Aux (neronTatePairingModTorsion W) b b')
+
+variable (W)
+
+/-- **The regulator** of an elliptic curve whose points modulo torsion are finitely generated as a
+`ℤ`-module: the absolute determinant of the Gram matrix of the Néron-Tate pairing on any basis of
+that quotient. For a curve of rank zero this is the empty determinant, namely `1`. -/
+noncomputable def regulator [W.toAffine.IsElliptic] [Module.Finite ℤ (PointModTorsion W)] : ℝ :=
+  |(neronTateGramMatrix W (Module.finBasis ℤ (PointModTorsion W))).det|
+
+/-- The regulator is computed by any basis of the points modulo torsion. -/
+theorem regulator_eq_abs_det_neronTateGramMatrix [W.toAffine.IsElliptic]
+    [Module.Finite ℤ (PointModTorsion W)] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Module.Basis ι ℤ (PointModTorsion W)) :
+    regulator W = |(neronTateGramMatrix W b).det| :=
+  abs_det_neronTateGramMatrix_basis_change b _
+
+Have fun!
+EVENT EXEC {"cmd": "bash -s", "rc": 0}

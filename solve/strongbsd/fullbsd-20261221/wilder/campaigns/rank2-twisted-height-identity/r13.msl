@@ -1,0 +1,8 @@
+MSL_DIALECT v2.2
+MSL_PROFILE MSL-F
+NODE NAMES RESOLVED Omega=WeierstrassCurve.period (Frozen_fullBSD_Q.lean:57, realPeriod=2*int Psi2Sq^-1/2) ; Reg=WeierstrassCurve.Affine.Point.regulator (Frozen:85) ; L via HasseWeil.HasMeromorphicContinuation
+NODE SHOT PENDING close FullBSDQ.Frontier.E34_rank2_leading_rational : exists q:Q, meromorphicTrailingCoeffAt L 1 = q*E34.period*regulator E34 ; hypotheses=[IsElliptic, continuation] ; no answer in hypotheses
+NODE BOX /root/oai-stack.DONE ABSENT ; no fullBSD_Q source on box ; prelude must be spliced from Frozen_fullBSD_Q.lean
+NODE WALL hole == leading_ratio_rational_every_rank at E34 ; OPEN
+REQUEST KIND VERIFIER cable id regex accept '.'
+NEXT_MOVE on stack DONE: splice Frozen prelude, fire, file typed failure

@@ -1,0 +1,8 @@
+D -3 N 45693 L/(Om*prod c/tors^2) 4.000000000000000000000000000000000000000 recon 4 err 0.E-56
+D -4 N 81232 L/(Om*prod c/tors^2) 4.000000000000000000000000000000000000000 recon 4 err 0.E-56
+D -7 N 248773 L/(Om*prod c/tors^2) 1.000000000000000000000000000000000000000 recon 1 err 3.186183822264904554 E-58
+D -40 N 8123200 L/(Om*prod c/tors^2) 1.000000000000000000000000000000000000000 recon 1 err 1.5930919111324522770 E-58
+D -47 N 11215093 L/(Om*prod c/tors^2) 4.000000000000000000000000000000000000000 recon 4 err 6.372367644529809108 E-58
+D -55 N 15357925 L/(Om*prod c/tors^2) 1.000000000000000000000000000000000000000 recon 1 err 0.E-57
+Have fun!
+EVENT EXEC {"cmd": "cat > /tmp/p3b.gp <<'X'\ndefault(realprecision,40);\nE=ellinit([0,0,1,-7,6]);\nforeach([-3,-4,-7,-40,-47,-55],d, Ed=ellinit(ellminimalmodel(ellinit(elltwist(E,d)))); v=lfun(Ed,1); r=v/ellbsd(Ed); print(\"", "rc": 0}

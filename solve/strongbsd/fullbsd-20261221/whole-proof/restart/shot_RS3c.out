@@ -1,0 +1,30 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+WARN   NAME-REUSE RS3a_fullBSD_Q: 1 earlier shot(s) with this name are archived in graph/shot_archive/ - use a fresh name so SHOTLOG and logs stay unambiguous
+FIRE GATE RS3a_fullBSD_Q.lean: FIRE (0 refuse, 2 warn)
+== RS3a_fullBSD_Q.lean errors=8 seams=0 EXIT 1
+RS3a_fullBSD_Q.lean:2027:4: error: unsolved goals
+  [HOLE Q2a_rank0_value_formula]
+⊢ L 1 =
+RS3a_fullBSD_Q.lean:2047:4: error: unsolved goals
+  [HOLE Q2a_positive_rank_formula]
+⊢ meromorphicTrailingCoeffAt L 1 =
+RS3a_fullBSD_Q.lean:2080:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+RS3a_fullBSD_Q.lean:2089:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS3a_fullBSD_Q.lean:2102:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+RS3a_fullBSD_Q.lean:2384:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+RS3a_fullBSD_Q.lean:2393:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS3a_fullBSD_Q.lean:2406:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `RS3a_fullBSD_Q.lean:2027:4: error: unsolved goals ⊢ L 1 =`
+WALL 60.2s for 1 files

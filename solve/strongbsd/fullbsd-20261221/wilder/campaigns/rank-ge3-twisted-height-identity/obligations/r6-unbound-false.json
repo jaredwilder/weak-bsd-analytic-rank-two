@@ -1,0 +1,1 @@
+{"id": "wilder-bsd-r3-unbound-hole-false", "imports": "Mathlib", "hypotheses": [], "conclusion": "¬ (∀ (a b : ℂ), b ≠ 0 → ∃ c : ℚ, a * b = (c : ℂ) * (0:ℂ) * b)", "proof": "by\n  intro h\n  obtain ⟨c, hc⟩ := h 1 1 one_ne_zero\n  simp at hc"}

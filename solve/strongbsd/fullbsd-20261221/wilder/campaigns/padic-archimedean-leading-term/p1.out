@@ -1,0 +1,24 @@
+VER [2, 13, 3] ONCURVE [1, 1] TORS [4, [2, 2], [[-34, 0], [0, 0]]] TAM 32 N 18496
+REG 7.0996751824033547122226999226893015923 OMEGA 0.44967916072332559774726870518643047885 LD2 6.3851519548627282465954019139740544139
+P 5 VREGP 2 REGP 3*5^2 + 4*5^3 + 2*5^4 + 5^6 + 3*5^8 + 4*5^9 + 4*5^11 + 5^12 + O(5^14)
+P 13 VREGP 2 REGP 7*13^2 + 11*13^3 + 11*13^4 + 9*13^6 + 11*13^7 + 6*13^8 + 13^9 + 13^10 + 3*13^12 + 7*13^13 + O(13^14)
+P 29 VREGP 2 REGP 7*29^2 + 26*29^3 + 25*29^4 + 18*29^5 + 5*29^6 + 21*29^7 + 22*29^8 + 26*29^9 + 25*29^10 + 20*29^11 + 29^12 + 7*29^13 + O(29^14)
+P 37 VREGP 2 REGP 2*37^2 + 25*37^3 + 20*37^4 + 31*37^5 + 30*37^6 + 6*37^7 + 28*37^8 + 31*37^9 + 26*37^10 + 29*37^11 + 28*37^12 + 20*37^13 + O(37^14)
+P 41 VREGP 2 REGP 36*41^2 + 26*41^3 + 19*41^4 + 20*41^5 + 29*41^6 + 26*41^7 + 20*41^8 + 16*41^9 + 15*41^10 + 31*41^11 + 27*41^12 + 7*41^13 + O(41^14)
+P 53 VREGP 2 REGP 20*53^2 + 4*53^3 + 47*53^4 + 22*53^5 + 9*53^6 + 32*53^7 + 35*53^8 + 9*53^9 + 3*53^10 + 17*53^11 + 6*53^12 + 29*53^13 + O(53^14)
+P 61 VREGP 3 REGP 42*61^3 + 38*61^4 + 6*61^5 + 9*61^6 + 51*61^7 + 42*61^8 + 42*61^9 + 47*61^10 + 20*61^11 + 18*61^12 + 14*61^13 + O(61^14)
+P 73 VREGP 2 REGP 4*73^2 + 21*73^3 + 2*73^4 + 71*73^5 + 30*73^6 + 32*73^7 + 8*73^8 + 66*73^9 + 44*73^10 + 43*73^11 + 2*73^12 + 72*73^13 + O(73^14)
+P 89 VREGP 2 REGP 88*89^2 + 54*89^3 + 81*89^4 + 79*89^5 + 37*89^6 + 69*89^7 + 68*89^8 + 73*89^9 + 12*89^10 + 55*89^11 + 56*89^12 + 38*89^13 + O(89^14)
+P 97 VREGP 2 REGP 2*97^2 + 17*97^3 + 30*97^4 + 44*97^5 + 79*97^6 + 39*97^7 + 25*97^8 + 50*97^9 + 36*97^10 + 23*97^11 + 37*97^12 + 93*97^13 + O(97^14)
+PBSDERR 5 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 13 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 29 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 37 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 41 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 53 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 61 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 73 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 89 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+PBSDERR 97 error("the PARI stack overflows !\n  current stack size: 1000000000 (953.674 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+Have fun!
+EVENT EXEC {"cmd": "cat > /tmp/p1.gp <<'XX'\nE=ellinit([0,0,0,-1156,0]); G=[[-16,120],[-2,48]];\nprint(\"VER \",version(),\" ONCURVE \",[ellisoncurve(E,g)|g<-G],\" TORS \",elltors(E),\" TAM \",elltamagawa(E),\" N \",ellglobalred(E)[", "rc": 0}

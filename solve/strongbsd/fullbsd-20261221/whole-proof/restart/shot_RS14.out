@@ -1,0 +1,41 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS14a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS14b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS14c_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS14d_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS14e_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS14f_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS14g_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS14h_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS14a_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (9): Q4a_tangent_witness Q4a_tangent_sum Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS14a_fullBSD_Q.lean:2344:12: error: unsolved goals ⊢ Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)`
+== RS14b_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (9): Q4a_tangent_witness Q4a_tangent_sum Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS14b_fullBSD_Q.lean:2343:12: error: unsolved goals ⊢ Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)`
+== RS14c_fullBSD_Q.lean errors=4 seams=0 EXIT 1
+  HOLES (7): Q4a_tangent_witness Q4a_tangent_sum Q4a_tangent_nonsingular Q4a_sep_continuous_add Q4a_compact Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS14c_fullBSD_Q.lean:2343:12: error: unsolved goals ⊢ Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)`
+== RS14d_fullBSD_Q.lean errors=4 seams=0 EXIT 1
+  HOLES (7): Q4a_tangent_witness Q4a_tangent_sum Q4a_tangent_nonsingular Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS14d_fullBSD_Q.lean:2343:12: error: unsolved goals ⊢ Fin 3 → ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)`
+== RS14e_fullBSD_Q.lean errors=7 seams=0 EXIT 1
+  HOLES (12): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_tangent_witness Q4a_tangent_sum Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime
+KERNEL: `RS14e_fullBSD_Q.lean:2134:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== RS14f_fullBSD_Q.lean errors=8 seams=0 EXIT 1
+  HOLES (10): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_tangent_witness Q4a_tangent_sum Q4a_tangent_nonsingular Q4a_sep_continuous_add Q4a_compact Q2a_p_part_every_prime
+KERNEL: `RS14f_fullBSD_Q.lean:2134:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== RS14g_fullBSD_Q.lean errors=7 seams=0 EXIT 1
+  HOLES (12): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_tangent_witness Q4a_tangent_sum Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime
+KERNEL: `RS14g_fullBSD_Q.lean:2134:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== RS14h_fullBSD_Q.lean errors=8 seams=0 EXIT 1
+  HOLES (10): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_tangent_witness Q4a_tangent_sum Q4a_tangent_nonsingular Q4a_compact Q4a_E0_open Q2a_p_part_every_prime
+KERNEL: `RS14h_fullBSD_Q.lean:2134:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+WALL 136.6s for 8 files

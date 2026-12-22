@@ -1,0 +1,54 @@
+{
+ "name": "wilder-wilder-bsd-rank2-twisted-height-identity",
+ "type": "vast",
+ "cpu": true,
+ "root_gb": 40,
+ "uses": {
+  "gpus": 0,
+  "ram_gb": 16,
+  "cores": 4
+ },
+ "apt": [
+  "git",
+  "curl",
+  "ca-certificates",
+  "openssh-server"
+ ],
+ "files": [
+  "oracle/evidence/msl-machine/campaigns/wilder-wilder-bsd-rank2-twisted-height-identity/box_key.pub",
+  "oracle/evidence/msl-machine/campaigns/wilder-wilder-bsd-rank2-twisted-height-identity/box_lakefile.lean",
+  "oracle/evidence/msl-machine/campaigns/wilder-wilder-bsd-rank2-twisted-height-identity/contract.json",
+  "oracle/tools/msl_lean_cable.py",
+  "oracle/kbk/engine/lean_bridge.py"
+ ],
+ "venv": [
+  "numpy",
+  "sympy",
+  "networkx"
+ ],
+ "run": [
+  "mkdir -p /root/.ssh && cat oracle/evidence/msl-machine/campaigns/wilder-wilder-bsd-rank2-twisted-height-identity/box_key.pub >> /root/.ssh/authorized_keys && chmod 600 /root/.ssh/authorized_keys",
+  "curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /root/elan-init.sh && sh /root/elan-init.sh -y --default-toolchain none > out/elan.txt 2>&1",
+  "export PATH=/root/.elan/bin:$PATH",
+  "mkdir -p /root/wbox && cd /root/wbox && git init -q && git remote add origin https://github.com/leanprover-community/mathlib4.git; n=0; until git fetch -q --depth 1 origin d13f23b723b8a846827a245b89c10fc7d3f11612 > /root/job/out/clone.txt 2>&1 || [ $n -ge 5 ]; do n=$((n+1)); sleep 5; done; git checkout -q FETCH_HEAD && git rev-parse HEAD > /root/job/out/mathlib_commit.txt; cd /root/job",
+  "ln -sfn /root/wbox /root/proofs && mkdir -p /root/wbox/.lake/packages && ln -sfn /root/wbox /root/wbox/.lake/packages/mathlib",
+  "cd /root/proofs && { elan toolchain install \"$(cat lean-toolchain)\" >> /root/job/out/elan.txt 2>&1 || echo ELAN_FAILED >> /root/job/out/progress.txt; }; n=0; until lake exe cache get > /root/job/out/cache.txt 2>&1; do n=$((n+1)); [ $n -ge 4 ] && { echo CACHE_FAILED >> /root/job/out/progress.txt; tail -20 /root/job/out/cache.txt >> /root/job/out/progress.txt; break; }; sleep 5; done; cd /root/job; test -f /root/proofs/.lake/build/lib/lean/Mathlib.olean || (exit 1)",
+  "if test -f /root/proofs/.lake/build/lib/lean/Mathlib.olean; then touch /root/READY && echo READY >> out/progress.txt; else touch /root/SETUP_FAILED && echo SETUP_FAILED >> out/progress.txt; fi",
+  "while [ ! -f /root/STOP ]; do sleep 15; done"
+ ],
+ "provider": "vast",
+ "needs": {
+  "cores": 4,
+  "ram_gb": 16,
+  "disk_gb": 40,
+  "max_usd_h": 0.15
+ },
+ "ref_hours": 4.0,
+ "fixed_hours": true,
+ "gb_down": 6,
+ "gb_up": 0.2,
+ "no_interrupt": true,
+ "max_out_waiver": "a Lean kernel box idles between rounds by design; the agent submits proofs",
+ "math_topic": "none",
+ "math_none_reason": "Lean kernel box: compiles submitted Lean proofs against Mathlib; it loads, serves or measures no model, so no serving-census theorem applies to the run"
+}

@@ -1,0 +1,14 @@
+ast):
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\msl_lean_cable.py", line 889, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\msl_lean_cable.py", line 881, in main
+    r = run_obligation(spec, a.timeout,
+                      engine=False if a.no_engine else bool(spec.get("engine", True)))
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\msl_lean_cable.py", line 506, in run_obligation
+    src_template = lower(spec)
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\msl_lean_cable.py", line 104, in lower
+    raise ValueError("obligation id must match %s" % _ID_RE.pattern)
+ValueError: obligation id must match ^[A-Za-z0-9_-]{1,64}$
+
+NO RECEIPT for FullBSDQ.Frontier.E5077_twisted_height_identity (kernel demand stays owed)

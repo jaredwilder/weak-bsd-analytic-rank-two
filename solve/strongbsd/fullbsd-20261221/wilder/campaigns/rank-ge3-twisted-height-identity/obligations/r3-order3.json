@@ -1,0 +1,1 @@
+{"id": "wilder-bsd-r3-twist-order3", "imports": "Mathlib", "hypotheses": ["(L LD : ℂ → ℂ)", "(hf : MeromorphicAt L 1)", "(hg : MeromorphicAt LD 1)", "(h3 : meromorphicOrderAt L 1 = (3 : ℤ))", "(h0 : meromorphicOrderAt LD 1 = (0 : ℤ))"], "conclusion": "meromorphicOrderAt (L * LD) 1 = (3 : ℤ)", "proof": "by\n  rw [meromorphicOrderAt_mul hf hg, h3, h0]\n  rfl"}

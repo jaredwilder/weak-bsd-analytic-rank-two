@@ -1,0 +1,118 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r2-E34-descent-Q",
+ "spec": {
+  "id": "wilder-bsd-r2-E34-descent-Q",
+  "imports": "Mathlib",
+  "hypotheses": [],
+  "conclusion": "(-2:\u2124) = -2 * 1^2 \u2227 (-2:\u2124) - 34 = -1 * 6^2 \u2227 (-2:\u2124) + 34 = 2 * 4^2",
+  "proof": "by norm_num"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(decider grind_wrap certificate)",
+   "status": "VERIFIED",
+   "seconds": 40.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_SEALED"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "cid": "dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_descent_Q-20261221T201558",
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_descent_Q-20261221T201558\\dance_cable_wilder_bsd_r2_E34_descent_Q.lean"
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r2-E34-descent-Q\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-E34-descent-Q.lean\n  THEOREMS msl_wilder_bsd_r2_E34_descent_Q\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (decider grind_wrap certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_SEALED\n  DECIDE PROVED via grind_wrap trust TRUSTED\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r2_E34_descent_Q.lean\n  SPEAKER_WORK NONE (the grind_wrap decider settled it; the speaker proof was not used)",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_SEALED",
+  "errors": [],
+  "statement": "(-2:\u2124) = -2 * 1^2 \u2227 (-2:\u2124) - 34 = -1 * 6^2 \u2227 (-2:\u2124) + 34 = 2 * 4^2",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "grind_wrap",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  grind"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "(-2:\u2124) = -2 * 1^2 \u2227 (-2:\u2124) - 34 = -1 * 6^2 \u2227 (-2:\u2124) + 34 = 2 * 4^2",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r2_E34_descent_Q",
+    "statement": "dance target cable-wilder-bsd-r2-E34-descent-Q || LEAN: (-2:\u2124) = -2 * 1^2 \u2227 (-2:\u2124) - 34 = -1 * 6^2 \u2227 (-2:\u2124) + 34 = 2 * 4^2",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_descent_Q-20261221T201558",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r2_E34_descent_Q.lean",
+    "banked_at": "2026-12-22T04:16:14Z",
+    "sha": "df24dd5730c3d379236ae0f557e7ca3bb9bcd74658560bbb672372fa1ae33036"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_descent_Q-20261221T201558",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_descent_Q-20261221T201558\\dance_cable_wilder_bsd_r2_E34_descent_Q.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_descent_Q-20261221T201558\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  },
+  "speaker_work": "NONE (the grind_wrap decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-12-22T04:16:17Z"
+}

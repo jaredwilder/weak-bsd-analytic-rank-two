@@ -1,0 +1,9 @@
+MSL_DIALECT v2.2
+MSL_PROFILE MSL-F
+NODE ROUTE conductor + BSD arithmetic side, E34 and E41
+NODE SHOT N(E34)=18496=2^6*17^2 ; N(E41)=53792=2^5*41^2 ; Sha*prod c/tors^2 = 1*16/16 = 1 (E34)
+LEAN_RESULT wilder-bsd-r2-E34-cond PENDING batch9
+LEAN_RESULT wilder-bsd-r2-E41-cond PENDING batch9
+LEAN_RESULT wilder-bsd-r2-bsd-ratio-E34 PENDING batch9
+NODE WALL analytic side L''(E,1)/2 = 1*Omega*Reg needs rank-2 GZ ; OPEN
+NEXT_MOVE E41 generators to kernel

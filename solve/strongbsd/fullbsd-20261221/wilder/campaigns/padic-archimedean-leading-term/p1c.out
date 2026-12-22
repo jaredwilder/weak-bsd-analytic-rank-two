@@ -1,0 +1,10 @@
+[0;31m  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).[0m
+[0;31m  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).[0m
+[0;31m  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).[0m
+[0;31m  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).[0m
+[0;31m  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).[0m
+[0;31m  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).[0m
+[0;31m  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).[0m
+[0;31m  ***   Warning: new maximum stack size = 3000000512 (2861.023 Mbytes).[0m
+Have fun!
+EVENT EXEC {"cmd": "echo 5 13 29 37 41 53 61 73 | tr ' ' '\\n' | xargs -P 8 -I{} sh -c 'echo \"default(parisizemax,3000000000);E=ellinit([0,0,0,-1156,0]);print(\\\"PBSD {} \\\",ellpadicbsd(E,{},2))\" | timeout 2400 gp -q 2>&1'", "rc": 0}

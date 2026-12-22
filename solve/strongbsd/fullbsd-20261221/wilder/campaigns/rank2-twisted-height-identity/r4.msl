@@ -1,0 +1,8 @@
+MSL_DIALECT v2.2
+MSL_PROFILE MSL-F
+NODE REPAIR P1 PARI ellanalyticrank returns L^(r)(E,1) not /r!: L''(E,1)=12.7703039097254564931908 ; L''/2=6.38515195486272824659 matches coordinator
+WORLD_RESULT P1 L''(E34,1)/(Omega*Reg)=2.0000000000 (50 digits) => c=2 ; E41 c=2 ; Sha_an*prod c/tors^2 = 1*16/16 RECEIPT gp-local
+WORLD_RESULT P1 E34_twisted_height_identity numeric: L''(E_K,1)=2*Omega*Reg*L(E^D,1) D in {-8,-20,-24,-68,-84}
+LEAN_RESULT wilder-bsd-r2-E34-twisted-of-rat KERNEL_CHECKED constant 4 -> refire with H_rat : L''(1)=2*Omega*Reg
+NODE WALL identity on E34 <=> H_rat (exact L'' value) ; no Lean object computes L''(E34,1) ; B11 open rank-2 BSD
+NEXT_MOVE shot at H_rat itself: real-analytic L'' as Hecke series, interval bound only, rationality not reachable

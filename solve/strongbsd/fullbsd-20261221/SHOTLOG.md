@@ -94,3 +94,42 @@ Wilder slug: none. Inside /solve, the attack IS the campaign (the /solve door: "
 - shot.py 19:22 (64s): T46a_fullBSD_Q.lean errors=11 seams=0
 - T45a/T46a: gram_change_of_basis PROVED (torsion-blind pairing via canonicalHeight_add_torsion; P i = Sum_j M i j Q j mod tors by Basis.sum_repr + finCongr reindex; Gram(P) = M G M^T entrywise; det M != 0 from independence via exists_vecMul_eq_zero_iff; det reindex by det_submatrix_equiv_self). New finrank_quotient_torsion lemma. Rank-2 call chains hr2. T46a = 11 errors, 0 seams: Gram_index_sq closed at EVERY rank, no holes inside gram_index_sq_any_rank.
 - shot.py 19:27 (65s): RS1_fullBSD_Q.lean errors=11 seams=0
+- shot.py 19:31 (95s): RS2a_fullBSD_Q.lean errors=7 seams=0; RS2b_fullBSD_Q.lean errors=8 seams=0; RS2c_fullBSD_Q.lean errors=11 seams=0; RS2d_fullBSD_Q.lean errors=8 seams=0
+- RS2a-d (restart step 2 thinkbigger): RS2a = 7 errors, 0 seams: the whole analytic frontier is ONE hole, Q2a_bsd_leading_formula (c = R*Omega*Reg at every rank; hQ1 follows from it), plus 6 local Tamagawa holes (Q4a add_coords/tangent/topology x2). RS2b = 8 (p-part at every prime as the frontier, ranks kept). RS2c = 11 (rank-2 core on L itself, twist removed). RS2d = 8 (one uniform rationality hole + Q2a).
+- shot.py 19:34 (58s): RS3a_fullBSD_Q.lean errors=8 seams=0
+- shot.py 19:35 (59s): RS3a_fullBSD_Q.lean errors=8 seams=0
+- shot.py 19:37 (60s): RS3a_fullBSD_Q.lean errors=8 seams=0
+- shot.py 19:40 (59s): RS4a_fullBSD_Q.lean errors=8 seams=0
+- RS4a (restart kbk process r1): 8 errors, 0 seams. Coordinate step over K_v: the add_map_of_reflect block left the original goal as refine_1 (no hc in context, no new hole) - block did not take; next: explicit algebraMap types. shot.py --brief born (one screen, no pipe).
+- shot.py 19:44 (91s): RS5a_fullBSD_Q.lean errors=9 seams=0; RS5b_fullBSD_Q.lean errors=8 seams=0; RS5c_fullBSD_Q.lean errors=8 seams=0; RS5d_fullBSD_Q.lean errors=9 seams=0
+- shot.py 19:46 (62s): RS5e_fullBSD_Q.lean errors=9 seams=0
+- shot.py 19:47 (61s): RS5f_fullBSD_Q.lean errors=9 seams=0
+- shot.py 19:49 (62s): RS5g_fullBSD_Q.lean errors=8 seams=0
+- RS5a-g (restart step 4 thinkbigger): RS5g = 8 errors, 0 seams, all named. Rank-0 formula now on the reals: (L 1).re = Sha*prod c/tors^2*Omega (imaginary part closed: L(E,1) real + pow_two). Positive-rank formula on OpenAI points: Q2a_formula_on_OAI_points (c*n^2 = R*Omega*det Gram(P)). K_v coordinate step takes with explicit algebraMap types: only the equivalence-over-K case left.
+- shot.py 19:54 (100s): RS6a_fullBSD_Q.lean errors=10 seams=2; RS6b_fullBSD_Q.lean errors=5 seams=1; RS6c_fullBSD_Q.lean errors=10 seams=2; RS6d_fullBSD_Q.lean errors=10 seams=2; RS6e_fullBSD_Q.lean errors=5 seams=1
+- shot.py 19:56 (80s): RS7a_fullBSD_Q.lean errors=6 seams=0; RS7b_fullBSD_Q.lean errors=5 seams=2; RS7c_fullBSD_Q.lean errors=6 seams=0
+- RS6a-e/RS7a-c (restart step 5 impossible): add_map_by_equiv + add_map_by_equiv_second (generic, any ring maps) compile. K-witness route NOT YET: RS7a 6 errors but refine_1/e'_4 are the ORIGINAL two local goals (new tactic lines ran on other goals) - not a closure. RS7b literature form (rationality + p-part) 5 errors with a W-placeholder seam. Wall receipt: pinned Mathlib EllipticCurve has 0 files mentioning TopologicalSpace.
+- shot.py 19:59 (85s): RS8a_fullBSD_Q.lean errors=8 seams=4; RS8b_fullBSD_Q.lean errors=4 seams=2; RS8c_fullBSD_Q.lean errors=8 seams=4
+- shot.py 20:01 (81s): RS9a_fullBSD_Q.lean errors=8 seams=4; RS9b_fullBSD_Q.lean errors=8 seams=0; RS9c_fullBSD_Q.lean errors=4 seams=2
+- shot.py 20:03 (82s): RS10a_fullBSD_Q.lean errors=8 seams=0; RS10b_fullBSD_Q.lean errors=8 seams=4; RS10c_fullBSD_Q.lean errors=4 seams=0
+- shot.py 20:06 (70s): RS11a_fullBSD_Q.lean errors=3 seams=0; RS11b_fullBSD_Q.lean errors=6 seams=0
+- RS8-RS11 (restart step 6 thinkbigger): RS11a = 3 errors, 0 seams. K_v coordinate step CLOSED (witness by K-equivalence, add_map_by_equiv rewritten directly, congr, Algebra Q K_v Subsingleton). Holes: literature-form frontier (rationality + p-part), Q4a_K_equiv_reduces (true for primitive reps), Q4a_tangent_reflect (FALSE as framed - needs pi-rescaled primitive witness, master Fix A), topology quartet.
+- shot.py 20:10 (133s): RS12a_fullBSD_Q.lean errors=3 seams=0; RS12b_fullBSD_Q.lean errors=4 seams=0; RS12c_fullBSD_Q.lean errors=4 seams=0; RS12d_fullBSD_Q.lean errors=3 seams=0; RS12e_fullBSD_Q.lean errors=7 seams=0; RS12f_fullBSD_Q.lean errors=7 seams=0; RS12g_fullBSD_Q.lean errors=8 seams=0; RS12h_fullBSD_Q.lean errors=7 seams=0
+- RS12a-h (restart step 7 jspace, 8 routes, 0 seams all): residue-witness moves the false fact to the K side (res_equiv_lifts false in tangent case; res_inequiv_lifts true); discrete topology closes topology+E0_open (compact left, false for infinite E(K_v)); indiscrete closes topology+continuity (compact+E0_open left); per-rank rationality = M8a + GZ r1 (classical) + GZ r2/r3 (frontier). Gram any-rank axioms receipt in RS12d.
+- shot.py 20:15 (82s): RS13a_fullBSD_Q.lean errors=3 seams=0; RS13b_fullBSD_Q.lean errors=3 seams=0; RS13c_fullBSD_Q.lean errors=3 seams=0; RS13d_fullBSD_Q.lean errors=3 seams=0
+- RS13a-d (restart step 8 thinkbigger): Q4a_K_equiv_reduces CLOSED (both sites): generic equiv_map_of_field_equiv (K-equivalence of primitive reps descends through any ring map; unit = image of P j * (Q j)^-1) + exists_isUnit_of_nonsingular_residue (nonsingular reduction => primitive). RS13a 3 errors 0 seams; holes = tangent_reflect (false as framed), topology quartet, rationality, p-part. RS13c closes res_inequiv_lifts on the residue-witness route.
+- shot.py 20:19 (137s): RS14a_fullBSD_Q.lean errors=3 seams=0; RS14b_fullBSD_Q.lean errors=3 seams=0; RS14c_fullBSD_Q.lean errors=4 seams=0; RS14d_fullBSD_Q.lean errors=4 seams=0; RS14e_fullBSD_Q.lean errors=7 seams=0; RS14f_fullBSD_Q.lean errors=8 seams=0; RS14g_fullBSD_Q.lean errors=7 seams=0; RS14h_fullBSD_Q.lean errors=8 seams=0
+- RS14a-h (restart step 9 jspace): tangent case split off BEFORE the witness (htan := res-equiv and not K-equiv); non-tangent branch closes h2 by htan; tangent branch = true VII.2.1 holes (witness, its K class, nonsingular reduction). RS14a 3 errors 0 seams, NO false hole left. Topology/per-rank variants all 0 seams.
+- shot.py 20:22 (74s): RS15a_fullBSD_Q.lean errors=4 seams=2; RS15b_fullBSD_Q.lean errors=4 seams=2; RS15c_fullBSD_Q.lean errors=4 seams=1
+- shot.py 20:24 (66s): RS16a_fullBSD_Q.lean errors=3 seams=0; RS16b_fullBSD_Q.lean errors=3 seams=1
+- RS15a-c/RS16a-b (restart step 10 thinkbigger): add_eq_smul_of_not_equiv (generic, orientation fixed) closes the tangent case K-side: class of K-sum = class of primitive part w of addXYZ q1 q2 (d unit in K). RS16a 3 errors 0 seams; tangent branch now = Q4a_primitive_part (DVR fact) + Q4a_tangent_nonsingular (VII.2.1). multi-line obtain := ?hole hid Q4a_primitive_part in RS15c (fixed via have).
+- shot.py 20:26 (63s): RS17a_fullBSD_Q.lean errors=7 seams=0
+- shot.py 20:29 (57s): RS18a_fullBSD_Q.lean errors=3 seams=0
+- RS18a (kbk process r1): 3 errors 0 seams; add_eq_smul_of_not_equiv + exists_isUnit_of_nonsingular_residue axioms = [propext, Classical.choice, Quot.sound]. shot.py lint: multi-line obtain holes now flagged (RS15c positive control).
+- shot.py 20:31 (56s): RS19a_fullBSD_Q.lean errors=4 seams=1
+- shot.py 20:32 (55s): RS19b_fullBSD_Q.lean errors=3 seams=0
+- RS19a/b (kbk process r1 shot): exists_primitive_factor PROVED (DVR: nonzero vector = pi^n * primitive; min exponent over nonzero coords). RS19b 3 errors 0 seams; Q4a_primitive_part replaced by Q4a_chord_ne_zero (chord point of two distinct K-points is nonzero).
+- shot.py 20:35 (78s): RS20a_fullBSD_Q.lean errors=3 seams=0; RS20b_fullBSD_Q.lean errors=5 seams=2; RS20c_fullBSD_Q.lean errors=5 seams=2
+- shot.py 20:36 (63s): RS21a_fullBSD_Q.lean errors=8 seams=7; RS21b_fullBSD_Q.lean errors=8 seams=7
+- shot.py 20:38 (65s): RS22a_fullBSD_Q.lean errors=3 seams=0; RS22b_fullBSD_Q.lean errors=3 seams=0
+- RS20-RS22 (restart step 12 thinkbigger): addXYZ_ne_zero_of_map proved (two nonsingular inequivalent K-points: their sum is nonsingular, zero vector never is); nonsingularity over K read off P, Q (nonsingularLift_iff + convert + congr + Subsingleton, one-line blocks). RS22a 3 errors 0 seams, lint clean; tangent case = Q4a_tangent_nonsingular only.

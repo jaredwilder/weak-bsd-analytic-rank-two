@@ -20,6 +20,7 @@ WALL_SLUGS = {  # frontier hole prefix -> the Wilder campaign slug that must exi
     "GZ_on_OAI_points_r3": "wilder-bsd-rank-ge3-twisted-height-identity",
     "M8b3": "wilder-bsd-rank-ge3-twisted-height-identity",
     "Q2a": "wilder-bsd-padic-archimedean-leading-term",
+    "leading_ratio_rational": "wilder-bsd-rank2-twisted-height-identity",   # RS11a: rationality at every rank (r>=2 open; rank-3 campaign feeds it too)
 }
 
 

@@ -1,0 +1,16 @@
+LEAN_RESULT E34_padic_regulator_ne_zero
+  FORMAL_STATUS KERNEL_CHECKED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_E34_padic_regulator_ne_zero.lean
+  THEOREMS msl_E34_padic_regulator_ne_zero
+  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)
+  AXIOMS Classical.choice, Quot.sound, propext
+  TACTIC (decider grind_wrap certificate)
+  BUDGET 900s:KERNEL_CHECKED
+  FAILURE NONE
+  ENGINE DECIDER_SEALED
+  DECIDE PROVED via grind_wrap trust TRUSTED
+  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_E34_padic_regulator_ne_zero.lean
+  SPEAKER_WORK NONE (the grind_wrap decider settled it; the speaker proof was not used)
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\E34_padic_regulator_ne_zero.cable.json
+
+EVENT KERNEL {"id": "E34_padic_regulator_ne_zero", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}

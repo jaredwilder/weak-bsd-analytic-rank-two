@@ -1,0 +1,70 @@
+{
+ "shot": "RS19b",
+ "t": "20:32:47",
+ "errors": 3,
+ "all_named": true,
+ "classical": [
+  {
+   "hole": "Q4a_E0_open",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "Gemini intTop / compactSpace_intTop / IsOpen nonsingularReduction / chord formulas; continuity of + still ... in Gemini"
+  },
+  {
+   "hole": "Q4a_compact",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "Gemini intTop / compactSpace_intTop / IsOpen nonsingularReduction / chord formulas; continuity of + still ... in Gemini"
+  },
+  {
+   "hole": "Q4a_sep_continuous_add",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "Gemini intTop / compactSpace_intTop / IsOpen nonsingularReduction / chord formulas; continuity of + still ... in Gemini"
+  },
+  {
+   "hole": "Q4a_topology",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "Gemini intTop / compactSpace_intTop / IsOpen nonsingularReduction / chord formulas; continuity of + still ... in Gemini"
+  }
+ ],
+ "frontier": [
+  {
+   "hole": "Q2a_p_part_every_prime",
+   "cls": "FRONTIER",
+   "file": null,
+   "cost": "FRONTIER",
+   "closer": "given M8b: p-adic <-> archimedean leading-term comparison (equivariant TNC) + Reg_p != 0; r<=1 Kato/SU/JSW",
+   "campaign": "wilder-bsd-padic-archimedean-leading-term",
+   "campaign_exists": true,
+   "wp": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-padic-archimedean-leading-term.md",
+   "wp_lint": true
+  }
+ ],
+ "unmapped": [
+  {
+   "hole": "Q4a_chord_ne_zero",
+   "cls": "UNMAPPED",
+   "file": null,
+   "cost": "?",
+   "closer": "add a ROUTE row"
+  },
+  {
+   "hole": "Q4a_tangent_nonsingular",
+   "cls": "UNMAPPED",
+   "file": null,
+   "cost": "?",
+   "closer": "add a ROUTE row"
+  }
+ ],
+ "counts": {
+  "frontier_open": 1,
+  "classical_open": 4,
+  "total_open": 7
+ }
+}
