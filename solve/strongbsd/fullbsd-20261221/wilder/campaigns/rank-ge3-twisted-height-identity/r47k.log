@@ -1,0 +1,16 @@
+LEAN_RESULT wilder-bsd-r47-any-order
+  FORMAL_STATUS KERNEL_CHECKED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r47-any-order.lean
+  THEOREMS msl_wilder_bsd_r47_any_order
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_CHECKED
+  FAILURE NONE
+  ENGINE OLD_PATH+SEAL
+  DECIDE NO_DECIDER
+  NAME_GATE UNKNOWN_NAMES
+  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r47_any_order.lean
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\wilder-bsd-r47-any-order.cable.json
+
+EVENT KERNEL {"id": "wilder-bsd-r47-any-order", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}

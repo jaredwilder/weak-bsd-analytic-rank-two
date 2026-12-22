@@ -1,0 +1,25 @@
+#!/bin/bash
+# OM FIRE (obligation master, /solve 12-22): push whole-proof files to the live campaign box (ssh2:14146, OAI + TauCeti
+# built in /root/oai/lean), fire them in parallel with `lake env lean` (never `lake build`), bring each log home to
+# logs/<stem>.log, print errors + named holes + EXIT per file.  Usage: bash graph/om_fire.sh A_fullBSD_Q.lean B_fullBSD_Q.lean
+set -u
+cd "$(dirname "$0")/.."
+K="$HOME/.ssh/oracle_vast_ed25519"; O=(-q -i "$K" -o StrictHostKeyChecking=no)
+H=root@ssh2.vast.ai; P=14146; D=/root/oai/lean
+# 12-22: a loaded box (load 25 on 12 cores) reset one ssh mid-fire; scp/ssh now retry 4x, 20 s apart
+retry() { for t in 1 2 3 4; do "$@" && return 0; echo "RETRY $t: $1 failed" >&2; sleep 20; done; return 1; }
+O+=(-o ConnectTimeout=30 -o ServerAliveInterval=20)
+retry scp "${O[@]}" -P $P "$@" $H:$D/ || { echo "PUSH FAILED"; exit 2; }
+names=""; for f in "$@"; do names="$names $(basename "$f")"; done
+# 12-22 /kbk process: 3 of 12 fires died loading an olean a concurrent build was rewriting ("object file ... does not
+# exist" / "failed to read file ... .olean.private"). A load race is not a kernel verdict: refire that file after 90 s,
+# up to 3 tries; the verdict printed is the first fire that got past imports.
+RACE="^[^:]*:1:0: error: (object file .* does not exist|failed to read file .*\.olean)"
+retry ssh "${O[@]}" -p $P $H "cd $D; export PATH=/root/.elan/bin:\$PATH; for f in $names; do ( for t in 1 2 3; do timeout 1500 nice -n 5 lake env lean \$f > \${f%.lean}.log 2>&1; echo \"EXIT \$?\" >> \${f%.lean}.log; grep -qE '$RACE' \${f%.lean}.log || break; echo \"RACE try \$t: \$(grep -m1 -oE 'error: .{0,140}' \${f%.lean}.log)\" >> \${f%.lean}.race; sleep 90; done ) & done; wait"
+for f in "$@"; do
+  s=$(basename "${f%.lean}")
+  retry scp "${O[@]}" -P $P $H:$D/$s.log logs/$s.log >/dev/null
+  e=$(grep -cE ': error(\([^)]*\))?:' logs/$s.log)
+  echo "== $s errors=$e $(tail -1 logs/$s.log) holes: $(grep -oE '^case [A-Za-z0-9_]+' logs/$s.log | sort -u | tr '\n' ' ')"
+  grep -m1 -E ': error(\([^)]*\))?:' logs/$s.log | cut -c1-300
+done

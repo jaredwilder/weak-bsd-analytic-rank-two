@@ -1,0 +1,6 @@
+{"statement": "exists q : Q, meromorphicTrailingCoeffAt L 1 = q * E34.period * regulator E34 for E34 : y^2 = x^3 - 1156x (held close FullBSDQ.Frontier.E34_rank2_leading_rational)",
+ "definition_source": "FormalConjectures commit 3858303e (Millennium/BSD.lean) as frozen in Frozen_fullBSD_Q.lean; Birch-Swinnerton-Dyer 1965",
+ "asked_question": "exhibit rational c with L''(E_K,1) = c*Omega*Reg*L(E^D,1) on E34 and prove the rank-2 twisted height identity",
+ "narrower_than_asked": false,
+ "proxy_reason": "this command only rebuilds the OAI library so the frozen statement can elaborate; no computation substitutes for the question",
+ "novel_if": "a kernel proof of the statement with no assumed hypothesis would be new; an elaboration with sorry only certifies the statement typechecks"}

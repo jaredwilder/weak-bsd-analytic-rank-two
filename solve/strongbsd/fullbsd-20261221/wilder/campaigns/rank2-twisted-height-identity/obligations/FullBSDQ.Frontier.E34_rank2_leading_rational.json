@@ -1,6 +1,6 @@
 {
  "id": "FullBSDQ.Frontier.E34_rank2_leading_rational",
- "imports": "OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.EllipticRank.Statement\nimport TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator",
+ "imports": "Mathlib\nimport OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.EllipticRank.Statement\nimport TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator",
  "definitions": "noncomputable def E34 : WeierstrassCurve.Affine ℚ := ⟨0, 0, 0, -1156, 0⟩",
  "hypotheses": [
   "[E34.IsElliptic]",

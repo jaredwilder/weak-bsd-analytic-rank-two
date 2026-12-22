@@ -1,0 +1,247 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r17-order3-lead",
+ "spec": {
+  "id": "wilder-bsd-r17-order3-lead",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(g : \u2102 \u2192 \u2102)",
+   "(hg : AnalyticAt \u2102 g 1)",
+   "(hne : g 1 \u2260 0)"
+  ],
+  "conclusion": "meromorphicTrailingCoeffAt ((fun z : \u2102 => (z - 1) ^ 3) * g) 1 = g 1",
+  "proof": "by\n  have hp : MeromorphicAt (fun z : \u2102 => (z - 1) ^ 3) 1 := ((analyticAt_id.sub analyticAt_const).pow 3).meromorphicAt\n  rw [MeromorphicAt.meromorphicTrailingCoeffAt_mul hp hg.meromorphicAt, AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero hg hne]\n  simp [meromorphicTrailingCoeffAt_id_sub_const]"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[/tmp/oracle_lean_BYDrSW7p.lean:8:2: error: `simp` made no progress]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 32.6,
+   "errors": [
+    "/tmp/oracle_lean_BYDrSW7p.lean:8:2: error: `simp` made no progress"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r17-order3-lead.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 16.0,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r17_order3_lead",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_BYDrSW7p.lean:8:2: error: `simp` made no progress"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r17-order3-lead\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r17-order3-lead.lean\n  THEOREMS msl_wilder_bsd_r17_order3_lead\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[/tmp/oracle_lean_BYDrSW7p.lean:8:2: error: `simp` made no progress]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke\n  ENGINE OLD_PATH\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH",
+  "errors": [],
+  "statement": "\u2200 (g : \u2102 \u2192 \u2102) (hg : AnalyticAt \u2102 g 1) (hne : g 1 \u2260 0), meromorphicTrailingCoeffAt ((fun z : \u2102 => (z - 1) ^ 3) * g) 1 = g 1",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "VARIABLE_TYPE_OUTSIDE_CLASS",
+     "token": "\u2102"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "VARIABLE_TYPE_OUTSIDE_CLASS",
+     "token": "\u2102"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (g : \u2102 \u2192 \u2102) (h"
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NO_COUNTEREXAMPLE_FOUND",
+     "reason": "plausible found none (evidence, not proof)",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 5,
+   "unknown": [
+    "analyticAt_id.sub",
+    "analyticAt_const",
+    "MeromorphicAt.meromorphicTrailingCoeffAt_mul",
+    "AnalyticAt.meromorphicTrailingCoeffAt_of_ne_zero",
+    "meromorphicTrailingCoeffAt_id_sub_const"
+   ],
+   "why": null,
+   "drift": []
+  }
+ },
+ "timestamp": "2026-12-22T11:05:16Z"
+}

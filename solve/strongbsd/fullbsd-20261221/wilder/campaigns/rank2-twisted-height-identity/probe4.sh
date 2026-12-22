@@ -1,0 +1,1 @@
+tail -5 /root/oai-stack.log; ls /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/EllipticRank/Ambient/Foyer/ | head; find /root/oai/lean/.lake/build/lib/lean -name "*.olean.private" | wc -l; find /root/oai/lean/.lake/build/lib/lean -name "*.olean" | wc -l

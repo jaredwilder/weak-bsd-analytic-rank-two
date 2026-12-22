@@ -1,20 +1,22 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Birch and Swinnerton-Dyer in Lean 4: strong BSD over Q to two kernel errors, and kernel-checked weak BSD at analytic rank two"
+title: "Birch and Swinnerton-Dyer in Lean 4: strong BSD over Q to one kernel error, the BSD formula, and kernel-checked weak BSD at analytic rank two"
 abstract: >-
   A whole-theorem Lean 4 proof of FormalConjectures' StrongBSD for every elliptic curve over Q
-  that compiles with two kernel errors, at two named holes: the Birch and Swinnerton-Dyer
-  leading-term formula itself, lim (s-1)^(-r) L(E,s) = Omega Reg |Sha| prod c_p / |E_tors|^2,
-  and continuity of translation on E(Q_p). Analytic continuation, order equal to rank, finiteness
-  of Sha, the chord-and-tangent theory of Silverman Chapter VII in every characteristic, finiteness
-  of every Tamagawa number, compactness of E(Q_p), the Gram index at every rank and the positivity
-  of the leading coefficient are kernel-checked in one 3,666-line file. Kernel-checked lemmas show
-  the frozen limit is the classical identity L^(r)(E,1)/r! = R Omega Reg between two positive
-  reals. Three research campaigns attack the formula with 45 kernel-checked pieces and 60-digit
-  measurements on E34 and 5077a1. Beneath it: twenty-one unconditional curve-specific weak Birch
-  and Swinnerton-Dyer theorems, including six congruent-number curves of analytic rank two
-  (n = 34, 41, 137, 257, 313, 353), kernel-checked from 2 December 2026 with standard axioms only;
-  and fourteen research packages (203 modules) of formal arithmetic geometry.
+  that compiles with one kernel error, and that error is the Birch and Swinnerton-Dyer formula
+  itself, lim (s-1)^(-r) L(E,s) = Omega Reg |Sha| prod c_p / |E_tors|^2, held as six named
+  statements: its rationality and its value at every prime, at rank 0, rank 1 and rank at least 2.
+  Analytic continuation, order equal to rank, finiteness of Sha, the chord-and-tangent theory of
+  Silverman Chapter VII in every characteristic, finiteness of every Tamagawa number, the topology
+  of E(Q_p) including continuity of translation, the Gram index at every rank, the reduction of the
+  limit to L^(r)(E,1)/r!, and the positivity of the leading coefficient, the period and the
+  regulator are kernel-checked in one 4,242-line file with 147 zero-error supporting theorems.
+  Three research campaigns attack the formula with 69 kernel-checked pieces, including the twisted
+  leading term at every order, and 60-digit measurements on E34 and 5077a1. Beneath it: twenty-one
+  unconditional curve-specific weak Birch and Swinnerton-Dyer theorems, including six
+  congruent-number curves of analytic rank two (n = 34, 41, 137, 257, 313, 353), kernel-checked
+  from 2 December 2026 with standard axioms only; and fourteen research packages (203 modules) of
+  formal arithmetic geometry.
 type: software
 authors:
   - family-names: Wilder

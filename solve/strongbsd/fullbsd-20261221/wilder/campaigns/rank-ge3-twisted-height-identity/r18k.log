@@ -1,0 +1,17 @@
+LEAN_RESULT wilder-bsd-r18-chain
+  FORMAL_STATUS KERNEL_CHECKED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r18-chain.lean
+  THEOREMS msl_wilder_bsd_r18_chain
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_CHECKED
+  FAILURE NONE
+  ENGINE OLD_PATH+SEAL
+  DECIDE NO_DECIDER
+  NAME_GATE UNKNOWN_NAMES
+  SEAL NOT_SEALED LIBRARY -
+  SEAL_WHY ['/tmp/oracle_lean_hkVtvluJ.lean:37:42: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce']
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\wilder-bsd-r18-chain.cable.json
+
+EVENT KERNEL {"id": "wilder-bsd-r18-chain", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}

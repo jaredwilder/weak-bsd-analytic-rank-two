@@ -1,0 +1,16 @@
+LEAN_RESULT wilder-bsd-r29-e-b
+  FORMAL_STATUS KERNEL_FAILED
+  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r29-e-b.lean
+  THEOREMS msl_wilder_bsd_r29_e_b
+  BACKEND ssh:root@ssh2.vast.ai
+  AXIOMS Classical.choice, Quot.sound, propext, sorryAx
+  TACTIC (supplied proof)
+  BUDGET 120s:KERNEL_FAILED
+  FAILURE ((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_VfV85ULC.lean:5:196: error: unsolved goals]
+  LAW KERNEL_FAILED does not refute the claim — the FAILURE line names what actually broke
+  ENGINE OLD_PATH
+  DECIDE NO_DECIDER
+  NAME_GATE UNKNOWN_NAMES
+receipt: C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\frontier_formalizer\cable\receipts\wilder-bsd-r29-e-b.cable.json
+
+EVENT KERNEL {"id": "wilder-bsd-r29-e-b", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}

@@ -1,7 +1,9 @@
-314772 /root/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lake build TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.KernelCard
-error: build failed
-FAILED: lake build
-/root/campaign_box_stack.sh: line 11: /root/oai-stack.FAILED: No space left on device
+overlay          40G   34G  6.5G  84% /
+551290 timeout 7000 lake build OAI.NumberTheory.BSD.WeakBSD OAI.NumberTheory.ShaFiniteness.Comparator TauCeti.AlgebraicG
+551291 /root/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lake build OAI.NumberTheory.BSD.WeakBSD OAI.NumberTheory.S
+✔ [14204/14310] Built OAI.NumberTheory.RankCircuits.Hearth.Rewire (24s)
+✔ [14205/14310] Built OAI.NumberTheory.RankCircuits.Glaze.Chain (13s)
+✔ [14206/14310] Built OAI.NumberTheory.RankCircuits.Harp.PaysRow (26s)
+✔ [14207/14310] Built OAI.NumberTheory.RankCircuits.Leaf.NormalSum (19s)
 Have fun!
-ls: cannot access '/root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean': No such file or directory
-EVENT EXEC {"cmd": "bash -s", "rc": 2}
+EVENT EXEC {"cmd": "bash -s", "rc": 0}

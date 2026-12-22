@@ -74,3 +74,121 @@
 {"utc": "2026-12-22T06:05:41Z", "event": "KERNEL", "id": "name-meromorphicTrailingCoeffAt-probe", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
 {"utc": "2026-12-22T06:06:18Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
 {"utc": "2026-12-22T06:06:36Z", "event": "ROUND", "round": 11, "cap": 20, "chars": 669}
+{"utc": "2026-12-22T10:45:19Z", "event": "MARRIAGE_REFUSED", "why": "no new DMSL step receipt since the last accepted round"}
+{"utc": "2026-12-22T10:45:51Z", "event": "ROUND", "round": 12, "cap": 20, "chars": 583}
+{"utc": "2026-12-22T10:48:56Z", "event": "KERNEL", "id": "wilder-bsd-r12-trailing-mul", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T10:49:41Z", "event": "ROUND", "round": 13, "cap": 20, "chars": 443}
+{"utc": "2026-12-22T10:52:45Z", "event": "KERNEL", "id": "wilder-bsd-r13-twisted-identity", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T10:52:59Z", "event": "EXEC", "cmd": "pwd; ls oracle/evidence/solve-strongbsd-20261221/graph 2>&1 | head -30; python3 --version", "rc": 0}
+{"utc": "2026-12-22T10:53:09Z", "event": "EXEC", "cmd": "md5sum oracle/evidence/solve-strongbsd-20261221/graph/full_proof_distance.py oracle/evidence/solve-strongbsd-20261221/graph/route_table.py; cd oracle/evidence/solve-strongbsd-20261221/graph && PYTHONU", "rc": 0}
+{"utc": "2026-12-22T10:53:18Z", "event": "EXEC", "cmd": "cd oracle/evidence/solve-strongbsd-20261221/graph && PYTHONUTF8=1 python3 route_table.py --selftest; echo rc=$?", "rc": 0}
+{"utc": "2026-12-22T10:53:39Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T10:54:04Z", "event": "ROUND", "round": 14, "cap": 20, "chars": 415}
+{"utc": "2026-12-22T10:54:27Z", "event": "EXEC", "cmd": "cd oracle/evidence/solve-strongbsd-20261221/graph && PYTHONUTF8=1 python3 full_proof_distance.py --selftest && PYTHONUTF8=1 python3 route_table.py --selftest; echo rc=$?", "rc": 0}
+{"utc": "2026-12-22T10:55:28Z", "event": "KERNEL", "id": "wilder-bsd-r15-sha-squares", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T10:57:41Z", "event": "KERNEL", "id": "wilder-bsd-r15-sha-squares-b", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T10:58:31Z", "event": "ROUND", "round": 15, "cap": 20, "chars": 455}
+{"utc": "2026-12-22T10:58:31Z", "event": "MINE_DETACHED", "round": 15}
+{"utc": "2026-12-22T10:58:32Z", "event": "ORE", "round": 15, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 15}
+{"utc": "2026-12-22T11:01:36Z", "event": "KERNEL", "id": "wilder-bsd-r16-order3-coeff", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:02:28Z", "event": "ROUND", "round": 16, "cap": 20, "chars": 365}
+{"utc": "2026-12-22T11:05:16Z", "event": "KERNEL", "id": "wilder-bsd-r17-order3-lead", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:05:27Z", "event": "EXEC", "cmd": "grep -rhoE 'theorem [A-Za-z_.]*railingCoeffAt[A-Za-z_.]*' /root/proofs/.lake/packages/mathlib/Mathlib | sort -u | head -40", "rc": 0}
+{"utc": "2026-12-22T11:05:35Z", "event": "EXEC", "cmd": "grep -rn -A4 -E 'theorem (MeromorphicAt.)?meromorphicTrailingCoeffAt_(id_sub_const|pow|fun_pow|zpow)' /root/proofs/.lake/packages/mathlib/Mathlib", "rc": 0}
+{"utc": "2026-12-22T11:07:41Z", "event": "KERNEL", "id": "wilder-bsd-r17-order3-lead-b", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:08:24Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and every new MSL steer was REJECTED by the absorb gate (1) - DMSL learned nothing; steer again until one is ABSORBED"}
+{"utc": "2026-12-22T11:08:44Z", "event": "ROUND", "round": 17, "cap": 20, "chars": 372}
+{"utc": "2026-12-22T11:11:53Z", "event": "KERNEL", "id": "wilder-bsd-r18-chain", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:12:35Z", "event": "ROUND", "round": 18, "cap": 20, "chars": 355}
+{"utc": "2026-12-22T11:13:03Z", "event": "ROUND", "round": 19, "cap": 20, "chars": 334}
+{"utc": "2026-12-22T11:13:29Z", "event": "ROUND", "round": 20, "cap": 20, "chars": 374}
+{"utc": "2026-12-22T11:13:29Z", "event": "MINE_DETACHED", "round": 20}
+{"utc": "2026-12-22T11:13:30Z", "event": "ESCALATED", "at": 20, "cap": 50, "missing": ["ORE P1 VERIFIED", "LEAN FullBSDQ.Frontier.E5077_twisted_height_identity [HARD: no receipt]", "LEAN FullBSDQ.Frontier.E5077_rank3_leading_rational [HARD: no receipt]"]}
+{"utc": "2026-12-22T11:13:30Z", "event": "ORE", "round": 20, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 20}
+{"utc": "2026-12-22T11:13:35Z", "event": "RATCHET_PASS", "round": 20, "gained": {"absorbed_routes": 35, "kernel_checked": 53, "campaign_kernel_checked": 11}}
+{"utc": "2026-12-22T11:13:51Z", "event": "EXEC", "cmd": "grep -rn -A3 -E 'theorem iteratedDeriv(Within)?_(fun_)?mul' /root/proofs/.lake/packages/mathlib/Mathlib", "rc": 0}
+{"utc": "2026-12-22T11:16:33Z", "event": "KERNEL", "id": "wilder-bsd-r21-deriv3-const", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:17:10Z", "event": "ROUND", "round": 21, "cap": 50, "chars": 332}
+{"utc": "2026-12-22T11:19:51Z", "event": "KERNEL", "id": "wilder-bsd-r22-deriv3", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:22:31Z", "event": "KERNEL", "id": "wilder-bsd-r22-deriv3-b", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:25:53Z", "event": "KERNEL", "id": "wilder-bsd-r22-deriv3-c", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:26:14Z", "event": "ROUND", "round": 22, "cap": 50, "chars": 382}
+{"utc": "2026-12-22T11:29:08Z", "event": "KERNEL", "id": "wilder-bsd-r23-deriv3-g", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:32:04Z", "event": "KERNEL", "id": "wilder-bsd-r23-deriv3-g-b", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:35:01Z", "event": "KERNEL", "id": "wilder-bsd-r23-deriv3-g-c", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:38:25Z", "event": "KERNEL", "id": "wilder-bsd-r23-deriv3-g-d", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:38:47Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and every new MSL steer was REJECTED by the absorb gate (1) - DMSL learned nothing; steer again until one is ABSORBED"}
+{"utc": "2026-12-22T11:39:08Z", "event": "ROUND", "round": 23, "cap": 50, "chars": 448}
+{"utc": "2026-12-22T11:42:38Z", "event": "KERNEL", "id": "wilder-bsd-r24-p2-deriv", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:43:17Z", "event": "ROUND", "round": 24, "cap": 50, "chars": 490}
+{"utc": "2026-12-22T11:54:04Z", "event": "ROUND", "round": 25, "cap": 50, "chars": 282}
+{"utc": "2026-12-22T11:54:04Z", "event": "MINE_DETACHED", "round": 25}
+{"utc": "2026-12-22T11:54:05Z", "event": "ORE", "round": 25, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 25}
+{"utc": "2026-12-22T11:54:08Z", "event": "EXEC", "cmd": "cat > /tmp/p1.gp <<'X'\ndefault(realprecision,50); default(parisize,8*10^9);\nE=ellinit([0,0,1,-7,6]);\nG=[[0,2],[1,0],[2,0]]; Reg=matdet(ellheightmatrix(E,G));\nB=ellbsd(E);\nn=0;\nforstep(d=-3,-200,-1, if", "rc": 0}
+{"utc": "2026-12-22T11:56:11Z", "event": "KERNEL", "id": "wilder-bsd-r25-disc-prime", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T11:56:54Z", "event": "ROUND", "round": 26, "cap": 50, "chars": 500}
+{"utc": "2026-12-22T11:56:59Z", "event": "ORE", "round": 26, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 26}
+{"utc": "2026-12-22T11:59:49Z", "event": "KERNEL", "id": "wilder-bsd-r27-twisted-identity-hole", "status": "KERNEL_CHECKED_WITH_DECLARED_SORRY", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:00:09Z", "event": "ROUND", "round": 27, "cap": 50, "chars": 448}
+{"utc": "2026-12-22T12:03:14Z", "event": "KERNEL", "id": "wilder-bsd-r28-rankr", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:03:34Z", "event": "ROUND", "round": 28, "cap": 50, "chars": 331}
+{"utc": "2026-12-22T12:06:56Z", "event": "KERNEL", "id": "wilder-bsd-r29-bridge-r", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:10:12Z", "event": "KERNEL", "id": "wilder-bsd-r29-bridge-r-b", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:12:57Z", "event": "KERNEL", "id": "wilder-bsd-r29-bridge-r-c", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:15:51Z", "event": "KERNEL", "id": "wilder-bsd-r29-e", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:18:55Z", "event": "KERNEL", "id": "wilder-bsd-r29-e-b", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:19:22Z", "event": "EXEC", "cmd": "echo aW1wb3J0IE1hdGhsaWINCg0Kc2V0X29wdGlvbiBhdXRvSW1wbGljaXQgZmFsc2UNCg0KdGhlb3JlbSBtc2xfd2lsZGVyX2JzZF9yMjlfZV9iIChrIDog4oSVKSAoZyA6IOKEgiDihpIg4oSCKSAoaGQgOiBEaWZmZXJlbnRpYWJsZSDihIIgZykgOiBkZXJpdiA", "rc": 1}
+{"utc": "2026-12-22T12:23:21Z", "event": "KERNEL", "id": "wilder-bsd-r29-e-c", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:27:00Z", "event": "KERNEL", "id": "wilder-bsd-r29-bridge-r-d", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:27:36Z", "event": "ROUND", "round": 29, "cap": 50, "chars": 492}
+{"utc": "2026-12-22T12:31:42Z", "event": "EXEC", "cmd": "cat > /tmp/p1.gp <<'X'\ndefault(realprecision,30); default(parisize,8*10^9);\nE=ellinit([0,0,1,-7,6]);\nG=[[0,2],[1,0],[2,0]]; Reg=matdet(ellheightmatrix(E,G));\nB=ellbsd(E);\nn=0;\nforstep(d=-3,-200,-1, if", "rc": 137}
+{"utc": "2026-12-22T12:33:40Z", "event": "KERNEL", "id": "wilder-bsd-r30-rankr-full", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:34:10Z", "event": "ROUND", "round": 30, "cap": 50, "chars": 550}
+{"utc": "2026-12-22T12:34:10Z", "event": "MINE_DETACHED", "round": 30}
+{"utc": "2026-12-22T12:34:11Z", "event": "ORE", "round": 30, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 2, "kills": 0, "witnesses": 0, "demand": 0, "rows": 30}
+{"utc": "2026-12-22T12:34:15Z", "event": "RATCHET_PASS", "round": 30, "gained": {"absorbed_routes": 8, "kernel_checked": 8, "campaign_kernel_checked": 8}}
+{"utc": "2026-12-22T12:35:35Z", "event": "KERNEL", "id": "wilder-bsd-r31-sha-val", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:37:38Z", "event": "KERNEL", "id": "wilder-bsd-r31-sha-val-b", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:38:00Z", "event": "ROUND", "round": 31, "cap": 50, "chars": 444}
+{"utc": "2026-12-22T12:38:34Z", "event": "ROUND", "round": 32, "cap": 50, "chars": 362}
+{"utc": "2026-12-22T12:42:27Z", "event": "KERNEL", "id": "wilder-bsd-r33-product-form", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:42:47Z", "event": "ROUND", "round": 33, "cap": 50, "chars": 305}
+{"utc": "2026-12-22T12:43:14Z", "event": "ROUND", "round": 34, "cap": 50, "chars": 374}
+{"utc": "2026-12-22T12:43:53Z", "event": "EXEC", "cmd": "cat > /tmp/p3e.gp <<'X'\ndefault(realprecision,40); default(parisize,4*10^9);\nE=ellinit([0,0,1,-7,6]); G=[[0,2],[1,0],[2,0]]; Reg=matdet(ellheightmatrix(E,G)); B=ellbsd(E);\nforeach([-3,-4,-7,-40,-47],d", "rc": 0}
+{"utc": "2026-12-22T12:50:52Z", "event": "KERNEL", "id": "wilder-bsd-r35-p4-d7", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:51:15Z", "event": "ROUND", "round": 35, "cap": 50, "chars": 501}
+{"utc": "2026-12-22T12:51:15Z", "event": "MINE_DETACHED", "round": 35}
+{"utc": "2026-12-22T12:51:16Z", "event": "ORE", "round": 35, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 2, "kills": 0, "witnesses": 0, "demand": 0, "rows": 35}
+{"utc": "2026-12-22T12:54:39Z", "event": "KERNEL", "id": "wilder-bsd-r36-rational-ratio", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T12:55:20Z", "event": "ROUND", "round": 36, "cap": 50, "chars": 353}
+{"utc": "2026-12-22T12:55:44Z", "event": "ROUND", "round": 37, "cap": 50, "chars": 273}
+{"utc": "2026-12-22T12:56:04Z", "event": "ROUND", "round": 38, "cap": 50, "chars": 321}
+{"utc": "2026-12-22T12:59:06Z", "event": "KERNEL", "id": "wilder-bsd-r39-uniform-c", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T13:02:37Z", "event": "KERNEL", "id": "wilder-bsd-r39-uniform-c-b", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T13:03:21Z", "event": "ROUND", "round": 39, "cap": 50, "chars": 417}
+{"utc": "2026-12-22T13:03:41Z", "event": "ROUND", "round": 40, "cap": 50, "chars": 292}
+{"utc": "2026-12-22T13:03:41Z", "event": "MINE_DETACHED", "round": 40}
+{"utc": "2026-12-22T13:03:42Z", "event": "ORE", "round": 40, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 2, "kills": 0, "witnesses": 0, "demand": 0, "rows": 40}
+{"utc": "2026-12-22T13:03:46Z", "event": "RATCHET_PASS", "round": 40, "gained": {"absorbed_routes": 9, "kernel_checked": 5, "campaign_kernel_checked": 5}}
+{"utc": "2026-12-22T13:07:39Z", "event": "KERNEL", "id": "wilder-bsd-r40-defect", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T13:08:06Z", "event": "ROUND", "round": 41, "cap": 50, "chars": 339}
+{"utc": "2026-12-22T13:08:33Z", "event": "ROUND", "round": 42, "cap": 50, "chars": 401}
+{"utc": "2026-12-22T13:08:49Z", "event": "ROUND", "round": 43, "cap": 50, "chars": 363}
+{"utc": "2026-12-22T13:09:07Z", "event": "IDLE_REFUSED", "why": "4 short rounds in 61s with no kernel/metric/box work between them"}
+{"utc": "2026-12-22T13:13:53Z", "event": "KERNEL", "id": "wilder-bsd-r44-order3-factor", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T13:14:27Z", "event": "ROUND", "round": 44, "cap": 50, "chars": 447}
+{"utc": "2026-12-22T13:19:33Z", "event": "KERNEL", "id": "wilder-bsd-r45-order3-lead", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T13:19:54Z", "event": "ROUND", "round": 45, "cap": 50, "chars": 367}
+{"utc": "2026-12-22T13:19:54Z", "event": "MINE_DETACHED", "round": 45}
+{"utc": "2026-12-22T13:19:55Z", "event": "ORE", "round": 45, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 2, "kills": 0, "witnesses": 0, "demand": 0, "rows": 45}
+{"utc": "2026-12-22T13:24:14Z", "event": "KERNEL", "id": "wilder-bsd-r46-lead-nonzero", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T13:24:37Z", "event": "ROUND", "round": 46, "cap": 50, "chars": 352}
+{"utc": "2026-12-22T13:28:58Z", "event": "KERNEL", "id": "wilder-bsd-r47-any-order", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T13:29:17Z", "event": "ROUND", "round": 47, "cap": 50, "chars": 286}
+{"utc": "2026-12-22T13:29:39Z", "event": "ROUND", "round": 48, "cap": 50, "chars": 441}
+{"utc": "2026-12-22T13:34:21Z", "event": "KERNEL", "id": "wilder-bsd-r49-deriv-lead", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T13:35:40Z", "event": "ROUND", "round": 49, "cap": 50, "chars": 339}
+{"utc": "2026-12-22T13:36:02Z", "event": "ROUND", "round": 50, "cap": 50, "chars": 505}
+{"utc": "2026-12-22T13:36:02Z", "event": "MINE_DETACHED", "round": 50}
+{"utc": "2026-12-22T13:36:03Z", "event": "STOPPED", "why": "ASK_OPERATOR: round 50, not solved, missing ['ORE P1 VERIFIED', 'LEAN FullBSDQ.Frontier.E5077_twisted_height_identity [HARD: no receipt]', 'LEAN FullBSDQ.Frontier.E5077_rank3_leading_rational [HARD: no receipt]']"}
+{"utc": "2026-12-22T13:36:07Z", "event": "ORE", "round": 50, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank-ge3-twisted-height-identity\\ORE-PACKET.md", "gold": 2, "kills": 0, "witnesses": 0, "demand": 0, "rows": 50}

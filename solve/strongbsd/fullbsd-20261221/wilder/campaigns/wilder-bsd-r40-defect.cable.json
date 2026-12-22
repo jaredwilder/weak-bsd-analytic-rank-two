@@ -1,0 +1,124 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r40-defect",
+ "spec": {
+  "id": "wilder-bsd-r40-defect",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(c sha tam tors : \u211a)",
+   "(hc : c = 1)",
+   "(hsha : sha = 1)",
+   "(htam : tam = 1)",
+   "(htors : tors = 1)"
+  ],
+  "conclusion": "\u2200 p : \u2115, p.Prime \u2192 padicValRat p (c * tors ^ 2 / (sha * tam)) = 0",
+  "proof": "by\n  intro p _\n  subst hc hsha htam htors\n  norm_num"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(decider aesop_wrap certificate)",
+   "status": "VERIFIED",
+   "seconds": 96.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_SEALED"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "cid": "dance-cable-wilder-bsd-r40-def-dance_cable_wilder_bsd_r40_defect-20261222T050437",
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r40-def-dance_cable_wilder_bsd_r40_defect-20261222T050437\\dance_cable_wilder_bsd_r40_defect.lean"
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r40-defect\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r40-defect.lean\n  THEOREMS msl_wilder_bsd_r40_defect\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (decider aesop_wrap certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_SEALED\n  DECIDE PROVED via aesop_wrap trust TRUSTED\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r40_defect.lean\n  SPEAKER_WORK NONE (the aesop_wrap decider settled it; the speaker proof was not used)",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_SEALED",
+  "errors": [],
+  "statement": "\u2200 (c sha tam tors : \u211a) (hc : c = 1) (hsha : sha = 1) (htam : tam = 1) (htors : tors = 1), \u2200 p : \u2115, p.Prime \u2192 padicValRat p (c * tors ^ 2 / (sha * tam)) = 0",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "aesop_wrap",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  aesop"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (c sha tam tors : \u211a) (hc : c = 1) (hsha : sha = 1) (htam : tam = 1) (htors : tors = 1), \u2200 p : \u2115, p.Prime \u2192 padicValRat p (c * tors ^ 2 / (sha * tam)) = 0",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r40_defect",
+    "statement": "dance target cable-wilder-bsd-r40-defect || LEAN: \u2200 (c sha tam tors : \u211a) (hc : c = 1) (hsha : sha = 1) (htam : tam = 1) (htors : tors = 1), \u2200 p : \u2115, p.Prime \u2192 padicValRat p (c * tors ^ 2 / (sha * tam)) = 0",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r40-def-dance_cable_wilder_bsd_r40_defect-20261222T050437",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r40_defect.lean",
+    "banked_at": "2026-12-22T13:05:30Z",
+    "sha": "7a467e01a95f7817d976219e234168d50980297a96649b7581149bb65cb7d195"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r40-def-dance_cable_wilder_bsd_r40_defect-20261222T050437",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r40-def-dance_cable_wilder_bsd_r40_defect-20261222T050437\\dance_cable_wilder_bsd_r40_defect.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r40-def-dance_cable_wilder_bsd_r40_defect-20261222T050437\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  },
+  "speaker_work": "NONE (the aesop_wrap decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-12-22T13:05:33Z"
+}

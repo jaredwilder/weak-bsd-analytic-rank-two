@@ -1,7 +1,7 @@
 MSL_DIALECT v2.2
 MSL_PROFILE MSL-F
-NODE ROUTE round 16 hypothesis-free arithmetic pieces E34/E41 ; batch12 receipts
-LEAN_RESULT batch12 see batch12.log
-WORLD_RESULT P1 c=2 E34,E41 ; Omega34=Gamma(1/4)^2/sqrt(68 pi) ; Omega41=Gamma(1/4)^2/(2 sqrt(82 pi)) RECEIPT gp-local
-NODE WALL leading_ratio_rational_every_rank OPEN ; no hypothesis-free route
-NEXT_MOVE round 17
+LEAN_RESULT FullBSDQ.Frontier.E34_twisted_height_identity refired ; declared sorry = H_rat (the open wall) RECEIPT r16k.log
+LEAN_RESULT FullBSDQ.Frontier.E34_rank2_leading_rational ENV.FAIL in /root/oai/lean ; Autograph.olean.private unreadable (written under disk-full) RECEIPT close_run.log
+NODE BLOCKER OAI build artifacts corrupted by the full disk ; clean rebuild needed
+NODE WALL leading_ratio_rational_every_rank E34 OPEN
+NEXT_MOVE on a clean OAI build : rerun fire_close.sh

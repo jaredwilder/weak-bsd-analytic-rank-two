@@ -1,0 +1,1 @@
+{"id": "wilder-bsd-r21-deriv3-const", "imports": "Mathlib", "hypotheses": ["(c : ℂ)"], "conclusion": "iteratedDeriv 3 (fun z : ℂ => (z - 1) ^ 3 * c) 1 = 6 * c", "proof": "by\n  rw [iteratedDeriv_mul_const_field]\n  simp [iteratedDeriv_succ, iteratedDeriv_zero]\n  norm_num"}

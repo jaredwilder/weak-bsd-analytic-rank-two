@@ -3,7 +3,7 @@
  "id": "FullBSDQ.Frontier.E34_rank2_leading_rational",
  "spec": {
   "id": "FullBSDQ.Frontier.E34_rank2_leading_rational",
-  "imports": "OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.EllipticRank.Statement\nimport TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator",
+  "imports": "Mathlib\nimport OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.EllipticRank.Statement\nimport TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator",
   "definitions": "noncomputable def E34 : WeierstrassCurve.Affine \u211a := \u27e80, 0, 0, -1156, 0\u27e9",
   "hypotheses": [
    "[E34.IsElliptic]",
@@ -22,10 +22,10 @@
   {
    "tactic": "(supplied proof)",
    "status": "UNVERIFIED",
-   "seconds": 5.8,
+   "seconds": 5.6,
    "errors": [
-    "tmpqgxp5s2e.lean:3:24: error(lean.unknownIdentifier): Unknown identifier `WeierstrassCurve.Affine`",
-    "tmpqgxp5s2e.lean:8:14: error(lean.unknownIdentifier): Unknown constant `msl_FullBSDQ.Frontier.E34_rank2_leading_rational`"
+    "tmpxgsqoz4m.lean:3:24: error(lean.unknownIdentifier): Unknown identifier `WeierstrassCurve.Affine`",
+    "tmpxgsqoz4m.lean:8:14: error(lean.unknownIdentifier): Unknown constant `msl_FullBSDQ.Frontier.E34_rank2_leading_rational`"
    ],
    "exitCode": 1,
    "resource_limit": null
@@ -44,7 +44,7 @@
   "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
   "needsMathlib": false,
   "exitCode": 1,
-  "seconds": 5.8,
+  "seconds": 5.5,
   "declarations": [
    {
     "declaration": "msl_FullBSDQ.Frontier.E34_rank2_leading_rational",
@@ -53,8 +53,8 @@
    }
   ],
   "errors": [
-   "tmpqgxp5s2e.lean:3:24: error(lean.unknownIdentifier): Unknown identifier `WeierstrassCurve.Affine`",
-   "tmpqgxp5s2e.lean:8:14: error(lean.unknownIdentifier): Unknown constant `msl_FullBSDQ.Frontier.E34_rank2_leading_rational`"
+   "tmpxgsqoz4m.lean:3:24: error(lean.unknownIdentifier): Unknown identifier `WeierstrassCurve.Affine`",
+   "tmpxgsqoz4m.lean:8:14: error(lean.unknownIdentifier): Unknown constant `msl_FullBSDQ.Frontier.E34_rank2_leading_rational`"
   ]
  },
  "lean_result_block": "LEAN_RESULT FullBSDQ.Frontier.E34_rank2_leading_rational\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_FullBSDQ.Frontier.E34_rank2_leading_rational.lean\n  THEOREMS msl_FullBSDQ.Frontier.E34_rank2_leading_rational\n  BACKEND windows\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL NEED[WeierstrassCurve.Affine]; ((supplied proof)) TYPE.FAIL NEED[msl_FullBSDQ.Frontier.E34_rank2_leading_rational]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke\n  ENGINE OLD_PATH\n  DECIDE NOT_IN_CLASS\n  NAME_GATE SKIPPED",
@@ -79,9 +79,9 @@
   },
   "name_gate": {
    "verdict": "SKIPPED",
-   "why": "imports=OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.EllipticRank.Statement\nimport TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator; the index is pinned Mathlib",
+   "why": "imports=Mathlib\nimport OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.EllipticRank.Statement\nimport TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator; the index is pinned Mathlib",
    "drift": []
   }
  },
- "timestamp": "2026-12-22T08:28:44Z"
+ "timestamp": "2026-12-22T10:53:48Z"
 }

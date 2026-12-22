@@ -1,0 +1,13 @@
+P3 D -3 ShaD 4 ratio 1.000000000000000000000000000000000000000
+P3 D -4 ShaD 4 ratio 1.000000000000000000000000000000000000000
+P3 D -7 ShaD 1 ratio 1.000000000000000000000000000000000000000
+Have fun!
+[0;31m  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).[0m
+[0;31m[0;31m  ***   at top-level: ...[0;35msd(Ed);L=lfunmul(E,Ed);r=[0;35mlfun(L,1,3)/6/(B*Reg*
+[0;31m[0;31m  ***                                             ^---------------------
+  *** lfun: the PARI stack overflows !
+  current stack size: 4000000000 (3814.697 Mbytes)
+  [hint] set 'parisizemax' to a nonzero value in your GPRC
+[0m
+... skipping file '/tmp/p3e.gp'
+EVENT EXEC {"cmd": "cat > /tmp/p3e.gp <<'X'\ndefault(realprecision,40); default(parisize,4*10^9);\nE=ellinit([0,0,1,-7,6]); G=[[0,2],[1,0],[2,0]]; Reg=matdet(ellheightmatrix(E,G)); B=ellbsd(E);\nforeach([-3,-4,-7,-40,-47],d", "rc": 0}

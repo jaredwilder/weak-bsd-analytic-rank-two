@@ -1,0 +1,382 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r29-bridge-r-d",
+ "spec": {
+  "id": "wilder-bsd-r29-bridge-r-d",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(r : \u2115)"
+  ],
+  "conclusion": "\u2200 g : \u2102 \u2192 \u2102, ContDiff \u2102 (\u22a4 : \u2115\u221e) g \u2192 iteratedDeriv r (fun z : \u2102 => (z - 1) ^ r * g z) 1 = (r.factorial : \u2102) * g 1",
+  "proof": "by\n  induction r with\n  | zero => intro g _; simp\n  | succ k ih =>\n    intro g hg\n    have hd : Differentiable \u2102 g := hg.differentiable (by simp)\n    have hg1 : ContDiff \u2102 (\u22a4 : \u2115\u221e) (deriv g) := by simpa using ContDiff.iterate_deriv 1 hg\n    have e : deriv (fun z : \u2102 => (z - 1) ^ (k + 1) * g z) = fun z => (z - 1) ^ k * (((k : \u2102) + 1) * g z + (z - 1) * deriv g z) := by\n      funext z\n      have h := ((((hasDerivAt_id z).sub_const (1:\u2102)).pow (k + 1)).mul (hd z).hasDerivAt)\n      refine h.deriv.trans ?_\n      simp only [id, Nat.add_sub_cancel, Pi.pow_apply]\n      push_cast\n      ring\n    rw [iteratedDeriv_succ', e]\n    have hgt : ContDiff \u2102 (\u22a4 : \u2115\u221e) (fun z : \u2102 => ((k : \u2102) + 1) * g z + (z - 1) * deriv g z) :=\n      (contDiff_const.mul hg).add ((contDiff_id.sub contDiff_const).mul hg1)\n    rw [ih _ hgt]\n    simp [Nat.factorial_succ]\n    ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 34.6,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r29-bridge-r-d.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 17.0,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r29_bridge_r_d",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r29-bridge-r-d\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r29-bridge-r-d.lean\n  THEOREMS msl_wilder_bsd_r29_bridge_r_d\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r29_bridge_r_d.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "\u2200 (r : \u2115), \u2200 g : \u2102 \u2192 \u2102, ContDiff \u2102 (\u22a4 : \u2115\u221e) g \u2192 iteratedDeriv r (fun z : \u2102 => (z - 1) ^ r * g z) 1 = (r.factorial : \u2102) * g 1",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "\u22a4"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "\u22a4"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (r : \u2115), \u2200 g :"
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2115"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "unevaluable",
+     "token": "zeilberger_unevaluable"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NO_COUNTEREXAMPLE_FOUND",
+     "reason": "plausible found none (evidence, not proof)",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 9,
+   "unknown": [
+    "ContDiff.iterate_deriv",
+    "hasDerivAt_id",
+    "Nat.add_sub_cancel",
+    "Pi.pow_apply",
+    "iteratedDeriv_succ'",
+    "contDiff_const.mul",
+    "contDiff_id.sub",
+    "contDiff_const",
+    "Nat.factorial_succ"
+   ],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (r : \u2115), \u2200 g : \u2102 \u2192 \u2102, ContDiff \u2102 (\u22a4 : \u2115\u221e) g \u2192 iteratedDeriv r (fun z : \u2102 => (z - 1) ^ r * g z) 1 = (r.factorial : \u2102) * g 1",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r29_bridge_r_d",
+    "statement": "dance target cable-wilder-bsd-r29-bridge-r-d || LEAN: \u2200 (r : \u2115), \u2200 g : \u2102 \u2192 \u2102, ContDiff \u2102 (\u22a4 : \u2115\u221e) g \u2192 iteratedDeriv r (fun z : \u2102 => (z - 1) ^ r * g z) 1 = (r.factorial : \u2102) * g 1",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r29-bri-dance_cable_wilder_bsd_r29_bridge_r_d-20261222T042623",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r29_bridge_r_d.lean",
+    "banked_at": "2026-12-22T12:26:57Z",
+    "sha": "c963a9dfd6f6b24b7a719b9310bdd088c98a24b6a40b3cb234f7fbfb4c6ac21a"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r29-bri-dance_cable_wilder_bsd_r29_bridge_r_d-20261222T042623",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r29-bri-dance_cable_wilder_bsd_r29_bridge_r_d-20261222T042623\\dance_cable_wilder_bsd_r29_bridge_r_d.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r29-bri-dance_cable_wilder_bsd_r29_bridge_r_d-20261222T042623\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "ContDiff.iterate_deriv",
+       "line": 9,
+       "exists_nearby": [],
+       "suggest": [
+        "zH_deriv_cont",
+        "hyH_contOn",
+        "zeta_line_cont"
+       ]
+      },
+      {
+       "name": "hasDerivAt_id",
+       "line": 12,
+       "exists_nearby": [],
+       "suggest": [
+        "hyR_hasDerivAt",
+        "hyB_hasMellin",
+        "sq_T_sqT_conj_cos_sqT_star_real_id"
+       ]
+      },
+      {
+       "name": "Nat.add_sub_cancel",
+       "line": 14,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name2_Nat_div_mul_cancel",
+        "sq_T_weil_cos_sq_add_sin_sq_cos_sq_add_sin_sq_nat_zero",
+        "dance_cable_name2_Real_abs_log_sub_add_sum_range_le",
+        "sq_T_bd_c0_c0_div_cancel_shape"
+       ]
+      },
+      {
+       "name": "Pi.pow_apply",
+       "line": 14,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_sigma_one_apply_divisor_sum",
+        "sq_T_bd_c3_pi_pow_pos",
+        "sq_T_bd_zeta_four_two_pi_pow_four",
+        "sq_T_weil_gauss_sqrt_pi_pos_sqrt_pi_pos_pow"
+       ]
+      },
+      {
+       "name": "iteratedDeriv_succ'",
+       "line": 17,
+       "exists_nearby": [],
+       "suggest": [
+        "zH_deriv_cont",
+        "hyR_hasDerivAt"
+       ]
+      },
+      {
+       "name": "contDiff_const.mul",
+       "line": 19,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_rpos_integrand_zero_integral_sqT_integral_const_mul_zero",
+        "hyH_contOn",
+        "zH_deriv_cont"
+       ]
+      },
+      {
+       "name": "contDiff_id.sub",
+       "line": 19,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_sqT_conj_cos_sqT_star_real_id",
+        "sq_T_box_T_nonneg_sqT_spec_det_id_nonneg",
+        "sq_T_zero_count_main_pos_twopi_log_exp_id"
+       ]
+      },
+      {
+       "name": "contDiff_const",
+       "line": 19,
+       "exists_nearby": [],
+       "suggest": [
+        "hyH_contOn",
+        "zH_deriv_cont",
+        "zeta_line_cont"
+       ]
+      },
+      {
+       "name": "Nat.factorial_succ",
+       "line": 21,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name2_Nat_even_mul_succ_self",
+        "sq_T_an_factorial_le",
+        "sq_T_bd_zeta_four_factorial_four",
+        "dance_cable_msl_v3_factorial_dvd"
+       ]
+      }
+     ],
+     "checked": 9
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-22T12:27:00Z"
+}

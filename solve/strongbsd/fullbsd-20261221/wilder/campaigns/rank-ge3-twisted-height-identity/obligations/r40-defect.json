@@ -1,0 +1,1 @@
+{"id": "wilder-bsd-r40-defect", "imports": "Mathlib", "hypotheses": ["(c sha tam tors : ℚ)", "(hc : c = 1)", "(hsha : sha = 1)", "(htam : tam = 1)", "(htors : tors = 1)"], "conclusion": "∀ p : ℕ, p.Prime → padicValRat p (c * tors ^ 2 / (sha * tam)) = 0", "proof": "by\n  intro p _\n  subst hc hsha htam htors\n  norm_num"}
