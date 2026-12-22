@@ -9,13 +9,23 @@ H=root@ssh2.vast.ai; P=14146; D=/root/oai/lean
 # 12-22: a loaded box (load 25 on 12 cores) reset one ssh mid-fire; scp/ssh now retry 4x, 20 s apart
 retry() { for t in 1 2 3 4; do "$@" && return 0; echo "RETRY $t: $1 failed" >&2; sleep 20; done; return 1; }
 O+=(-o ConnectTimeout=30 -o ServerAliveInterval=20)
+# 12-22 /kbk process r1: OM21c spent a whole 5-min fire to learn `Rat.pow_den` does not exist - fire_gate already knew
+# (PIN-ABSENT). Every file is gated first; a PIN-ABSENT name not in graph/om_pin_known.txt refuses that file.
+# OM_SKIP_GATE=1 bypasses.
+if [ "${OM_SKIP_GATE:-0}" != 1 ]; then
+  for f in "$@"; do
+    bad=$(PYTHONUTF8=1 python graph/fire_gate.py "$f" 2>&1 | grep -oE 'PIN-ABSENT [^ ]+' | cut -d' ' -f2 | grep -vxFf <(grep -v '^#' graph/om_pin_known.txt) || true)
+    [ -n "$bad" ] && { echo "OM GATE REFUSED $f: unknown name(s): $(echo $bad)"; exit 3; }
+  done
+fi
+T0=$(date +%s)
 retry scp "${O[@]}" -P $P "$@" $H:$D/ || { echo "PUSH FAILED"; exit 2; }
 names=""; for f in "$@"; do names="$names $(basename "$f")"; done
 # 12-22 /kbk process: 3 of 12 fires died loading an olean a concurrent build was rewriting ("object file ... does not
 # exist" / "failed to read file ... .olean.private"). A load race is not a kernel verdict: refire that file after 90 s,
 # up to 3 tries; the verdict printed is the first fire that got past imports.
 RACE="^[^:]*:1:0: error: (object file .* does not exist|failed to read file .*\.olean)"
-retry ssh "${O[@]}" -p $P $H "cd $D; export PATH=/root/.elan/bin:\$PATH; for f in $names; do ( for t in 1 2 3; do timeout 1500 nice -n 5 lake env lean \$f > \${f%.lean}.log 2>&1; echo \"EXIT \$?\" >> \${f%.lean}.log; grep -qE '$RACE' \${f%.lean}.log || break; echo \"RACE try \$t: \$(grep -m1 -oE 'error: .{0,140}' \${f%.lean}.log)\" >> \${f%.lean}.race; sleep 90; done ) & done; wait"
+retry ssh "${O[@]}" -p $P $H "cd $D; export PATH=/root/.elan/bin:\$PATH; for f in $names; do ( for t in 1 2 3; do s0=\$(date +%s); timeout 1500 nice -n 5 lake env lean \$f > \${f%.lean}.log 2>&1; rc=\$?; echo \"WALL \$((\$(date +%s)-s0)) s\" >> \${f%.lean}.log; echo \"EXIT \$rc\" >> \${f%.lean}.log; grep -qE '$RACE' \${f%.lean}.log || break; echo \"RACE try \$t: \$(grep -m1 -oE 'error: .{0,140}' \${f%.lean}.log)\" >> \${f%.lean}.race; sleep 90; done ) & done; wait"
 for f in "$@"; do
   s=$(basename "${f%.lean}")
   retry scp "${O[@]}" -P $P $H:$D/$s.log logs/$s.log >/dev/null
