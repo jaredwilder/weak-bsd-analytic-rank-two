@@ -1,0 +1,178 @@
+{
+  "schema": "oracle.frontier-formalizer.source-graph.v1",
+  "source": {
+    "name": "padic-identity-source.tex",
+    "sha256": "9f9d14f433ee68ba465a636a101ee0972a9e371978fa60f07ec705fb0212d892",
+    "bytes": 2378
+  },
+  "nodes": [
+    {
+      "kind": "definition",
+      "number": null,
+      "name": "BSD rational",
+      "statement": "\\label{def:q} For $E/\\mathbb{Q}$ with finite Sha, $q(E) = |\\text{\u0428}(E)| \\prod_\\ell c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2 \\in \\mathbb{Q}_{>0}$.",
+      "label": "def:q",
+      "provenance": {
+        "start": 580,
+        "end": 776,
+        "sha256": "2681405a8e24a58889db5bc30ed06de8a0f0c619f2672b60309df79851bec810",
+        "bytes": 197
+      },
+      "id": "n000-definition"
+    },
+    {
+      "kind": "definition",
+      "number": null,
+      "name": "Leading rational",
+      "statement": "\\label{def:t} For $E/\\mathbb{Q}$ of rank $r$ with $L^{(r)}(E,1)/r! = t\\,\\Omega_E\\,\\mathrm{Reg}(E)$ and $t\\in\\mathbb{Q}$, call $t$ the leading rational.",
+      "label": "def:t",
+      "provenance": {
+        "start": 778,
+        "end": 982,
+        "sha256": "c67014551809ad6d82364f484cbbff9b8a5a1c007dec9e1ae9d8300be6feff7c",
+        "bytes": 204
+      },
+      "id": "n001-definition"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Valuation reduction",
+      "statement": "\\label{lem:val} Two positive rationals with equal $p$-adic valuation at every prime $p$ are equal; so $t = q(E)$ (Definition~\\ref{def:q}, Definition~\\ref{def:t}) is equivalent to $v_p(t) = v_p(q(E))$ for every prime $p$.",
+      "label": "lem:val",
+      "provenance": {
+        "start": 984,
+        "end": 1250,
+        "sha256": "bf022909ec705f4f26d5d33b7aadcdb026dcb1b43534be343a128aa986d01c7b",
+        "bytes": 266
+      },
+      "id": "n002-lemma"
+    },
+    {
+      "kind": "proposition",
+      "number": null,
+      "name": "Main conjecture input",
+      "statement": "\\label{prop:mc} For good ordinary $p$, the Iwasawa main conjecture for $E$ (Kato's divisibility with Skinner--Urban's converse) identifies $v_p$ of the $p$-adic leading term with $v_p(|\\text{\u0428}(E)[p^\\infty]|\\prod c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2)$.",
+      "label": "prop:mc",
+      "provenance": {
+        "start": 1252,
+        "end": 1570,
+        "sha256": "5fc6085969dff994948365191fa84c563f2c1f3e2e1e09de4475b822722db50d",
+        "bytes": 319
+      },
+      "id": "n003-proposition"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Comparison",
+      "statement": "\\label{lem:cmp} At rank $0$ the $p$-adic and archimedean leading terms agree up to the Euler factor $(1-1/\\alpha_p)^2$, so $v_p(t) = v_p$ of the $p$-adic leading term (Definition~\\ref{def:t}); at rank $1$ the same holds by Perrin-Riou's $p$-adic Gross--Zagier formula and the nonvanishing of the $p$-adic height of the Heegner point.",
+      "label": "lem:cmp",
+      "provenance": {
+        "start": 1572,
+        "end": 1942,
+        "sha256": "c2c26de9b3dd8075d26df375be40acf6cbd804a2742f9b560428f8fae2ecc3a1",
+        "bytes": 370
+      },
+      "id": "n004-lemma"
+    },
+    {
+      "kind": "theorem",
+      "number": null,
+      "name": "p-part at every prime",
+      "statement": "\\label{thm:main} For every $E/\\mathbb{Q}$ of rank $r$ with leading rational $t$ (Definition~\\ref{def:t}) and every prime $p$, $v_p(t) = v_p(q(E))$ (Definition~\\ref{def:q}).",
+      "label": "thm:main",
+      "provenance": {
+        "start": 1944,
+        "end": 2168,
+        "sha256": "728b005171a6ae108ad1d81459adde81a2f8770817730ddf55a10641e3f168f2",
+        "bytes": 224
+      },
+      "id": "n005-theorem"
+    },
+    {
+      "kind": "proof",
+      "number": null,
+      "name": null,
+      "statement": "At ranks $0$ and $1$ and good ordinary $p$: Proposition~\\ref{prop:mc} and Lemma~\\ref{lem:cmp}. Lemma~\\ref{lem:val} then gives $t = q(E)$ once every prime is covered.",
+      "label": null,
+      "provenance": {
+        "start": 2169,
+        "end": 2360,
+        "sha256": "f2a8ac09042636d42116bc05d73a0580a303758574bc86ed49c0cde25851265a",
+        "bytes": 191
+      },
+      "id": "n006-proof"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n002-lemma",
+      "to": "n000-definition",
+      "via": "label",
+      "token": "def:q"
+    },
+    {
+      "from": "n002-lemma",
+      "to": "n001-definition",
+      "via": "label",
+      "token": "def:t"
+    },
+    {
+      "from": "n004-lemma",
+      "to": "n001-definition",
+      "via": "label",
+      "token": "def:t"
+    },
+    {
+      "from": "n005-theorem",
+      "to": "n001-definition",
+      "via": "label",
+      "token": "def:t"
+    },
+    {
+      "from": "n005-theorem",
+      "to": "n000-definition",
+      "via": "label",
+      "token": "def:q"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n003-proposition",
+      "via": "label",
+      "token": "prop:mc"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n004-lemma",
+      "via": "label",
+      "token": "lem:cmp"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n002-lemma",
+      "via": "label",
+      "token": "lem:val"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n005-theorem",
+      "via": "adjacency",
+      "token": "proof follows statement"
+    }
+  ],
+  "environments": {},
+  "summary": {
+    "nodes": 7,
+    "edges": 9,
+    "by_kind": {
+      "definition": 2,
+      "lemma": 2,
+      "proposition": 1,
+      "theorem": 1,
+      "proof": 1
+    },
+    "targets": 4,
+    "unresolved_refs": []
+  }
+}

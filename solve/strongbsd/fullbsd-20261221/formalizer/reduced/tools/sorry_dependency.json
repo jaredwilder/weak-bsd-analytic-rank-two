@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\sorry_dependency.py",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+    "--seconds",
+    "300.0",
+    "--json",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\reduced\\tools\\sorry_dependency-native.json"
+  ],
+  "output_tail": "     ALC1c_fullBSD_Q.lean:3342  Q4aProof.point_escape\n     ALC1c_fullBSD_Q.lean:3376  Q4aProof.preimage_E0_open\n     ALC1c_fullBSD_Q.lean:3476  Q4aProof.sep_add_intTop_full\n     ALC1c_fullBSD_Q.lean:3500  Q4aProof.finite_E0_quotient_bad2\n     ALC1c_fullBSD_Q.lean:3522  Q4aProof.finite_E0_quotient_bad3\n     ALC1c_fullBSD_Q.lean:3547  Q4aProof.trailing_eq_iteratedDeriv\n     ALC1c_fullBSD_Q.lean:3611  Q4aProof.bsd_limit_iff_derivative\n     ALC1c_fullBSD_Q.lean:3629  Q4aProof.deriv_conj_symm\n     ALC1c_fullBSD_Q.lean:3639  Q4aProof.iteratedDeriv_conj_symm\n     ALC1c_fullBSD_Q.lean:3652  Q4aProof.iteratedDeriv_real\n     ALC1c_fullBSD_Q.lean:3661  Q4aProof.conj_symm_of_LSeries\n     ALC1c_fullBSD_Q.lean:3691  Q4aProof.iteratedDeriv_real_of_LSeries\n     ALC1c_fullBSD_Q.lean:3702  Q4aProof.rat_eq_of_pos_padic\n     ALC1c_fullBSD_Q.lean:3747  FullBSDQ.mordellWeilProved\n     ALC1c_fullBSD_Q.lean:3757  FullBSDQ.NumberField.bsdQuotient\n     ALC1c_fullBSD_Q.lean:3761  FullBSDQ.NumberField.StrongBSD\n     ALC1c_fullBSD_Q.lean:3794  FullBSDQ.fullBSD_Q\nwrote oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\reduced\\tools\\sorry_dependency-native.json",
+  "parsed": null,
+  "purpose": "classify proof provenance",
+  "returncode": 2,
+  "role": "classify proved, assumed, and derived declarations",
+  "seconds": 0.34,
+  "stage": "prove",
+  "status": "FINDING",
+  "tool": "sorry_dependency.py"
+}

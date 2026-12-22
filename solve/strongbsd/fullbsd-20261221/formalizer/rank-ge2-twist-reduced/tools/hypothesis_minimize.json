@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\hypothesis_minimize.py",
+    "--file",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+    "--seconds",
+    "300",
+    "--json",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\rank-ge2-twist-reduced\\tools\\hypothesis_minimize-native.json"
+  ],
+  "output_tail": "BLOCKED: no Lean backend could compile this file. Environment fact, not a verdict.",
+  "parsed": null,
+  "purpose": "delete/weaken hypotheses",
+  "returncode": 2,
+  "role": "remove or weaken unnecessary hypotheses",
+  "seconds": 0.715,
+  "stage": "attack",
+  "status": "FINDING",
+  "tool": "hypothesis_minimize.py"
+}

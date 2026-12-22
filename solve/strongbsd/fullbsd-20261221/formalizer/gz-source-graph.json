@@ -1,0 +1,205 @@
+{
+  "schema": "oracle.frontier-formalizer.source-graph.v1",
+  "source": {
+    "name": "gross-zagier-twist-source.tex",
+    "sha256": "38527f6ca5f86a3199def1132595fbf487ae472d403b860be898ceb62391b8b3",
+    "bytes": 2370
+  },
+  "nodes": [
+    {
+      "kind": "assumption",
+      "number": null,
+      "name": "Modularity",
+      "statement": "\\label{ass:mod} Every elliptic curve over $\\mathbb{Q}$ and every quadratic twist of it is modular (OpenAI, ModularityTheorem.assembled).",
+      "label": "ass:mod",
+      "provenance": {
+        "start": 522,
+        "end": 705,
+        "sha256": "cc3e109c930576682d4320bb4bcfab7227f9c1f916d97596afd892e141b9af1e",
+        "bytes": 183
+      },
+      "id": "n000-assumption"
+    },
+    {
+      "kind": "definition",
+      "number": null,
+      "name": "Twist and its field",
+      "statement": "\\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$.",
+      "label": "def:twist",
+      "provenance": {
+        "start": 707,
+        "end": 935,
+        "sha256": "2089ea0dda96b947cb99e562dac3e756b56a4caa041ae342727d4c1370daf583",
+        "bytes": 228
+      },
+      "id": "n001-definition"
+    },
+    {
+      "kind": "proposition",
+      "number": null,
+      "name": "Nonvanishing twist",
+      "statement": "\\label{prop:bfh} If $E$ has analytic rank $1$, there is $D$ as in Definition~\\ref{def:twist} satisfying the Heegner hypothesis with $L(E^D,1)\\neq0$ (Bump--Friedberg--Hoffstein; Murty--Murty).",
+      "label": "prop:bfh",
+      "provenance": {
+        "start": 937,
+        "end": 1185,
+        "sha256": "c72b1c90c1a9276ef359c5172bd2f3be3d2480cc2e2336d701bb06970de58f58",
+        "bytes": 248
+      },
+      "id": "n002-proposition"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Twist rationality",
+      "statement": "\\label{lem:twistmd} For $D$ from Proposition~\\ref{prop:bfh}, $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ (Manin--Drinfeld for $E^D$ under Assumption~\\ref{ass:mod}).",
+      "label": "lem:twistmd",
+      "provenance": {
+        "start": 1187,
+        "end": 1395,
+        "sha256": "b024580ec9c106c92644c2e37c1b3185355e85736b4c7d7e091944492935c54e",
+        "bytes": 208
+      },
+      "id": "n003-lemma"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Gross--Zagier",
+      "statement": "\\label{lem:gz} For $D$ from Proposition~\\ref{prop:bfh}, $L'(E/K,1) = c\\cdot \\Omega_E\\,\\Omega_{E^D}\\,\\hat h(P_K)$ with $c\\in\\mathbb{Q}^\\times$ and $P_K$ the Heegner point (Definition~\\ref{def:twist}).",
+      "label": "lem:gz",
+      "provenance": {
+        "start": 1397,
+        "end": 1636,
+        "sha256": "f53629d6c0c6ee2b6f0447bdacbdd9c03e6beb545c7b366da2aa0f4e9a50d458",
+        "bytes": 239
+      },
+      "id": "n004-lemma"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Kolyvagin",
+      "statement": "\\label{lem:koly} If $\\hat h(P_K)\\neq0$ then $E(\\mathbb{Q})$ has rank $1$ and $\\hat h(P_K) = s\\cdot \\mathrm{Reg}(E)$ with $s\\in\\mathbb{Q}^\\times$.",
+      "label": "lem:koly",
+      "provenance": {
+        "start": 1638,
+        "end": 1819,
+        "sha256": "45af4dee6022d23c84ba72b2ea519bdb5901816efd9c7d075e56d4523e5ce149",
+        "bytes": 181
+      },
+      "id": "n005-lemma"
+    },
+    {
+      "kind": "theorem",
+      "number": null,
+      "name": "Rank-1 twist pair",
+      "statement": "\\label{thm:main} If $E$ has analytic rank $1$, there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,L'(E,1)\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and $n_2\\,L(E^D,1) = m_2\\,\\Omega_D$.",
+      "label": "thm:main",
+      "provenance": {
+        "start": 1821,
+        "end": 2089,
+        "sha256": "487e8c58c7f5b9e2625bcb07da0b54053a226408953fab569b09e39fe6226701",
+        "bytes": 268
+      },
+      "id": "n006-theorem"
+    },
+    {
+      "kind": "proof",
+      "number": null,
+      "name": null,
+      "statement": "Proposition~\\ref{prop:bfh} gives $D$; $L'(E/K,1) = L'(E,1)L(E^D,1)$ by Definition~\\ref{def:twist}; Lemma~\\ref{lem:gz} and Lemma~\\ref{lem:koly} give the first relation with $\\Omega_D=\\Omega_{E^D}$; Lemma~\\ref{lem:twistmd} gives the second.",
+      "label": null,
+      "provenance": {
+        "start": 2090,
+        "end": 2354,
+        "sha256": "59bd8923f37ddc69f722a505254730804845b51311a35df56f90b02773bd6de4",
+        "bytes": 264
+      },
+      "id": "n007-proof"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n002-proposition",
+      "to": "n001-definition",
+      "via": "label",
+      "token": "def:twist"
+    },
+    {
+      "from": "n003-lemma",
+      "to": "n002-proposition",
+      "via": "label",
+      "token": "prop:bfh"
+    },
+    {
+      "from": "n003-lemma",
+      "to": "n000-assumption",
+      "via": "label",
+      "token": "ass:mod"
+    },
+    {
+      "from": "n004-lemma",
+      "to": "n002-proposition",
+      "via": "label",
+      "token": "prop:bfh"
+    },
+    {
+      "from": "n004-lemma",
+      "to": "n001-definition",
+      "via": "label",
+      "token": "def:twist"
+    },
+    {
+      "from": "n007-proof",
+      "to": "n002-proposition",
+      "via": "label",
+      "token": "prop:bfh"
+    },
+    {
+      "from": "n007-proof",
+      "to": "n001-definition",
+      "via": "label",
+      "token": "def:twist"
+    },
+    {
+      "from": "n007-proof",
+      "to": "n004-lemma",
+      "via": "label",
+      "token": "lem:gz"
+    },
+    {
+      "from": "n007-proof",
+      "to": "n005-lemma",
+      "via": "label",
+      "token": "lem:koly"
+    },
+    {
+      "from": "n007-proof",
+      "to": "n003-lemma",
+      "via": "label",
+      "token": "lem:twistmd"
+    },
+    {
+      "from": "n007-proof",
+      "to": "n006-theorem",
+      "via": "adjacency",
+      "token": "proof follows statement"
+    }
+  ],
+  "environments": {},
+  "summary": {
+    "nodes": 8,
+    "edges": 11,
+    "by_kind": {
+      "assumption": 1,
+      "definition": 1,
+      "proposition": 1,
+      "lemma": 3,
+      "theorem": 1,
+      "proof": 1
+    },
+    "targets": 5,
+    "unresolved_refs": []
+  }
+}

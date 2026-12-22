@@ -1,0 +1,77 @@
+{
+  "declared_dependencies": [
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "sha256": "2089ea0dda96b947cb99e562dac3e756b56a4caa041ae342727d4c1370daf583",
+      "statement": "\\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$."
+    },
+    {
+      "id": "n002-proposition",
+      "kind": "proposition",
+      "sha256": "c72b1c90c1a9276ef359c5172bd2f3be3d2480cc2e2336d701bb06970de58f58",
+      "statement": "\\label{prop:bfh} If $E$ has analytic rank $1$, there is $D$ as in Definition~\\ref{def:twist} satisfying the Heegner hypothesis with $L(E^D,1)\\neq0$ (Bump--Friedberg--Hoffstein; Murty--Murty)."
+    },
+    {
+      "id": "n003-lemma",
+      "kind": "lemma",
+      "sha256": "b024580ec9c106c92644c2e37c1b3185355e85736b4c7d7e091944492935c54e",
+      "statement": "\\label{lem:twistmd} For $D$ from Proposition~\\ref{prop:bfh}, $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ (Manin--Drinfeld for $E^D$ under Assumption~\\ref{ass:mod})."
+    },
+    {
+      "id": "n004-lemma",
+      "kind": "lemma",
+      "sha256": "f53629d6c0c6ee2b6f0447bdacbdd9c03e6beb545c7b366da2aa0f4e9a50d458",
+      "statement": "\\label{lem:gz} For $D$ from Proposition~\\ref{prop:bfh}, $L'(E/K,1) = c\\cdot \\Omega_E\\,\\Omega_{E^D}\\,\\hat h(P_K)$ with $c\\in\\mathbb{Q}^\\times$ and $P_K$ the Heegner point (Definition~\\ref{def:twist})."
+    },
+    {
+      "id": "n005-lemma",
+      "kind": "lemma",
+      "sha256": "45af4dee6022d23c84ba72b2ea519bdb5901816efd9c7d075e56d4523e5ce149",
+      "statement": "\\label{lem:koly} If $\\hat h(P_K)\\neq0$ then $E(\\mathbb{Q})$ has rank $1$ and $\\hat h(P_K) = s\\cdot \\mathrm{Reg}(E)$ with $s\\in\\mathbb{Q}^\\times$."
+    }
+  ],
+  "kind": "theorem",
+  "mathlib_grounding": [],
+  "node_id": "n006-theorem",
+  "output_contract": {
+    "declare": [
+      "assumptions_used",
+      "definitions_used",
+      "new_definitions_required",
+      "quantifier_scope",
+      "explanation"
+    ],
+    "must": [
+      "Bind every variable the source binds, with the same quantifier order.",
+      "Carry every hypothesis the source states, including standing assumptions.",
+      "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+      "Do not strengthen, weaken, or specialise the statement.",
+      "Return the proposition only. No proof, no tactic block."
+    ],
+    "want": "ONE Lean 4 proposition that means exactly this source statement"
+  },
+  "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+  "source_sha256": "487e8c58c7f5b9e2625bcb07da0b54053a226408953fab569b09e39fe6226701",
+  "source_span": [
+    1821,
+    2089
+  ],
+  "source_statement": "\\label{thm:main} If $E$ has analytic rank $1$, there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,L'(E,1)\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and $n_2\\,L(E^D,1) = m_2\\,\\Omega_D$.",
+  "vocabulary": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "sha256": "cc3e109c930576682d4320bb4bcfab7227f9c1f916d97596afd892e141b9af1e",
+      "statement": "\\label{ass:mod} Every elliptic curve over $\\mathbb{Q}$ and every quadratic twist of it is modular (OpenAI, ModularityTheorem.assembled).",
+      "term": "Modularity"
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "sha256": "2089ea0dda96b947cb99e562dac3e756b56a4caa041ae342727d4c1370daf583",
+      "statement": "\\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$.",
+      "term": "Twist and its field"
+    }
+  ]
+}

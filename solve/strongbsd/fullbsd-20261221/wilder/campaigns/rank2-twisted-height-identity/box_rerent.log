@@ -1,0 +1,80 @@
+  "est_h": 4.0,
+   "net_usd": 0.0164,
+   "gpu": "RTX 2070",
+   "gpus": 1,
+   "cores": 4,
+   "ram_gb": 16,
+   "dlperf": 4.280407031,
+   "rel": 0.9930819,
+   "host_id": 556515,
+   "geo": "Ontario, CA",
+   "oversize": [],
+   "cpu_name": "Core\u2122 i7-7700K",
+   "cpu_ghz": 4.5,
+   "disk_bw": 1518.5900000000001,
+   "disk_usd_h": 0.0088,
+   "dl_usd_gb": 0.0026041666666666665
+  },
+  {
+   "id": 62597501,
+   "type": "on-demand",
+   "usd_job": 0.3539,
+   "usd_h": 0.0796,
+   "wall_h": 4.235,
+   "xfer_h": 0.041,
+   "dc": false,
+   "est_h": 4.0,
+   "net_usd": 0.0164,
+   "gpu": "RTX 3060",
+   "gpus": 1,
+   "cores": 14,
+   "ram_gb": 32,
+   "dlperf": 12.266407031,
+   "rel": 0.989686,
+   "host_id": 182669,
+   "geo": "California, US",
+   "oversize": [
+    "cores",
+    "ram"
+   ],
+   "cpu_name": "Xeon\u00ae E5-2680 v4",
+   "cpu_ghz": 3.3,
+   "disk_bw": 782.0,
+   "disk_usd_h": 0.0146,
+   "dl_usd_gb": 0.0026041666666666665
+  },
+  {
+   "id": 62459764,
+   "type": "on-demand",
+   "usd_job": 0.367,
+   "usd_h": 0.0839,
+   "wall_h": 4.164,
+   "xfer_h": 0.003,
+   "dc": false,
+   "est_h": 4.0,
+   "net_usd": 0.0178,
+   "gpu": "RTX 3060",
+   "gpus": 1,
+   "cores": 14,
+   "ram_gb": 16,
+   "dlperf": 12.257407031,
+   "rel": 0.9972386,
+   "host_id": 437022,
+   "geo": "Oregon, US",
+   "oversize": [
+    "cores"
+   ],
+   "cpu_name": "Xeon\u00ae E5-2690 v4",
+   "cpu_ghz": 3.5,
+   "disk_bw": 1898.0,
+   "disk_usd_h": 0.0052,
+   "dl_usd_gb": 0.0028645833333333336
+  }
+ ],
+ "missing_imports": {},
+ "autograd_on": []
+}
+
+EVENT BOX_RENTING {"batch": "gpu-20261222T183907Z", "type": "vast", "budget_min": 240}
+BOX gpu-20261222T183907Z renting; watcher started -> oracle\evidence\msl-machine\campaigns\wilder-wilder-bsd-rank2-twisted-height-identity\box_watch.log
+readiness: python oracle/tools/wilder/wilder.py status --slug wilder-bsd-rank2-twisted-height-identity  (kernel rounds use WSL until READY)

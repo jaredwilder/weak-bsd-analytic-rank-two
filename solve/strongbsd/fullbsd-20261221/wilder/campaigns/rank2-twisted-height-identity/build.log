@@ -1,10 +1,3 @@
-overlay          40G   40G  224K 100% /
-751666 bash -c cd /root/oai/lean && export PATH=/root/.elan/bin:$PATH && (nohup nice -n 5 lake build OAI.NumberTheory.Tr
-751668 bash -c cd /root/oai/lean && export PATH=/root/.elan/bin:$PATH && (nohup nice -n 5 lake build OAI.NumberTheory.Tr
-751669 /root/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lake build OAI.NumberTheory.Transcendence.Proofs.ZetaAndCu
-✔ [16249/16435] Built OAI.NumberTheory.RankCircuits.LT.Whit.Lyric (11s)
-✔ [16250/16435] Built OAI.NumberTheory.RankCircuits.LT.Finite.Slot (10s)
-✔ [16251/16435] Built OAI.NumberTheory.RankCircuits.LT.Match.Prism (11s)
-✔ [16252/16435] Built OAI.NumberTheory.RankCircuits.LT.Theta.Dihedral (15s)
-Have fun!
-EVENT EXEC {"cmd": "bash -s", "rc": 0}
+EVENT BOX_GONE {"batch": "gpu-20261222T031744Z", "why": "liveness: vanished"}
+EVENT BOX_AUTO_RERENT {"why": "vanished"}
+REFUSED: box gpu-20261222T031744Z is gone - never exec to a released IP (it may be another tenant's server now)

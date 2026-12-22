@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\statement_compiler.py",
+    "--graph",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\gz-source-graph.json",
+    "--root",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\gz-reduced\\statement-campaign",
+    "--capsules",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\gz-reduced\\statement-capsules"
+  ],
+  "output_tail": "{\n  \"campaign\": \"oracle\\\\evidence\\\\solve-strongbsd-20261221\\\\formalizer\\\\gz-reduced\\\\statement-campaign\",\n  \"targets\": 5,\n  \"supports\": 2\n}\ncapsules -> oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\gz-reduced\\statement-capsules",
+  "parsed": null,
+  "purpose": "turn graph nodes into source-bound proposition capsules",
+  "returncode": 0,
+  "role": "emit source-bound statement capsules",
+  "seconds": 0.354,
+  "stage": "assemble",
+  "status": "PASS",
+  "tool": "statement_compiler.py"
+}

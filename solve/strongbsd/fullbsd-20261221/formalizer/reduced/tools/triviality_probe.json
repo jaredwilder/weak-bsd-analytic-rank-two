@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\triviality_probe.py",
+    "--file",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+    "--seconds",
+    "300",
+    "--json",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\reduced\\tools\\triviality_probe-native.json"
+  ],
+  "output_tail": "0 findings (a statement the file leaves unproved that automation CLOSES):",
+  "parsed": null,
+  "purpose": "rediscover claims without proof residue",
+  "returncode": 0,
+  "role": "rediscover claims without their proof residue",
+  "seconds": 0.286,
+  "stage": "attack",
+  "status": "PASS",
+  "tool": "triviality_probe.py"
+}

@@ -3792,6 +3792,7 @@ set_option maxHeartbeats 2000000 in
 -- RS3a whole proof: analytic frontier = Q2a split by rank (rank 0: L(E,1) = Sha·∏c/tors²·Ω)
 theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := by
   classical
+  -- OM31e queued: first fire on the replacement box (rank-0 good reduction: Units.mk0 dropped, identity forward)
   -- jspace step 15: OM30 routes through the short-model valuation
   -- (step 14 shot at Q2a_tm_short_disc_val)
   -- OM31e: drop the Units.mk0 proof term first (Units.val_inv_eq_inv_val), then pack into algebraMap and apply the identity; OM31b: algebraMap packing by simp with map_intCast reversed; OM30f: baseChange via erw before map_Δ, then the identity forward; OM30c: a + the discriminant identity proved (c_relation); OM29a: v(u^12 Delta(s.E)) = v(algebraMap((4A^3+27B^2)/(-78732*1728))); OM28d: modular-symbol module imported; toShortNF Delta by simp; OM28c: s = scale(u) * toShortNF: v(Delta(s.E_q)) = v(u^12 * Delta_E); OM27e: d with simp only (motive-safe); OM27d (thinkbigger step 14: classical layer + modular-symbol frontier in one shot)

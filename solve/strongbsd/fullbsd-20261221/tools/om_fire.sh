@@ -5,7 +5,7 @@
 set -u
 cd "$(dirname "$0")/.."
 K="$HOME/.ssh/oracle_vast_ed25519"; O=(-q -i "$K" -o StrictHostKeyChecking=no)
-H=root@ssh2.vast.ai; P=14146; D=/root/oai/lean
+H=root@ssh6.vast.ai; P=15138; D=/root/oai/lean  # 12-22: box2 = Vast 67380529 (was ssh2:14146, destroyed 10:29 PST)
 # 12-22: a loaded box (load 25 on 12 cores) reset one ssh mid-fire; scp/ssh now retry 4x, 20 s apart
 retry() { for t in 1 2 3 4; do "$@" && return 0; echo "RETRY $t: $1 failed" >&2; sleep 20; done; return 1; }
 O+=(-o ConnectTimeout=30 -o ServerAliveInterval=20)
@@ -19,6 +19,8 @@ if [ "${OM_SKIP_GATE:-0}" != 1 ]; then
   done
 fi
 T0=$(date +%s)
+# 12-22 /kbk process: a live fire refreshes the hold, so graph/box_deadline.py never destroys a box in use
+[ -f graph/BOX-HOLD ] && touch graph/BOX-HOLD
 retry scp "${O[@]}" -P $P "$@" $H:$D/ || { echo "PUSH FAILED"; exit 2; }
 names=""; for f in "$@"; do names="$names $(basename "$f")"; done
 # 12-22 /kbk process: 3 of 12 fires died loading an olean a concurrent build was rewriting ("object file ... does not

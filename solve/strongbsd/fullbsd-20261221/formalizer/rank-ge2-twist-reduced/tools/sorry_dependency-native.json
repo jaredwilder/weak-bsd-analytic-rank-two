@@ -1,0 +1,1872 @@
+{
+  "files": [
+    {
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+      "file": "ALC1c_fullBSD_Q.lean",
+      "compiled": false,
+      "blocked": true,
+      "reason": "these imports have no built olean reachable from this project: all (searched C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal, its .lake packages). Build them, or pass project=/extra_dirs= pointing at the checkout that has them built.",
+      "backend": null,
+      "seconds": 0.1,
+      "attempts": [
+        {
+          "rc": null,
+          "blocked": true,
+          "named_examples": true
+        }
+      ],
+      "kernel_spoke_for": 0,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "minimalDiscriminantExponent",
+          "fqname": "WeierstrassCurve.minimalDiscriminantExponent",
+          "line": 42,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "minimalDiscriminant",
+          "fqname": "WeierstrassCurve.minimalDiscriminant",
+          "line": 47,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "realPeriodIntegrand",
+          "fqname": "WeierstrassCurve.realPeriodIntegrand",
+          "line": 56,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "realPeriod",
+          "fqname": "WeierstrassCurve.realPeriod",
+          "line": 57,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "complexPeriodIntegrand",
+          "fqname": "WeierstrassCurve.complexPeriodIntegrand",
+          "line": 62,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "complexPeriod",
+          "fqname": "WeierstrassCurve.complexPeriod",
+          "line": 63,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "period",
+          "fqname": "WeierstrassCurve.period",
+          "line": 68,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "canonicalHeight",
+          "fqname": "WeierstrassCurve.Affine.Point.canonicalHeight",
+          "line": 82,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "neronTatePairing",
+          "fqname": "WeierstrassCurve.Affine.Point.neronTatePairing",
+          "line": 84,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "neronTateMatrix",
+          "fqname": "WeierstrassCurve.Affine.Point.neronTateMatrix",
+          "line": 86,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "regulator",
+          "fqname": "WeierstrassCurve.Affine.Point.regulator",
+          "line": 90,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "nonsingularReduction",
+          "fqname": "WeierstrassCurve.Projective.nonsingularReduction",
+          "line": 99,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "tamagawaNumber",
+          "fqname": "WeierstrassCurve.Projective.tamagawaNumber",
+          "line": 104,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "tamagawaProduct",
+          "fqname": "WeierstrassCurve.Projective.tamagawaProduct",
+          "line": 108,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "instance",
+          "name": "mordellWeilProved",
+          "fqname": "FullBSDTower.mordellWeilProved",
+          "line": 120,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "residueField_finite",
+          "fqname": "FullBSDTower.residueField_finite",
+          "line": 126,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "residueField_card_isPrimePow",
+          "fqname": "FullBSDTower.residueField_card_isPrimePow",
+          "line": 137,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "localEulerFactor_isMultiplicative",
+          "fqname": "FullBSDTower.localEulerFactor_isMultiplicative",
+          "line": 145,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "LFunction_isMultiplicative",
+          "fqname": "FullBSDTower.LFunction_isMultiplicative",
+          "line": 156,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "LFunction_one",
+          "fqname": "FullBSDTower.LFunction_one",
+          "line": 162,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "coeff_one_inv",
+          "fqname": "FullBSDTower.coeff_one_inv",
+          "line": 165,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "good_of_unit_model",
+          "fqname": "FullBSDTower.good_of_unit_model",
+          "line": 173,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_local_ap_le",
+          "fqname": "FullBSDTower.abs_local_ap_le",
+          "line": 194,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "prime_power_growth",
+          "fqname": "FullBSDTower.prime_power_growth",
+          "line": 295,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "two_pow_mul_le_sq",
+          "fqname": "FullBSDTower.two_pow_mul_le_sq",
+          "line": 329,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "residueField_card_eq",
+          "fqname": "FullBSDTower.residueField_card_eq",
+          "line": 335,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "residueField_card_symm",
+          "fqname": "FullBSDTower.residueField_card_symm",
+          "line": 345,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "conv_prime_pow",
+          "fqname": "FullBSDTower.conv_prime_pow",
+          "line": 350,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "prod_vanish",
+          "fqname": "FullBSDTower.prod_vanish",
+          "line": 367,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "ofPowerSeries_vanish",
+          "fqname": "FullBSDTower.ofPowerSeries_vanish",
+          "line": 391,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "LFunction_prime_pow",
+          "fqname": "FullBSDTower.LFunction_prime_pow",
+          "line": 403,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "invOfUnit_recurrence",
+          "fqname": "FullBSDTower.invOfUnit_recurrence",
+          "line": 456,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "local_recurrence",
+          "fqname": "FullBSDTower.local_recurrence",
+          "line": 474,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_LFunction_prime_pow_le",
+          "fqname": "FullBSDTower.abs_LFunction_prime_pow_le",
+          "line": 519,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_LFunction_le_sq",
+          "fqname": "FullBSDTower.abs_LFunction_le_sq",
+          "line": 542,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "_root_.WeierstrassCurve.Affine.Point.mwNaiveHeight",
+          "fqname": "FullBSDTower._root_.WeierstrassCurve.Affine.Point.mwNaiveHeight",
+          "line": 557,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "naiveHeight_eq_mw",
+          "fqname": "FullBSDTower.naiveHeight_eq_mw",
+          "line": 563,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "naiveHeight_zero",
+          "fqname": "FullBSDTower.naiveHeight_zero",
+          "line": 566,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "naive_parallelogram",
+          "fqname": "FullBSDTower.naive_parallelogram",
+          "line": 570,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "dup_bound",
+          "fqname": "FullBSDTower.dup_bound",
+          "line": 575,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "tate_step",
+          "fqname": "FullBSDTower.tate_step",
+          "line": 584,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonical_spec",
+          "fqname": "FullBSDTower.canonical_spec",
+          "line": 600,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonical_parallelogram",
+          "fqname": "FullBSDTower.canonical_parallelogram",
+          "line": 620,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalHeight_zero",
+          "fqname": "FullBSDTower.canonicalHeight_zero",
+          "line": 645,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalHeight_nsmul",
+          "fqname": "FullBSDTower.canonicalHeight_nsmul",
+          "line": 650,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonical_three",
+          "fqname": "FullBSDTower.canonical_three",
+          "line": 665,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "neronTate_add_left",
+          "fqname": "FullBSDTower.neronTate_add_left",
+          "line": 679,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "neronTate_comm",
+          "fqname": "FullBSDTower.neronTate_comm",
+          "line": 685,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "neronTate_self",
+          "fqname": "FullBSDTower.neronTate_self",
+          "line": 689,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "neronTate_sum_left",
+          "fqname": "FullBSDTower.neronTate_sum_left",
+          "line": 695,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonical_lincomb",
+          "fqname": "FullBSDTower.canonical_lincomb",
+          "line": 703,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "quad_shift",
+          "fqname": "FullBSDTower.quad_shift",
+          "line": 715,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "quad_bound",
+          "fqname": "FullBSDTower.quad_bound",
+          "line": 724,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "regulator_ne_zero",
+          "fqname": "FullBSDTower.regulator_ne_zero",
+          "line": 740,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "naiveHeight_nonneg",
+          "fqname": "FullBSDTower.naiveHeight_nonneg",
+          "line": 843,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalHeight_nonneg",
+          "fqname": "FullBSDTower.canonicalHeight_nonneg",
+          "line": 847,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalHeight_neg",
+          "fqname": "FullBSDTower.canonicalHeight_neg",
+          "line": 851,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalHeight_zsmul",
+          "fqname": "FullBSDTower.canonicalHeight_zsmul",
+          "line": 857,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalHeight_add_torsion",
+          "fqname": "FullBSDTower.canonicalHeight_add_torsion",
+          "line": 868,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_quotient_torsion",
+          "fqname": "FullBSDTower.finrank_quotient_torsion",
+          "line": 879,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "gram_index_sq_any_rank",
+          "fqname": "FullBSDTower.gram_index_sq_any_rank",
+          "line": 891,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "pairing_eq_index_sq_mul_reg",
+          "fqname": "FullBSDTower.pairing_eq_index_sq_mul_reg",
+          "line": 1039,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "minimalDiscriminant_ne_bot",
+          "fqname": "FullBSDTower.minimalDiscriminant_ne_bot",
+          "line": 1078,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "disc_factor_pos",
+          "fqname": "FullBSDTower.disc_factor_pos",
+          "line": 1089,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "psi2Sq_pos_eventually",
+          "fqname": "FullBSDTower.psi2Sq_pos_eventually",
+          "line": 1098,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "realPeriod_pos",
+          "fqname": "FullBSDTower.realPeriod_pos",
+          "line": 1113,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "rpow_neg_half_of_neg",
+          "fqname": "FullBSDTower.rpow_neg_half_of_neg",
+          "line": 1127,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_rpow_neg_half_le",
+          "fqname": "FullBSDTower.abs_rpow_neg_half_le",
+          "line": 1134,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "intervalIntegrable_sub_rpow",
+          "fqname": "FullBSDTower.intervalIntegrable_sub_rpow",
+          "line": 1143,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_sqrt_eq_rpow",
+          "fqname": "FullBSDTower.inv_sqrt_eq_rpow",
+          "line": 1150,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "three_prod_bound",
+          "fqname": "FullBSDTower.three_prod_bound",
+          "line": 1154,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "intervalIntegrable_rsub_rpow",
+          "fqname": "FullBSDTower.intervalIntegrable_rsub_rpow",
+          "line": 1194,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "rpow_neg_half_nonneg",
+          "fqname": "FullBSDTower.rpow_neg_half_nonneg",
+          "line": 1201,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "psi2Sq_three_roots",
+          "fqname": "FullBSDTower.psi2Sq_three_roots",
+          "line": 1208,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "psi2Sq_tails",
+          "fqname": "FullBSDTower.psi2Sq_tails",
+          "line": 1231,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "realPeriodIntegrand_integrable",
+          "fqname": "FullBSDTower.realPeriodIntegrand_integrable",
+          "line": 1275,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_translates_of_addSubgroup",
+          "fqname": "finite_translates_of_addSubgroup",
+          "line": 1436,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_translates_of_set",
+          "fqname": "finite_translates_of_set",
+          "line": 1452,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "E0_neg_mem'",
+          "fqname": "WeierstrassCurve.Projective.E0_neg_mem'",
+          "line": 1461,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "deriv2_mul_of_double_zero",
+          "fqname": "FullBSDQ.Frontier.deriv2_mul_of_double_zero",
+          "line": 1481,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "M8b2_of_twisted_identity",
+          "fqname": "FullBSDQ.Frontier.M8b2_of_twisted_identity",
+          "line": 1500,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "example",
+          "name": "<anonymous>",
+          "fqname": null,
+          "line": 1514,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "wPoly",
+          "fqname": "Q4aProof.wPoly",
+          "line": 1535,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "wGrad",
+          "fqname": "Q4aProof.wGrad",
+          "line": 1540,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "dot3",
+          "fqname": "Q4aProof.dot3",
+          "line": 1546,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "cross3",
+          "fqname": "Q4aProof.cross3",
+          "line": 1548,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "negVec",
+          "fqname": "Q4aProof.negVec",
+          "line": 1551,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "shiftW",
+          "fqname": "Q4aProof.shiftW",
+          "line": 1555,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "shiftVec",
+          "fqname": "Q4aProof.shiftVec",
+          "line": 1562,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wPoly_map",
+          "fqname": "Q4aProof.wPoly_map",
+          "line": 1565,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wGrad_map",
+          "fqname": "Q4aProof.wGrad_map",
+          "line": 1570,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wPoly_smul",
+          "fqname": "Q4aProof.wPoly_smul",
+          "line": 1575,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wPoly_negVec",
+          "fqname": "Q4aProof.wPoly_negVec",
+          "line": 1579,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "negVec_negVec",
+          "fqname": "Q4aProof.negVec_negVec",
+          "line": 1583,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wPoly_shiftVec",
+          "fqname": "Q4aProof.wPoly_shiftVec",
+          "line": 1587,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "shiftVec_inv",
+          "fqname": "Q4aProof.shiftVec_inv",
+          "line": 1591,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wGrad_shiftVec_dot",
+          "fqname": "Q4aProof.wGrad_shiftVec_dot",
+          "line": 1595,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wGrad_negVec_ne_zero",
+          "fqname": "Q4aProof.wGrad_negVec_ne_zero",
+          "line": 1599,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wGrad_shiftVec_ne_zero",
+          "fqname": "Q4aProof.wGrad_shiftVec_ne_zero",
+          "line": 1621,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "euler_wPoly",
+          "fqname": "Q4aProof.euler_wPoly",
+          "line": 1632,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "taylor_wPoly",
+          "fqname": "Q4aProof.taylor_wPoly",
+          "line": 1636,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "dot3_cross3_left",
+          "fqname": "Q4aProof.dot3_cross3_left",
+          "line": 1646,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "dot3_cross3_right",
+          "fqname": "Q4aProof.dot3_cross3_right",
+          "line": 1649,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "eq_smul_of_dot3_eq_zero_ne",
+          "fqname": "Q4aProof.eq_smul_of_dot3_eq_zero_ne",
+          "line": 1655,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "nonsingular_of_line_on_cubic",
+          "fqname": "Q4aProof.nonsingular_of_line_on_cubic",
+          "line": 1700,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "add_map_of_reflect",
+          "fqname": "Q4aProof.add_map_of_reflect",
+          "line": 1875,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "add_map_by_equiv",
+          "fqname": "Q4aProof.add_map_by_equiv",
+          "line": 1891,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "add_map_by_equiv_second",
+          "fqname": "Q4aProof.add_map_by_equiv_second",
+          "line": 1900,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "equiv_map_of_field_equiv",
+          "fqname": "Q4aProof.equiv_map_of_field_equiv",
+          "line": 1912,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "exists_isUnit_of_nonsingular_residue",
+          "fqname": "Q4aProof.exists_isUnit_of_nonsingular_residue",
+          "line": 1939,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "add_eq_smul_of_not_equiv",
+          "fqname": "Q4aProof.add_eq_smul_of_not_equiv",
+          "line": 1953,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "exists_primitive_factor",
+          "fqname": "Q4aProof.exists_primitive_factor",
+          "line": 1965,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "addXYZ_ne_zero_of_map",
+          "fqname": "Q4aProof.addXYZ_ne_zero_of_map",
+          "line": 2001,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "nonsingular_iff_wGrad",
+          "fqname": "Q4aProof.nonsingular_iff_wGrad",
+          "line": 2012,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wPoly_map_eq_zero",
+          "fqname": "Q4aProof.wPoly_map_eq_zero",
+          "line": 2035,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wPoly_of_addXYZ_eq_smul",
+          "fqname": "Q4aProof.wPoly_of_addXYZ_eq_smul",
+          "line": 2041,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "dot3_cross3_negVec_addXYZ",
+          "fqname": "Q4aProof.dot3_cross3_negVec_addXYZ",
+          "line": 2056,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "dot3_chord_primitive",
+          "fqname": "Q4aProof.dot3_chord_primitive",
+          "line": 2068,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "third_on_tangent_of_chord",
+          "fqname": "Q4aProof.third_on_tangent_of_chord",
+          "line": 2083,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "equiv_of_cross3_eq_zero",
+          "fqname": "Q4aProof.equiv_of_cross3_eq_zero",
+          "line": 2125,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "cross3_ne_zero_of_map",
+          "fqname": "Q4aProof.cross3_ne_zero_of_map",
+          "line": 2155,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "residue_d_eq_zero_of_tangent",
+          "fqname": "Q4aProof.residue_d_eq_zero_of_tangent",
+          "line": 2179,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "taylor_tangent_dvd",
+          "fqname": "Q4aProof.taylor_tangent_dvd",
+          "line": 2212,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "nonsingular_third_of_tangent",
+          "fqname": "Q4aProof.nonsingular_third_of_tangent",
+          "line": 2226,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "tangent_of_direction",
+          "fqname": "Q4aProof.tangent_of_direction",
+          "line": 2256,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "wPoly_of_map_nonsingular",
+          "fqname": "Q4aProof.wPoly_of_map_nonsingular",
+          "line": 2266,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "reduced_chord_is_tangent",
+          "fqname": "Q4aProof.reduced_chord_is_tangent",
+          "line": 2278,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "smooth_of_good",
+          "fqname": "Q4aProof.smooth_of_good",
+          "line": 2392,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "E0_all_of_good",
+          "fqname": "Q4aProof.E0_all_of_good",
+          "line": 2417,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "finite_E0_quotient",
+          "fqname": "Q4aProof.finite_E0_quotient",
+          "line": 2478,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "piPow",
+          "fqname": "Q4aProof.piPow",
+          "line": 2502,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "piPow_eq_range",
+          "fqname": "Q4aProof.piPow_eq_range",
+          "line": 2504,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "piPow_mem_iff",
+          "fqname": "Q4aProof.piPow_mem_iff",
+          "line": 2507,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "isClosed_piPow",
+          "fqname": "Q4aProof.isClosed_piPow",
+          "line": 2511,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "exists_finset_coset_reps",
+          "fqname": "Q4aProof.exists_finset_coset_reps",
+          "line": 2514,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "isOpen_coset_piPow",
+          "fqname": "Q4aProof.isOpen_coset_piPow",
+          "line": 2541,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "isOpen_piPow",
+          "fqname": "Q4aProof.isOpen_piPow",
+          "line": 2550,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "isUnit_iff_not_mem_piPow_one",
+          "fqname": "Q4aProof.isUnit_iff_not_mem_piPow_one",
+          "line": 2571,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "isClosed_isUnit",
+          "fqname": "Q4aProof.isClosed_isUnit",
+          "line": 2576,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "isOpen_isUnit",
+          "fqname": "Q4aProof.isOpen_isUnit",
+          "line": 2580,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "continuous_residue",
+          "fqname": "Q4aProof.continuous_residue",
+          "line": 2584,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "continuous_div_piPow",
+          "fqname": "Q4aProof.continuous_div_piPow",
+          "line": 2606,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "exists_open_nhd_primitive",
+          "fqname": "Q4aProof.exists_open_nhd_primitive",
+          "line": 2626,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "exists_primitive_rep",
+          "fqname": "Q4aProof.exists_primitive_rep",
+          "line": 2700,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "ne_zero_of_nonsingular",
+          "fqname": "Q4aProof.ne_zero_of_nonsingular",
+          "line": 2782,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "nonsingular_of_wPoly_zero",
+          "fqname": "Q4aProof.nonsingular_of_wPoly_zero",
+          "line": 2789,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "abbrev",
+          "name": "SK",
+          "fqname": "Q4aProof.SK",
+          "line": 2806,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "abbrev",
+          "name": "SR",
+          "fqname": "Q4aProof.SR",
+          "line": 2809,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "toPtK",
+          "fqname": "Q4aProof.toPtK",
+          "line": 2812,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "toPtR",
+          "fqname": "Q4aProof.toPtR",
+          "line": 2815,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "projTop",
+          "fqname": "Q4aProof.projTop",
+          "line": 2827,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "intTop",
+          "fqname": "Q4aProof.intTop",
+          "line": 2831,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "toPtR_surjective",
+          "fqname": "Q4aProof.toPtR_surjective",
+          "line": 2835,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "toPtR_eq_iff",
+          "fqname": "Q4aProof.toPtR_eq_iff",
+          "line": 2857,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "compactSpace_SR",
+          "fqname": "Q4aProof.compactSpace_SR",
+          "line": 2907,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "isClosedMap_toPtR",
+          "fqname": "Q4aProof.isClosedMap_toPtR",
+          "line": 2919,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "compactSpace_intTop",
+          "fqname": "Q4aProof.compactSpace_intTop",
+          "line": 2957,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "t2Space_intTop",
+          "fqname": "Q4aProof.t2Space_intTop",
+          "line": 2966,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "intTop_eq_projTop",
+          "fqname": "Q4aProof.intTop_eq_projTop",
+          "line": 2998,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "continuous_shiftPts",
+          "fqname": "Q4aProof.continuous_shiftPts",
+          "line": 3127,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "continuousAt_toPtK_of_formula",
+          "fqname": "Q4aProof.continuousAt_toPtK_of_formula",
+          "line": 3166,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "isOpen_E0_intTop",
+          "fqname": "Q4aProof.isOpen_E0_intTop",
+          "line": 3189,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "toPtK_surjective",
+          "fqname": "Q4aProof.toPtK_surjective",
+          "line": 3236,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "continuousAt_add_right_of_ne",
+          "fqname": "Q4aProof.continuousAt_add_right_of_ne",
+          "line": 3246,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "continuous_add_right_of_aux",
+          "fqname": "Q4aProof.continuous_add_right_of_aux",
+          "line": 3303,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "finite_E0_quotient_bad",
+          "fqname": "Q4aProof.finite_E0_quotient_bad",
+          "line": 3324,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "point_escape",
+          "fqname": "Q4aProof.point_escape",
+          "line": 3342,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "preimage_E0_open",
+          "fqname": "Q4aProof.preimage_E0_open",
+          "line": 3376,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "sep_add_intTop_full",
+          "fqname": "Q4aProof.sep_add_intTop_full",
+          "line": 3476,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "finite_E0_quotient_bad2",
+          "fqname": "Q4aProof.finite_E0_quotient_bad2",
+          "line": 3500,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "lemma",
+          "name": "finite_E0_quotient_bad3",
+          "fqname": "Q4aProof.finite_E0_quotient_bad3",
+          "line": 3522,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "trailing_eq_iteratedDeriv",
+          "fqname": "Q4aProof.trailing_eq_iteratedDeriv",
+          "line": 3547,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "bsd_limit_iff_derivative",
+          "fqname": "Q4aProof.bsd_limit_iff_derivative",
+          "line": 3611,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "deriv_conj_symm",
+          "fqname": "Q4aProof.deriv_conj_symm",
+          "line": 3629,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "iteratedDeriv_conj_symm",
+          "fqname": "Q4aProof.iteratedDeriv_conj_symm",
+          "line": 3639,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "iteratedDeriv_real",
+          "fqname": "Q4aProof.iteratedDeriv_real",
+          "line": 3652,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "conj_symm_of_LSeries",
+          "fqname": "Q4aProof.conj_symm_of_LSeries",
+          "line": 3661,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "iteratedDeriv_real_of_LSeries",
+          "fqname": "Q4aProof.iteratedDeriv_real_of_LSeries",
+          "line": 3691,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "rat_eq_of_pos_padic",
+          "fqname": "Q4aProof.rat_eq_of_pos_padic",
+          "line": 3702,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "instance",
+          "name": "mordellWeilProved",
+          "fqname": "FullBSDQ.mordellWeilProved",
+          "line": 3747,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "bsdQuotient",
+          "fqname": "FullBSDQ.NumberField.bsdQuotient",
+          "line": 3757,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "def",
+          "name": "StrongBSD",
+          "fqname": "FullBSDQ.NumberField.StrongBSD",
+          "line": 3761,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        },
+        {
+          "kind": "theorem",
+          "name": "fullBSD_Q",
+          "fqname": "FullBSDQ.fullBSD_Q",
+          "line": 3794,
+          "body_sorry_free": true,
+          "footprint": null,
+          "footprint_source": "body-only",
+          "category": "PROVED"
+        }
+      ],
+      "census": {
+        "PROVED": 183,
+        "DERIVED_FROM_ASSUMED": 0,
+        "ASSUMED": 0
+      },
+      "original_lines": 4363
+    }
+  ],
+  "census": {
+    "PROVED": 0,
+    "DERIVED_FROM_ASSUMED": 0,
+    "ASSUMED": 0
+  },
+  "unverified_not_in_census": {
+    "PROVED": 183,
+    "DERIVED_FROM_ASSUMED": 0,
+    "ASSUMED": 0
+  },
+  "files_that_did_not_compile": [
+    "ALC1c_fullBSD_Q.lean"
+  ]
+}

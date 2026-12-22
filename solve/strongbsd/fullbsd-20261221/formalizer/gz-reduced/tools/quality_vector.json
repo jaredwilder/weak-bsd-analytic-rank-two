@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+    "--json"
+  ],
+  "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py\", line 613, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py\", line 585, in main\n    print(json.dumps(vecs[0], indent=2, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u211a' in position 1877: character maps to <undefined>",
+  "parsed": null,
+  "purpose": "measure the artifact without a model",
+  "returncode": 1,
+  "role": "quantify artifact improvement",
+  "seconds": 0.239,
+  "stage": "measure",
+  "status": "FINDING",
+  "tool": "quality_vector.py"
+}

@@ -3794,6 +3794,7 @@ set_option maxHeartbeats 2000000 in
 theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := by
   classical
   -- thinkbigger step 16: modularity from the assembled OAI theorem, no OAI holes left
+  -- step 18: queued for the first volley on the replacement box, beside OM31e
   -- jspace step 15: OM30 routes through the short-model valuation
   -- (step 14 shot at Q2a_tm_short_disc_val)
   -- OM31a: modularity of every E/Q from OAI ModularityTheorem.assembled (all 9 OAI inputs discharged); OM30f: baseChange via erw before map_Δ, then the identity forward; OM30c: a + the discriminant identity proved (c_relation); OM29a: v(u^12 Delta(s.E)) = v(algebraMap((4A^3+27B^2)/(-78732*1728))); OM28d: modular-symbol module imported; toShortNF Delta by simp; OM28c: s = scale(u) * toShortNF: v(Delta(s.E_q)) = v(u^12 * Delta_E); OM27e: d with simp only (motive-safe); OM27d (thinkbigger step 14: classical layer + modular-symbol frontier in one shot)

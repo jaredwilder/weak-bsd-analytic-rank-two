@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py",
+    "--search",
+    "\\label{ass:mod} Every elliptic curve over $\\mathbb{Q}$ and every quadratic twist of it is modular (OpenAI, ModularityTheorem.assembled). \\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$. \\label{prop:bfh} If $E$ has analytic rank $1$, there is $D$ as in Definition~\\ref{def:twist} satisfying the Heegner hypothesis with $L(E^D,1)\\neq0$ (Bump--Friedberg--Hoffstein; Murty--Murty). \\label{lem:twistmd} For $D$ from Proposition~\\ref{prop:bfh}, $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ (Manin--Drinfeld for $E^D$ under Assumption~\\ref{ass:mod}). \\label{lem:gz} For $D$ from Proposition~\\ref{prop:bfh}, $L'(E/K,1) = c\\cdot \\Omega_E\\,\\Omega_{E^D}\\,\\hat h(P_K)$ with $c\\in\\mathbb{Q}^\\times$ and $P_K$ the Heegner point (Definition~\\ref{def:twist}). \\label{lem:koly} If $\\hat h(P_K)\\neq0$ then $E(\\mathbb{Q})$ has rank $1$ and $\\hat h(P_K) = s\\cdot \\mathrm{Reg}(E)$ with $s\\in\\mathbb{Q}^\\times$. \\label{thm:main} If $E$ has analytic rank $1$, there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,L'(E,1)\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and",
+    "--limit",
+    "12",
+    "--json"
+  ],
+  "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 655, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 640, in main\n    print(json.dumps(res, indent=1, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2211' in position 224: character maps to <undefined>",
+  "parsed": null,
+  "purpose": "retrieve verified lemma candidates",
+  "returncode": 1,
+  "role": "harvest and rank reusable verified lemmas",
+  "seconds": 0.161,
+  "stage": "retrieve",
+  "status": "FINDING",
+  "tool": "lemma_library.py"
+}

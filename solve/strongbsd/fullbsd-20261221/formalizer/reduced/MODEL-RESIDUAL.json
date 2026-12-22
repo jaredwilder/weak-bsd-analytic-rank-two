@@ -1,0 +1,86 @@
+{
+  "deterministic_products": {
+    "finite_refuter_not_applicable": [
+      "residueField_finite",
+      "residueField_card_isPrimePow",
+      "localEulerFactor_isMultiplicative",
+      "LFunction_isMultiplicative",
+      "LFunction_one",
+      "coeff_one_inv",
+      "good_of_unit_model",
+      "abs_local_ap_le"
+    ],
+    "source_graph": {
+      "receipt": "tools/source_graph.json"
+    }
+  },
+  "deterministic_tools_run": 18,
+  "frozen": {
+    "artifact": {
+      "bytes": 254085,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+      "sha256": "6db7bac04c6ff6c53711d642e268e33222b12cd69355eeb89f47062d1864004a"
+    },
+    "graph": {
+      "bytes": 8670,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\source-graph.json",
+      "sha256": "9fff0a5cd8b87cbf58ddfd125a54156d93318d5c5e5b97635c6812aff85b66ed"
+    },
+    "source": {
+      "bytes": 3291,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\manin-drinfeld-source.tex",
+      "sha256": "e1f010527de12a7b8a9fd6df8e76e0525e2d4c7d5245bf6609ada398e75e225d"
+    }
+  },
+  "model_job": {
+    "allowed": [
+      "invent a faithful Lean statement",
+      "invent a missing lemma",
+      "write proof residue stock automation could not close",
+      "judge semantic faithfulness where deterministic comparisons stop"
+    ],
+    "forbidden": [
+      "change frozen source",
+      "silently weaken a claim",
+      "claim kernel authority",
+      "repeat a passing deterministic check"
+    ],
+    "instruction": "Work only on residual_obligations; do not redo discharged deterministic work."
+  },
+  "residual_obligations": [
+    {
+      "data": null,
+      "kind": "ARTIFACT_FINDING",
+      "produced_by": "house_style.py",
+      "summary": "FAIL  ALC1c_fullBSD_Q.lean               claims=149 proved=150 cats=-\n        [material] CATEGORY_TAG\n\n0/1 pass"
+    },
+    {
+      "data": null,
+      "kind": "ARTIFACT_FINDING",
+      "produced_by": "quality_vector.py",
+      "summary": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py\", line 613, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py\", line 585, in main\n    print(json.dumps(vecs[0], indent=2, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u211a' in position 1877: character maps to <undefined>"
+    },
+    {
+      "data": null,
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "degenerate_probe.py",
+      "summary": "[degenerate_probe] ALC1c_fullBSD_Q.lean: 52 probes in 2 families -> 2 compiles\n   EVAL           4 probes    0.1s  closed=0  UNKNOWN=4\n   BOUND_REFUTE  48 probes    0.1s  closed=0  UNKNOWN=48\nBLOCKED: no Lean backend could compile this file. Environment fact, not a verdict."
+    },
+    {
+      "data": null,
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "hypothesis_minimize.py",
+      "summary": "BLOCKED: no Lean backend could compile this file. Environment fact, not a verdict."
+    },
+    {
+      "data": {
+        "bytes_not_sent_to_model": 38488,
+        "full_receipt": "tools/sorry_dependency.json"
+      },
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "sorry_dependency.py",
+      "summary": "     ALC1c_fullBSD_Q.lean:3342  Q4aProof.point_escape\n     ALC1c_fullBSD_Q.lean:3376  Q4aProof.preimage_E0_open\n     ALC1c_fullBSD_Q.lean:3476  Q4aProof.sep_add_intTop_full\n     ALC1c_fullBSD_Q.lean:3500  Q4aProof.finite_E0_quotient_bad2\n     ALC1c_fullBSD_Q.lean:3522  Q4aProof.finite_E0_quotient_bad3\n     ALC1c_fullBSD_Q.lean:3547  Q4aProof.trailing_eq_iteratedDeriv\n     ALC1c_fullBSD_Q.lean:3611  Q4aProof.bsd_limit_iff_derivative\n     ALC1c_fullBSD_Q.lean:3629  Q4aProof.deriv_conj_symm\n     ALC1c_fullBSD_Q.lean:3639  Q4aProof.iteratedDeriv_conj_symm\n     ALC1c_fullBSD_Q.lean:3652  Q4aProof.iteratedDeriv_real\n     ALC1c_fullBSD_Q.lean:3661  Q4aProof.conj_symm_of_LSeries\n     ALC1c_fullBSD_Q.lean:3691  Q4aProof.iteratedDeriv_real_of_LSeries\n     ALC1c_fullBSD_Q.lean:3702  Q4aProof.rat_eq_of_pos_padic\n     ALC1c_fullBSD_Q.lean:3747  FullBSDQ.mordellWeilProved\n     ALC1c_fullBSD_Q.lean:3757  FullBSDQ.NumberField.bsdQuotient\n     ALC1c_fullBSD_Q.lean:3761  FullBSDQ.NumberField.StrongBSD\n     ALC1c_fullBSD_Q.lean:3794  FullBSDQ.fullBSD_Q\nwrote oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\reduced\\tools\\sorry_dependency-native.json"
+    }
+  ],
+  "schema": "oracle.frontier-formalizer.residual-model-capsule.v1"
+}

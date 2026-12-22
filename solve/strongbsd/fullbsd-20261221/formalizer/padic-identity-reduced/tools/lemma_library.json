@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py",
+    "--search",
+    "\\label{def:q} For $E/\\mathbb{Q}$ with finite Sha, $q(E) = |\\text{Ш}(E)| \\prod_\\ell c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2 \\in \\mathbb{Q}_{>0}$. \\label{def:t} For $E/\\mathbb{Q}$ of rank $r$ with $L^{(r)}(E,1)/r! = t\\,\\Omega_E\\,\\mathrm{Reg}(E)$ and $t\\in\\mathbb{Q}$, call $t$ the leading rational. \\label{lem:val} Two positive rationals with equal $p$-adic valuation at every prime $p$ are equal; so $t = q(E)$ (Definition~\\ref{def:q}, Definition~\\ref{def:t}) is equivalent to $v_p(t) = v_p(q(E))$ for every prime $p$. \\label{prop:mc} For good ordinary $p$, the Iwasawa main conjecture for $E$ (Kato's divisibility with Skinner--Urban's converse) identifies $v_p$ of the $p$-adic leading term with $v_p(|\\text{Ш}(E)[p^\\infty]|\\prod c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2)$. \\label{lem:cmp} At rank $0$ the $p$-adic and archimedean leading terms agree up to the Euler factor $(1-1/\\alpha_p)^2$, so $v_p(t) = v_p$ of the $p$-adic leading term (Definition~\\ref{def:t}); at rank $1$ the same holds by Perrin-Riou's $p$-adic Gross--Zagier formula and the nonvanishing of the $p$-adic height of the Heegner point. \\label{thm:main} For every $E/\\mathbb{Q}$ of rank $r$ with leading rational $t$ (Defin",
+    "--limit",
+    "12",
+    "--json"
+  ],
+  "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 655, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 640, in main\n    print(json.dumps(res, indent=1, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u211d' in position 240: character maps to <undefined>",
+  "parsed": null,
+  "purpose": "retrieve verified lemma candidates",
+  "returncode": 1,
+  "role": "harvest and rank reusable verified lemmas",
+  "seconds": 0.209,
+  "stage": "retrieve",
+  "status": "FINDING",
+  "tool": "lemma_library.py"
+}

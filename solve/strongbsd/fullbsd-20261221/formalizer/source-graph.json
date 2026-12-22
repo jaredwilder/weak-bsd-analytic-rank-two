@@ -1,0 +1,261 @@
+{
+  "schema": "oracle.frontier-formalizer.source-graph.v1",
+  "source": {
+    "name": "manin-drinfeld-source.tex",
+    "sha256": "e1f010527de12a7b8a9fd6df8e76e0525e2d4c7d5245bf6609ada398e75e225d",
+    "bytes": 3291
+  },
+  "nodes": [
+    {
+      "kind": "assumption",
+      "number": null,
+      "name": "Modularity",
+      "statement": "\\label{ass:mod} For every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \\in S_2(\\Gamma_0(N))$ with trivial character and $a_n(f) = a_n(E)$ for every $n \\ge 1$. (OpenAI, ModularityTheorem.assembled.)",
+      "label": "ass:mod",
+      "provenance": {
+        "start": 517,
+        "end": 796,
+        "sha256": "8bf71460d43a4f255fc4a2a6229ffec97f72cc644e489093aebe00787ecd1ad6",
+        "bytes": 279
+      },
+      "id": "n000-assumption"
+    },
+    {
+      "kind": "definition",
+      "number": null,
+      "name": "Modular symbol",
+      "statement": "\\label{def:symbol} For cusps $\\alpha, \\beta \\in \\mathbb{P}^1(\\mathbb{Q})$ put $\\{\\alpha,\\beta\\}_f = 2\\pi i \\int_\\alpha^\\beta f(z)\\,dz$.",
+      "label": "def:symbol",
+      "provenance": {
+        "start": 798,
+        "end": 984,
+        "sha256": "7f7a88b39da4a9584cd51c8423ca7fe8414bbbfbda9b3b1dfc7aaebf05d59ea9",
+        "bytes": 186
+      },
+      "id": "n001-definition"
+    },
+    {
+      "kind": "definition",
+      "number": null,
+      "name": "Period lattice of f",
+      "statement": "\\label{def:lattice} $\\Lambda_f = \\{ \\{\\alpha, \\gamma\\alpha\\}_f : \\gamma \\in \\Gamma_0(N) \\}$, the periods of $f$ over closed paths on $X_0(N)$.",
+      "label": "def:lattice",
+      "provenance": {
+        "start": 986,
+        "end": 1184,
+        "sha256": "1f6425b80956de5746a39046e0d1d70f6ebe6f1cbb538057e21b2ea10ae1323d",
+        "bytes": 198
+      },
+      "id": "n002-definition"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Period integral",
+      "statement": "\\label{lem:mellin} Under Assumption~\\ref{ass:mod}, $L(E,1) = L(f,1) = -\\{0, i\\infty\\}_f = 2\\pi \\int_0^\\infty f(iy)\\,dy$.",
+      "label": "lem:mellin",
+      "provenance": {
+        "start": 1186,
+        "end": 1348,
+        "sha256": "b2257b0b53dd963fa67a0c23bd29406de38c8405053c46e824c40741f5b9bc9f",
+        "bytes": 162
+      },
+      "id": "n003-lemma"
+    },
+    {
+      "kind": "proof",
+      "number": null,
+      "name": null,
+      "statement": "Mellin transform of the $q$-expansion $f(iy) = \\sum a_n e^{-2\\pi n y}$ using Definition~\\ref{def:symbol}.",
+      "label": null,
+      "provenance": {
+        "start": 1349,
+        "end": 1480,
+        "sha256": "0bf69728a11ca0746fe3e53e264710d23dad087bb6866a13848eb09d80d3a576",
+        "bytes": 131
+      },
+      "id": "n004-proof"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Manin identity",
+      "statement": "\\label{lem:hecke} For a prime $p \\nmid N$, $(T_p - (p+1))\\{0, i\\infty\\} = \\sum_{k=0}^{p-1} \\{ k/p, 0 \\} + \\{0, i\\infty\\} - \\{p\\cdot 0, p\\cdot i\\infty\\}$, and every summand on the right is of the form $\\{\\alpha, \\gamma\\alpha\\}$ with $\\gamma \\in \\Gamma_0(N)$.",
+      "label": "lem:hecke",
+      "provenance": {
+        "start": 1482,
+        "end": 1780,
+        "sha256": "97330b31b22cc31d43bb8c0100706178d06189c36a392aea64fca4e8c3f9e919",
+        "bytes": 298
+      },
+      "id": "n005-lemma"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Hecke eigenvalue",
+      "statement": "\\label{lem:eigen} $T_p f = a_p(f) f$, so $(T_p - (p+1))$ acts on $\\{0,i\\infty\\}_f$ as multiplication by $a_p - p - 1$.",
+      "label": "lem:eigen",
+      "provenance": {
+        "start": 1782,
+        "end": 1943,
+        "sha256": "e71fd5f6d53cb16ff09e588127cbf8767338c4ab7241928205769ae2fdb94000",
+        "bytes": 161
+      },
+      "id": "n006-lemma"
+    },
+    {
+      "kind": "proposition",
+      "number": null,
+      "name": "Hasse",
+      "statement": "\\label{prop:hasse} For a prime $p$ of good reduction, $p + 1 - a_p = \\#E(\\mathbb{F}_p) > 0$.",
+      "label": "prop:hasse",
+      "provenance": {
+        "start": 1945,
+        "end": 2081,
+        "sha256": "65804516ca0f624f126196a5ac356d9e8d4be97c55f1c1fd6b28c074838a8349",
+        "bytes": 136
+      },
+      "id": "n007-proposition"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Integrality",
+      "statement": "\\label{lem:integral} By Lemma~\\ref{lem:hecke}, Lemma~\\ref{lem:eigen} and Proposition~\\ref{prop:hasse}, with $n = p + 1 - a_p > 0$, $n \\cdot L(E,1) \\in \\Lambda_f \\cap \\mathbb{R}$ (Lemma~\\ref{lem:mellin}, Definition~\\ref{def:lattice}).",
+      "label": "lem:integral",
+      "provenance": {
+        "start": 2083,
+        "end": 2354,
+        "sha256": "2b7b5279c0a1242ba9a69ea541ac736405744c93112d9233088f7e8c3ad6be15",
+        "bytes": 271
+      },
+      "id": "n008-lemma"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Lattice comparison",
+      "statement": "\\label{lem:compare} $\\Lambda_f \\cap \\mathbb{R} = r \\cdot \\Omega_E \\cdot \\mathbb{Z}$ for some $r \\in \\mathbb{Q}^\\times$: the modular parametrization $X_0(N) \\to E'$ to the optimal curve and the isogeny $E' \\to E$ identify $\\Lambda_f$ with a sublattice of finite index in the period lattice of $E$, and the Manin constant is a nonzero integer.",
+      "label": "lem:compare",
+      "provenance": {
+        "start": 2356,
+        "end": 2742,
+        "sha256": "1517cfde33b4a74234ad55c1f7e5ee44a57e8aaef9b9201aea1e744fbbc62a6d",
+        "bytes": 386
+      },
+      "id": "n009-lemma"
+    },
+    {
+      "kind": "theorem",
+      "number": null,
+      "name": "Manin--Drinfeld, rank-0 rationality",
+      "statement": "\\label{thm:main} For every elliptic curve $E/\\mathbb{Q}$, $L(E,1)/\\Omega_E \\in \\mathbb{Q}$. Precisely, there are $\\Omega_f \\in \\mathbb{R}$ and $r_1, r_2 \\in \\mathbb{Q}$ with $L(E,1) = r_1 \\Omega_f$ and $\\Omega_f = r_2 \\Omega_E$.",
+      "label": "thm:main",
+      "provenance": {
+        "start": 2744,
+        "end": 3038,
+        "sha256": "3b961507e9efcd49fffda5c76e8a6de85b0b4415962d0b0ed189a75b0d250a62",
+        "bytes": 294
+      },
+      "id": "n010-theorem"
+    },
+    {
+      "kind": "proof",
+      "number": null,
+      "name": null,
+      "statement": "Lemma~\\ref{lem:integral} gives $n L(E,1) \\in \\Lambda_f \\cap \\mathbb{R}$; Lemma~\\ref{lem:compare} writes that as $m \\, r\\, \\Omega_E$ with $m \\in \\mathbb{Z}$; take $\\Omega_f = r \\Omega_E$, $r_1 = m/n$, $r_2 = r$.",
+      "label": null,
+      "provenance": {
+        "start": 3039,
+        "end": 3275,
+        "sha256": "f38cee4f53d4f740df1730404fcd2d97371579d462a5f5abb4099c906270b5c9",
+        "bytes": 236
+      },
+      "id": "n011-proof"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n003-lemma",
+      "to": "n000-assumption",
+      "via": "label",
+      "token": "ass:mod"
+    },
+    {
+      "from": "n004-proof",
+      "to": "n001-definition",
+      "via": "label",
+      "token": "def:symbol"
+    },
+    {
+      "from": "n008-lemma",
+      "to": "n005-lemma",
+      "via": "label",
+      "token": "lem:hecke"
+    },
+    {
+      "from": "n008-lemma",
+      "to": "n006-lemma",
+      "via": "label",
+      "token": "lem:eigen"
+    },
+    {
+      "from": "n008-lemma",
+      "to": "n007-proposition",
+      "via": "label",
+      "token": "prop:hasse"
+    },
+    {
+      "from": "n008-lemma",
+      "to": "n003-lemma",
+      "via": "label",
+      "token": "lem:mellin"
+    },
+    {
+      "from": "n008-lemma",
+      "to": "n002-definition",
+      "via": "label",
+      "token": "def:lattice"
+    },
+    {
+      "from": "n011-proof",
+      "to": "n008-lemma",
+      "via": "label",
+      "token": "lem:integral"
+    },
+    {
+      "from": "n011-proof",
+      "to": "n009-lemma",
+      "via": "label",
+      "token": "lem:compare"
+    },
+    {
+      "from": "n004-proof",
+      "to": "n003-lemma",
+      "via": "adjacency",
+      "token": "proof follows statement"
+    },
+    {
+      "from": "n011-proof",
+      "to": "n010-theorem",
+      "via": "adjacency",
+      "token": "proof follows statement"
+    }
+  ],
+  "environments": {},
+  "summary": {
+    "nodes": 12,
+    "edges": 11,
+    "by_kind": {
+      "assumption": 1,
+      "definition": 2,
+      "lemma": 5,
+      "proof": 2,
+      "proposition": 1,
+      "theorem": 1
+    },
+    "targets": 7,
+    "unresolved_refs": []
+  }
+}

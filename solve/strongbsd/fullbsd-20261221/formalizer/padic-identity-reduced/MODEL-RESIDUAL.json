@@ -1,0 +1,261 @@
+{
+  "deterministic_products": {
+    "finite_refuter_not_applicable": [
+      "residueField_finite",
+      "residueField_card_isPrimePow",
+      "localEulerFactor_isMultiplicative",
+      "LFunction_isMultiplicative",
+      "LFunction_one",
+      "coeff_one_inv",
+      "good_of_unit_model",
+      "abs_local_ap_le"
+    ],
+    "source_graph": {
+      "edges": [
+        {
+          "from": "n002-lemma",
+          "to": "n000-definition",
+          "token": "def:q",
+          "via": "label"
+        },
+        {
+          "from": "n002-lemma",
+          "to": "n001-definition",
+          "token": "def:t",
+          "via": "label"
+        },
+        {
+          "from": "n004-lemma",
+          "to": "n001-definition",
+          "token": "def:t",
+          "via": "label"
+        },
+        {
+          "from": "n005-theorem",
+          "to": "n001-definition",
+          "token": "def:t",
+          "via": "label"
+        },
+        {
+          "from": "n005-theorem",
+          "to": "n000-definition",
+          "token": "def:q",
+          "via": "label"
+        },
+        {
+          "from": "n006-proof",
+          "to": "n003-proposition",
+          "token": "prop:mc",
+          "via": "label"
+        },
+        {
+          "from": "n006-proof",
+          "to": "n004-lemma",
+          "token": "lem:cmp",
+          "via": "label"
+        },
+        {
+          "from": "n006-proof",
+          "to": "n002-lemma",
+          "token": "lem:val",
+          "via": "label"
+        },
+        {
+          "from": "n006-proof",
+          "to": "n005-theorem",
+          "token": "proof follows statement",
+          "via": "adjacency"
+        }
+      ],
+      "environments": {},
+      "nodes": [
+        {
+          "id": "n000-definition",
+          "kind": "definition",
+          "label": "def:q",
+          "name": "BSD rational",
+          "number": null,
+          "provenance": {
+            "bytes": 197,
+            "end": 776,
+            "sha256": "2681405a8e24a58889db5bc30ed06de8a0f0c619f2672b60309df79851bec810",
+            "start": 580
+          },
+          "statement": "\\label{def:q} For $E/\\mathbb{Q}$ with finite Sha, $q(E) = |\\text{Ш}(E)| \\prod_\\ell c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2 \\in \\mathbb{Q}_{>0}$."
+        },
+        {
+          "id": "n001-definition",
+          "kind": "definition",
+          "label": "def:t",
+          "name": "Leading rational",
+          "number": null,
+          "provenance": {
+            "bytes": 204,
+            "end": 982,
+            "sha256": "c67014551809ad6d82364f484cbbff9b8a5a1c007dec9e1ae9d8300be6feff7c",
+            "start": 778
+          },
+          "statement": "\\label{def:t} For $E/\\mathbb{Q}$ of rank $r$ with $L^{(r)}(E,1)/r! = t\\,\\Omega_E\\,\\mathrm{Reg}(E)$ and $t\\in\\mathbb{Q}$, call $t$ the leading rational."
+        },
+        {
+          "id": "n002-lemma",
+          "kind": "lemma",
+          "label": "lem:val",
+          "name": "Valuation reduction",
+          "number": null,
+          "provenance": {
+            "bytes": 266,
+            "end": 1250,
+            "sha256": "bf022909ec705f4f26d5d33b7aadcdb026dcb1b43534be343a128aa986d01c7b",
+            "start": 984
+          },
+          "statement": "\\label{lem:val} Two positive rationals with equal $p$-adic valuation at every prime $p$ are equal; so $t = q(E)$ (Definition~\\ref{def:q}, Definition~\\ref{def:t}) is equivalent to $v_p(t) = v_p(q(E))$ for every prime $p$."
+        },
+        {
+          "id": "n003-proposition",
+          "kind": "proposition",
+          "label": "prop:mc",
+          "name": "Main conjecture input",
+          "number": null,
+          "provenance": {
+            "bytes": 319,
+            "end": 1570,
+            "sha256": "5fc6085969dff994948365191fa84c563f2c1f3e2e1e09de4475b822722db50d",
+            "start": 1252
+          },
+          "statement": "\\label{prop:mc} For good ordinary $p$, the Iwasawa main conjecture for $E$ (Kato's divisibility with Skinner--Urban's converse) identifies $v_p$ of the $p$-adic leading term with $v_p(|\\text{Ш}(E)[p^\\infty]|\\prod c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2)$."
+        },
+        {
+          "id": "n004-lemma",
+          "kind": "lemma",
+          "label": "lem:cmp",
+          "name": "Comparison",
+          "number": null,
+          "provenance": {
+            "bytes": 370,
+            "end": 1942,
+            "sha256": "c2c26de9b3dd8075d26df375be40acf6cbd804a2742f9b560428f8fae2ecc3a1",
+            "start": 1572
+          },
+          "statement": "\\label{lem:cmp} At rank $0$ the $p$-adic and archimedean leading terms agree up to the Euler factor $(1-1/\\alpha_p)^2$, so $v_p(t) = v_p$ of the $p$-adic leading term (Definition~\\ref{def:t}); at rank $1$ the same holds by Perrin-Riou's $p$-adic Gross--Zagier formula and the nonvanishing of the $p$-adic height of the Heegner point."
+        },
+        {
+          "id": "n005-theorem",
+          "kind": "theorem",
+          "label": "thm:main",
+          "name": "p-part at every prime",
+          "number": null,
+          "provenance": {
+            "bytes": 224,
+            "end": 2168,
+            "sha256": "728b005171a6ae108ad1d81459adde81a2f8770817730ddf55a10641e3f168f2",
+            "start": 1944
+          },
+          "statement": "\\label{thm:main} For every $E/\\mathbb{Q}$ of rank $r$ with leading rational $t$ (Definition~\\ref{def:t}) and every prime $p$, $v_p(t) = v_p(q(E))$ (Definition~\\ref{def:q})."
+        },
+        {
+          "id": "n006-proof",
+          "kind": "proof",
+          "label": null,
+          "name": null,
+          "number": null,
+          "provenance": {
+            "bytes": 191,
+            "end": 2360,
+            "sha256": "f2a8ac09042636d42116bc05d73a0580a303758574bc86ed49c0cde25851265a",
+            "start": 2169
+          },
+          "statement": "At ranks $0$ and $1$ and good ordinary $p$: Proposition~\\ref{prop:mc} and Lemma~\\ref{lem:cmp}. Lemma~\\ref{lem:val} then gives $t = q(E)$ once every prime is covered."
+        }
+      ],
+      "schema": "oracle.frontier-formalizer.source-graph.v1",
+      "source": {
+        "bytes": 2378,
+        "name": "padic-identity-source.tex",
+        "sha256": "9f9d14f433ee68ba465a636a101ee0972a9e371978fa60f07ec705fb0212d892"
+      },
+      "summary": {
+        "by_kind": {
+          "definition": 2,
+          "lemma": 2,
+          "proof": 1,
+          "proposition": 1,
+          "theorem": 1
+        },
+        "edges": 9,
+        "nodes": 7,
+        "targets": 4,
+        "unresolved_refs": []
+      }
+    }
+  },
+  "deterministic_tools_run": 18,
+  "frozen": {
+    "artifact": {
+      "bytes": 254085,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+      "sha256": "6db7bac04c6ff6c53711d642e268e33222b12cd69355eeb89f47062d1864004a"
+    },
+    "graph": {
+      "bytes": 5692,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-graph.json",
+      "sha256": "0fae9e88be7810d5f58f45730b3c78adaf405bd30a404b88f0960dbecaf906b3"
+    },
+    "source": {
+      "bytes": 2378,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-source.tex",
+      "sha256": "9f9d14f433ee68ba465a636a101ee0972a9e371978fa60f07ec705fb0212d892"
+    }
+  },
+  "model_job": {
+    "allowed": [
+      "invent a faithful Lean statement",
+      "invent a missing lemma",
+      "write proof residue stock automation could not close",
+      "judge semantic faithfulness where deterministic comparisons stop"
+    ],
+    "forbidden": [
+      "change frozen source",
+      "silently weaken a claim",
+      "claim kernel authority",
+      "repeat a passing deterministic check"
+    ],
+    "instruction": "Work only on residual_obligations; do not redo discharged deterministic work."
+  },
+  "residual_obligations": [
+    {
+      "data": null,
+      "kind": "ARTIFACT_FINDING",
+      "produced_by": "house_style.py",
+      "summary": "FAIL  ALC1c_fullBSD_Q.lean               claims=149 proved=150 cats=-\n        [material] CATEGORY_TAG\n\n0/1 pass"
+    },
+    {
+      "data": null,
+      "kind": "ARTIFACT_FINDING",
+      "produced_by": "quality_vector.py",
+      "summary": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py\", line 613, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py\", line 585, in main\n    print(json.dumps(vecs[0], indent=2, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u211a' in position 1877: character maps to <undefined>"
+    },
+    {
+      "data": null,
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "degenerate_probe.py",
+      "summary": "[degenerate_probe] ALC1c_fullBSD_Q.lean: 52 probes in 2 families -> 2 compiles\n   EVAL           4 probes   50.2s  closed=0  UNKNOWN=4\n   BOUND_REFUTE  48 probes    0.1s  closed=0  UNKNOWN=48\nBLOCKED: no Lean backend could compile this file. Environment fact, not a verdict."
+    },
+    {
+      "data": null,
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "hypothesis_minimize.py",
+      "summary": "BLOCKED: no Lean backend could compile this file. Environment fact, not a verdict."
+    },
+    {
+      "data": {
+        "bytes_not_sent_to_model": 38488,
+        "full_receipt": "tools/sorry_dependency.json"
+      },
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "sorry_dependency.py",
+      "summary": "     ALC1c_fullBSD_Q.lean:3342  Q4aProof.point_escape\n     ALC1c_fullBSD_Q.lean:3376  Q4aProof.preimage_E0_open\n     ALC1c_fullBSD_Q.lean:3476  Q4aProof.sep_add_intTop_full\n     ALC1c_fullBSD_Q.lean:3500  Q4aProof.finite_E0_quotient_bad2\n     ALC1c_fullBSD_Q.lean:3522  Q4aProof.finite_E0_quotient_bad3\n     ALC1c_fullBSD_Q.lean:3547  Q4aProof.trailing_eq_iteratedDeriv\n     ALC1c_fullBSD_Q.lean:3611  Q4aProof.bsd_limit_iff_derivative\n     ALC1c_fullBSD_Q.lean:3629  Q4aProof.deriv_conj_symm\n     ALC1c_fullBSD_Q.lean:3639  Q4aProof.iteratedDeriv_conj_symm\n     ALC1c_fullBSD_Q.lean:3652  Q4aProof.iteratedDeriv_real\n     ALC1c_fullBSD_Q.lean:3661  Q4aProof.conj_symm_of_LSeries\n     ALC1c_fullBSD_Q.lean:3691  Q4aProof.iteratedDeriv_real_of_LSeries\n     ALC1c_fullBSD_Q.lean:3702  Q4aProof.rat_eq_of_pos_padic\n     ALC1c_fullBSD_Q.lean:3747  FullBSDQ.mordellWeilProved\n     ALC1c_fullBSD_Q.lean:3757  FullBSDQ.NumberField.bsdQuotient\n     ALC1c_fullBSD_Q.lean:3761  FullBSDQ.NumberField.StrongBSD\n     ALC1c_fullBSD_Q.lean:3794  FullBSDQ.fullBSD_Q\nwrote oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\sorry_dependency-native.json"
+    }
+  ],
+  "schema": "oracle.frontier-formalizer.residual-model-capsule.v1"
+}
