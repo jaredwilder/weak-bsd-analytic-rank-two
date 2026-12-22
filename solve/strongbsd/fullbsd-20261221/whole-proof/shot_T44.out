@@ -1,0 +1,41 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE T44a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== T44a_fullBSD_Q.lean errors=12 seams=0 EXIT 1
+T44a_fullBSD_Q.lean:850:133: error: unsolved goals
+  [HOLE gram_change_of_basis]
+⊢ ∃ d,
+T44a_fullBSD_Q.lean:1961:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T44a_fullBSD_Q.lean:2043:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+T44a_fullBSD_Q.lean:2105:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2]
+⊢ ∃ LD,
+T44a_fullBSD_Q.lean:2171:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3]
+⊢ ∃ LD,
+T44a_fullBSD_Q.lean:2237:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+T44a_fullBSD_Q.lean:2246:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T44a_fullBSD_Q.lean:2259:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+T44a_fullBSD_Q.lean:2272:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T44a_fullBSD_Q.lean:2538:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+T44a_fullBSD_Q.lean:2547:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T44a_fullBSD_Q.lean:2560:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `T44a_fullBSD_Q.lean:850:133: error: unsolved goals ⊢ ∃ d,`
+WALL 63.0s for 1 files

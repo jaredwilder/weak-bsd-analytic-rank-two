@@ -1,0 +1,16 @@
+{
+ "canonical_statement": "Construct, for E = E34 : y² = x³ − 1156x and an imaginary quadratic discriminant D < 0 with L(E^D, 1) ≠ 0, a rational number\nc and a proof that L''(E_K, 1) = c · Ω(E) · Reg(E) · L(E^D, 1), where K = ℚ(√D), L(E_K, s) = L(E, s) · L(E^D, s),\nΩ is the FormalConjectures period of the minimal model and Reg the Néron–Tate regulator with ⟨P, P⟩ = 2ĥ(P); for every such\nD the quotient L''(E_K,1) / (Ω · Reg · L(E^D,1)) is then a rational number, and its p-adic valuations satisfy\nv_p(c) ≥ v_p(|Sha(E)|·∏c_ℓ / |E(ℚ)_tors|²) for all p ≥ 5.",
+ "wp": "oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-rank2-twisted-height-identity.md",
+ "kind": "wilder",
+ "supernova": "SUPERNOVA.json",
+ "erdos": null,
+ "routes": [
+  "statement compiler (python -m oracle.sequitur.stmt_repair)",
+  "fidelity court vs source and FC statement (shape check: source object class the Lean never uses)",
+  "port bridge before search (python -m oracle.sequitur.portfactory)",
+  "Sequitur canonical game: deciders, shapes, library, forward, coach+DMSL, Haiku TYPED/BLIND packets (python -m oracle.sequitur game <campaign>)",
+  "kernel judge: Lean exit 0 + #print axioms within propext/Classical.choice/Quot.sound",
+  "wedding into library / DMSL / formalizer / /mathhub (python -m oracle.sequitur wed <campaign>)"
+ ],
+ "drift_rule": "a bare tactic ladder is a labelled baseline only (fc_sweep refuses it without --baseline/--campaign)"
+}

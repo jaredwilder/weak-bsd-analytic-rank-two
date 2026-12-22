@@ -1,0 +1,40 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE T45a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== T45a_fullBSD_Q.lean errors=12 seams=1 EXIT 1
+T45a_fullBSD_Q.lean:2040:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T45a_fullBSD_Q.lean:2122:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+T45a_fullBSD_Q.lean:2233:96: error: Application type mismatch: The argument
+  [SEAM]
+T45a_fullBSD_Q.lean:2184:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2]
+⊢ ∃ LD,
+T45a_fullBSD_Q.lean:2250:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3]
+⊢ ∃ LD,
+T45a_fullBSD_Q.lean:2316:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+T45a_fullBSD_Q.lean:2325:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T45a_fullBSD_Q.lean:2338:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+T45a_fullBSD_Q.lean:2351:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T45a_fullBSD_Q.lean:2617:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+T45a_fullBSD_Q.lean:2626:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T45a_fullBSD_Q.lean:2639:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `T45a_fullBSD_Q.lean:2040:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+WALL 66.3s for 1 files

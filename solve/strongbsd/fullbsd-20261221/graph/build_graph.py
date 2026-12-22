@@ -177,7 +177,7 @@ node("F3", FX1, 650, "Canonical height theory", "Tate limit, parallelogram, ĥ =
      receipt=VAULT + "solve/strongbsd/tower/Tower.log", date="2026-12-11")
 node("F4", FX1, 770, "Ω > 0 and Reg > 0", "S2 calls period_pos, regulator_pos", "open", "open",
      decl="WeierstrassCurve.period_pos, Affine.Point.regulator_pos (assumed by S2)", receipt="no declaration found",
-     date="open", note="Short from the ≠ 0 lemmas plus nonnegativity, but not banked as declarations.")
+     date="open", note="Short from the ≠ 0 lemmas plus nonnegativity. 12-21: Reg nonnegativity is now kernel-accepted inside T46a (gram_det_nonneg via PSD, in FullBSDTower.gram_index_sq_any_rank, which has no holes, logs/T46a_fullBSD_Q.log); still OPEN until a standalone #print axioms receipt + regulator_pos / period_pos declarations.")
 node("F5", FX2, 410, "Torsion is finite", "|E(ℚ)_tors| ≥ 1", "jared", "closed",
      decl="FullBSDTower.torsion_finite", receipt=VAULT + "solve/strongbsd/tower/Tower.log", date="2026-12-11",
      note="Also proved inline in S1-S3 from Mordell–Weil.")

@@ -1,0 +1,286 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r2-twist-secondderiv",
+ "spec": {
+  "id": "wilder-bsd-r2-twist-secondderiv",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(f g f1 f2 g1 : \u2102 \u2192 \u2102)",
+   "(g2 a : \u2102)",
+   "(hf : HasDerivAt f (f1 a) a)",
+   "(hf1 : HasDerivAt f1 (f2 a) a)",
+   "(hg : HasDerivAt g (g1 a) a)",
+   "(hg1 : HasDerivAt g1 g2 a)",
+   "(h0 : f a = 0)",
+   "(h1 : f1 a = 0)"
+  ],
+  "conclusion": "HasDerivAt (fun x => f1 x * g x + f x * g1 x) (f2 a * g a) a",
+  "proof": "by\n  have := (hf1.mul hg).add (hf.mul hg1)\n  convert this using 1\n  rw [h0, h1]; ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 16.6,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-twist-secondderiv.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 6.3,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r2_twist_secondderiv",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r2-twist-secondderiv\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-twist-secondderiv.lean\n  THEOREMS msl_wilder_bsd_r2_twist_secondderiv\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE CLEAN\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r2_twist_secondderiv.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "\u2200 (f g f1 f2 g1 : \u2102 \u2192 \u2102) (g2 a : \u2102) (hf : HasDerivAt f (f1 a) a) (hf1 : HasDerivAt f1 (f2 a) a) (hg : HasDerivAt g (g1 a) a) (hg1 : HasDerivAt g1 g2 a) (h0 : f a = 0) (h1 : f1 a = 0), HasDerivAt (fun x => f1 x * g x + f x * g1 x) (f2 a * g a) a",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "f g f1 f2 g1"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "f g f1 f2 g1"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (f g f1 f2 g1 "
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a top-level \u2200 with typed binders",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "CLEAN",
+   "checked": 0,
+   "unknown": [],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (f g f1 f2 g1 : \u2102 \u2192 \u2102) (g2 a : \u2102) (hf : HasDerivAt f (f1 a) a) (hf1 : HasDerivAt f1 (f2 a) a) (hg : HasDerivAt g (g1 a) a) (hg1 : HasDerivAt g1 g2 a) (h0 : f a = 0) (h1 : f1 a = 0), HasDerivAt (fun x => f1 x * g x + f x * g1 x) (f2 a * g a) a",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r2_twist_secondderiv",
+    "statement": "dance target cable-wilder-bsd-r2-twist-secondderiv || LEAN: \u2200 (f g f1 f2 g1 : \u2102 \u2192 \u2102) (g2 a : \u2102) (hf : HasDerivAt f (f1 a) a) (hf1 : HasDerivAt f1 (f2 a) a) (hg : HasDerivAt g (g1 a) a) (hg1 : HasDerivAt g1 g2 a) (h0 : f a = 0) (h1 : f1 a = 0), HasDerivAt (fun x => f1 x * g x + f x * g1 x) (f2 a * g a) a",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r2-twis-dance_cable_wilder_bsd_r2_twist_secondde-20261221T192540",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r2_twist_secondderiv.lean",
+    "banked_at": "2026-12-22T03:26:00Z",
+    "sha": "4f1189dec6ef042c2628fb86aeb12242f69c062f44840e43a3ba67c1b3352def"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r2-twis-dance_cable_wilder_bsd_r2_twist_secondde-20261221T192540",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-twis-dance_cable_wilder_bsd_r2_twist_secondde-20261221T192540\\dance_cable_wilder_bsd_r2_twist_secondderiv.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-twis-dance_cable_wilder_bsd_r2_twist_secondde-20261221T192540\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-22T03:26:02Z"
+}
