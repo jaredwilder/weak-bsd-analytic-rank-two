@@ -18,6 +18,24 @@ if [ "${OM_SKIP_GATE:-0}" != 1 ]; then
     [ -n "$bad" ] && { echo "OM GATE REFUSED $f: unknown name(s): $(echo $bad)"; exit 3; }
   done
 fi
+# 12-22 /kbk process (/solve 3 step 3): OM28a/OM28b/OM32u each burned a 55-60 s fire on a bracket typo in a one-line
+# tactic block. graph/paren_gate.py (stack match, selftest 6/6) refuses them before the push.
+if [ "${OM_SKIP_GATE:-0}" != 1 ]; then PYTHONUTF8=1 python graph/paren_gate.py "$@" || { echo "OM GATE REFUSED: bracket mismatch"; exit 3; }; fi
+# 12-22 /kbk process r5 (c16e2f73): a shot importing Proofs/ZetaAndCurvePeriods sat 2 h+ behind a 9,863-module build.
+# While that module has no .olean on the box, such shots route through graph/slim_fire.sh (exact .ilean closure, ~55 s
+# to a verdict, statement hash checked); the slim twin imports no ZetaAndCurvePeriods, so this never recurses.
+# OM_NO_SLIM=1 keeps the old path.
+if [ "${OM_NO_SLIM:-0}" != 1 ]; then
+  zc=()
+  for f in "$@"; do grep -q '^public import OAI.NumberTheory.Transcendence.Proofs.ZetaAndCurvePeriods$' "$f" && zc+=("$f"); done
+  if [ ${#zc[@]} -gt 0 ] && ! ssh "${O[@]}" -p $P $H "test -f $D/.lake/build/lib/lean/OAI/NumberTheory/Transcendence/Proofs/ZetaAndCurvePeriods.olean"; then
+    echo "OM ROUTE SLIM (ZetaAndCurvePeriods.olean absent on box): ${zc[*]}"
+    bash graph/slim_fire.sh "${zc[@]}"
+    rest=(); for f in "$@"; do printf '%s\n' "${zc[@]}" | grep -qxF "$f" || rest+=("$f"); done
+    [ ${#rest[@]} -eq 0 ] && exit 0
+    set -- "${rest[@]}"
+  fi
+fi
 T0=$(date +%s)
 # 12-22 /kbk process: a live fire refreshes the hold, so graph/box_deadline.py never destroys a box in use
 [ -f graph/BOX-HOLD ] && touch graph/BOX-HOLD

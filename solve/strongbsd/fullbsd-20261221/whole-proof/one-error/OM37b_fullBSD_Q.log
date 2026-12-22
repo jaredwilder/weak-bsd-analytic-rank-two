@@ -1,0 +1,3070 @@
+warning: belyi: repository '/root/oai/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/root/oai/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/root/oai/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/root/oai/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/root/oai/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/root/oai/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/root/oai/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/root/oai/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/root/oai/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/root/oai/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/root/oai/lean/.lake/packages/iut' has local changes
+warning: TauCeti: repository '/root/oai/lean/.lake/packages/TauCeti' has local changes
+OM37b_fullBSD_Q.lean:139:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:140:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:285:70: warning: `if_false` has been deprecated: Use `ite_false` instead
+OM37b_fullBSD_Q.lean:305:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:270:10: warning: This simp argument is unused:
+  hX2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:270:15: warning: This simp argument is unused:
+  hX2'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:347:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:348:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:349:13: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:347:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM37b_fullBSD_Q.lean:348:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM37b_fullBSD_Q.lean:347:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:348:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:349:13: warning: Unused tactic linter: `first
+| linarith
+| omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:395:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:430:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:476:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM37b_fullBSD_Q.lean:473:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:494:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM37b_fullBSD_Q.lean:518:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:560:24: warning: This simp argument is unused:
+  n1.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:560:33: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:561:66: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n2, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:561:70: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:561:83: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:567:32: warning: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:567:52: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:619:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.FullBSDTower.naiveHeight_eq_mw`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:622:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.FullBSDTower.naiveHeight_zero`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:640:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.FullBSDTower.tate_step`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:741:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.FullBSDTower.neronTate_comm`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:813:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:846:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM37b_fullBSD_Q.lean:847:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:846:15: warning: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [naiveHeight_eq_mw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:899:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.FullBSDTower.naiveHeight_nonneg`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:1038:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:1091:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1092:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1091:6: warning: Unused tactic linter: `simp [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1092:6: warning: Unused tactic linter: `norm_num [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1104:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:1195:19: warning: This simp argument is unused:
+  Real.zero_rpow (by norm_num : (-(1 / 2) : ℝ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:1243:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:1358:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:1382:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:1386:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:1390:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:1524:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM37b_fullBSD_Q.lean:1529:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM37b_fullBSD_Q.lean:1576:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+OM37b_fullBSD_Q.lean:1629:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1629:46: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1641:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM37b_fullBSD_Q.lean:1649:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1649:45: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1666:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1667:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1668:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1673:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1674:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1675:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1666:8: warning: Unused tactic linter: `linear_combination -e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1667:8: warning: Unused tactic linter: `linear_combination e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1668:8: warning: Unused tactic linter: `linear_combination -e0 - W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1673:8: warning: Unused tactic linter: `linear_combination -e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1674:8: warning: Unused tactic linter: `linear_combination e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1675:8: warning: Unused tactic linter: `linear_combination -e2 - W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1735:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:1823:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1824:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1846:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1859:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1891:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1891:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1892:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1892:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1915:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1916:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1917:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:1786:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM37b_fullBSD_Q.lean:1823:8: warning: Unused tactic linter: `exact (mul_eq_zero.mp this).resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1824:8: warning: Unused tactic linter: `exact this.resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1846:12: warning: Unused tactic linter: `exact (mul_eq_zero.mp hvℓ).resolve_left h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1859:10: warning: Unused tactic linter: `first
+| done
+| ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1891:36: warning: Unused tactic linter: `exact absurd h1 h1'` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1891:58: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1892:43: warning: Unused tactic linter: `exact absurd ‹ℓ' 1 = 0› h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1892:72: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1915:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1916:12: warning: Unused tactic linter: `linear_combination (-(p' 0 ^ 2) * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:1917:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2 * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private.OM37b_fullBSD_Q.0.Q4aProof.nonsingular_of_line_on_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OM37b_fullBSD_Q.lean:1951:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+OM37b_fullBSD_Q.lean:1952:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:1961:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+OM37b_fullBSD_Q.lean:1962:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:1999:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:2039:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM37b_fullBSD_Q.lean:2045:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:2051:45: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:2075:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:2085:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2087:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2085:6: warning: Unused tactic linter: `(simp only [wPoly, wGrad, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons];
+  rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2087:6: warning: Unused tactic linter: `simp [wPoly, wGrad]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2119:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2119:6: warning: Unused tactic linter: `(simp [dot3, cross3, negVec, WeierstrassCurve.Projective.addXYZ,
+    WeierstrassCurve.Projective.addY, WeierstrassCurve.Projective.negY, WeierstrassCurve.Projective.addX,
+    WeierstrassCurve.Projective.negAddY, WeierstrassCurve.Projective.addZ];
+  ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2161:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2161:36: warning: Unused tactic linter: `(simp [dot3, negVec]; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2188:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:2295:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2295:61: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2295:41: warning: Unused tactic linter: `simp [h0, h1, h2]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2295:61: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2355:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:2389:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2389:10: warning: Unused tactic linter: `linear_combination y 1 * h0 - y 0 * h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2527:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2528:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:2527:8: warning: Unused tactic linter: `(erw [WeierstrassCurve.map_Δ]; exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2528:8: warning: Unused tactic linter: `(simp only [WeierstrassCurve.Projective.map, WeierstrassCurve.map_Δ];
+  exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:2540:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:2560:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.piPow_eq_range`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:2565:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM37b_fullBSD_Q.lean:2563:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.piPow_mem_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:2578:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:2597:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.isOpen_coset_piPow`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:2642:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:2643:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:2662:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.continuous_div_piPow`:
+  [IsDiscreteValuationRing R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:2690:48: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:2702:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM37b_fullBSD_Q.lean:2712:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM37b_fullBSD_Q.lean:2735:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM37b_fullBSD_Q.lean:2738:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM37b_fullBSD_Q.lean:2684:19: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM37b_fullBSD_Q.lean:2791:53: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:2801:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM37b_fullBSD_Q.lean:2814:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM37b_fullBSD_Q.lean:2756:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.exists_primitive_rep`:
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:2882:0: warning: Definition `_private.OM37b_fullBSD_Q.0.Q4aProof.projTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+OM37b_fullBSD_Q.lean:2886:0: warning: Definition `_private.OM37b_fullBSD_Q.0.Q4aProof.intTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+OM37b_fullBSD_Q.lean:2913:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.toPtR_eq_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:2979:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:2982:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:2990:75: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM37b_fullBSD_Q.lean:3016:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3017:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3025:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3026:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3064:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3136:40: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM37b_fullBSD_Q.lean:3152:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3164:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM37b_fullBSD_Q.lean:3155:110: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:3162:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM37b_fullBSD_Q.lean:3155:110: warning: Unused tactic linter: `exact hq` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:3162:16: warning: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM37b_fullBSD_Q.lean:3195:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3196:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3183:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.continuous_shiftPts`:
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:3206:28: warning: This simp argument is unused:
+  f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shiftVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:3229:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3231:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM37b_fullBSD_Q.lean:3233:33: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM37b_fullBSD_Q.lean:3222:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.continuousAt_toPtK_of_formula`:
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:3250:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3251:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3260:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM37b_fullBSD_Q.lean:3265:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:3292:0: warning: automatically included section variable(s) unused in theorem `_private.OM37b_fullBSD_Q.0.Q4aProof.toPtK_surjective`:
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM37b_fullBSD_Q.lean:3304:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3323:44: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM37b_fullBSD_Q.lean:3334:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM37b_fullBSD_Q.lean:3362:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3390:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3401:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:3412:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3411:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3441:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3449:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:3543:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3546:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3570:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3589:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3591:22: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3632:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:3642:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:3654:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM37b_fullBSD_Q.lean:3735:12: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:3765:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3774:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3783:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:3794:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4065:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4064:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4177:140: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4177:250: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4177:434: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4223:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4225:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4227:12: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4268:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:4341:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM37b_fullBSD_Q.lean:4377:686: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:2950: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+OM37b_fullBSD_Q.lean:4377:5537: error: don't know how to synthesize implicit argument `a`
+  @rfl (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q))
+    ((algebraMap
+        (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+      ⟨{
+          toCompletion :=
+            (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equivCompletion ℚ
+                    (Rat.HeightOneSpectrum.primesEquiv.symm q)).toFun
+                (↑↑u ^ 4) *
+              (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equivCompletion ℚ
+                    (Rat.HeightOneSpectrum.primesEquiv.symm q)).toFun
+                (↑(toShortNF
+                                      (E.baseChange
+                                        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                          (Rat.HeightOneSpectrum.primesEquiv.symm q)))).u⁻¹ ^
+                              4 *
+                            ((E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                            (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₄ -
+                                      (toShortNF
+                                            (E.baseChange
+                                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                                (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s *
+                                        (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                              (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₃ +
+                                    2 *
+                                        (toShortNF
+                                            (E.baseChange
+                                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                                (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r *
+                                      (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                            (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₂ -
+                                  ((toShortNF
+                                          (E.baseChange
+                                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                              (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t +
+                                      (toShortNF
+                                            (E.baseChange
+                                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                                (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r *
+                                        (toShortNF
+                                            (E.baseChange
+                                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                                (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s) *
+                                    (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                          (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₁ +
+                                3 *
+                                  (toShortNF
+                                        (E.baseChange
+                                          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                            (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r ^
+                                    2 -
+                              2 *
+                                  (toShortNF
+                                      (E.baseChange
+                                        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                          (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s *
+                                (toShortNF
+                                    (E.baseChange
+                                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t) -
+                          {
+                                u :=
+                                  Units.mk0 (↑↑u)⁻¹
+                                    (inv_ne_zero
+                                      (have hu0 :=
+                                        ne_of_gt
+                                          (Int.cast_pos.mpr
+                                            (mul_pos (Nat.cast_pos'.mpr (Rat.den_pos (c₄ E)))
+                                              (Nat.cast_pos'.mpr (Rat.den_pos (c₆ E)))));
+                                      cast
+                                        (Eq.trans
+                                          (Eq.trans
+                                            (Eq.trans (congrArg (Ne ↑u) (Eq.symm Nat.cast_zero))
+                                              (congrArg Not
+                                                (Eq.trans
+                                                  (congrArg (Eq ↑u)
+                                                    (Eq.trans Nat.cast_zero
+                                                      (Eq.symm
+                                                        (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero))))
+                                                  Int.cast_inj._simp_1)))
+                                            (congrArg Not (congrArg (Eq u) Nat.cast_zero)))
+                                          (Eq.symm
+                                            (Eq.trans
+                                              (Eq.trans (congrArg (Ne ↑↑u) (Eq.symm Nat.cast_zero))
+                                                (congrArg Not
+                                                  (Eq.trans
+                                                    (congrArg (Eq ↑↑u)
+                                                      (Eq.trans Nat.cast_zero
+                                                        (Eq.symm
+                                                          (Eq.trans (congrArg Rat.cast Nat.cast_zero) Rat.cast_zero))))
+                                                    (Eq.trans
+                                                      (Eq.trans Rat.cast_inj._simp_1
+                                                        (congrArg (Eq ↑u)
+                                                          (Eq.trans Nat.cast_zero
+                                                            (Eq.symm
+                                                              (Eq.trans (congrArg Int.cast Nat.cast_zero)
+                                                                Int.cast_zero)))))
+                                                      Int.cast_inj._simp_1))))
+                                              (congrArg Not (congrArg (Eq u) Nat.cast_zero)))))
+                                        hu0)),
+                                r := 0, s := 0, t := 0 }.s *
+                            (toShortNF
+                                  (E.baseChange
+                                    (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                      (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                                E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₃ +
+                        2 *
+                            {
+                                u :=
+                                  Units.mk0 (↑↑u)⁻¹
+                                    (inv_ne_zero
+                                      (have hu0 :=
+                                        ne_of_gt
+                                          (Int.cast_pos.mpr
+                                            (mul_pos (Nat.cast_pos'.mpr (Rat.den_pos (c₄ E)))
+                                              (Nat.cast_pos'.mpr (Rat.den_pos (c₆ E)))));
+                                      cast
+                                        (Eq.trans
+                                          (Eq.trans
+                                            (Eq.trans (congrArg (Ne ↑u) (Eq.symm Nat.cast_zero))
+                                              (congrArg Not
+                                                (Eq.trans
+                                                  (congrArg (Eq ↑u)
+                                                    (Eq.trans Nat.cast_zero
+                                                      (Eq.symm
+                                                        (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero))))
+                                                  Int.cast_inj._simp_1)))
+                                            (congrArg Not (congrArg (Eq u) Nat.cast_zero)))
+                                          (Eq.symm
+                                            (Eq.trans
+                                              (Eq.trans (congrArg (Ne ↑↑u) (Eq.symm Nat.cast_zero))
+                                                (congrArg Not
+                                                  (Eq.trans
+                                                    (congrArg (Eq ↑↑u)
+                                                      (Eq.trans Nat.cast_zero
+                                                        (Eq.symm
+                                                          (Eq.trans (congrArg Rat.cast Nat.cast_zero) Rat.cast_zero))))
+                                                    (Eq.trans
+                                                      (Eq.trans Rat.cast_inj._simp_1
+                                                        (congrArg (Eq ↑u)
+                                                          (Eq.trans Nat.cast_zero
+                                                            (Eq.symm
+                                                              (Eq.trans (congrArg Int.cast Nat.cast_zero)
+                                                                Int.cast_zero)))))
+                                                      Int.cast_inj._simp_1))))
+                                              (congrArg Not (congrArg (Eq u) Nat.cast_zero)))))
+                                        hu0)),
+                                r := 0, s := 0, t := 0 }.r *
+                          (toShortNF
+                                (E.baseChange
+                                  (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                  (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₂ -
+                      ({
+                              u :=
+                                Units.mk0 (↑↑u)⁻¹
+                                  (inv_ne_zero
+                                    (have hu0 :=
+                                      ne_of_gt
+                                        (Int.cast_pos.mpr
+                                          (mul_pos (Nat.cast_pos'.mpr (Rat.den_pos (c₄ E)))
+                                            (Nat.cast_pos'.mpr (Rat.den_pos (c₆ E)))));
+                                    cast
+                                      (Eq.trans
+                                        (Eq.trans
+                                          (Eq.trans (congrArg (Ne ↑u) (Eq.symm Nat.cast_zero))
+                                            (congrArg Not
+                                              (Eq.trans
+                                                (congrArg (Eq ↑u)
+                                                  (Eq.trans Nat.cast_zero
+                                                    (Eq.symm
+                                                      (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero))))
+                                                Int.cast_inj._simp_1)))
+                                          (congrArg Not (congrArg (Eq u) Nat.cast_zero)))
+                                        (Eq.symm
+                                          (Eq.trans
+                                            (Eq.trans (congrArg (Ne ↑↑u) (Eq.symm Nat.cast_zero))
+                                              (congrArg Not
+                                                (Eq.trans
+                                                  (congrArg (Eq ↑↑u)
+                                                    (Eq.trans Nat.cast_zero
+                                                      (Eq.symm
+                                                        (Eq.trans (congrArg Rat.cast Nat.cast_zero) Rat.cast_zero))))
+                                                  (Eq.trans
+                                                    (Eq.trans Rat.cast_inj._simp_1
+                                                      (congrArg (Eq ↑u)
+                                                        (Eq.trans Nat.cast_zero
+                                                          (Eq.symm
+                                                            (Eq.trans (congrArg Int.cast Nat.cast_zero)
+                                                              Int.cast_zero)))))
+                                                    Int.cast_inj._simp_1))))
+                                            (congrArg Not (congrArg (Eq u) Nat.cast_zero)))))
+                                      hu0)),
+                              r := 0, s := 0, t := 0 }.t +
+                          {
+                                u :=
+                                  Units.mk0 (↑↑u)⁻¹
+                                    (inv_ne_zero
+                                      (have hu0 :=
+                                        ne_of_gt
+                                          (Int.cast_pos.mpr
+                                            (mul_pos (Nat.cast_pos'.mpr (Rat.den_pos (c₄ E)))
+                                              (Nat.cast_pos'.mpr (Rat.den_pos (c₆ E)))));
+                                      cast
+                                        (Eq.trans
+                                          (Eq.trans
+                                            (Eq.trans (congrArg (Ne ↑u) (Eq.symm Nat.cast_zero))
+                                              (congrArg Not
+                                                (Eq.trans
+                                                  (congrArg (Eq ↑u)
+                                                    (Eq.trans Nat.cast_zero
+                                                      (Eq.symm
+                                                        (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero))))
+                                                  Int.cast_inj._simp_1)))
+                                            (congrArg Not (congrArg (Eq u) Nat.cast_zero)))
+                                          (Eq.symm
+                                            (Eq.trans
+                                              (Eq.trans (congrArg (Ne ↑↑u) (Eq.symm Nat.cast_zero))
+                                                (congrArg Not
+                                                  (Eq.trans
+                                                    (congrArg (Eq ↑↑u)
+                                                      (Eq.trans Nat.cast_zero
+                                                        (Eq.symm
+                                                          (Eq.trans (congrArg Rat.cast Nat.cast_zero) Rat.cast_zero))))
+                                                    (Eq.trans
+                                                      (Eq.trans Rat.cast_inj._simp_1
+                                                        (congrArg (Eq ↑u)
+                                                          (Eq.trans Nat.cast_zero
+                                                            (Eq.symm
+                                                              (Eq.trans (congrArg Int.cast Nat.cast_zero)
+                                                                Int.cast_zero)))))
+                                                      Int.cast_inj._simp_1))))
+                                              (congrArg Not (congrArg (Eq u) Nat.cast_zero)))))
+                                        hu0)),
+                                r := 0, s := 0, t := 0 }.r *
+                            {
+                                u :=
+                                  Units.mk0 (↑↑u)⁻¹
+                                    (inv_ne_zero
+                                      (have hu0 :=
+                                        ne_of_gt
+                                          (Int.cast_pos.mpr
+                                            (mul_pos (Nat.cast_pos'.mpr (Rat.den_pos (c₄ E)))
+                                              (Nat.cast_pos'.mpr (Rat.den_pos (c₆ E)))));
+                                      cast
+                                        (Eq.trans
+                                          (Eq.trans
+                                            (Eq.trans (congrArg (Ne ↑u) (Eq.symm Nat.cast_zero))
+                                              (congrArg Not
+                                                (Eq.trans
+                                                  (congrArg (Eq ↑u)
+                                                    (Eq.trans Nat.cast_zero
+                                                      (Eq.symm
+                                                        (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero))))
+                                                  Int.cast_inj._simp_1)))
+                                            (congrArg Not (congrArg (Eq u) Nat.cast_zero)))
+                                          (Eq.symm
+                                            (Eq.trans
+                                              (Eq.trans (congrArg (Ne ↑↑u) (Eq.symm Nat.cast_zero))
+                                                (congrArg Not
+                                                  (Eq.trans
+                                                    (congrArg (Eq ↑↑u)
+                                                      (Eq.trans Nat.cast_zero
+                                                        (Eq.symm
+                                                          (Eq.trans (congrArg Rat.cast Nat.cast_zero) Rat.cast_zero))))
+                                                    (Eq.trans
+                                                      (Eq.trans Rat.cast_inj._simp_1
+                                                        (congrArg (Eq ↑u)
+                                                          (Eq.trans Nat.cast_zero
+                                                            (Eq.symm
+                                                              (Eq.trans (congrArg Int.cast Nat.cast_zero)
+                                                                Int.cast_zero)))))
+                                                      Int.cast_inj._simp_1))))
+                                              (congrArg Not (congrArg (Eq u) Nat.cast_zero)))))
+                                        hu0)),
+                                r := 0, s := 0, t := 0 }.s) *
+                        (toShortNF
+                              (E.baseChange
+                                (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                  (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₁ +
+                    3 *
+                      {
+                            u :=
+                              Units.mk0 (↑↑u)⁻¹
+                                (inv_ne_zero
+                                  (have hu0 :=
+                                    ne_of_gt
+                                      (Int.cast_pos.mpr
+                                        (mul_pos (Nat.cast_pos'.mpr (Rat.den_pos (c₄ E)))
+                                          (Nat.cast_pos'.mpr (Rat.den_pos (c₆ E)))));
+                                  cast
+                                    (Eq.trans
+                                      (Eq.trans
+                                        (Eq.trans (congrArg (Ne ↑u) (Eq.symm Nat.cast_zero))
+                                          (congrArg Not
+                                            (Eq.trans
+                                              (congrArg (Eq ↑u)
+                                                (Eq.trans Nat.cast_zero
+                                                  (Eq.symm (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero))))
+                                              Int.cast_inj._simp_1)))
+                                        (congrArg Not (congrArg (Eq u) Nat.cast_zero)))
+                                      (Eq.symm
+                                        (Eq.trans
+                                          (Eq.trans (congrArg (Ne ↑↑u) (Eq.symm Nat.cast_zero))
+                                            (congrArg Not
+                                              (Eq.trans
+                                                (congrArg (Eq ↑↑u)
+                                                  (Eq.trans Nat.cast_zero
+                                                    (Eq.symm
+                                                      (Eq.trans (congrArg Rat.cast Nat.cast_zero) Rat.cast_zero))))
+                                                (Eq.trans
+                                                  (Eq.trans Rat.cast_inj._simp_1
+                                                    (congrArg (Eq ↑u)
+                                                      (Eq.trans Nat.cast_zero
+                                                        (Eq.symm
+                                                          (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero)))))
+                                                  Int.cast_inj._simp_1))))
+                                          (congrArg Not (congrArg (Eq u) Nat.cast_zero)))))
+                                    hu0)),
+                            r := 0, s := 0, t := 0 }.r ^
+                        2 -
+                  2 *
+                      {
+                          u :=
+                            Units.mk0 (↑↑u)⁻¹
+                              (inv_ne_zero
+                                (have hu0 :=
+                                  ne_of_gt
+                                    (Int.cast_pos.mpr
+                                      (mul_pos (Nat.cast_pos'.mpr (Rat.den_pos (c₄ E)))
+                                        (Nat.cast_pos'.mpr (Rat.den_pos (c₆ E)))));
+                                cast
+                                  (Eq.trans
+                                    (Eq.trans
+                                      (Eq.trans (congrArg (Ne ↑u) (Eq.symm Nat.cast_zero))
+                                        (congrArg Not
+                                          (Eq.trans
+                                            (congrArg (Eq ↑u)
+                                              (Eq.trans Nat.cast_zero
+                                                (Eq.symm (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero))))
+                                            Int.cast_inj._simp_1)))
+                                      (congrArg Not (congrArg (Eq u) Nat.cast_zero)))
+                                    (Eq.symm
+                                      (Eq.trans
+                                        (Eq.trans (congrArg (Ne ↑↑u) (Eq.symm Nat.cast_zero))
+                                          (congrArg Not
+                                            (Eq.trans
+                                              (congrArg (Eq ↑↑u)
+                                                (Eq.trans Nat.cast_zero
+                                                  (Eq.symm (Eq.trans (congrArg Rat.cast Nat.cast_zero) Rat.cast_zero))))
+                                              (Eq.trans
+                                                (Eq.trans Rat.cast_inj._simp_1
+                                                  (congrArg (Eq ↑u)
+                                                    (Eq.trans Nat.cast_zero
+                                                      (Eq.symm
+                                                        (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero)))))
+                                                Int.cast_inj._simp_1))))
+                                        (congrArg Not (congrArg (Eq u) Nat.cast_zero)))))
+                                  hu0)),
+                          r := 0, s := 0, t := 0 }.s *
+                    {
+                        u :=
+                          Units.mk0 (↑↑u)⁻¹
+                            (inv_ne_zero
+                              (have hu0 :=
+                                ne_of_gt
+                                  (Int.cast_pos.mpr
+                                    (mul_pos (Nat.cast_pos'.mpr (Rat.den_pos (c₄ E)))
+                                      (Nat.cast_pos'.mpr (Rat.den_pos (c₆ E)))));
+                              cast
+                                (Eq.trans
+                                  (Eq.trans
+                                    (Eq.trans (congrArg (Ne ↑u) (Eq.symm Nat.cast_zero))
+                                      (congrArg Not
+                                        (Eq.trans
+                                          (congrArg (Eq ↑u)
+                                            (Eq.trans Nat.cast_zero
+                                              (Eq.symm (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero))))
+                                          Int.cast_inj._simp_1)))
+                                    (congrArg Not (congrArg (Eq u) Nat.cast_zero)))
+                                  (Eq.symm
+                                    (Eq.trans
+                                      (Eq.trans (congrArg (Ne ↑↑u) (Eq.symm Nat.cast_zero))
+                                        (congrArg Not
+                                          (Eq.trans
+                                            (congrArg (Eq ↑↑u)
+                                              (Eq.trans Nat.cast_zero
+                                                (Eq.symm (Eq.trans (congrArg Rat.cast Nat.cast_zero) Rat.cast_zero))))
+                                            (Eq.trans
+                                              (Eq.trans Rat.cast_inj._simp_1
+                                                (congrArg (Eq ↑u)
+                                                  (Eq.trans Nat.cast_zero
+                                                    (Eq.symm
+                                                      (Eq.trans (congrArg Int.cast Nat.cast_zero) Int.cast_zero)))))
+                                              Int.cast_inj._simp_1))))
+                                      (congrArg Not (congrArg (Eq u) Nat.cast_zero)))))
+                                hu0)),
+                        r := 0, s := 0, t := 0 }.t) },
+        (IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers (NumberField.RingOfIntegers ℚ) ℚ
+              (Rat.HeightOneSpectrum.primesEquiv.symm q)).mpr
+          ?Q2a_tm_a₄_val⟩)
+context:
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ := ⋯
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ := ⋯
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+u : ℤ := ⋯
+A : ℤ := ⋯
+B : ℤ := ⋯
+q : Nat.Primes
+hq : { a := A, b := B, disc := ⋯ }.Good q
+hLq : (LFunction E) ↑q = (LFunction E) (↑q ^ 1)
+⊢ IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)
+OM37b_fullBSD_Q.lean:4377:5520: error: don't know how to synthesize placeholder
+context:
+case Q2a_tm_a₄_val
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+u : ℤ := ↑(c₄ E).den * ↑(c₆ E).den
+A : ℤ := -27 * (c₄ E).num * (↑(c₄ E).den ^ 3 * ↑(c₆ E).den ^ 4)
+B : ℤ := -54 * (c₆ E).num * (↑(c₆ E).den ^ 5 * ↑(c₄ E).den ^ 6)
+q : Nat.Primes
+hq : { a := A, b := B, disc := ⋯ }.Good q
+hLq : (LFunction E) ↑q = (LFunction E) (↑q ^ 1)
+⊢ Valued.v
+      {
+        toCompletion :=
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equivCompletion ℚ
+                  (Rat.HeightOneSpectrum.primesEquiv.symm q)).toFun
+              (↑↑u ^ 4) *
+            (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equivCompletion ℚ
+                  (Rat.HeightOneSpectrum.primesEquiv.symm q)).toFun
+              (↑(toShortNF
+                                    (E.baseChange
+                                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q)))).u⁻¹ ^
+                            4 *
+                          ((E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                          (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₄ -
+                                    (toShortNF
+                                          (E.baseChange
+                                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                              (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s *
+                                      (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                            (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₃ +
+                                  2 *
+                                      (toShortNF
+                                          (E.baseChange
+                                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                              (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r *
+                                    (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                          (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₂ -
+                                ((toShortNF
+                                        (E.baseChange
+                                          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                            (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t +
+                                    (toShortNF
+                                          (E.baseChange
+                                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                              (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r *
+                                      (toShortNF
+                                          (E.baseChange
+                                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                              (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s) *
+                                  (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₁ +
+                              3 *
+                                (toShortNF
+                                      (E.baseChange
+                                        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                          (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r ^
+                                  2 -
+                            2 *
+                                (toShortNF
+                                    (E.baseChange
+                                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s *
+                              (toShortNF
+                                  (E.baseChange
+                                    (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                      (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t) -
+                        { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.s *
+                          (toShortNF
+                                (E.baseChange
+                                  (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                  (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₃ +
+                      2 * { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r *
+                        (toShortNF
+                              (E.baseChange
+                                (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                  (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                            E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₂ -
+                    ({ u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.t +
+                        { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r *
+                          { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.s) *
+                      (toShortNF
+                            (E.baseChange
+                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                          E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                              (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₁ +
+                  3 * { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r ^ 2 -
+                2 * { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.s *
+                  { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.t) } ≤
+    1
+OM37b_fullBSD_Q.lean:4377:5238: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+u : ℤ := ↑(c₄ E).den * ↑(c₆ E).den
+A : ℤ := -27 * (c₄ E).num * (↑(c₄ E).den ^ 3 * ↑(c₆ E).den ^ 4)
+B : ℤ := -54 * (c₆ E).num * (↑(c₆ E).den ^ 5 * ↑(c₄ E).den ^ 6)
+q : Nat.Primes
+hq : { a := A, b := B, disc := ⋯ }.Good q
+hLq : (LFunction E) ↑q = (LFunction E) (↑q ^ 1)
+⊢ ∃ r₄,
+    (algebraMap
+          (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+        r₄ =
+      ↑↑u ^ 4 *
+        (↑(toShortNF
+                              (E.baseChange
+                                (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                  (Rat.HeightOneSpectrum.primesEquiv.symm q)))).u⁻¹ ^
+                      4 *
+                    ((E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₄ -
+                              (toShortNF
+                                    (E.baseChange
+                                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s *
+                                (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                      (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₃ +
+                            2 *
+                                (toShortNF
+                                    (E.baseChange
+                                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r *
+                              (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₂ -
+                          ((toShortNF
+                                  (E.baseChange
+                                    (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                      (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t +
+                              (toShortNF
+                                    (E.baseChange
+                                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r *
+                                (toShortNF
+                                    (E.baseChange
+                                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s) *
+                            (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                  (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₁ +
+                        3 *
+                          (toShortNF
+                                (E.baseChange
+                                  (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r ^
+                            2 -
+                      2 *
+                          (toShortNF
+                              (E.baseChange
+                                (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                  (Rat.HeightOneSpectrum.primesEquiv.symm q)))).s *
+                        (toShortNF
+                            (E.baseChange
+                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t) -
+                  { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.s *
+                    (toShortNF
+                          (E.baseChange
+                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                              (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                        E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                            (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₃ +
+                2 * { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r *
+                  (toShortNF
+                        (E.baseChange
+                          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                            (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                      E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                          (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₂ -
+              ({ u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.t +
+                  { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r *
+                    { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.s) *
+                (toShortNF
+                      (E.baseChange
+                        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                          (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                    E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                        (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₁ +
+            3 * { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r ^ 2 -
+          2 * { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.s *
+            { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.t)
+OM37b_fullBSD_Q.lean:4377:5544: error: unsolved goals
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+u : ℤ := ↑(c₄ E).den * ↑(c₆ E).den
+A : ℤ := -27 * (c₄ E).num * (↑(c₄ E).den ^ 3 * ↑(c₆ E).den ^ 4)
+B : ℤ := -54 * (c₆ E).num * (↑(c₆ E).den ^ 5 * ↑(c₄ E).den ^ 6)
+q : Nat.Primes
+hq : { a := A, b := B, disc := ⋯ }.Good q
+hLq : (LFunction E) ↑q = (LFunction E) (↑q ^ 1)
+⊢ ∃ r₆,
+    (algebraMap
+          (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+        r₆ =
+      ↑↑u ^ 6 *
+        (↑(toShortNF
+                                (E.baseChange
+                                  (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q)))).u⁻¹ ^
+                        6 *
+                      ((E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₆ +
+                                  (toShortNF
+                                        (E.baseChange
+                                          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                            (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r *
+                                    (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                          (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₄ +
+                                (toShortNF
+                                        (E.baseChange
+                                          (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                            (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r ^
+                                    2 *
+                                  (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₂ +
+                              (toShortNF
+                                    (E.baseChange
+                                      (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                        (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r ^
+                                3 -
+                            (toShortNF
+                                  (E.baseChange
+                                    (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                      (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t *
+                              (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₃ -
+                          (toShortNF
+                                (E.baseChange
+                                  (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t ^
+                            2 -
+                        (toShortNF
+                                (E.baseChange
+                                  (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q)))).r *
+                            (toShortNF
+                                (E.baseChange
+                                  (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                    (Rat.HeightOneSpectrum.primesEquiv.symm q)))).t *
+                          (E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₁) +
+                    { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r *
+                      (toShortNF
+                            (E.baseChange
+                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                                (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                          E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                              (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₄ +
+                  { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r ^ 2 *
+                    (toShortNF
+                          (E.baseChange
+                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                              (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                        E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                            (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₂ +
+                { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r ^ 3 -
+              { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.t *
+                (toShortNF
+                      (E.baseChange
+                        (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                          (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                    E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                        (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₃ -
+            { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.t ^ 2 -
+          { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.r *
+              { u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 }.t *
+            (toShortNF
+                  (E.baseChange
+                    (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q))) •
+                E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q))).a₁)
+OM37b_fullBSD_Q.lean:4377:5940: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM37b_fullBSD_Q.lean:4377:5891: error: unsolved goals
+case Q2a_tm_unit_integral_d
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+u : ℤ := ↑(c₄ E).den * ↑(c₆ E).den
+A : ℤ := -27 * (c₄ E).num * (↑(c₄ E).den ^ 3 * ↑(c₆ E).den ^ 4)
+B : ℤ := -54 * (c₆ E).num * (↑(c₆ E).den ^ 5 * ↑(c₄ E).den ^ 6)
+q : Nat.Primes
+hq : { a := A, b := B, disc := ⋯ }.Good q
+hLq : (LFunction E) ↑q = (LFunction E) (↑q ^ 1)
+⊢ WeierstrassCurve.IsIntegral
+    (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+    (({ u := Units.mk0 (↑↑u)⁻¹ ⋯, r := 0, s := 0, t := 0 } *
+          toShortNF
+            (E.baseChange
+              (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q))) *
+        ⋯.choose⁻¹) •
+      minimal
+        (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+        E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+OM37b_fullBSD_Q.lean:4377:2669: error: unsolved goals
+case Q2a_tm_count_bridge
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+u : ℤ := ↑(c₄ E).den * ↑(c₆ E).den
+A : ℤ := -27 * (c₄ E).num * (↑(c₄ E).den ^ 3 * ↑(c₆ E).den ^ 4)
+B : ℤ := -54 * (c₆ E).num * (↑(c₆ E).den ^ 5 * ↑(c₄ E).den ^ 6)
+q : Nat.Primes
+hq : { a := A, b := B, disc := ⋯ }.Good q
+hLq : (LFunction E) ↑q = (LFunction E) (↑q ^ 1)
+⊢ Nat.card ({ a := A, b := B, disc := ⋯ }.Point (ZMod ↑q)) =
+    Nat.card
+      (reduction
+            (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+            (minimal
+              (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ
+                  (Rat.HeightOneSpectrum.primesEquiv.symm q)))
+              E⁄(IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ
+                  (Rat.HeightOneSpectrum.primesEquiv.symm q)))).toAffine.Point
+OM37b_fullBSD_Q.lean:4377:10982: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:11072: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:11162: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:11311: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:11394: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:11483: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:11729: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:11876: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4377:1002: error: unsolved goals
+case Q2a_oai_weak_lift
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+hD2 : OAI.NumberTheory.Transcendence.Modularity.DelTwo
+hG : OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory
+hWt : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted
+hTC : OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory
+hP : OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory
+⊢ OAI.NumberTheory.Transcendence.Modularity.WeakLift
+
+case Q2a_oai_outlier
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+hD2 : OAI.NumberTheory.Transcendence.Modularity.DelTwo
+hG : OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory
+hWt : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted
+hTC : OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory
+hP : OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory
+⊢ OAI.NumberTheory.Transcendence.Modularity.Switch.OutlierTheorem
+
+case Q2a_oai_finite_input2
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+hD2 : OAI.NumberTheory.Transcendence.Modularity.DelTwo
+hG : OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory
+hWt : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted
+hTC : OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory
+⊢ OAI.NumberTheory.Transcendence.Modularity.EC.FiniteInput
+
+case Q2a_oai_finite_input
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+hD2 : OAI.NumberTheory.Transcendence.Modularity.DelTwo
+⊢ OAI.NumberTheory.Transcendence.Modularity.EC.FiniteInput
+
+case Q2a_oai_del_two
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+⊢ OAI.NumberTheory.Transcendence.Modularity.DelTwo
+
+case Q2a_oai_glq_theory
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+⊢ OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+
+case Q2a_oai_packets
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+⊢ OAI.NumberTheory.Transcendence.Modularity.Packets
+
+case Q2a_oai_reciprocity
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+⊢ OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+
+case Q2a_oai_l_theory
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+⊢ OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+OM37b_fullBSD_Q.lean:4377:506: error: unsolved goals
+case Q2a_rank0_padic_every_p
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+t : ℚ
+ht : (L 1).re = ↑t * period E
+⊢ ∀ (p : ℕ), Nat.Prime p → padicValRat p t = padicValRat p q
+
+case Q2a_hp_r1
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+hD2 : OAI.NumberTheory.Transcendence.Modularity.DelTwo
+hG : OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory
+hWt : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted
+hTC : OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory
+hP : OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory
+hW : OAI.NumberTheory.Transcendence.Modularity.EC.WeakTheorem
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+⊢ ℚ
+
+case Q2a_hp_mellin_symbol
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+hD2 : OAI.NumberTheory.Transcendence.Modularity.DelTwo
+hG : OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory
+hWt : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted
+hTC : OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory
+hP : OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory
+hW : OAI.NumberTheory.Transcendence.Modularity.EC.WeakTheorem
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+⊢ (L 1).re = ↑?Q2a_hp_r1 * ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form).im
+
+case Q2a_hp_r2
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+hD2 : OAI.NumberTheory.Transcendence.Modularity.DelTwo
+hG : OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory
+hWt : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted
+hTC : OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory
+hP : OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory
+hW : OAI.NumberTheory.Transcendence.Modularity.EC.WeakTheorem
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+⊢ ℚ
+
+case Q2a_hp_manin_ratio
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+C : OAI.NumberTheory.BSD.RADCOM.Curve
+hCE : ∀ (q : Nat.Primes), C.Good q → ↑(C.tr q) = ↑((LFunction E) ↑q)
+P : Nat.Primes
+hCp : C.Good P
+hn : 0 < ↑↑P + 1 - C.tr P
+hLT : OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
+hRc : OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity
+hFD : OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity
+hPk : OAI.NumberTheory.Transcendence.Modularity.Packets
+hGL : OAI.NumberTheory.Transcendence.Modularity.GLq.Theory
+hD2 : OAI.NumberTheory.Transcendence.Modularity.DelTwo
+hG : OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory
+hWt : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted
+hTC : OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory
+hP : OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory
+hW : OAI.NumberTheory.Transcendence.Modularity.EC.WeakTheorem
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form).im = ↑?Q2a_hp_r2 * period E
+OM37b_fullBSD_Q.lean:4377:68: error: unsolved goals
+case Q2a_rank1_twist_pair
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : ¬Module.finrank ℤ E.Point = 0
+hr1 : Module.finrank ℤ E.Point = 1
+⊢ ∃ LD n1 n2 m2 m1 ΩD,
+    0 < n1 ∧
+      0 < n2 ∧
+        0 < m2 ∧
+          0 < ΩD ∧
+            ↑n1 *
+                  ((iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial *
+                    (LD 1).re) =
+                ↑m1 * (period E * Affine.Point.regulator E * ΩD) ∧
+              ↑n2 * (LD 1).re = ↑m2 * ΩD
+
+case Q2a_rank1_padic_every_p
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : ¬Module.finrank ℤ E.Point = 0
+hr1 : Module.finrank ℤ E.Point = 1
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+⊢ ∀ (p : ℕ), Nat.Prime p → padicValRat p t = padicValRat p q
+
+case Q2a_rank_ge2_twist_pair
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : ¬Module.finrank ℤ E.Point = 0
+hr1 : ¬Module.finrank ℤ E.Point = 1
+⊢ ∃ LD n1 n2 m2 m1 ΩD,
+    0 < n1 ∧
+      0 < n2 ∧
+        0 < m2 ∧
+          0 < ΩD ∧
+            ↑n1 *
+                  ((iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial *
+                    (LD 1).re) =
+                ↑m1 * (period E * Affine.Point.regulator E * ΩD) ∧
+              ↑n2 * (LD 1).re = ↑m2 * ΩD
+
+case Q2a_rank_ge2_padic_every_p
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0 : ¬Module.finrank ℤ E.Point = 0
+hr1 : ¬Module.finrank ℤ E.Point = 1
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+⊢ ∀ (p : ℕ), Nat.Prime p → padicValRat p t = padicValRat p q
+OM37b_fullBSD_Q.lean:4389:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM37b_fullBSD_Q.lean:4398:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4407:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4416:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4428:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM37b_fullBSD_Q.lean:4201:16: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.conj_conj, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:4201:35: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:4385:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im,
+    mul_zero, sub_zero] at hre
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:4436:37: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, Complex.ofReal_one, Nat.cast_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:4436:66: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM37b_fullBSD_Q.lean:4436:80: warning: This simp argument is unused:
+  inv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'_private.OM37b_fullBSD_Q.0.Q4aProof.add_eq_smul_of_not_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.OM37b_fullBSD_Q.0.Q4aProof.exists_isUnit_of_nonsingular_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.OM37b_fullBSD_Q.0.FullBSDQ.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+WALL 56 s
+EXIT 1

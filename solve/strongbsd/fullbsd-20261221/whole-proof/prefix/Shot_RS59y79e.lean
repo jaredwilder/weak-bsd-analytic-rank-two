@@ -448,6 +448,7 @@ set_option maxHeartbeats 2000000 in
 -- RS3a whole proof: analytic frontier = Q2a split by rank (rank 0: L(E,1) = Sha·∏c/tors²·Ω)
 theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := by
   classical
+  -- edited head (step 5 idea 5).
   -- Shot_RS59y79e (/solve 3 step 5 impossible): clear every cast and denominator, leave the bare polynomial identity.
   -- Shot_RS59y43 (step 21): ONE argument at every rank r - analytic order exactly r, L = (s-1)^r·g, the punctured
   -- identity (s-1)^-r L = g proved, limit computed as Re g(1); only the arithmetic half Re g(1) = BSD value remains.

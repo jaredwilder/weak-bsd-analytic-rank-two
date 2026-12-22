@@ -204,7 +204,10 @@ if __name__ == "__main__":
         bound = set(re.findall(r"(?:\bhave|\bfun|\bintro|\bwith|\bset|\bobtain|\blet|⟨|\|)\s*([A-Za-z_][\w']*)", body))
         bound |= set(re.findall(r"⟨([^⟩]*)⟩", body) and [w for g in re.findall(r"⟨([^⟩]*)⟩", body)
                                                            for w in re.findall(r"[A-Za-z_][\w']*", g)])
-        bare = sorted({n for n in re.findall(r"(?<![\w'.])([a-z][a-zA-Z0-9]*(?:_[A-Za-z0-9']+){2,})(?![\w'.])", body)
+        # 12-22 /kbk process r1 (solve 3): `?leading_value_modular_symbols` is a named Lean hole, not a library name -
+        # the gate held 4 of 8 shots on it (fire97). A name right after `?` (hole) or `case` (its branch) is the shot's own.
+        bound |= set(re.findall(r"\bcase\s+([A-Za-z_][\w']*)", body))
+        bare = sorted({n for n in re.findall(r"(?<![\w'.?])([a-z][a-zA-Z0-9]*(?:_[A-Za-z0-9']+){2,})(?![\w'.])", body)
                        if n not in bound and n not in own})
         bres = {}
         for n in bare:
