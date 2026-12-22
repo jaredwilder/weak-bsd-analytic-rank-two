@@ -43,7 +43,10 @@ fi
 imps=$(cat "$@" 2>/dev/null | grep -oE '^(public )?import OAI\.[A-Za-z0-9_.]+' | awk '{print $NF}' | sort -u | tr '\n' ' ')
 if [ -n "$imps" ]; then
   echo "IMPORT REFILL: $imps"
-  $SSH "cd /root/job && python3 /root/job/oai_direct_build.py $imps --jobs 6 > /root/job/import_refill.log 2>&1; head -1 /root/job/import_refill.log; tail -1 /root/job/import_refill.log"
+  # 12-22 solve-3 step 12: capped at REFILL_SEC (default 180 s) - an OM31a fire once sat 9 min behind a deep
+  # modularity-cone refill while its sibling shots waited; past the cap the fire goes ahead and the kernel names
+  # any import that is still missing.
+  $SSH "cd /root/job && timeout ${REFILL_SEC:-180} python3 /root/job/oai_direct_build.py $imps --jobs 6 > /root/job/import_refill.log 2>&1; echo REFILL_EXIT \$?; head -1 /root/job/import_refill.log; tail -1 /root/job/import_refill.log"
 fi
 # NAME GATE (12-22 /kbk process): a bare lemma name absent from the pinned Mathlib kills the fire after minutes of
 # box time; graph/pin_index.py answers in ~0.6 s on the PC. A file with BARE-ABSENT names is held back
