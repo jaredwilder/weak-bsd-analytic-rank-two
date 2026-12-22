@@ -1,0 +1,106 @@
+{
+ "shot": "T43a",
+ "t": "19:13:23",
+ "errors": 13,
+ "all_named": false,
+ "classical": [
+  {
+   "hole": "GZ_on_OAI_points_r1",
+   "cls": "CLASSIC",
+   "file": null,
+   "cost": "L",
+   "closer": "rank 1 = Gross-Zagier for the Heegner point vs OpenAI's RADCOM.independent point (classical; Heegner points + GZ formula not in Mathlib)"
+  },
+  {
+   "hole": "M8a_twisted_leading_identity",
+   "cls": "CLASSIC",
+   "file": null,
+   "cost": "L",
+   "closer": "T_p modular symbol (SHORT, Gemini ASK-2 lines 2432-2447) + Eichler-Shimura period comparison (LONG): grep OpenAI for X0/parametrization first"
+  },
+  {
+   "hole": "Q4a_E0_open",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "Gemini intTop / compactSpace_intTop / IsOpen nonsingularReduction / chord formulas; continuity of + still ... in Gemini"
+  },
+  {
+   "hole": "Q4a_compact",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "Gemini intTop / compactSpace_intTop / IsOpen nonsingularReduction / chord formulas; continuity of + still ... in Gemini"
+  },
+  {
+   "hole": "Q4a_reduction_of_sum_tangent",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "3 cases: q1~q2 over K (dblXYZ, map_dblXYZ) and reductions non-equivalent (addXYZ, map_addXYZ + add_of_not_equiv) close NOW for ANY ring hom; only q1-bar ~ q2-bar with q1 !~ q2 (addXYZ = 0 mod pi, rescale) is Silverman VII.2.1 = Gemini nonsingular_of_line_on_cubic"
+  },
+  {
+   "hole": "Q4a_sep_continuous_add",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "Gemini intTop / compactSpace_intTop / IsOpen nonsingularReduction / chord formulas; continuity of + still ... in Gemini"
+  },
+  {
+   "hole": "Q4a_topology",
+   "cls": "CLASSIC",
+   "file": "gemini_q4a_fire_v2.lean",
+   "cost": "M",
+   "closer": "Gemini intTop / compactSpace_intTop / IsOpen nonsingularReduction / chord formulas; continuity of + still ... in Gemini"
+  }
+ ],
+ "frontier": [
+  {
+   "hole": "GZ_on_OAI_points_r2",
+   "cls": "FRONTIER",
+   "file": "R2_twist_decoupling.lean",
+   "cost": "FRONTIER",
+   "closer": "Gross-Zagier-type height identity for the twisted L at rank >= 3: no known identity (rank 1 = Gross-Zagier, rank 2 = M8b2c)",
+   "campaign": "wilder-bsd-rank2-twisted-height-identity",
+   "campaign_exists": true,
+   "wp": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-rank2-twisted-height-identity.md",
+   "wp_lint": true
+  },
+  {
+   "hole": "GZ_on_OAI_points_r3",
+   "cls": "FRONTIER",
+   "file": "R2_twist_decoupling.lean",
+   "cost": "FRONTIER",
+   "closer": "Gross-Zagier-type height identity for the twisted L at rank >= 3: no known identity (rank 1 = Gross-Zagier, rank 2 = M8b2c)",
+   "campaign": "wilder-bsd-rank-ge3-twisted-height-identity",
+   "campaign_exists": true,
+   "wp": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-rank-ge3-twisted-height-identity.md",
+   "wp_lint": true
+  },
+  {
+   "hole": "Q2a_bsd_leading_formula",
+   "cls": "FRONTIER",
+   "file": null,
+   "cost": "FRONTIER",
+   "closer": "given M8b: p-adic <-> archimedean leading-term comparison (equivariant TNC) + Reg_p != 0; r<=1 Kato/SU/JSW",
+   "campaign": "wilder-bsd-padic-archimedean-leading-term",
+   "campaign_exists": true,
+   "wp": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-padic-archimedean-leading-term.md",
+   "wp_lint": true
+  }
+ ],
+ "unmapped": [
+  {
+   "hole": "Q4a_add_coords_reduce",
+   "cls": "UNMAPPED",
+   "file": null,
+   "cost": "?",
+   "closer": "add a ROUTE row"
+  }
+ ],
+ "counts": {
+  "frontier_open": 3,
+  "classical_open": 7,
+  "total_open": 11
+ }
+}

@@ -1,0 +1,1230 @@
+{
+ "meta": {
+  "theorem": "FullBSDQ.fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E",
+  "environment": "openai/math lean/ (Lean v4.34.1, Mathlib d13f23b7, TauCeti 3bed7e37), FC definitions 3858303e",
+  "built": "2026-12-21",
+  "rule": "CLOSED only with a Lean declaration that has no sorry and a standard-axiom receipt (propext, Classical.choice, Quot.sound).",
+  "env_caveat": "Jared's Tower, Sha and curve receipts were kernel-checked on the FormalConjectures stack (Lean v4.33.1, FC 9097e2f). Today's freeze runs on openai/math (Lean v4.34.1). The statements match, but those modules have not yet been re-fired in the new stack.",
+  "closers": {
+   "openai": "OpenAI (Lean, 2026-12-19)",
+   "tauceti": "TauCeti",
+   "mathlib": "Mathlib",
+   "fc": "FormalConjectures (definitions)",
+   "jared": "Jared Wilder / our estate",
+   "open": "OPEN",
+   "unknown": "Inline or unverified (not a standalone receipt)"
+  }
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "title": "fullBSD_Q : StrongBSD E",
+   "sub": "every elliptic curve E over ℚ",
+   "closer": "open",
+   "status": "open",
+   "declaration": "FullBSDQ.fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E",
+   "receipt": "oracle/evidence/solve-strongbsd-20261221/Frozen_fullBSD_Q.lean (sha256 cd4e70a4…, body = sorry)",
+   "date": "frozen 2026-12-21 (text identical to the 12-11 freeze)",
+   "note": "Open because conjunct 4 is open. Conjuncts 1-3 are closed.",
+   "frontier": true,
+   "superseded": false,
+   "layout": [
+    1390,
+    22
+   ]
+  },
+  {
+   "id": "P0",
+   "title": "A sorry-free target",
+   "sub": "StrongBSD + bsdQuotient have 0 sorry",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDTower.NumberField.StrongBSD, FullBSDTower.NumberField.bsdQuotient",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/tower/Tower.log ; oracle/evidence/solve-fullbsd-20261210/tower22.log: [propext, Classical.choice, Quot.sound]",
+   "date": "2026-12-11",
+   "note": "The FormalConjectures text leaned on the unproved mordell_weil instance, so the definition itself depended on sorryAx (QUESTION-LOCK.json, 12-11). Jared re-froze it on a proved Mordell–Weil instance; the kernel prints standard axioms only for both definitions.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    150,
+    170
+   ]
+  },
+  {
+   "id": "P1",
+   "title": "Mordell–Weil",
+   "sub": "Module.Finite ℤ E.Point",
+   "closer": "tauceti",
+   "status": "closed",
+   "declaration": "WeierstrassCurve.Affine.fg_point_of_numberField",
+   "receipt": "github:TauCetiProject/TauCeti@3bed7e37 TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/FinitelyGenerated.lean:121 (pinned by openai/math lake-manifest) ; consumed without error inside the frozen theorem in the real environment: logs/S13r_fullBSD_Q.log, logs/S15a_fullBSD_Q.log (2026-12-21)",
+   "date": "in openai/math pin",
+   "note": "Used as the instance mordellWeilProved in the frozen file. Upstream author of the formal descent: Michael Stoll.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    150,
+    290
+   ]
+  },
+  {
+   "id": "P1b",
+   "title": "Stoll Mordell–Weil port",
+   "sub": "into the FormalConjectures stack",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "Affine.fg_point_of_numberField (port)",
+   "receipt": "oracle/evidence/solve-fullbsd-20261210/box_sources/FullBSD/MW_stoll.lean, MW_port.lean",
+   "date": "2026-12-11",
+   "note": "Our port that made the 12-11 freeze sorry-free; in today's stack TauCeti supplies it.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    150,
+    410
+   ]
+  },
+  {
+   "id": "P2",
+   "title": "BSD-quotient definitions",
+   "sub": "period · minDisc · regulator · tamagawa",
+   "closer": "fc",
+   "status": "defined",
+   "declaration": "WeierstrassCurve.period, minimalDiscriminant, Affine.Point.regulator, Projective.tamagawaProduct, NumberField.bsdQuotient",
+   "receipt": "FormalConjectures commit 3858303e, ported verbatim into oracle/evidence/solve-strongbsd-20261221/Frozen_fullBSD_Q.lean",
+   "date": "definitions, not theorems",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    150,
+    530
+   ]
+  },
+  {
+   "id": "P3",
+   "title": "Tate–Shafarevich group",
+   "sub": "Affine.tateShafarevich (H¹ classes)",
+   "closer": "fc",
+   "status": "defined",
+   "declaration": "WeierstrassCurve.Affine.tateShafarevich",
+   "receipt": "github:openai/math/lean/ComparatorChallenges/ShaFiniteness.lean (FC text; Xie, Angdinata)",
+   "date": "definition",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    150,
+    650
+   ]
+  },
+  {
+   "id": "P4",
+   "title": "Meromorphic continuation",
+   "sub": "HasseWeil.HasMeromorphicContinuation",
+   "closer": "fc",
+   "status": "defined",
+   "declaration": "HasseWeil.HasMeromorphicContinuation",
+   "receipt": "github:openai/math/lean/ComparatorChallenges/BSD.lean",
+   "date": "definition",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    150,
+    770
+   ]
+  },
+  {
+   "id": "C1",
+   "title": "① L continues",
+   "sub": "∃ L meromorphic, = L-series on Re s > 3/2",
+   "closer": "openai",
+   "status": "closed",
+   "declaration": "WeierstrassCurve.Affine.Rat.weakBSD (first component; L is entire)",
+   "receipt": "github:openai/math/lean/OAI/NumberTheory/BSD/WeakBSD.lean ; comparator lean/ComparatorChallenges/BSD.json (permitted axioms: propext, Classical.choice, Quot.sound) ; consumed without error inside the frozen theorem in the real environment: logs/S13r_fullBSD_Q.log, logs/S15a_fullBSD_Q.log (2026-12-21)",
+   "date": "2026-12-19",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    450,
+    170
+   ]
+  },
+  {
+   "id": "C1a",
+   "title": "Modularity over ℚ",
+   "sub": "RankCircuits.LT.modularity",
+   "closer": "openai",
+   "status": "closed",
+   "declaration": "OAI.NumberTheory.RankCircuits.LT.modularity",
+   "receipt": "github:openai/math/lean/OAI/NumberTheory/RankCircuits/LT/Coda.lean:10",
+   "date": "2026-12-19",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    450,
+    290
+   ]
+  },
+  {
+   "id": "C1b",
+   "title": "FC continuation lemma",
+   "sub": "exists_hasMeromorphicContinuation = sorry",
+   "closer": "open",
+   "status": "superseded-open",
+   "declaration": "HasseWeil.exists_hasMeromorphicContinuation",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/fullbsd-20261212/STATE.md (hidden open input, line 260)",
+   "date": "open on 12-12",
+   "note": "Our 12-12 whole proof took L from this FormalConjectures lemma, whose proof is sorry. Superseded: OpenAI's weakBSD supplies L.",
+   "frontier": false,
+   "superseded": true,
+   "layout": [
+    450,
+    410
+   ]
+  },
+  {
+   "id": "C1c",
+   "title": "FC modularity spec is false",
+   "sub": "fc_modularity_false + 3 more",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "fc_modularity_false, fc_eigen_false, fc_level_one_false, fc_route_collapses",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/gapiso/whole/FullProofS105.log (standard axioms each)",
+   "date": "2026-12-03",
+   "note": "Jared proved the pinned FormalConjectures modularityConjecture statement is false for EVERY elliptic curve over ℚ, so any route through it is vacuous; the corrected period-one form feeds Rat_weakBSD_of_modularity1_rank.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    450,
+    530
+   ]
+  },
+  {
+   "id": "C1d",
+   "title": "L-series bounds (Tower)",
+   "sub": "|aₙ| ≤ n², abscissa ≤ 3, Euler product",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDTower.abs_LFunction_le_sq, LSeriesSummable_of_three_lt, abscissa_le_three, LFunction_isMultiplicative, abs_local_ap_le",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/tower/Tower.log",
+   "date": "2026-12-11",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    450,
+    650
+   ]
+  },
+  {
+   "id": "C2",
+   "title": "② order at 1 = rank",
+   "sub": "meromorphicOrderAt L 1 = finrank ℤ E(ℚ)",
+   "closer": "openai",
+   "status": "closed",
+   "declaration": "WeierstrassCurve.Affine.Rat.weakBSD",
+   "receipt": "github:openai/math/lean/OAI/NumberTheory/BSD/WeakBSD.lean ; lean/ComparatorChallenges/BSD.json ; consumed without error inside the frozen theorem in the real environment: logs/S13r_fullBSD_Q.log, logs/S15a_fullBSD_Q.log (2026-12-21)",
+   "date": "2026-12-19",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    760,
+    170
+   ]
+  },
+  {
+   "id": "C2a",
+   "title": "Rank circuit",
+   "sub": "RADCOM.main (analytic = algebraic rank)",
+   "closer": "openai",
+   "status": "closed",
+   "declaration": "OAI.NumberTheory.BSD.RADCOM.main",
+   "receipt": "github:openai/math/lean/OAI/NumberTheory/BSD/RADCOM.lean:11",
+   "date": "2026-12-19",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    760,
+    290
+   ]
+  },
+  {
+   "id": "C2b",
+   "title": "21 curves, weak BSD",
+   "sub": "6 at analytic rank two (34, 41, 137, 257, 313, 353)",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "E41_weakBSD_final, E137_weakBSD_final, E34Cert.actual_E34_weakBSD, E257/E313/E353_weakBSD_final, + 15 at rank 0/1",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/docs/CURVE_RECEIPTS.md (every final print: propext, Classical.choice, Quot.sound)",
+   "date": "2026-12-02 (E41, E137) .. 2026-12-03 (E34)",
+   "note": "First kernel-checked weak BSD at analytic rank two, dated disclosure 2026-12-02, seventeen days before OpenAI's general proof.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    760,
+    410
+   ]
+  },
+  {
+   "id": "C2c",
+   "title": "Rank engines",
+   "sub": "descent at any rank · rank-two bridge",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "weakBSD_rank_of_descent, weakBSD_rank_two_of_bridge_descent",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/DISCLOSURE-2026-12-02.md (standard axioms only)",
+   "date": "2026-12-02",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    760,
+    530
+   ]
+  },
+  {
+   "id": "C2d",
+   "title": "Universal reduction",
+   "sub": "weak BSD ⇐ period-one modularity + rank",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "Rat_weakBSD_of_modularity1_rank",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/gapiso/whole/FullProofS105.log",
+   "date": "2026-12-03",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    760,
+    650
+   ]
+  },
+  {
+   "id": "C2e",
+   "title": "Order is finite",
+   "sub": "order_ne_top (L not locally 0)",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDTower.order_ne_top",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/tower/Tower.log",
+   "date": "2026-12-11",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    760,
+    770
+   ]
+  },
+  {
+   "id": "C2f",
+   "title": "Our order = rank step",
+   "sub": "n ≤ r (Euler system) · r ≤ n",
+   "closer": "open",
+   "status": "superseded-open",
+   "declaration": "(named holes in TB15_285R1 :2301)",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/fullbsd-20261212/STATE.md (error 2301:8)",
+   "date": "open on 12-12",
+   "note": "Superseded by OpenAI's weakBSD.",
+   "frontier": false,
+   "superseded": true,
+   "layout": [
+    760,
+    890
+   ]
+  },
+  {
+   "id": "C3",
+   "title": "③ Sha is finite",
+   "sub": "Finite E.tateShafarevich",
+   "closer": "openai",
+   "status": "closed",
+   "declaration": "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+   "receipt": "github:openai/math/lean/OAI/NumberTheory/ShaFiniteness/Comparator.lean:113 ; lean/ComparatorChallenges/ShaFiniteness.json ; consumed without error inside the frozen theorem in the real environment: logs/S13r_fullBSD_Q.log, logs/S15a_fullBSD_Q.log (2026-12-21)",
+   "date": "2026-12-19",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1070,
+    170
+   ]
+  },
+  {
+   "id": "C3a",
+   "title": "H¹ by cocycles",
+   "sub": "ShaH1 · ShaH1Class · ShaJoin · ShaOrbit",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDSha.kerD1Equiv, classOf_surjective, classOfCrossed_eq_zero_iff, torsion_class_lift, two_torsion_class_lift",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/sha/*.log (0 errors, standard axioms)",
+   "date": "2026-12-12",
+   "note": "Mathlib had no cocycle description of continuous H¹; Jared's modules give it and lift Sha[N] into E[N]-valued crossed homomorphisms.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1070,
+    290
+   ]
+  },
+  {
+   "id": "C3b",
+   "title": "Kummer + halving",
+   "sub": "every point of E(ℚ̄) is 2·Q; Kummer cocycle",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDSha.exists_two_smul_eq, kummer_crossed, kummer_principal_iff",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/sha/ShaKummer2.log",
+   "date": "2026-12-12",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1070,
+    410
+   ]
+  },
+  {
+   "id": "C3c",
+   "title": "Division by p in E(ℚ̄)",
+   "sub": "zsmul formula ports (PR 41197, 13782)",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "PR41197.WeierstrassCurve.zsmul_eq_smulEval, Universal.Affine.zsmul_point_eq_smulX_smulY",
+   "receipt": "oracle/evidence/solve-fullbsd-20261210/zsmul.log (0 errors, standard axioms); edspr.log (0 errors)",
+   "date": "2026-12-11",
+   "note": "Ports of open Mathlib PRs 13782 (Angdinata, elliptic divisibility sequences) and 41197 into our stack.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1070,
+    530
+   ]
+  },
+  {
+   "id": "C3d",
+   "title": "Sha[p] finite via Hermite",
+   "sub": "kernel field unramified outside 2pΔ",
+   "closer": "unknown",
+   "status": "inline",
+   "declaration": "(steps inside TB15_285R1, lines ~1650-2200)",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/fullbsd-20261212/TB15_285R1_fullBSD_Q.fire.log",
+   "date": "12-11 .. 12-12",
+   "note": "Kernel-accepted inside the open whole proof except the ¬IsIntegral step (errors 1701:111, 1702:57). Not a standalone declaration.",
+   "frontier": false,
+   "superseded": true,
+   "layout": [
+    1070,
+    650
+   ]
+  },
+  {
+   "id": "C3e",
+   "title": "Two hidden holes",
+   "sub": "?sha_uniform_exponent · ?local_decomposition_root",
+   "closer": "open",
+   "status": "superseded-open",
+   "declaration": "named holes, TB15_285R1 lines 269 and 1899",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/fullbsd-20261212/STATE.md (added 2026-12-21)",
+   "date": "open on 12-12",
+   "note": "One N killing every class of Sha was the real wall of our route. Superseded by OpenAI's finiteness.",
+   "frontier": false,
+   "superseded": true,
+   "layout": [
+    1070,
+    770
+   ]
+  },
+  {
+   "id": "C4",
+   "title": "④ Leading coefficient",
+   "sub": "trailing coeff of L at 1 = bsdQuotient E",
+   "closer": "open",
+   "status": "open",
+   "declaration": "meromorphicTrailingCoeffAt L 1 = bsdQuotient E",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/fullbsd-20261212/STATE.md (error 2384:81) ; oracle/evidence/solve-strongbsd-20261221/S1/S2/S3",
+   "date": "OPEN 2026-12-21",
+   "note": "The remaining frontier. Not in openai/math for ℚ (386.md: full formula only over global function fields). STATE 2026-12-21 16:50 (logs/Y3a_fullBSD_Q.log, real environment): the frozen theorem elaborates as ONE whole proof with exactly 5 errors, all named holes: M8a rationality r=0 (Manin-Drinfeld, classical), M8b rationality r>=1 (frontier at r>=2), Q2a analytic p-part (frontier), Q4a x2 Tamagawa topology (classical). Every other step, including Jared's Tower ports and the Q3 positivity chain, is kernel-accepted inside it.",
+   "frontier": true,
+   "superseded": false,
+   "layout": [
+    2040,
+    170
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Coefficient as a limit",
+   "sub": "L(s)/(s−1)^r → trailing coeff",
+   "closer": "mathlib",
+   "status": "closed",
+   "declaration": "MeromorphicAt.tendsto_nhds_meromorphicTrailingCoeffAt",
+   "receipt": "Mathlib (d13f23b in today's stack); elaborates without error in oracle/evidence/solve-fullbsd-20261210/TB15_285R1 and today's S1-S3",
+   "date": "library",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1420,
+    290
+   ]
+  },
+  {
+   "id": "F0",
+   "title": "Every factor is defined",
+   "sub": "and the quotient is a real number > 0",
+   "closer": "open",
+   "status": "open",
+   "declaration": "(needed by S2; by S1 r = 0 to divide)",
+   "receipt": "",
+   "date": "partly closed",
+   "note": "Nonzero: period, regulator, torsion closed by Jared; Tamagawa open. Positive: not yet banked for period or regulator.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1780,
+    290
+   ]
+  },
+  {
+   "id": "F1",
+   "title": "Period Ω ≠ 0",
+   "sub": "real period > 0, 1/√ integrable",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDTower.period_ne_zero, realPeriod_pos, realPeriodIntegrand_integrable, disc_factor_pos, minimalDiscriminant_ne_bot",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/tower/Tower.log",
+   "date": "2026-12-11",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1660,
+    410
+   ]
+  },
+  {
+   "id": "F2",
+   "title": "Regulator ≠ 0",
+   "sub": "Néron–Tate Gram determinant",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDTower.regulator_ne_zero",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/tower/Tower.log",
+   "date": "2026-12-11",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1660,
+    530
+   ]
+  },
+  {
+   "id": "F3",
+   "title": "Canonical height theory",
+   "sub": "Tate limit, parallelogram, ĥ = 0 ⇔ torsion",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDTower.canonical_spec, canonical_parallelogram, torsion_of_canonicalHeight_eq_zero, neronTate_comm, neronTate_add_left, quad_bound",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/tower/Tower.log",
+   "date": "2026-12-11",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1660,
+    650
+   ]
+  },
+  {
+   "id": "F4",
+   "title": "Ω > 0 and Reg > 0",
+   "sub": "S2 calls period_pos, regulator_pos",
+   "closer": "open",
+   "status": "open",
+   "declaration": "WeierstrassCurve.period_pos, Affine.Point.regulator_pos (assumed by S2)",
+   "receipt": "no declaration found",
+   "date": "open",
+   "note": "Short from the ≠ 0 lemmas plus nonnegativity, but not banked as declarations.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1660,
+    770
+   ]
+  },
+  {
+   "id": "F5",
+   "title": "Torsion is finite",
+   "sub": "|E(ℚ)_tors| ≥ 1",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "FullBSDTower.torsion_finite",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/tower/Tower.log",
+   "date": "2026-12-11",
+   "note": "Also proved inline in S1-S3 from Mordell–Weil.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1900,
+    410
+   ]
+  },
+  {
+   "id": "F6",
+   "title": "|Sha| ≥ 1",
+   "sub": "Nat.card_pos from ③ (OpenAI)",
+   "closer": "openai",
+   "status": "inline",
+   "declaration": "Nat.card_pos + Rat.finite_tateShafarevich",
+   "receipt": "inline in oracle/evidence/solve-strongbsd-20261221/S1-S3 (hShaPos)",
+   "date": "2026-12-21",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1900,
+    530
+   ]
+  },
+  {
+   "id": "F7",
+   "title": "Tamagawa product ≠ 0",
+   "sub": "each c_p finite and ≥ 1",
+   "closer": "open",
+   "status": "open",
+   "declaration": "Projective.tamagawaProduct_ne_zero (assumed by S2)",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/fullbsd-20261212/STATE.md (error 2275:8)",
+   "date": "open",
+   "note": "Nat.card of an infinite set is 0, so each local c_p needs E(ℚ_p)/E₀(ℚ_p) finite. Reduced on the kernel (X3, Y3a) to one statement: E(K_v) is a compact topological group with E₀ open (finite_translates_of_addSubgroup accepted). Classical, open.",
+   "frontier": true,
+   "superseded": false,
+   "layout": [
+    1900,
+    650
+   ]
+  },
+  {
+   "id": "F8",
+   "title": "√|disc ℚ| = 1",
+   "sub": "NumberField.discr_rat",
+   "closer": "mathlib",
+   "status": "closed",
+   "declaration": "NumberField.discr_rat",
+   "receipt": "Mathlib",
+   "date": "library",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1900,
+    770
+   ]
+  },
+  {
+   "id": "R1",
+   "title": "Route S1 · rank split",
+   "sub": "r = 0 central value; r ≥ 1 derivative",
+   "closer": "open",
+   "status": "open",
+   "declaration": "S1_fullBSD_Q.lean",
+   "receipt": "oracle/evidence/solve-strongbsd-20261221/S1_fullBSD_Q.lean, S1m_fullBSD_Q.lean (12-21 shots)",
+   "date": "2026-12-21",
+   "note": "Kernel result for today's shots is not on disk here.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2160,
+    290
+   ]
+  },
+  {
+   "id": "R1a",
+   "title": "r = 0: L(1) = Ω·|Sha|·∏c_p / |tors|²",
+   "sub": "the shot closes it by simp",
+   "closer": "open",
+   "status": "open",
+   "declaration": "(S1 branch hr)",
+   "receipt": "",
+   "date": "open",
+   "note": "This is BSD at rank zero. simp cannot prove it.",
+   "frontier": true,
+   "superseded": false,
+   "layout": [
+    2160,
+    410
+   ]
+  },
+  {
+   "id": "R1b",
+   "title": "Coeff = L⁽ʳ⁾(1)/r!",
+   "sub": "meromorphicTrailingCoeffAt_eq_iteratedDeriv",
+   "closer": "open",
+   "status": "open",
+   "declaration": "AnalyticAt.meromorphicTrailingCoeffAt_eq_iteratedDeriv (assumed)",
+   "receipt": "name not found in openai/math",
+   "date": "open",
+   "note": "True Taylor fact, small; still needs a declaration.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2160,
+    530
+   ]
+  },
+  {
+   "id": "R1c",
+   "title": "L⁽ʳ⁾(1)/r! = Ω·Reg·|Sha|·∏c_p/|tors|²",
+   "sub": "S1 ends with hlim.trans rfl",
+   "closer": "open",
+   "status": "open",
+   "declaration": "(S1 final line)",
+   "receipt": "",
+   "date": "open",
+   "note": "The rank ≥ 1 leading-term identity itself.",
+   "frontier": true,
+   "superseded": false,
+   "layout": [
+    2160,
+    650
+   ]
+  },
+  {
+   "id": "R1a0",
+   "title": "Reg = 1 at rank 0",
+   "sub": "finrank quotient 0, empty Gram det",
+   "closer": "unknown",
+   "status": "inline",
+   "declaration": "(S7m have hreg, S5/S7 R1a0 block)",
+   "receipt": "oracle/evidence/solve-strongbsd-20261221/logs/S7m_fullBSD_Q.log (no error on these lines; only named holes stand)",
+   "date": "2026-12-21",
+   "note": "Kernel-accepted inside the S7m probe whole proof. Not a standalone declaration yet; bank it as a lemma to make it CLOSED.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2160,
+    770
+   ]
+  },
+  {
+   "id": "R1a5",
+   "title": "Positive rational, all v_p = 0 ⇒ 1",
+   "sub": "num/den valuation argument",
+   "closer": "unknown",
+   "status": "inline",
+   "declaration": "(S7m have key)",
+   "receipt": "oracle/evidence/solve-strongbsd-20261221/logs/S7m_fullBSD_Q.log (no error on these lines)",
+   "date": "2026-12-21",
+   "note": "Kernel-accepted inside the S7m probe. Bank as a standalone lemma.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2160,
+    890
+   ]
+  },
+  {
+   "id": "R2",
+   "title": "Route S2 · p-parts",
+   "sub": "needs every factor > 0; ratio in ℚ; all p-adic valuations 0",
+   "closer": "open",
+   "status": "open",
+   "declaration": "S2_fullBSD_Q.lean",
+   "receipt": "oracle/evidence/solve-strongbsd-20261221/S2_fullBSD_Q.lean",
+   "date": "2026-12-21",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2405,
+    290
+   ]
+  },
+  {
+   "id": "R2a",
+   "title": "Coefficient is real",
+   "sub": "L(s̄) = conj L(s)",
+   "closer": "open",
+   "status": "open",
+   "declaration": "meromorphicTrailingCoeffAt_im_eq_zero_of_conj (assumed)",
+   "receipt": "no declaration found",
+   "date": "open",
+   "note": "Small: aₙ ∈ ℤ plus identity theorem.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2405,
+    410
+   ]
+  },
+  {
+   "id": "R2b",
+   "title": "c / (Ω·Reg) ∈ ℚ",
+   "sub": "leadingCoeff_div_bsdQuotient_rat",
+   "closer": "open",
+   "status": "open",
+   "declaration": "WeierstrassCurve.Affine.Rat.leadingCoeff_div_bsdQuotient_rat (assumed)",
+   "receipt": "name not in openai/math (code search)",
+   "date": "open",
+   "note": "Known classically only at rank ≤ 1 (Manin–Drinfeld; Gross–Zagier). STATE 2026-12-21 17:59 (logs/K11, real environment, whole proof 11 errors all named): every rank's leading coefficient is kernel-written as a cofactor value g(1) (L = (z-1)^r g near 1); rank 2 additionally reduced through graph/R2_twist_decoupling.lean (0 errors) so the ONLY rank-2 input left is M8b2c_twisted_higher_GZ: L''(E_K,1) = c·Ω·Reg·L(E^D,1), c ∈ ℚ. Still open (no standard-axiom receipt).",
+   "frontier": true,
+   "superseded": false,
+   "layout": [
+    2405,
+    530
+   ]
+  },
+  {
+   "id": "R2c",
+   "title": "p-part of BSD, every p",
+   "sub": "pPart_BSD",
+   "closer": "open",
+   "status": "open",
+   "declaration": "WeierstrassCurve.Affine.Rat.pPart_BSD (assumed)",
+   "receipt": "name not in openai/math (code search)",
+   "date": "open",
+   "note": "Research frontier: Iwasawa main conjectures give many p at rank ≤ 1, not all p in general.",
+   "frontier": true,
+   "superseded": false,
+   "layout": [
+    2405,
+    650
+   ]
+  },
+  {
+   "id": "R2d",
+   "title": "p-primary Selmer corank = rank",
+   "sub": "every prime p (OpenAI, 386.md)",
+   "closer": "openai",
+   "status": "closed",
+   "declaration": "(declaration name not located; scope stated in lean/docs/386.md)",
+   "receipt": "github:openai/math/lean/docs/386.md",
+   "date": "2026-12-19",
+   "note": "A donor for S2: coranks, not the p-adic size of the leading term.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2405,
+    770
+   ]
+  },
+  {
+   "id": "R3",
+   "title": "Route S3 · Mellin",
+   "sub": "L from the newform f_E, moments of log t",
+   "closer": "open",
+   "status": "open",
+   "declaration": "S3_fullBSD_Q.lean",
+   "receipt": "oracle/evidence/solve-strongbsd-20261221/S3_fullBSD_Q.lean",
+   "date": "2026-12-21",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2650,
+    290
+   ]
+  },
+  {
+   "id": "R3a",
+   "title": "L(s) = Mellin of f_E",
+   "sub": "f_E from ① modularity; lSeries_eq_mellin",
+   "closer": "open",
+   "status": "open",
+   "declaration": "lSeries_eq_mellin (assumed)",
+   "receipt": "name not in openai/math (code search)",
+   "date": "open",
+   "note": "Standard; modularity (closed) supplies f_E.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2650,
+    410
+   ]
+  },
+  {
+   "id": "R3b",
+   "title": "L⁽ⁿ⁾(1) = ∫ f·(log t)ⁿ",
+   "sub": "iteratedDeriv_mellin_at_one",
+   "closer": "open",
+   "status": "open",
+   "declaration": "iteratedDeriv_mellin_at_one (assumed)",
+   "receipt": "name not in openai/math (code search)",
+   "date": "open",
+   "note": "",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2650,
+    530
+   ]
+  },
+  {
+   "id": "R3c",
+   "title": "Ω·Reg·|Sha|·∏c_p/|tors|² = moment / r!",
+   "sub": "period_eq_mellin",
+   "closer": "open",
+   "status": "open",
+   "declaration": "WeierstrassCurve.Affine.Rat.period_eq_mellin (assumed)",
+   "receipt": "",
+   "date": "open",
+   "note": "This restates the BSD formula itself; the route does not reduce it.",
+   "frontier": true,
+   "superseded": false,
+   "layout": [
+    2650,
+    650
+   ]
+  },
+  {
+   "id": "R3d",
+   "title": "Rank-two moments, certified",
+   "sub": "E34: ∫(log t)² f ≥ 6821/100; E41..E353",
+   "closer": "jared",
+   "status": "closed",
+   "declaration": "E34Cert.certified_second_moment, actual_E34_second_derivative_nonzero, logsq_pos_of_cert (E41, E137, E257, E313, E353)",
+   "receipt": "github:jaredwilder/weak-bsd-analytic-rank-two/evidence/bsd-e34-full-close-20261203/receipts/final_shared_replay.log ; docs/CURVE_RECEIPTS.md",
+   "date": "2026-12-02 .. 2026-12-03",
+   "note": "Exact kernel lower bounds on exactly the r = 2 moment this route needs, for six curves. They prove L''(1) ≠ 0; they do not pin its value.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    2650,
+    770
+   ]
+  },
+  {
+   "id": "D1",
+   "title": "Full BSD over function fields",
+   "sub": "donor only: a different base field",
+   "closer": "openai",
+   "status": "closed",
+   "declaration": "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+   "receipt": "github:openai/math/lean/ComparatorChallenges/FunctionFieldBSD.json",
+   "date": "2026-12-19",
+   "note": "Different base field. A donor of machinery (Néron–Tate heights, regulators), not a proof over ℚ.",
+   "frontier": false,
+   "superseded": false,
+   "layout": [
+    1420,
+    410
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "root",
+   "target": "P0",
+   "kind": "needs"
+  },
+  {
+   "source": "P0",
+   "target": "P1",
+   "kind": "needs"
+  },
+  {
+   "source": "P1b",
+   "target": "P1",
+   "kind": "earlier"
+  },
+  {
+   "source": "P0",
+   "target": "P2",
+   "kind": "needs"
+  },
+  {
+   "source": "P0",
+   "target": "P3",
+   "kind": "needs"
+  },
+  {
+   "source": "P0",
+   "target": "P4",
+   "kind": "needs"
+  },
+  {
+   "source": "root",
+   "target": "C1",
+   "kind": "needs"
+  },
+  {
+   "source": "C1",
+   "target": "C1a",
+   "kind": "needs"
+  },
+  {
+   "source": "C1b",
+   "target": "C1",
+   "kind": "superseded"
+  },
+  {
+   "source": "C1c",
+   "target": "C1a",
+   "kind": "supports"
+  },
+  {
+   "source": "C1d",
+   "target": "C1",
+   "kind": "supports"
+  },
+  {
+   "source": "root",
+   "target": "C2",
+   "kind": "needs"
+  },
+  {
+   "source": "C2",
+   "target": "C2a",
+   "kind": "needs"
+  },
+  {
+   "source": "C2a",
+   "target": "C1a",
+   "kind": "needs"
+  },
+  {
+   "source": "C2b",
+   "target": "C2",
+   "kind": "instances"
+  },
+  {
+   "source": "C2c",
+   "target": "C2b",
+   "kind": "needs"
+  },
+  {
+   "source": "C2d",
+   "target": "C2",
+   "kind": "supports"
+  },
+  {
+   "source": "C1c",
+   "target": "C2d",
+   "kind": "supports"
+  },
+  {
+   "source": "C2e",
+   "target": "C2f",
+   "kind": "needs"
+  },
+  {
+   "source": "C2f",
+   "target": "C2",
+   "kind": "superseded"
+  },
+  {
+   "source": "root",
+   "target": "C3",
+   "kind": "needs"
+  },
+  {
+   "source": "C3a",
+   "target": "C3d",
+   "kind": "needs"
+  },
+  {
+   "source": "C3b",
+   "target": "C3d",
+   "kind": "needs"
+  },
+  {
+   "source": "C3c",
+   "target": "C3d",
+   "kind": "needs"
+  },
+  {
+   "source": "C3d",
+   "target": "C3e",
+   "kind": "needs"
+  },
+  {
+   "source": "C3e",
+   "target": "C3",
+   "kind": "superseded"
+  },
+  {
+   "source": "root",
+   "target": "C4",
+   "kind": "needs"
+  },
+  {
+   "source": "C4",
+   "target": "L1",
+   "kind": "needs"
+  },
+  {
+   "source": "C4",
+   "target": "F0",
+   "kind": "needs"
+  },
+  {
+   "source": "F0",
+   "target": "F1",
+   "kind": "needs"
+  },
+  {
+   "source": "F0",
+   "target": "F2",
+   "kind": "needs"
+  },
+  {
+   "source": "F0",
+   "target": "F5",
+   "kind": "needs"
+  },
+  {
+   "source": "F0",
+   "target": "F6",
+   "kind": "needs"
+  },
+  {
+   "source": "F0",
+   "target": "F7",
+   "kind": "needs"
+  },
+  {
+   "source": "F0",
+   "target": "F8",
+   "kind": "needs"
+  },
+  {
+   "source": "F3",
+   "target": "F2",
+   "kind": "needs"
+  },
+  {
+   "source": "F1",
+   "target": "F4",
+   "kind": "needs"
+  },
+  {
+   "source": "F2",
+   "target": "F4",
+   "kind": "needs"
+  },
+  {
+   "source": "F4",
+   "target": "F0",
+   "kind": "needs"
+  },
+  {
+   "source": "C4",
+   "target": "R1",
+   "kind": "needs"
+  },
+  {
+   "source": "R1",
+   "target": "R1a",
+   "kind": "needs"
+  },
+  {
+   "source": "R1",
+   "target": "R1b",
+   "kind": "needs"
+  },
+  {
+   "source": "R1b",
+   "target": "R1c",
+   "kind": "needs"
+  },
+  {
+   "source": "R1a",
+   "target": "R1a0",
+   "kind": "needs"
+  },
+  {
+   "source": "R1a",
+   "target": "R1a5",
+   "kind": "needs"
+  },
+  {
+   "source": "C4",
+   "target": "R2",
+   "kind": "needs"
+  },
+  {
+   "source": "R2",
+   "target": "R2a",
+   "kind": "needs"
+  },
+  {
+   "source": "R2",
+   "target": "R2b",
+   "kind": "needs"
+  },
+  {
+   "source": "R2",
+   "target": "R2c",
+   "kind": "needs"
+  },
+  {
+   "source": "R2d",
+   "target": "R2c",
+   "kind": "supports"
+  },
+  {
+   "source": "C4",
+   "target": "R3",
+   "kind": "needs"
+  },
+  {
+   "source": "R3",
+   "target": "R3a",
+   "kind": "needs"
+  },
+  {
+   "source": "R3a",
+   "target": "R3b",
+   "kind": "needs"
+  },
+  {
+   "source": "R3b",
+   "target": "R3c",
+   "kind": "needs"
+  },
+  {
+   "source": "R3d",
+   "target": "R3b",
+   "kind": "instances"
+  }
+ ],
+ "campaigns": {
+  "2026-12-10..12": {
+   "folder": "oracle/evidence/solve-fullbsd-20261210/",
+   "lean_files": 608,
+   "fire_logs": 494,
+   "trajectory": "S1-S78 (12-10/11): 0-10 errors with sorryAx from the FormalConjectures definition; FROZEN2/FROZEN3 (12-11, sorry-free target): 15 errors; families KA..GG (12-11, 30 steps on the Sha-first spine); TB series (12-11..12, 352 kernel logs): best TB15_285R1 = 5 errors, no sorry, 2,386 lines",
+   "false_zeros": "TB15_147 (log = 'Connection closed', no kernel run) and S36 (EXIT 124 timeout) show 0 errors but are not results",
+   "best": "TB15_285R1_fullBSD_Q.lean sha256 f332bd1d…",
+   "standing_errors": [
+    "1701:111 assumption (¬IsIntegral)",
+    "1702:57 assumption",
+    "2275:8 tamagawaProduct ≠ 0",
+    "2301:8 order = rank",
+    "2384:81 limit not identified with trailing coefficient"
+   ],
+   "hidden_holes": [
+    "?sha_uniform_exponent (line 269)",
+    "?local_decomposition_root (line 1899)",
+    "HasseWeil.exists_hasMeromorphicContinuation (FC sorry, line 260)"
+   ]
+  },
+  "2026-12-21": {
+   "folder": "oracle/evidence/solve-strongbsd-20261221/",
+   "shots": [
+    "S1 rank split",
+    "S1m (S1 variant)",
+    "S2 p-parts",
+    "S3 Mellin"
+   ],
+   "kernel_result": "not on disk in this folder (fire.sh writes logs on the Lean box, which this session did not touch)"
+  }
+ }
+}

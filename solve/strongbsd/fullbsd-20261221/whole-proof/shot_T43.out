@@ -1,0 +1,44 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE T43a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== T43a_fullBSD_Q.lean errors=13 seams=0 EXIT 1
+T43a_fullBSD_Q.lean:850:133: error: unsolved goals
+  [HOLE gram_change_of_basis]
+⊢ ∃ d,
+T43a_fullBSD_Q.lean:853:130: error: unsolved goals
+  [HOLE gram_det_nonneg]
+⊢ 0 ≤ (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point
+T43a_fullBSD_Q.lean:1898:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T43a_fullBSD_Q.lean:1980:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+T43a_fullBSD_Q.lean:2042:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2]
+⊢ ∃ LD,
+T43a_fullBSD_Q.lean:2108:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3]
+⊢ ∃ LD,
+T43a_fullBSD_Q.lean:2174:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+T43a_fullBSD_Q.lean:2183:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T43a_fullBSD_Q.lean:2196:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+T43a_fullBSD_Q.lean:2209:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T43a_fullBSD_Q.lean:2475:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+T43a_fullBSD_Q.lean:2484:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+T43a_fullBSD_Q.lean:2497:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `T43a_fullBSD_Q.lean:850:133: error: unsolved goals ⊢ ∃ d,`
+WALL 62.9s for 1 files

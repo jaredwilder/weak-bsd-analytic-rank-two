@@ -1,0 +1,102 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE T40a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE T40b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE T40c_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== T40a_fullBSD_Q.lean errors=9 seams=0 EXIT 1
+T40a_fullBSD_Q.lean:1875:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T40a_fullBSD_Q.lean:1957:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+T40a_fullBSD_Q.lean:2019:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2,Gram_index_sq_r2]
+⊢ ∃ LD,
+T40a_fullBSD_Q.lean:2084:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3,Gram_index_sq_r3]
+⊢ ∃ LD,
+T40a_fullBSD_Q.lean:2149:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+T40a_fullBSD_Q.lean:2171:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+T40a_fullBSD_Q.lean:2184:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T40a_fullBSD_Q.lean:2450:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+T40a_fullBSD_Q.lean:2472:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `T40a_fullBSD_Q.lean:1875:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== T40b_fullBSD_Q.lean errors=11 seams=2 EXIT 1
+T40b_fullBSD_Q.lean:1875:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T40b_fullBSD_Q.lean:1957:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+T40b_fullBSD_Q.lean:2019:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2,Gram_index_sq_r2]
+⊢ ∃ LD,
+T40b_fullBSD_Q.lean:2084:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3,Gram_index_sq_r3]
+⊢ ∃ LD,
+T40b_fullBSD_Q.lean:2149:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+T40b_fullBSD_Q.lean:2156:16: error: Type mismatch
+  [SEAM]
+T40b_fullBSD_Q.lean:2170:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+T40b_fullBSD_Q.lean:2183:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T40b_fullBSD_Q.lean:2449:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+T40b_fullBSD_Q.lean:2456:16: error: Type mismatch
+  [SEAM]
+T40b_fullBSD_Q.lean:2470:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `T40b_fullBSD_Q.lean:1875:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== T40c_fullBSD_Q.lean errors=11 seams=2 EXIT 1
+T40c_fullBSD_Q.lean:1875:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+T40c_fullBSD_Q.lean:1957:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+T40c_fullBSD_Q.lean:2019:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2,Gram_index_sq_r2]
+⊢ ∃ LD,
+T40c_fullBSD_Q.lean:2084:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3,Gram_index_sq_r3]
+⊢ ∃ LD,
+T40c_fullBSD_Q.lean:2149:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+T40c_fullBSD_Q.lean:2155:16: error: maximum recursion depth has been reached
+  [SEAM]
+T40c_fullBSD_Q.lean:2169:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+T40c_fullBSD_Q.lean:2182:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+T40c_fullBSD_Q.lean:2448:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+T40c_fullBSD_Q.lean:2454:16: error: maximum recursion depth has been reached
+  [SEAM]
+T40c_fullBSD_Q.lean:2468:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `T40c_fullBSD_Q.lean:1875:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+WALL 152.3s for 3 files

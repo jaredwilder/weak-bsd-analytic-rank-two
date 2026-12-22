@@ -1,20 +1,24 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Birch and Swinnerton-Dyer: kernel-checked weak BSD at analytic rank two, arithmetic-geometry library and strong-BSD program in Lean 4"
+title: "Birch and Swinnerton-Dyer in Lean 4: strong BSD over Q reduced to three named identities, and kernel-checked weak BSD at analytic rank two"
 abstract: >-
-  Twenty-one unconditional curve-specific weak Birch and Swinnerton-Dyer theorems in Lean 4,
-  including six congruent-number curves of analytic rank two (n = 34, 41, 137, 257, 313, 353),
-  with standard axioms only and no native_decide; fourteen research packages (203 modules)
-  of formal arithmetic geometry, including native quadratic base change over Q(sqrt(-31)),
-  the discriminant -31 class field, absolute arithmetic Frobenius and eta-quotient
-  arithmetic; and an open unrestricted strong-BSD development.
+  A whole-theorem Lean 4 proof of FormalConjectures' StrongBSD for every elliptic curve over Q
+  in which every kernel error is a named hole: ten classical holes with published proofs and three
+  frontier identities (the rank-two and rank-three twisted height identities and the exact p-part
+  of the leading term), each with a forged research problem and, for E34, a 60-digit measurement
+  giving analytic Sha = 1. Beneath it: twenty-one unconditional curve-specific weak Birch and
+  Swinnerton-Dyer theorems, including six congruent-number curves of analytic rank two
+  (n = 34, 41, 137, 257, 313, 353), kernel-checked from 2 December 2026 with standard axioms
+  only and no native_decide; and fourteen research packages (203 modules) of formal arithmetic
+  geometry, including native quadratic base change over Q(sqrt(-31)), the discriminant -31 class
+  field, absolute arithmetic Frobenius and eta-quotient arithmetic.
 type: software
 authors:
   - family-names: Wilder
     given-names: Jared
 repository-code: "https://github.com/jaredwilder/weak-bsd-analytic-rank-two"
 url: "https://github.com/jaredwilder/weak-bsd-analytic-rank-two"
-date-released: "2026-12-19"
+date-released: "2026-12-21"
 keywords:
   - lean4
   - mathlib
