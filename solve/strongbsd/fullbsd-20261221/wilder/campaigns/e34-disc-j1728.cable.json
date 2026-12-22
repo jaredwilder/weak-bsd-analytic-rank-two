@@ -1,0 +1,248 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "e34-disc-j1728",
+ "spec": {
+  "id": "e34-disc-j1728",
+  "imports": "Mathlib",
+  "hypotheses": [],
+  "conclusion": "({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).\u0394 = 2^12 * 17^6 \u2227 ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).j = 1728",
+  "proof": "by\n  constructor\n  \u00b7 simp [WeierstrassCurve.\u0394, WeierstrassCurve.b\u2082, WeierstrassCurve.b\u2084, WeierstrassCurve.b\u2086, WeierstrassCurve.b\u2088]; norm_num\n  \u00b7 rw [WeierstrassCurve.j]\n    simp [WeierstrassCurve.\u0394, WeierstrassCurve.c\u2084, WeierstrassCurve.b\u2082, WeierstrassCurve.b\u2084, WeierstrassCurve.b\u2086, WeierstrassCurve.b\u2088]\n    norm_num"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL INSTANCE[/tmp/oracle_lean_yIRjaePT.lean:5:121: error(lean.synthInstanceFailed): failed to synthesize instance of type class]",
+  "((supplied proof)) RAW[/tmp/oracle_lean_yIRjaePT.lean:8:8: error: Failed to rewrite using equation theorems for `WeierstrassCurve.j`]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 19.9,
+   "errors": [
+    "/tmp/oracle_lean_yIRjaePT.lean:5:121: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+    "/tmp/oracle_lean_yIRjaePT.lean:8:8: error: Failed to rewrite using equation theorems for `WeierstrassCurve.j`"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_e34-disc-j1728.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 6.8,
+  "declarations": [
+   {
+    "declaration": "msl_e34_disc_j1728",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_yIRjaePT.lean:5:121: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+   "/tmp/oracle_lean_yIRjaePT.lean:8:8: error: Failed to rewrite using equation theorems for `WeierstrassCurve.j`"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT e34-disc-j1728\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_e34-disc-j1728.lean\n  THEOREMS msl_e34_disc_j1728\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL INSTANCE[/tmp/oracle_lean_yIRjaePT.lean:5:121: error(lean.synthInstanceFailed): failed to synthesize instance of type class]; ((supplied proof)) RAW[/tmp/oracle_lean_yIRjaePT.lean:8:8: error: Failed to rewrite using equation theorems for `WeierstrassCurve.j`]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke\n  ENGINE OLD_PATH\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH",
+  "errors": [],
+  "statement": "({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).\u0394 = 2^12 * 17^6 \u2227 ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).j = 1728",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "."
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "."
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "({a\u2081 := 0, a\u2082 :="
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u211a is not Nat or Int",
+     "token": "\u211a"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "no_pattern"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "{"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "gauss_reject_nonlinear"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a top-level \u2200 with typed binders",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 7,
+   "unknown": [
+    "WeierstrassCurve.\u0394",
+    "WeierstrassCurve.b\u2082",
+    "WeierstrassCurve.b\u2084",
+    "WeierstrassCurve.b\u2086",
+    "WeierstrassCurve.b\u2088",
+    "WeierstrassCurve.j",
+    "WeierstrassCurve.c\u2084"
+   ],
+   "why": null,
+   "drift": []
+  }
+ },
+ "timestamp": "2026-12-22T09:04:39Z"
+}

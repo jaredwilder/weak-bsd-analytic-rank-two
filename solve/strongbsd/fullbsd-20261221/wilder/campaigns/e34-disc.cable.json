@@ -1,0 +1,346 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "e34-disc",
+ "spec": {
+  "id": "e34-disc",
+  "imports": "Mathlib",
+  "hypotheses": [],
+  "conclusion": "({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).\u0394 = 2^12 * 17^6 \u2227 ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).c\u2084 = 48 * 1156",
+  "proof": "by\n  constructor\n  \u00b7 simp [WeierstrassCurve.\u0394, WeierstrassCurve.b\u2082, WeierstrassCurve.b\u2084, WeierstrassCurve.b\u2086, WeierstrassCurve.b\u2088]; norm_num\n  \u00b7 simp [WeierstrassCurve.c\u2084, WeierstrassCurve.b\u2082, WeierstrassCurve.b\u2084]; norm_num"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 9.1,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_e34-disc.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 4.2,
+  "declarations": [
+   {
+    "declaration": "msl_e34_disc",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT e34-disc\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_e34-disc.lean\n  THEOREMS msl_e34_disc\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_e34_disc.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).\u0394 = 2^12 * 17^6 \u2227 ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).c\u2084 = 48 * 1156",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "."
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "."
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "({a\u2081 := 0, a\u2082 :="
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u211a is not Nat or Int",
+     "token": "\u211a"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "no_pattern"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "{"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "gauss_reject_nonlinear"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a top-level \u2200 with typed binders",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 6,
+   "unknown": [
+    "WeierstrassCurve.\u0394",
+    "WeierstrassCurve.b\u2082",
+    "WeierstrassCurve.b\u2084",
+    "WeierstrassCurve.b\u2086",
+    "WeierstrassCurve.b\u2088",
+    "WeierstrassCurve.c\u2084"
+   ],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).\u0394 = 2^12 * 17^6 \u2227 ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).c\u2084 = 48 * 1156",
+   "library_row": {
+    "declaration": "dance_cable_e34_disc",
+    "statement": "dance target cable-e34-disc || LEAN: ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).\u0394 = 2^12 * 17^6 \u2227 ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a).c\u2084 = 48 * 1156",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-e34-disc-dance_cable_e34_disc-20261222T010544",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_e34_disc.lean",
+    "banked_at": "2026-12-22T09:05:53Z",
+    "sha": "8c62addb4e74661d2870aac96e6d886c75faa6c83249939e7d557b2e0fcb1770"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-e34-disc-dance_cable_e34_disc-20261222T010544",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-e34-disc-dance_cable_e34_disc-20261222T010544\\dance_cable_e34_disc.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-e34-disc-dance_cable_e34_disc-20261222T010544\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "WeierstrassCurve.\u0394",
+       "line": 4,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve"
+       ]
+      },
+      {
+       "name": "WeierstrassCurve.b\u2082",
+       "line": 4,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "hyB_hasMellin",
+        "dance_cable_wilder_ceiling_b",
+        "dance_cable_wilder_opt_1024_b"
+       ]
+      },
+      {
+       "name": "WeierstrassCurve.b\u2084",
+       "line": 4,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "hyB_hasMellin",
+        "dance_cable_wilder_ceiling_b",
+        "dance_cable_wilder_opt_1024_b"
+       ]
+      },
+      {
+       "name": "WeierstrassCurve.b\u2086",
+       "line": 4,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "hyB_hasMellin",
+        "dance_cable_wilder_ceiling_b",
+        "dance_cable_wilder_opt_1024_b"
+       ]
+      },
+      {
+       "name": "WeierstrassCurve.b\u2088",
+       "line": 4,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "hyB_hasMellin",
+        "dance_cable_wilder_ceiling_b",
+        "dance_cable_wilder_opt_1024_b"
+       ]
+      },
+      {
+       "name": "WeierstrassCurve.c\u2084",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "c_f1_1"
+       ]
+      }
+     ],
+     "checked": 6
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-22T09:05:55Z"
+}

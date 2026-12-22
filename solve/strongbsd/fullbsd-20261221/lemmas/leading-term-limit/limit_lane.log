@@ -1,0 +1,16 @@
+/root/job/oracle/evidence/solve-strongbsd-20261221/graph/limit_lane.lean:40:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/job/oracle/evidence/solve-strongbsd-20261221/graph/limit_lane.lean:50:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/job/oracle/evidence/solve-strongbsd-20261221/graph/limit_lane.lean:62:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/job/oracle/evidence/solve-strongbsd-20261221/graph/limit_lane.lean:143:12: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LimitLane.trailing_eq_iteratedDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitLane.bsd_limit_iff_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitLane.iteratedDeriv_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitLane.conj_symm_of_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitLane.iteratedDeriv_real_of_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

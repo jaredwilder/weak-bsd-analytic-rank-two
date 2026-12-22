@@ -1,0 +1,3 @@
+NOTYET
+Have fun!
+EVENT EXEC {"cmd": "for i in $(seq 1 340); do [ -e /root/oai-stack.DONE ] && { echo STACKDONE; break; }; sleep 10; done; [ -e /root/oai-stack.DONE ] || echo NOTYET", "rc": 0}

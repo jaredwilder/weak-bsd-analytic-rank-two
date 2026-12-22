@@ -69,7 +69,7 @@ def error_map(src: str, log: str) -> list:
         holes = re.findall(r"\?([A-Za-z_][A-Za-z0-9_']*)", here)
         goal = ""
         if m.group(4).startswith("unsolved goals"):
-            for l2 in logl[i + 1:i + 400]:
+            for l2 in logl[i + 1:]:  # to the next error, however far: RS23a hid 4 named holes past line 400
                 if ERR.match(l2) or re.match(r"^\S+\.lean:\d+:\d+: (warning|info)", l2):
                     break
                 if l2.startswith("case "):
@@ -113,7 +113,7 @@ def fire(files: list, brief: bool = False) -> None:
     (HERE / "logs").mkdir(exist_ok=True)
     subprocess.run(["scp", *SSH, "-P", PORT, *logs, str(HERE / "logs")], check=True)
     wall = time.time() - t0
-    rows = []
+    rows, kl = [], []
     for f in files:
         src = Path(f).read_text(encoding="utf-8")
         log = (HERE / "logs" / (Path(f).stem + ".log")).read_text(encoding="utf-8", errors="replace")
@@ -130,14 +130,99 @@ def fire(files: list, brief: bool = False) -> None:
                 print(e[4])
         if em:
             e = em[0]
-            print("KERNEL: `" + f"{Path(f).name}:{e[0]}:{e[1]}: error: {e[3]}" + (f" {e[4]}" if e[4] else "") + "`")
+            kl.append("KERNEL: `" + f"{Path(f).name}:{e[0]}:{e[1]}: error: {e[3]}" + (f" {e[4]}" if e[4] else "") + "`")
+            print(kl[-1])
         rows.append(f"{Path(f).name} errors={len(em)} seams={len(seams)}")
     print(f"WALL {wall:.1f}s for {len(files)} files")
+    (HERE / "logs" / "LAST_KERNEL.txt").write_text(time.strftime("%H:%M ") + "last fire, quote one:\n" + "\n".join(kl) + "\n",
+                                                   encoding="utf-8")
     with open(HERE / "SHOTLOG.md", "a", encoding="utf-8") as fh:
         fh.write(f"- shot.py {time.strftime('%H:%M')} ({wall:.0f}s): " + "; ".join(rows) + "\n")
 
 
+def scope_steals(base: str, out: str) -> int:
+    """How many `open scoped ... in` lines of BASE no longer sit right above their own declaration in OUT.
+    RS24a/RS26b/RS25b: a snippet inserted between `open scoped X in` and its lemma steals the scope (2 refires)."""
+    def pairs(t: str) -> list:
+        ls = t.splitlines()
+        return [(ls[i], ls[i + 1]) for i in range(len(ls) - 1) if ls[i].startswith("open scoped") and ls[i].endswith(" in")]
+    have = set(pairs(out))
+    return sum(1 for p in pairs(base) if p not in have)
+
+
+def build(spec: dict) -> str:
+    """Variant shot from a base: snippets go just before `end Alg` (never between a scope line and its lemma), and each
+    [old, new] substitution must occur EXACTLY once (perl ate `@AddSubgroup` as an array in RS27d; a 0-hit sub is refused)."""
+    txt = Path(spec["base"]).read_text(encoding="utf-8")
+    base = txt
+    for old, new in spec.get("subs", []):
+        n = txt.count(old)
+        if n != 1:
+            raise SystemExit(f"REFUSED build: substitution occurs {n} times: {old[:80]!r}")
+        txt = txt.replace(old, new)
+    snip = "".join(Path(s).read_text(encoding="utf-8").rstrip("\n") + "\n\n" for s in spec.get("snippets", []))
+    if snip:
+        if txt.count("\nend Alg\n") != 1:
+            raise SystemExit("REFUSED build: need exactly one `end Alg` line to anchor snippets")
+        txt = txt.replace("\nend Alg\n", "\n" + snip + "end Alg\n")
+    steals = scope_steals(base, txt)
+    if steals:
+        raise SystemExit(f"REFUSED build: {steals} `open scoped ... in` line(s) separated from their declaration")
+    return txt
+
+
+def derive(parent: dict, out: str, add=(), swaps=(), fills=(), subs=()) -> dict:
+    """A child spec from a parent spec in one call (12-22 /winner process fix: every round of steps 29-31 hand-wrote the
+    same inline Python to copy a spec, swap a snippet file, and replace a ?hole inside the parent's substitution text).
+    add = extra snippet paths; swaps = (old_path, new_path); fills = (hole, term): the ?hole is filled inside the
+    parent's substitution texts when it lives there (exactly once over all of them), else added as a new base sub;
+    subs = extra (old, new) base substitutions."""
+    sp = {"base": parent["base"], "out": out, "snippets": list(parent.get("snippets", [])),
+          "subs": [list(s) for s in parent.get("subs", [])]}
+    for old, new in swaps:
+        if old not in sp["snippets"]:
+            raise SystemExit(f"REFUSED variant: snippet {old!r} not in parent")
+        sp["snippets"] = [new if s == old else s for s in sp["snippets"]]
+    sp["snippets"] += [s for s in add if s not in sp["snippets"]]
+    for hole, term in fills:
+        pat = hole_pat(hole)
+        hits = [i for i, s in enumerate(sp["subs"]) for _ in pat.finditer(s[1])]
+        if len(hits) > 1:
+            raise SystemExit(f"REFUSED variant: ?{hole} occurs {len(hits)} times in the parent's substitutions")
+        if hits:
+            i = hits[0]
+            sp["subs"][i][1] = pat.sub(lambda _m: term, sp["subs"][i][1], count=1)
+        else:
+            sp["subs"].append([f"?{hole}", term])
+    sp["subs"] += [list(s) for s in subs]
+    return sp
+
+
 def selftest() -> None:
+    import tempfile, os
+    par = {"base": "B.lean", "out": "P.lean", "snippets": ["a.lean", "s1.lean"],
+           "subs": [["X", "f ?H1 ?H1' g"]]}
+    ch = derive(par, "C.lean", add=["e.lean"], swaps=[("s1.lean", "s2.lean")], fills=[("H1", "(T)"), ("H9", "(U)")])
+    assert ch["snippets"] == ["a.lean", "s2.lean", "e.lean"] and ch["subs"][0][1] == "f (T) ?H1' g", ch
+    assert ch["subs"][1] == ["?H9", "(U)"] and par["subs"][0][1] == "f ?H1 ?H1' g", (ch, par)  # parent untouched
+    try:
+        derive(par, "C.lean", swaps=[("zz.lean", "s2.lean")]); raise AssertionError("missing swap not refused")
+    except SystemExit as e:
+        assert "not in parent" in str(e)
+    print("selftest variant 3/3 PASS (swap+add+fill in sub, fill into base, parent untouched, bad swap refused) |")
+    d = tempfile.mkdtemp()
+    b = os.path.join(d, "B.lean"); s = os.path.join(d, "S.lean")
+    Path(b).write_text("section Alg\nopen scoped P in\nlemma t : x := ?h\nend Alg\nX @AddSubgroup.q Y\n", encoding="utf-8")
+    Path(s).write_text("lemma new : y := rfl\n", encoding="utf-8")
+    old_way = Path(b).read_text(encoding="utf-8").replace("open scoped P in\n", "open scoped P in\nlemma new : y := rfl\n")
+    assert scope_steals(Path(b).read_text(encoding="utf-8"), old_way) == 1  # the RS26b steal, reproduced
+    out = build({"base": b, "snippets": [s], "subs": [["@AddSubgroup.q", "Z"]]})
+    assert scope_steals(Path(b).read_text(encoding="utf-8"), out) == 0 and "lemma new" in out and "X Z Y" in out, out
+    try:
+        build({"base": b, "subs": [["absent", "z"]]}); raise AssertionError("0-hit sub not refused")
+    except SystemExit as e:
+        assert "occurs 0 times" in str(e)
+    print("selftest build 3/3 PASS (scope steal reproduced + avoided, literal @ sub, 0-hit refused) |")
     t = "a ?Q4a_x⟩ b ?Q4a_x'⟩ c"
     t2 = "a ?Q4a_x'⟩ b ?Q4a_x⟩"  # primed first: naive replace corrupts it -> stray '
     assert t2.replace("?Q4a_x", "(F)", 1) == "a (F)'⟩ b ?Q4a_x⟩"  # the W2/W3 failure, reproduced
@@ -166,7 +251,9 @@ def selftest() -> None:
     ml = "  obtain ⟨d, w⟩ : ∃ d w,\n      f (W' := X) d w := ?Q4a_primitive_part\n  have h : P := ?ok\n"
     assert [b[0] for b in lint(ml)] == [1], lint(ml)  # RS15c: two-line obtain hid Q4a_primitive_part
     assert lint("  have hprim : ∃ d,\n      P d := ?Q4a_primitive_part\n  obtain ⟨d⟩ := hprim\n") == []  # the fix form is clean
-    print("selftest 8/8 PASS (multi-line obtain hole) |")
+    far = "X.lean:1:0: error: unsolved goals\ncase A\n⊢ a\n" + "pad\n" * 600 + "case FarHole\n⊢ b\n"
+    assert error_map("l\n", far)[0][2] == "HOLE A,FarHole", error_map("l\n", far)  # RS23a: holes past 400 lines
+    print("selftest 9/9 PASS (multi-line obtain hole, far holes) |")
     print("selftest 7/7 PASS (collision reproduced + fixed, duplicate refused, hole vs seam mapped, hiding holes linted, goal carried, brief one-screen)")
 
 
@@ -175,6 +262,32 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--selftest"]:
         selftest()
+    elif a[:1] == ["build"]:  # python shot.py build SPEC.json [SPEC2.json ...]  (spec: base, out, snippets, subs)
+        for sp in a[1:]:
+            spec = json.loads(Path(sp).read_text(encoding="utf-8"))
+            Path(spec["out"]).write_text(build(spec), encoding="utf-8", newline="\n")  # LF: Windows wrote CRLF (RS29a)
+            print(f"built {spec['out']} (snippets {len(spec.get('snippets', []))}, subs {len(spec.get('subs', []))})")
+    elif a[:1] == ["variant"]:
+        # python shot.py variant PARENT.json CHILD.json OUT.lean [--add F] [--swap OLD=NEW] [--fill HOLE=TERM] [--sub OLD=>NEW]
+        par, cj, out, rest = a[1], a[2], a[3], a[4:]
+        kw = {"add": [], "swaps": [], "fills": [], "subs": []}
+        for flag, val in zip(rest[::2], rest[1::2]):
+            if flag == "--add":
+                kw["add"].append(val)
+            elif flag == "--swap":
+                kw["swaps"].append(tuple(val.split("=", 1)))
+            elif flag == "--fill":
+                kw["fills"].append(tuple(val.split("=", 1)))
+            elif flag == "--sub":
+                kw["subs"].append(tuple(val.split("=>", 1)))
+            else:
+                raise SystemExit(f"unknown flag {flag}")
+        spec = derive(json.loads(Path(par).read_text(encoding="utf-8")), out, **kw)
+        Path(cj).write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+        Path(out).write_text(build(spec), encoding="utf-8", newline="\n")
+        print(f"variant {cj} -> built {out} (snippets {len(spec['snippets'])}, subs {len(spec['subs'])})")
+    elif a[:1] == ["--last"]:  # the KERNEL lines of the LAST fire only (step 14: a line from an older run was refused)
+        print((HERE / "logs" / "LAST_KERNEL.txt").read_text(encoding="utf-8"))
     elif a[:1] == ["fill"]:
         base, out, fj = a[1], a[2], a[3]
         txt = fill(Path(base).read_text(encoding="utf-8"), json.loads(Path(fj).read_text(encoding="utf-8")))

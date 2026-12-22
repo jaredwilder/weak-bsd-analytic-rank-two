@@ -61,3 +61,331 @@
 {"utc": "2026-12-22T04:30:10Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
 {"utc": "2026-12-22T04:31:36Z", "event": "ROUND", "round": 9, "cap": 20, "chars": 729}
 {"utc": "2026-12-22T04:38:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE; grep -v Warn /tmp/pbsd.out; pgrep -c gp", "rc": 1}
+{"utc": "2026-12-22T04:40:15Z", "event": "ROUND", "round": 10, "cap": 20, "chars": 380}
+{"utc": "2026-12-22T04:40:15Z", "event": "MINE_DETACHED", "round": 10}
+{"utc": "2026-12-22T04:40:15Z", "event": "ORE", "round": 10, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 0, "kills": 0, "witnesses": 0, "demand": 0, "rows": 10}
+{"utc": "2026-12-22T04:40:23Z", "event": "RATCHET_PASS", "round": 10, "gained": {"absorbed_routes": 11, "kernel_checked": 25, "campaign_kernel_checked": 6}}
+{"utc": "2026-12-22T04:45:52Z", "event": "KERNEL", "id": "E34_pPart_stack_hole", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T04:46:40Z", "event": "ROUND", "round": 11, "cap": 20, "chars": 324}
+{"utc": "2026-12-22T04:46:51Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T04:47:59Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T04:49:03Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T04:50:07Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T04:51:11Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T04:52:14Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T04:53:21Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T04:54:25Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T04:59:10Z", "event": "KERNEL", "id": "e34-double-P1-x", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T04:59:48Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T05:00:06Z", "event": "ROUND", "round": 12, "cap": 20, "chars": 429}
+{"utc": "2026-12-22T05:03:03Z", "event": "EXEC", "cmd": "cd /root/job && ls oracle/evidence/solve-strongbsd-20261221/graph/ 2>&1 | head; ls -d oracle/evidence/msl-machine/campaigns 2>&1", "rc": 0}
+{"utc": "2026-12-22T05:03:14Z", "event": "PUSH", "files": 3, "bytes": 19834, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/full_proof_distance.py", "oracle/evidence/solve-strongbsd-20261221/graph/route_table.py", "oracle/evidence/solve-strongbsd-20261221/graph/shot_stream.py"], "pip": []}
+{"utc": "2026-12-22T05:03:24Z", "event": "EXEC", "cmd": "cd /root/job && python3 oracle/evidence/solve-strongbsd-20261221/graph/full_proof_distance.py --selftest; echo RC=$?", "rc": 0}
+{"utc": "2026-12-22T05:03:42Z", "event": "KERNEL", "id": "e34-double-P2-sum-x", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T05:03:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:05:03Z", "event": "ROUND", "round": 13, "cap": 20, "chars": 404}
+{"utc": "2026-12-22T05:05:14Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:06:18Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:07:22Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:08:26Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:09:30Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:10:34Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:11:37Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:12:41Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T05:13:51Z", "event": "EXEC", "cmd": "ls /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD 2>&1; ps aux | grep -c \"[l]ean\"; tail -3 /root/oai*.log 2>/dev/null", "rc": 0}
+{"utc": "2026-12-22T05:14:00Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:15:03Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:16:07Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:17:11Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:18:14Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:19:19Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:20:22Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:21:25Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:25:51Z", "event": "KERNEL", "id": "e34-2P1-on-curve", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T05:27:05Z", "event": "ROUND", "round": 14, "cap": 20, "chars": 424}
+{"utc": "2026-12-22T05:27:17Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:28:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:29:25Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:30:29Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:31:33Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:32:36Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:33:40Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:34:44Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:36:49Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T05:37:22Z", "event": "ROUND", "round": 15, "cap": 20, "chars": 388}
+{"utc": "2026-12-22T05:37:22Z", "event": "MINE_DETACHED", "round": 15}
+{"utc": "2026-12-22T05:37:23Z", "event": "ORE", "round": 15, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 15}
+{"utc": "2026-12-22T05:40:55Z", "event": "KERNEL", "id": "e34-two-torsion", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T05:41:47Z", "event": "ROUND", "round": 16, "cap": 20, "chars": 410}
+{"utc": "2026-12-22T05:41:58Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:43:01Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:44:05Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:45:09Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:46:16Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:47:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:48:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:49:27Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:51:26Z", "event": "ROUND", "round": 17, "cap": 20, "chars": 333}
+{"utc": "2026-12-22T05:51:36Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:52:40Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:53:43Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:54:47Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:55:51Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:56:55Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:57:58Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T05:59:02Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:00:11Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:01:14Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:02:18Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:03:21Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:04:25Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:05:28Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:06:32Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:07:36Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:09:18Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T06:09:32Z", "event": "ROUND", "round": 18, "cap": 20, "chars": 340}
+{"utc": "2026-12-22T06:09:41Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:10:45Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:11:49Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:12:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:13:56Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:15:00Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:16:03Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:17:07Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:18:16Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:19:21Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:20:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:21:28Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:22:33Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:23:36Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:24:40Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:25:44Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:27:34Z", "event": "ROUND", "round": 19, "cap": 20, "chars": 187}
+{"utc": "2026-12-22T06:27:44Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:28:48Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:29:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:30:55Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:31:59Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:33:03Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:34:07Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:35:10Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:36:56Z", "event": "ROUND", "round": 20, "cap": 20, "chars": 317}
+{"utc": "2026-12-22T06:36:56Z", "event": "MINE_DETACHED", "round": 20}
+{"utc": "2026-12-22T06:36:56Z", "event": "ORE", "round": 20, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 20}
+{"utc": "2026-12-22T06:36:57Z", "event": "ESCALATED", "at": 20, "cap": 50, "missing": ["ORE P1 VERIFIED", "LEAN FullBSDQ.Frontier.E34_padic_regulator_ne_zero [HARD: no receipt]", "LEAN FullBSDQ.Frontier.E34_pPart_good_ordinary [HARD: no receipt]"]}
+{"utc": "2026-12-22T06:37:03Z", "event": "RATCHET_PASS", "round": 20, "gained": {"absorbed_routes": 4, "kernel_checked": 6, "campaign_kernel_checked": 3}}
+{"utc": "2026-12-22T06:37:12Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:38:15Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:39:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:40:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:41:27Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:42:31Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:43:35Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:44:39Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:49:32Z", "event": "KERNEL", "id": "e34-ap-ord-53-61", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T06:50:17Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T06:50:34Z", "event": "ROUND", "round": 21, "cap": 50, "chars": 230}
+{"utc": "2026-12-22T06:50:44Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:51:47Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:52:51Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:53:55Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:54:58Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:56:02Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:57:06Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:58:09Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T06:59:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:00:13Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:01:07Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:02:00Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:02:54Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:03:47Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:04:41Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:05:35Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:06:28Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:07:28Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:08:22Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:09:15Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:10:09Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:11:02Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:11:56Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:12:50Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:13:43Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:14:36Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:15:37Z", "event": "EXEC", "cmd": "ls /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/ShaFiniteness/Comparator.olean 2>&1; grep -n \"tamagawaProduct\" -r /root/o", "rc": 0}
+{"utc": "2026-12-22T07:16:47Z", "event": "EXEC", "cmd": "cd /root/oai/lean; ls OAI/NumberTheory/BSD/ | tr \"\\n\" \" \"; echo; ls OAI/NumberTheory/ShaFiniteness 2>&1 | tr \"\\n\" \" \"; echo; grep -rln \"def tamagawaProduct\\|StrongBSD\" OAI | tr \"\\n\" \" \"", "rc": 0}
+{"utc": "2026-12-22T07:17:42Z", "event": "ROUND", "round": 22, "cap": 50, "chars": 491}
+{"utc": "2026-12-22T07:18:04Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:18:58Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:19:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:20:45Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:21:39Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:22:32Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:23:25Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:24:19Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:25:12Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:26:42Z", "event": "ROUND", "round": 23, "cap": 50, "chars": 293}
+{"utc": "2026-12-22T07:26:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:27:45Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:28:39Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:29:33Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:30:26Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:31:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:32:14Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:33:07Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:34:01Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:35:01Z", "event": "EXEC", "cmd": "cd /root/oai/lean; find .lake -name \"WeakBSD.olean\" -o -name \"Comparator.olean\" -path \"*ShaFin*\" -o -name \"Radial.olean\" | head; ls .lake/packages 2>&1 | tr \"\\n\" \" \"", "rc": 0}
+{"utc": "2026-12-22T07:35:10Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:36:03Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:36:57Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:37:50Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:38:44Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:39:37Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:40:31Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:41:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:42:18Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:43:46Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T07:44:00Z", "event": "ROUND", "round": 24, "cap": 50, "chars": 184}
+{"utc": "2026-12-22T07:44:09Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:45:02Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:45:56Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:46:49Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:47:43Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:48:37Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:49:30Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:50:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:51:17Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:52:17Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:53:11Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:54:05Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:54:58Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:55:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:56:45Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:57:38Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:58:32Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T07:59:25Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T08:00:18Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE 2>&1; tail -1 /root/oai*.log", "rc": 0}
+{"utc": "2026-12-22T08:01:22Z", "event": "EXEC", "cmd": "df -h / | tail -1; du -sh /root/oai /root/proofs /tmp 2>/dev/null", "rc": 0}
+{"utc": "2026-12-22T08:02:01Z", "event": "ROUND", "round": 25, "cap": 50, "chars": 462}
+{"utc": "2026-12-22T08:02:01Z", "event": "MINE_DETACHED", "round": 25}
+{"utc": "2026-12-22T08:02:02Z", "event": "ORE", "round": 25, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 25}
+{"utc": "2026-12-22T08:02:38Z", "event": "KERNEL", "id": "e34-ap-ord-53", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:03:03Z", "event": "ROUND", "round": 26, "cap": 50, "chars": 339}
+{"utc": "2026-12-22T08:03:33Z", "event": "EXEC", "cmd": "df --output=avail -BG /; ls /root/oai-stack.DONE 2>&1", "rc": 2}
+{"utc": "2026-12-22T08:05:02Z", "event": "KERNEL", "id": "e34-ap-ord-53", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:05:51Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T08:06:07Z", "event": "ROUND", "round": 27, "cap": 50, "chars": 385}
+{"utc": "2026-12-22T08:06:18Z", "event": "KERNEL_SUBMITTED", "id": "e34-ap-ord-61", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\e34-ap-ord-61.20261222T080618Z.json"}
+{"utc": "2026-12-22T08:06:19Z", "event": "KERNEL_SUBMITTED", "id": "e34-ap-ord-73", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\e34-ap-ord-73.20261222T080619Z.json"}
+{"utc": "2026-12-22T08:06:19Z", "event": "KERNEL_SUBMITTED", "id": "e34-ap-ord-89", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\e34-ap-ord-89.20261222T080619Z.json"}
+{"utc": "2026-12-22T08:06:19Z", "event": "KERNEL_SUBMITTED", "id": "e34-ap-ord-97", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\e34-ap-ord-97.20261222T080619Z.json"}
+{"utc": "2026-12-22T08:09:53Z", "event": "KERNEL", "id": "e34-ap-ord-61", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:09:55Z", "event": "KERNEL", "id": "e34-ap-ord-97", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:10:01Z", "event": "KERNEL", "id": "e34-ap-ord-89", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:10:02Z", "event": "KERNEL", "id": "e34-ap-ord-73", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:13:02Z", "event": "KERNEL", "id": "e34-ap-ord-61", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:13:05Z", "event": "EXEC", "cmd": "df --output=avail -BG /; free -g", "rc": 0}
+{"utc": "2026-12-22T08:16:46Z", "event": "EXEC", "cmd": "df --output=avail -BM / | tail -1", "rc": 0}
+{"utc": "2026-12-22T08:16:50Z", "event": "PUSH", "files": 1, "bytes": 1156, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/ap_ordinary.py"], "pip": []}
+{"utc": "2026-12-22T08:16:51Z", "event": "KERNEL", "id": "e34-ap-ord-73", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:16:54Z", "event": "EXEC", "cmd": "cd /root/job && python3 oracle/evidence/solve-strongbsd-20261221/graph/ap_ordinary.py", "rc": 0}
+{"utc": "2026-12-22T08:18:39Z", "event": "KERNEL", "id": "e34-ap-ord-89", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:18:40Z", "event": "EXEC", "cmd": "cd /root/job && python3 oracle/evidence/solve-strongbsd-20261221/graph/ap_ordinary.py", "rc": 2}
+{"utc": "2026-12-22T08:18:49Z", "event": "EXEC", "cmd": "df -h / /root 2>&1; ls -la /root/job/oracle/evidence/solve-strongbsd-20261221/graph/ 2>&1 | head", "rc": 0}
+{"utc": "2026-12-22T08:19:01Z", "event": "EXEC", "cmd": "echo IiIiR2VuZXJhbCBhX3AgLyBvcmRpbmFyeS1yZWR1Y3Rpb24gY2hlY2sgZm9yIHleMiA9IHheMyArIEEgeCArIEIgb3ZlciBGX3AgKFdpbGRlciBlMzQtYXAtb3JkLTUzLCBlMzQtYXAtb3JkLTYxKS4KS2VybmVsIGZhY3RzOiBFMzQ6IHleMiA9IHheMyAtIDE", "rc": 0}
+{"utc": "2026-12-22T08:19:06Z", "event": "KERNEL", "id": "e34-ap-ord-97", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:19:50Z", "event": "KERNEL_COLLECTED", "id": "e34-ap-ord-61", "status": "UNDECIDED_RESOURCE", "rc": 0}
+{"utc": "2026-12-22T08:19:50Z", "event": "KERNEL_COLLECTED", "id": "e34-ap-ord-73", "status": "UNDECIDED_RESOURCE", "rc": 0}
+{"utc": "2026-12-22T08:19:50Z", "event": "KERNEL_COLLECTED", "id": "e34-ap-ord-89", "status": "UNDECIDED_RESOURCE", "rc": 0}
+{"utc": "2026-12-22T08:19:50Z", "event": "KERNEL_COLLECTED", "id": "e34-ap-ord-97", "status": "UNDECIDED_RESOURCE", "rc": 0}
+{"utc": "2026-12-22T08:20:23Z", "event": "KERNEL", "id": "e34-ap-ord-89-sum", "status": "NO_KERNEL_BACKEND", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:20:32Z", "event": "EXEC", "cmd": "df --output=avail -BG /; ls /root/proofs | head -5", "rc": 0}
+{"utc": "2026-12-22T08:20:33Z", "event": "EXEC", "cmd": "echo IiIiR2VuZXJhbCBhX3AgLyBvcmRpbmFyeS1yZWR1Y3Rpb24gY2hlY2sgZm9yIHleMiA9IHheMyArIEEgeCArIEIgb3ZlciBGX3AgKFdpbGRlciBlMzQtYXAtb3JkLTUzLCBlMzQtYXAtb3JkLTYxLCBlMzQtYXAtb3JkLTczKS4KS2VybmVsIGZhY3RzOiBFMzQ", "rc": 0}
+{"utc": "2026-12-22T08:21:10Z", "event": "ROUND", "round": 28, "cap": 50, "chars": 588}
+{"utc": "2026-12-22T08:21:19Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/proofs/lakefile* 2>&1; df --output=avail -BG /", "rc": 0}
+{"utc": "2026-12-22T08:21:28Z", "event": "EXEC", "cmd": "ls /root; ps aux --sort=-%cpu | head -4 | cut -c1-150", "rc": 0}
+{"utc": "2026-12-22T08:22:26Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:23:19Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:24:13Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:25:06Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:25:59Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:26:52Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:27:46Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:28:39Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:29:32Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:30:26Z", "event": "EXEC", "cmd": "tail -2 /root/wbox_restore.log", "rc": 0}
+{"utc": "2026-12-22T08:31:15Z", "event": "KERNEL", "id": "e34-ap-ord-89-sum", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:32:21Z", "event": "KERNEL", "id": "e34-ap-ord-97-sum", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:32:59Z", "event": "ROUND", "round": 29, "cap": 50, "chars": 448}
+{"utc": "2026-12-22T08:34:24Z", "event": "KERNEL", "id": "e34-cm-supersingular-count", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:35:44Z", "event": "KERNEL", "id": "e34-cm-supersingular-count", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:36:27Z", "event": "ROUND", "round": 30, "cap": 50, "chars": 580}
+{"utc": "2026-12-22T08:36:27Z", "event": "MINE_DETACHED", "round": 30}
+{"utc": "2026-12-22T08:36:27Z", "event": "ORE", "round": 30, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 1, "kills": 0, "witnesses": 0, "demand": 0, "rows": 30}
+{"utc": "2026-12-22T08:36:32Z", "event": "RATCHET_PASS", "round": 30, "gained": {"absorbed_routes": 4, "kernel_checked": 6, "campaign_kernel_checked": 6}}
+{"utc": "2026-12-22T08:38:01Z", "event": "KERNEL", "id": "e34-ap-zero-ss", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:38:37Z", "event": "ROUND", "round": 31, "cap": 50, "chars": 495}
+{"utc": "2026-12-22T08:38:57Z", "event": "EXEC", "cmd": "cd /root/wbox/.lake/packages/mathlib 2>/dev/null || cd /root/proofs/.lake/packages/mathlib; grep -rn \"theorem.*even_card\\|lemma.*even_card\\|card_involution\\|even_card_of\" Mathlib --include=*.lean | cu", "rc": 0}
+{"utc": "2026-12-22T08:39:09Z", "event": "EXEC", "cmd": "cd /root/wbox/.lake/packages/mathlib 2>/dev/null || cd /root/proofs/.lake/packages/mathlib; grep -rn -A3 \"theorem card_fixedPoints_modEq\\|lemma card_fixedPoints_modEq\" Mathlib | cut -c1-200", "rc": 0}
+{"utc": "2026-12-22T08:41:04Z", "event": "KERNEL", "id": "e34-ord-skeleton", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:42:30Z", "event": "KERNEL", "id": "e34-ord-skeleton2", "status": "KERNEL_CHECKED_WITH_DECLARED_SORRY", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:43:20Z", "event": "ROUND", "round": 32, "cap": 50, "chars": 497}
+{"utc": "2026-12-22T08:45:17Z", "event": "KERNEL", "id": "e34-ord-general", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:46:49Z", "event": "KERNEL", "id": "e34-ord-general", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:46:58Z", "event": "EXEC", "cmd": "cd /root/proofs/.lake/packages/mathlib; grep -rn \"theorem natCast.*eq_zero_iff\\|lemma natCast.*eq_zero_iff\" Mathlib/Data/ZMod/Basic.lean | cut -c1-160", "rc": 0}
+{"utc": "2026-12-22T08:48:35Z", "event": "KERNEL", "id": "e34-ord-general", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:49:25Z", "event": "ROUND", "round": 33, "cap": 50, "chars": 559}
+{"utc": "2026-12-22T08:51:03Z", "event": "KERNEL", "id": "e34-four-divides-Np", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:51:38Z", "event": "ROUND", "round": 34, "cap": 50, "chars": 523}
+{"utc": "2026-12-22T08:51:48Z", "event": "EXEC", "cmd": "cd /root/proofs/.lake/packages/mathlib; grep -rln \"padicLog\\|Padic.log\\|def log.*ℚ_\\[\" Mathlib | head; ls /root/oai-stack.DONE; df --output=avail -BG /", "rc": 0}
+{"utc": "2026-12-22T08:53:12Z", "event": "KERNEL", "id": "e34-2P1-point", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:54:24Z", "event": "KERNEL", "id": "e34-2P1-point", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:55:36Z", "event": "KERNEL", "id": "e34-2P1-point", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:56:15Z", "event": "ROUND", "round": 35, "cap": 50, "chars": 415}
+{"utc": "2026-12-22T08:56:15Z", "event": "MINE_DETACHED", "round": 35}
+{"utc": "2026-12-22T08:56:15Z", "event": "ORE", "round": 35, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 4, "kills": 0, "witnesses": 0, "demand": 0, "rows": 35}
+{"utc": "2026-12-22T08:57:27Z", "event": "KERNEL", "id": "e34-2P1-point-b", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:58:43Z", "event": "KERNEL", "id": "e34-2P1-point-c", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:59:10Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T08:59:24Z", "event": "ROUND", "round": 36, "cap": 50, "chars": 338}
+{"utc": "2026-12-22T09:00:49Z", "event": "KERNEL", "id": "e34-2P2-P1P2-points", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:01:09Z", "event": "ROUND", "round": 37, "cap": 50, "chars": 452}
+{"utc": "2026-12-22T09:01:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.* ; df --output=avail -BG /; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T09:02:18Z", "event": "KERNEL", "id": "e34-nonanomalous-ord", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:02:37Z", "event": "ROUND", "round": 38, "cap": 50, "chars": 465}
+{"utc": "2026-12-22T09:02:58Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T09:03:14Z", "event": "ROUND", "round": 39, "cap": 50, "chars": 448}
+{"utc": "2026-12-22T09:04:39Z", "event": "KERNEL", "id": "e34-disc-j1728", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:05:56Z", "event": "KERNEL", "id": "e34-disc", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:06:32Z", "event": "ROUND", "round": 40, "cap": 50, "chars": 308}
+{"utc": "2026-12-22T09:06:32Z", "event": "MINE_DETACHED", "round": 40}
+{"utc": "2026-12-22T09:06:33Z", "event": "ORE", "round": 40, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 8, "kills": 0, "witnesses": 0, "demand": 0, "rows": 40}
+{"utc": "2026-12-22T09:06:37Z", "event": "RATCHET_PASS", "round": 40, "gained": {"absorbed_routes": 3, "kernel_checked": 7, "campaign_kernel_checked": 7}}
+{"utc": "2026-12-22T09:08:10Z", "event": "KERNEL", "id": "e34-four-divides-Np-all", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:08:42Z", "event": "ROUND", "round": 41, "cap": 50, "chars": 333}
+{"utc": "2026-12-22T09:10:00Z", "event": "KERNEL", "id": "e34-descent-classes", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:11:10Z", "event": "KERNEL", "id": "e34-descent-classes", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:11:34Z", "event": "ROUND", "round": 42, "cap": 50, "chars": 347}
+{"utc": "2026-12-22T09:12:46Z", "event": "KERNEL", "id": "e34-descent-classes-b", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:13:06Z", "event": "ROUND", "round": 43, "cap": 50, "chars": 457}
+{"utc": "2026-12-22T09:14:08Z", "event": "KERNEL", "id": "e34-P2-comparison-shape", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:14:32Z", "event": "ROUND", "round": 44, "cap": 50, "chars": 498}
+{"utc": "2026-12-22T09:15:53Z", "event": "KERNEL", "id": "e34-ap-2mod4", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:16:30Z", "event": "ROUND", "round": 45, "cap": 50, "chars": 292}
+{"utc": "2026-12-22T09:16:30Z", "event": "MINE_DETACHED", "round": 45}
+{"utc": "2026-12-22T09:16:31Z", "event": "ORE", "round": 45, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 9, "kills": 0, "witnesses": 0, "demand": 0, "rows": 45}
+{"utc": "2026-12-22T09:17:27Z", "event": "KERNEL", "id": "E34_pPart_stack_hole", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:17:43Z", "event": "ROUND", "round": 46, "cap": 50, "chars": 271}
+{"utc": "2026-12-22T09:18:03Z", "event": "ROUND", "round": 47, "cap": 50, "chars": 349}
+{"utc": "2026-12-22T09:18:23Z", "event": "ROUND", "round": 48, "cap": 50, "chars": 218}
+{"utc": "2026-12-22T09:18:38Z", "event": "IDLE_REFUSED", "why": "4 short rounds in 55s with no kernel/metric/box work between them"}
+{"utc": "2026-12-22T09:19:55Z", "event": "KERNEL", "id": "e34-plog-term-val", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:21:07Z", "event": "KERNEL", "id": "e34-plog-term-val", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:21:41Z", "event": "ROUND", "round": 49, "cap": 50, "chars": 376}
+{"utc": "2026-12-22T09:22:53Z", "event": "KERNEL", "id": "e34-plog-term-val-b", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T09:23:08Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T09:23:24Z", "event": "ROUND", "round": 50, "cap": 50, "chars": 551}
+{"utc": "2026-12-22T09:23:24Z", "event": "MINE_DETACHED", "round": 50}
+{"utc": "2026-12-22T09:23:24Z", "event": "STOPPED", "why": "ASK_OPERATOR: round 50, not solved, missing ['ORE P1 VERIFIED', 'LEAN FullBSDQ.Frontier.E34_padic_regulator_ne_zero [HARD: no receipt]', 'LEAN FullBSDQ.Frontier.E34_pPart_good_ordinary [HARD: no receipt]']"}
+{"utc": "2026-12-22T09:23:24Z", "event": "ORE", "round": 50, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 10, "kills": 0, "witnesses": 0, "demand": 0, "rows": 50}
+{"utc": "2026-12-22T10:25:30Z", "event": "BOX_DETACHED", "batch": "gpu-20261222T031744Z", "still_used_by": ["wilder-bsd-rank-ge3-twisted-height-identity", "wilder-bsd-rank2-twisted-height-identity"]}
+{"utc": "2026-12-22T10:26:27Z", "event": "ORE", "round": 50, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 10, "kills": 0, "witnesses": 0, "demand": 0, "rows": 50}

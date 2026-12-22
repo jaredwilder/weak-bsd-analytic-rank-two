@@ -1,0 +1,79 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "name-CharP_cast_eq_zero_iff",
+ "spec": {
+  "id": "name-CharP_cast_eq_zero_iff",
+  "imports": [
+   "Mathlib"
+  ],
+  "definitions": [],
+  "hypotheses": [],
+  "conclusion": "True",
+  "proof": "by\n  have _h := @CharP.cast_eq_zero_iff\n  trivial"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(decider grind_wrap certificate)",
+   "status": "LIBRARY_ROW",
+   "seconds": 36.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_LIBRARY_RECALL"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [],
+  "cid": null,
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\sealed-library\\mh_Le54aaabad671d32464ef2339.lean"
+ },
+ "lean_result_block": "LEAN_RESULT name-CharP_cast_eq_zero_iff\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_name-CharP_cast_eq_zero_iff.lean\n  THEOREMS msl_name_CharP_cast_eq_zero_iff\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS -\n  TACTIC (decider grind_wrap certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_LIBRARY_RECALL\n  DECIDE PROVED via grind_wrap trust TRUSTED\n  SEAL SEALED (already in library) LIBRARY oracle/frontier_formalizer/sealed-library/mh_Le54aaabad671d32464ef2339.lean\n  SPEAKER_WORK NONE (the grind_wrap decider settled it; the speaker proof was not used)",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_LIBRARY_RECALL",
+  "errors": [],
+  "statement": "True",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "grind_wrap",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  grind"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "True",
+   "library_row": {
+    "declaration": "mh_Le54aaabad671d32464ef2339",
+    "statement": "True",
+    "axioms": [],
+    "campaign": "mathhub-formalizer",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/mh_Le54aaabad671d32464ef2339.lean",
+    "banked_at": "2026-10-26T04:00:40Z",
+    "sha": "08edcccf73fa838965578a9a21c8f244cfaa3753e6761ce8430cc3cc5f77a3d4"
+   },
+   "already_in_library": true
+  },
+  "speaker_work": "NONE (the grind_wrap decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-11-03T14:19:39Z"
+}

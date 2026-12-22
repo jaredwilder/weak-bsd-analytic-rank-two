@@ -1,10 +1,10 @@
 {
  "slug": "wilder-bsd-rank-ge3-twisted-height-identity",
  "wp": "oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-rank-ge3-twisted-height-identity.md",
- "round": 10,
+ "round": 11,
  "cap": 20,
  "approved": [],
- "kernel_due": true,
+ "kernel_due": false,
  "kernel_receipts": [
   {
    "id": "wilder-bsd-r3-twist-decouple",
@@ -25,6 +25,11 @@
    "id": "name-ec-lfunction-probe",
    "status": "KERNEL_CHECKED",
    "backend": "root@ssh2.vast.ai"
+  },
+  {
+   "id": "name-meromorphicTrailingCoeffAt-probe",
+   "status": "KERNEL_CHECKED",
+   "backend": "root@ssh2.vast.ai"
   }
  ],
  "box": {
@@ -37,7 +42,7 @@
   "rented_at": 1797909477.7635758,
   "shared_from": "wilder-bsd-rank2-twisted-height-identity",
   "detached": false,
-  "live_checked": 1797913868.622999
+  "live_checked": 1797919237.0097609
  },
  "stopped": null,
  "opened": "2026-12-22T03:09:21Z",
@@ -45,11 +50,11 @@
  "effort": "low",
  "owner": "a882bdba",
  "marriage_mark": {
-  "steps": 11,
-  "absorbs": 6,
-  "last": "PROGRESS"
+  "steps": 14,
+  "absorbs": 7,
+  "last": "STUCK"
  },
- "marriage_rounds": 10,
+ "marriage_rounds": 11,
  "dealt": "falsifier",
  "ratchet_mark": {
   "absorbed_routes": 3222,

@@ -493,7 +493,7 @@ Projective.tamagawaProduct_ne_zero (assumed by S2)
 closed by: OPEN
 receipt: github:jaredwilder/weak-bsd-analytic-rank-two/solve/strongbsd/fullbsd-20261212/STATE.md (error 2275:8)
 open
-Nat.card of an infinite set is 0, so each local c_p needs E(ℚ_p)/E₀(ℚ_p) finite. Reduced on the kernel (X3, Y3a) to one statement: E(K_v) is a compact topological group with E₀ open (finite_translates_of_addSubgroup accepted). Classical, open.</title>
+Nat.card of an infinite set is 0, so each local c_p needs E(ℚ_p)/E₀(ℚ_p) finite. Reduced on the kernel (X3, Y3a) to one statement: E(K_v) is a compact topological group with E₀ open (finite_translates_of_addSubgroup accepted). Classical, open. 12-21 22:3x: every bad-prime piece is kernel-checked in graph/topo_lane.lean (EXIT 0, std axioms: isOpen_E0_intTop, intTop_eq_projTop, compactSpace_intTop, t2Space_intTop, continuous_shiftPts); good primes closed in the parent (RS32a+). OPEN until wired into fullBSD_Q with a receipt.</title>
 <rect x="1785.0" y="646" width="230" height="88" rx="12" fill="none" stroke="#e0574b" stroke-width="2.5" filter="url(#glow)"/>
 <rect x="1789.0" y="650" width="222" height="80" rx="9" fill="#fde8e6" stroke="#c8372d" stroke-width="2.2"/>
 <rect x="1789.0" y="650" width="5" height="80" rx="2" fill="#c8372d"/>
@@ -540,16 +540,17 @@ This is BSD at rank zero. simp cannot prove it.</title>
 <text x="2062.0" y="482" font-size="10" font-weight="600" fill="#c8372d">OPEN</text>
 </g>
 <g><title>Coeff = L⁽ʳ⁾(1)/r!
-AnalyticAt.meromorphicTrailingCoeffAt_eq_iteratedDeriv (assumed)
-closed by: OPEN
-receipt: name not found in openai/math
-open
-True Taylor fact, small; still needs a declaration.</title>
-<rect x="2049.0" y="530" width="222" height="80" rx="9" fill="#fde8e6" stroke="#c8372d" stroke-width="2.2"/>
-<rect x="2049.0" y="530" width="5" height="80" rx="2" fill="#c8372d"/>
+Q4aProof.trailing_eq_iteratedDeriv, Q4aProof.bsd_limit_iff_derivative (RS57a/b; banked alone as LimitLane.*)
+closed by: Jared Wilder / our estate
+receipt: oracle/evidence/solve-strongbsd-20261221/logs/limit_lane.log: [propext, Classical.choice, Quot.sound] (0 errors, 30 s, Mathlib d13f23b7)
+2026-12-22
+For an entire L with a zero of exact order r at 1, the trailing coefficient is L⁽ʳ⁾(1)/r!, and the frozen limit (s-1)^(-r)·L(s) → c is equivalent to L⁽ʳ⁾(1)/r! = c. Fired standalone from graph/limit_lane.lean.</title>
+<rect x="2049.0" y="530" width="222" height="80" rx="9" fill="#fbf0dc" stroke="#b8761a" stroke-width="1.4"/>
+<rect x="2049.0" y="530" width="5" height="80" rx="2" fill="#b8761a"/>
 <text x="2062.0" y="548" font-size="12.5" font-weight="650" fill="#1f2630">Coeff = L⁽ʳ⁾(1)/r!</text>
-<text x="2062.0" y="563" font-size="10.5" fill="#4b5563">meromorphicTrailingCoeffAt_eq_iteratedDeriv</text>
-<text x="2062.0" y="602" font-size="10" font-weight="600" fill="#c8372d">OPEN</text>
+<text x="2062.0" y="563" font-size="10.5" fill="#4b5563">trailing_eq_iteratedDeriv +</text>
+<text x="2062.0" y="576" font-size="10.5" fill="#4b5563">bsd_limit_iff_derivative</text>
+<text x="2062.0" y="602" font-size="10" font-weight="600" fill="#b8761a">Jared Wilder / our estate · 2026-12-22</text>
 </g>
 <g><title>L⁽ʳ⁾(1)/r! = Ω·Reg·|Sha|·∏c_p/|tors|²
 (S1 final line)
@@ -604,16 +605,16 @@ receipt: oracle/evidence/solve-strongbsd-20261221/S2_fullBSD_Q.lean
 <text x="2307.0" y="362" font-size="10" font-weight="600" fill="#c8372d">OPEN</text>
 </g>
 <g><title>Coefficient is real
-meromorphicTrailingCoeffAt_im_eq_zero_of_conj (assumed)
-closed by: OPEN
-receipt: no declaration found
-open
-Small: aₙ ∈ ℤ plus identity theorem.</title>
-<rect x="2294.0" y="410" width="222" height="80" rx="9" fill="#fde8e6" stroke="#c8372d" stroke-width="2.2"/>
-<rect x="2294.0" y="410" width="5" height="80" rx="2" fill="#c8372d"/>
+Q4aProof.iteratedDeriv_real_of_LSeries (+ conj_symm_of_LSeries, iteratedDeriv_real; RS57a/b; banked alone as LimitLane.*)
+closed by: Jared Wilder / our estate
+receipt: oracle/evidence/solve-strongbsd-20261221/logs/limit_lane.log: [propext, Classical.choice, Quot.sound] (0 errors, 30 s, Mathlib d13f23b7)
+2026-12-22
+An entire L that agrees with an integer-coefficient L-series on Re s &gt; 3/2 has every iterated derivative real at s = 1, so L⁽ʳ⁾(1)/r! is a real number. Fired standalone from graph/limit_lane.lean.</title>
+<rect x="2294.0" y="410" width="222" height="80" rx="9" fill="#fbf0dc" stroke="#b8761a" stroke-width="1.4"/>
+<rect x="2294.0" y="410" width="5" height="80" rx="2" fill="#b8761a"/>
 <text x="2307.0" y="428" font-size="12.5" font-weight="650" fill="#1f2630">Coefficient is real</text>
 <text x="2307.0" y="443" font-size="10.5" fill="#4b5563">L(s̄) = conj L(s)</text>
-<text x="2307.0" y="482" font-size="10" font-weight="600" fill="#c8372d">OPEN</text>
+<text x="2307.0" y="482" font-size="10" font-weight="600" fill="#b8761a">Jared Wilder / our estate · 2026-12-22</text>
 </g>
 <g><title>c / (Ω·Reg) ∈ ℚ
 WeierstrassCurve.Affine.Rat.leadingCoeff_div_bsdQuotient_rat (assumed)

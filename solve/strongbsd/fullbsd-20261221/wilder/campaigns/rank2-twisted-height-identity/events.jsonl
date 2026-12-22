@@ -82,3 +82,399 @@
 {"utc": "2026-12-22T04:36:08Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
 {"utc": "2026-12-22T04:36:28Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
 {"utc": "2026-12-22T04:38:12Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:40:16Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:41:32Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T04:42:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:44:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:46:28Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:46:35Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T04:48:32Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:50:37Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:51:39Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T04:52:41Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:54:45Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:56:43Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T04:56:48Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T04:58:53Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:00:56Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:01:47Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:03:01Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:05:05Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:06:28Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T05:06:45Z", "event": "PUSH", "files": 1, "bytes": 67937, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:06:50Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:06:54Z", "event": "EXEC", "cmd": "cd /root/proofs && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/topo_lane.log 2>&1; echo EXIT $? >> /root/topo_lane.log) </dev/null >/d", "rc": 0}
+{"utc": "2026-12-22T05:07:09Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:08:17Z", "event": "EXEC", "cmd": "tail -1 /root/topo_lane.log; grep -c ': error' /root/topo_lane.log; ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:08:28Z", "event": "EXEC", "cmd": "cp /root/topo_lane.log /root/job/topo_lane.log; grep -E ': error' /root/topo_lane.log | head -60", "rc": 0}
+{"utc": "2026-12-22T05:09:13Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:09:43Z", "event": "EXEC", "cmd": "cat /root/topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:09:54Z", "event": "EXEC", "cmd": "wc -lc /root/topo_lane.log; grep -c ': error' /root/topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:10:08Z", "event": "EXEC", "cmd": "gzip -c /root/topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:10:11Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:10:14Z", "event": "EXEC", "cmd": "cut -c 5001-8200 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:11:17Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:11:19Z", "event": "PUSH", "files": 1, "bytes": 68052, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:11:22Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:11:45Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:11:53Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:12:08Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:12:31Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:12:35Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:12:38Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:12:41Z", "event": "EXEC", "cmd": "cut -c 5001-7364 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:13:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:15:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:15:36Z", "event": "PUSH", "files": 1, "bytes": 68548, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:15:39Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:16:03Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:16:26Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:16:30Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:16:33Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:16:36Z", "event": "EXEC", "cmd": "cut -c 5001-6644 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:16:57Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:17:28Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:18:25Z", "event": "PUSH", "files": 1, "bytes": 68651, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:18:28Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:18:51Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:19:15Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:19:18Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:19:21Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:19:24Z", "event": "EXEC", "cmd": "cut -c 5001-5660 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:19:32Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:21:36Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:22:00Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:23:40Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:25:45Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:26:25Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T05:27:07Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:27:48Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:29:17Z", "event": "PUSH", "files": 1, "bytes": 68632, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:29:20Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:29:43Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:29:51Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:30:07Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:30:31Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:30:33Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:30:37Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:30:40Z", "event": "EXEC", "cmd": "cut -c 5001-6388 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:31:51Z", "event": "PUSH", "files": 1, "bytes": 68933, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:31:55Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:31:55Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:32:11Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:32:18Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:32:41Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:32:44Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:32:47Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:32:51Z", "event": "EXEC", "cmd": "cut -c 5001-5464 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:33:30Z", "event": "PUSH", "files": 1, "bytes": 69004, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:33:33Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:33:57Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:33:59Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:34:20Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:34:23Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:34:27Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:34:30Z", "event": "EXEC", "cmd": "cut -c 5001-5088 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:35:23Z", "event": "PUSH", "files": 1, "bytes": 69212, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:35:27Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:35:50Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:36:03Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:36:13Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:36:17Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:36:19Z", "event": "EXEC", "cmd": "cut -c 1-3956 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:36:54Z", "event": "PUSH", "files": 1, "bytes": 69235, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:36:57Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:37:14Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:37:21Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:37:44Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:38:07Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:38:08Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:38:11Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:38:15Z", "event": "EXEC", "cmd": "cut -c 1-3928 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:40:12Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:40:39Z", "event": "PUSH", "files": 1, "bytes": 70016, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:40:43Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:41:06Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:41:29Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:41:52Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:41:56Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:41:59Z", "event": "EXEC", "cmd": "cut -c 1-4736 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:42:15Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:42:17Z", "event": "PUSH", "files": 1, "bytes": 70016, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:42:17Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:42:20Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:42:43Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:43:06Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:43:30Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:43:33Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:43:36Z", "event": "EXEC", "cmd": "cut -c 1-4692 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:44:08Z", "event": "PUSH", "files": 1, "bytes": 70236, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:44:11Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:44:19Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:44:34Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:44:57Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:45:00Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:45:03Z", "event": "EXEC", "cmd": "cut -c 1-4072 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:46:23Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:46:24Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T05:47:21Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:47:22Z", "event": "PUSH", "files": 1, "bytes": 70515, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:47:25Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:47:49Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:48:12Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:48:27Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:48:35Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:48:38Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:48:41Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:48:44Z", "event": "EXEC", "cmd": "cut -c 5001-6296 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:49:04Z", "event": "PUSH", "files": 1, "bytes": 70492, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:49:07Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:49:31Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:49:54Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:50:17Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:50:20Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:50:23Z", "event": "EXEC", "cmd": "cut -c 1-4072 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:50:30Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:50:59Z", "event": "PUSH", "files": 1, "bytes": 70523, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T05:51:02Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T05:51:25Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:51:49Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:52:12Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T05:52:15Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:52:18Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:52:21Z", "event": "EXEC", "cmd": "cut -c 5001-5772 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T05:52:24Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:52:33Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:54:37Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:56:41Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T05:57:27Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T05:58:45Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:00:49Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:02:31Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T06:02:53Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:04:57Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:06:33Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T06:07:01Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:07:04Z", "event": "PUSH", "files": 1, "bytes": 73972, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T06:07:07Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T06:07:30Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:07:35Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T06:07:53Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:08:16Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:08:19Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:08:22Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:08:25Z", "event": "EXEC", "cmd": "cut -c 5001-6084 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:09:05Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:10:16Z", "event": "PUSH", "files": 1, "bytes": 74073, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T06:10:19Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T06:10:42Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:11:05Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:11:08Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:11:29Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:11:32Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:11:35Z", "event": "EXEC", "cmd": "cut -c 1-3456 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:11:49Z", "event": "PUSH", "files": 1, "bytes": 74377, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T06:11:52Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T06:12:15Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:12:38Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T06:12:39Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:13:02Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:13:05Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:13:08Z", "event": "EXEC", "cmd": "cut -c 1-3544 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:13:12Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:14:37Z", "event": "EXEC", "cmd": "ls -la /root/oai-stack.DONE /root/oai-stack.FAILED 2>&1 | cut -c1-90; tail -2 /root/oai-stack.log | cut -c1-160; ls /root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/BSD/ 2>/dev/null | head -3", "rc": 0}
+{"utc": "2026-12-22T06:15:15Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:15:47Z", "event": "EXEC", "cmd": "cd /root/oai/lean/.lake/packages/TauCeti && git rev-parse --short HEAD; ls TauCeti/AlgebraicGeometry/EllipticCurve/ 2>/dev/null; ls TauCeti/AlgebraicGeometry/EllipticCurve/Projective 2>/dev/null; grep", "rc": 0}
+{"utc": "2026-12-22T06:17:19Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:17:42Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T06:17:55Z", "event": "PUSH", "files": 1, "bytes": 76114, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T06:17:59Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T06:18:23Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:18:46Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:19:09Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:19:12Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:19:15Z", "event": "EXEC", "cmd": "cut -c 1-3864 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:19:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:21:28Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:22:46Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T06:23:32Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:25:36Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:26:37Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T06:27:40Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:27:49Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T06:29:44Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:31:48Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:32:53Z", "event": "EXEC", "cmd": "test -f /root/oai-stack.DONE && echo STACK_IS_READY", "rc": 1}
+{"utc": "2026-12-22T06:33:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:35:56Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:36:36Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T06:38:10Z", "event": "EXEC", "cmd": "ls -la /root/oai-stack.DONE /root/oai-stack.FAILED 2>&1 | cut -c1-90; grep -nE 'error|FAILED|== built' /root/oai-stack.log | tail -6 | cut -c1-200", "rc": 0}
+{"utc": "2026-12-22T06:38:34Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:40:38Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:41:51Z", "event": "PUSH", "files": 1, "bytes": 81354, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T06:41:54Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T06:42:17Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:42:41Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:42:41Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:43:04Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:43:08Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:43:11Z", "event": "EXEC", "cmd": "cut -c 1-5000 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:43:14Z", "event": "EXEC", "cmd": "cut -c 5001-5416 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:43:50Z", "event": "PUSH", "files": 1, "bytes": 81444, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T06:43:54Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T06:44:18Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:44:41Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:44:45Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:45:05Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:45:08Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:45:11Z", "event": "EXEC", "cmd": "cut -c 1-4384 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:45:32Z", "event": "PUSH", "files": 1, "bytes": 81371, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean"], "pip": []}
+{"utc": "2026-12-22T06:45:35Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_topo_lane.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/topo_lane.lean > /root/lane_topo_lane.log 2>&1; echo EXIT $?", "rc": 0}
+{"utc": "2026-12-22T06:45:59Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:46:22Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:46:42Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T06:46:45Z", "event": "EXEC", "cmd": "tail -1 /root/lane_topo_lane.log", "rc": 0}
+{"utc": "2026-12-22T06:46:48Z", "event": "EXEC", "cmd": "gzip -c /root/lane_topo_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:46:49Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:46:52Z", "event": "EXEC", "cmd": "cut -c 1-3652 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T06:48:53Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:50:57Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:52:22Z", "event": "EXEC", "cmd": "cd /root/oai/lean/.lake/packages/TauCeti && grep -rn 'finite_torsionBy' --include=*.lean . | head -4 | cut -c1-200; tail -1 /root/oai-stack.log | cut -c1-120; ls /root/oai-stack.DONE 2>&1 | cut -c1-60", "rc": 0}
+{"utc": "2026-12-22T06:52:32Z", "event": "EXEC", "cmd": "cd /root/oai/lean/.lake/packages/TauCeti && grep -rnE 'theorem (WeierstrassCurve\\.)?finite_torsionBy|lemma (WeierstrassCurve\\.)?finite_torsionBy' --include=*.lean TauCeti/AlgebraicGeometry | head -3 |", "rc": 0}
+{"utc": "2026-12-22T06:52:49Z", "event": "EXEC", "cmd": "sed -n 204,216p /root/oai/lean/.lake/packages/TauCeti/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/KernelCard.lean | cut -c1-200", "rc": 0}
+{"utc": "2026-12-22T06:53:00Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:53:20Z", "event": "EXEC", "cmd": "cat > /root/kernelcard_after.sh <<'X'\n#!/bin/bash\nexport PATH=/root/.elan/bin:$PATH GLIBC_TUNABLES=glibc.malloc.mmap_max=0:glibc.malloc.arena_max=1\nwhile [ ! -f /root/oai-stack.DONE ] && [ ! -f /root/", "rc": 0}
+{"utc": "2026-12-22T06:55:04Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:56:54Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T06:57:07Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T06:59:11Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:01:12Z", "event": "PUSH", "files": 1, "bytes": 3607, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/limit_taylor.lean"], "pip": []}
+{"utc": "2026-12-22T07:01:15Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:01:15Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_limit_taylor.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_taylor.lean > /root/lane_limit_taylor.log 2>&1; echo", "rc": 0}
+{"utc": "2026-12-22T07:01:39Z", "event": "EXEC", "cmd": "tail -1 /root/lane_limit_taylor.log", "rc": 0}
+{"utc": "2026-12-22T07:02:02Z", "event": "EXEC", "cmd": "tail -1 /root/lane_limit_taylor.log", "rc": 0}
+{"utc": "2026-12-22T07:02:25Z", "event": "EXEC", "cmd": "tail -1 /root/lane_limit_taylor.log", "rc": 0}
+{"utc": "2026-12-22T07:02:28Z", "event": "EXEC", "cmd": "gzip -c /root/lane_limit_taylor.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:02:31Z", "event": "EXEC", "cmd": "cut -c 1-1112 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:02:52Z", "event": "PUSH", "files": 1, "bytes": 3729, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/limit_taylor2.lean"], "pip": []}
+{"utc": "2026-12-22T07:02:55Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_limit_taylor2.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_taylor2.lean > /root/lane_limit_taylor2.log 2>&1; e", "rc": 0}
+{"utc": "2026-12-22T07:03:18Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:03:19Z", "event": "EXEC", "cmd": "tail -1 /root/lane_limit_taylor2.log", "rc": 0}
+{"utc": "2026-12-22T07:03:22Z", "event": "EXEC", "cmd": "gzip -c /root/lane_limit_taylor2.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:03:26Z", "event": "EXEC", "cmd": "cut -c 1-368 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:04:13Z", "event": "PUSH", "files": 1, "bytes": 1658, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/limit_real.lean"], "pip": []}
+{"utc": "2026-12-22T07:04:16Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_limit_real.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_real.lean > /root/lane_limit_real.log 2>&1; echo EXIT ", "rc": 0}
+{"utc": "2026-12-22T07:04:40Z", "event": "EXEC", "cmd": "tail -1 /root/lane_limit_real.log", "rc": 0}
+{"utc": "2026-12-22T07:04:43Z", "event": "EXEC", "cmd": "gzip -c /root/lane_limit_real.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:04:46Z", "event": "EXEC", "cmd": "cut -c 1-168 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:05:22Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:05:45Z", "event": "PUSH", "files": 1, "bytes": 3716, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/limit_real2.lean"], "pip": []}
+{"utc": "2026-12-22T07:05:48Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_limit_real2.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_real2.lean > /root/lane_limit_real2.log 2>&1; echo EX", "rc": 0}
+{"utc": "2026-12-22T07:06:11Z", "event": "EXEC", "cmd": "tail -1 /root/lane_limit_real2.log", "rc": 0}
+{"utc": "2026-12-22T07:06:14Z", "event": "EXEC", "cmd": "gzip -c /root/lane_limit_real2.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:06:17Z", "event": "EXEC", "cmd": "cut -c 1-444 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:06:58Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T07:07:25Z", "event": "PUSH", "files": 1, "bytes": 9578, "paths": ["oracle/evidence/solve-strongbsd-20261221/rs37/limit_pos.lean"], "pip": []}
+{"utc": "2026-12-22T07:07:27Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:07:29Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_limit_pos.log && ( (timeout 1500 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/rs37/limit_pos.lean > /root/lane_limit_pos.log 2>&1; echo EXIT $? ", "rc": 0}
+{"utc": "2026-12-22T07:07:52Z", "event": "EXEC", "cmd": "tail -1 /root/lane_limit_pos.log", "rc": 0}
+{"utc": "2026-12-22T07:07:55Z", "event": "EXEC", "cmd": "gzip -c /root/lane_limit_pos.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:08:00Z", "event": "EXEC", "cmd": "cut -c 1-580 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T07:09:31Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:11:35Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:13:39Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:15:43Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:17:03Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T07:17:46Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:19:50Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:21:54Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:23:58Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:26:01Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:27:08Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T07:28:05Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:30:09Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:32:13Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:34:17Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:36:20Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:37:12Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T07:38:24Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:40:28Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:42:32Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:44:36Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:46:40Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:47:16Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T07:48:43Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:50:47Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:52:51Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:54:55Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:56:59Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T07:57:20Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T07:59:03Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T08:01:10Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE /root/oai-stack.FAILED 2>/dev/null; tail -1 /root/oai-stack.log", "rc": 0}
+{"utc": "2026-12-22T08:01:31Z", "event": "EXEC", "cmd": "date; ls -la /root/oai-stack.DONE /root/oai-stack.FAILED 2>&1; tail -2 /root/oai-stack.log; echo ===KC; tail -5 /root/kernelcard.log 2>&1; echo ===RS; ls -la /root/RS56* /root/*.log 2>&1 | tail -20; p", "rc": 0}
+{"utc": "2026-12-22T08:01:42Z", "event": "EXEC", "cmd": "df -h / /root 2>&1; du -sh /root/* /root/.elan /root/.cache 2>/dev/null | sort -h | tail -12; grep -n 'error' /root/oai-stack.log | tail -5", "rc": 0}
+{"utc": "2026-12-22T08:01:57Z", "event": "EXEC", "cmd": "cd /root/oai; du -sh .lake/packages/* .lake/build 2>/dev/null | sort -h | tail; for p in .lake/packages/* .; do du -sh $p/.lake/build/ir $p/.git 2>/dev/null; done | sort -h | tail -8", "rc": 0}
+{"utc": "2026-12-22T08:02:07Z", "event": "EXEC", "cmd": "cd /root/oai; ls -a; du -sh * .lake 2>/dev/null | sort -h | tail -8; du -sh .lake/* 2>/dev/null; ls .lake/packages 2>/dev/null", "rc": 2}
+{"utc": "2026-12-22T08:02:16Z", "event": "EXEC", "cmd": "cd /root/oai/lean; du -sh .lake/packages/* .lake/build/* 2>/dev/null | sort -h | tail -10; du -sh .lake/packages/*/.lake/build/ir .lake/build/ir 2>/dev/null; ls ~/.cache", "rc": 0}
+{"utc": "2026-12-22T08:02:42Z", "event": "EXEC", "cmd": "cd /root/oai/lean; ls .lake/packages/TauCeti/.lake/build/lib/lean/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/ 2>&1 | head; ls .lake/build/lib/lean/TauCeti/AlgebraicGeometry/EllipticCurve", "rc": 0}
+{"utc": "2026-12-22T08:03:09Z", "event": "EXEC", "cmd": "cd /root/oai/lean; for m in OAI/NumberTheory/BSD/WeakBSD OAI/NumberTheory/ShaFiniteness/Comparator OAI/NumberTheory/EllipticRank/Main OAI/NumberTheory/RankCircuits/Analytic/HW/Radial; do ls -la .lake/", "rc": 0}
+{"utc": "2026-12-22T08:03:33Z", "event": "EXEC", "cmd": "cd /root/oai/lean; ls .lake/packages/TauCeti/.lake/build/lib/lean 2>&1 | head -3; ls .lake/packages/TauCeti/.lake/build/lib/lean/TauCeti/AlgebraicGeometry 2>&1 | head; pkill -f kernelcard_after.sh; rm", "rc": 127}
+{"utc": "2026-12-22T08:03:45Z", "event": "EXEC", "cmd": "cd /root/oai/lean; ls .lake/packages/TauCeti/.lake/build/lib/lean 2>&1 | head -3; ls .lake/packages/TauCeti/.lake/build/lib/lean/TauCeti/AlgebraicGeometry 2>&1 | head; pkill -f kernelcard_after.sh; rm", "rc": 255}
+{"utc": "2026-12-22T08:04:15Z", "event": "EXEC", "cmd": "pkill -f '[k]ernelcard_after'; rm -rf /root/.cache/mathlib; df -h / | tail -1; printf '%s\\n' '#!/bin/bash' 'cd /root/oai/lean' 'lake build OAI.NumberTheory.BSD.WeakBSD OAI.NumberTheory.ShaFiniteness.C", "rc": 0}
+{"utc": "2026-12-22T08:04:33Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:06:07Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:07:25Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T08:07:39Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T08:07:40Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:08:23Z", "event": "ROUND", "round": 14, "cap": 20, "chars": 388}
+{"utc": "2026-12-22T08:08:53Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T08:09:14Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:10:48Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:11:21Z", "event": "EXEC", "cmd": "cd /root/oai/lean; grep -oE '\\[[0-9]+/[0-9]+\\]' /root/targets.log | tail -1; ls .lake/build/ir/OAI/NumberTheory/EllipticRank/ | head; ls .lake/build/ir | head; du -sh --apparent-size .lake/build/ir; f", "rc": 0}
+{"utc": "2026-12-22T08:11:52Z", "event": "EXEC", "cmd": "cd /root/oai/lean; ls /root/uv-x86_64-unknown-linux-gnu | head -3; rm -f /root/uv.tgz; df -h / | tail -1; mkdir -p /root/ctest && mv .lake/build/ir/OAI/NumberTheory/EllipticRank/Main.c /root/ctest/ &&", "rc": 0}
+{"utc": "2026-12-22T08:12:10Z", "event": "EXEC", "cmd": "cd /root/oai; git rev-parse HEAD; git status --porcelain | head -3; echo dirty_count $(git status --porcelain | wc -l)", "rc": 0}
+{"utc": "2026-12-22T08:12:22Z", "event": "EXEC", "cmd": "echo 'openai/math clone HEAD 25d68c071b4859f800ddbe07a3d51f37830104d2; .git removed 12-22 for disk (re-clone to restore)' > /root/oai/GIT-REMOVED.txt; rm -rf /root/oai/.git; df -h / | tail -1; mv /roo", "rc": 0}
+{"utc": "2026-12-22T08:12:30Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:14:04Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:15:38Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:17:12Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:17:52Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T08:18:46Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:19:01Z", "event": "EXEC", "cmd": "grep -oE '\\[[0-9]+/[0-9]+\\]' /root/targets.log | tail -1; grep -E '^. \\[' /root/targets.log | grep -vE 'Replayed' | tail -5 | cut -c1-120; find /root /tmp -xdev -mmin -12 -type f -size +5M -printf '%s", "rc": 0}
+{"utc": "2026-12-22T08:19:10Z", "event": "EXEC", "cmd": "grep -E '✖|✔ \\[24' /root/targets.log | tail -12 | cut -c1-140; ls /root/wbox | head; du -sh /root/wbox/* 2>/dev/null | sort -h | tail -5; du -sh /root/.elan/toolchains/* 2>/dev/null", "rc": 0}
+{"utc": "2026-12-22T08:19:25Z", "event": "EXEC", "cmd": "du -sh /root/wbox/.git /root/wbox/.lake /root/wbox/Cache 2>/dev/null; ls /root/wbox/.lake/packages 2>/dev/null; cd /root/wbox && git rev-parse HEAD 2>&1 | head -1; ps aux | grep -E '[l]ean|[l]ake' | a", "rc": 0}
+{"utc": "2026-12-22T08:19:47Z", "event": "EXEC", "cmd": "cat /root/job/out/mathlib_commit.txt 2>&1; echo 'mathlib clone HEAD d13f23b723b8a846827a245b89c10fc7d3f11612; .git removed 12-22 for disk (re-clone to restore)' > /root/wbox/GIT-REMOVED.txt; rm -rf /r", "rc": 0}
+{"utc": "2026-12-22T08:19:52Z", "event": "EXEC", "cmd": "df -h / | tail -1 | awk '{print $4}'; grep -E '^EXIT|no space' /root/targets.log | tail -2; grep -E '^. \\[' /root/targets.log | tail -1 | cut -c1-90", "rc": 0}
+{"utc": "2026-12-22T08:20:26Z", "event": "EXEC", "cmd": "df -h / | tail -1; tail -15 /root/targets.log | cut -c1-200; ls /root; du -sh /root/wbox /root/oai 2>&1", "rc": 0}
+{"utc": "2026-12-22T08:20:37Z", "event": "EXEC", "cmd": "ls -la /root/oai/lean/.lake/packages/ | head -40; ls -la /root/wbox | head; ls /root/proofs | head; cat /root/proofs/lakefile* 2>/dev/null | head; ls -la /root/proofs/.lake/packages 2>/dev/null", "rc": 2}
+{"utc": "2026-12-22T08:20:46Z", "event": "EXEC", "cmd": "ls -la /root/oai/lean/.lake/packages/ | grep -iE 'mathlib|->'; ls -la /root/proofs; ls -la /root/proofs/.lake/packages 2>&1 | head; ls -la /root/proofs/.lake 2>&1", "rc": 2}
+{"utc": "2026-12-22T08:21:53Z", "event": "EXEC", "cmd": "grep -A3 '\"name\": \"mathlib\"' /root/oai/lean/lake-manifest.json | head -8; grep -B2 -A6 'mathlib4' /root/oai/lean/lake-manifest.json | grep -E 'url|rev' | head -3; printf '%s\\n' '#!/bin/bash' 'export P", "rc": 0}
+{"utc": "2026-12-22T08:22:18Z", "event": "EXEC", "cmd": "grep -E 'RESTORED|RESTORE_FAILED' /root/wbox_restore.log; tail -1 /root/wbox_restore.log | cut -c1-100; df -h / | tail -1 | awk '{print $4}'", "rc": 0}
+{"utc": "2026-12-22T08:22:34Z", "event": "EXEC", "cmd": "tail -4 /root/wbox_restore.log; ls -la /root/wbox/.lake/build/lib/lean/Mathlib.olean; cd /root/proofs && printf 'import Mathlib\\nexample : (2:ℕ)+2=4 := by norm_num\\n#print axioms Nat.add_comm\\n' > /ro", "rc": 0}
+{"utc": "2026-12-22T08:22:45Z", "event": "EXEC", "cmd": "for d in /root/oai/lean /root/wbox; do ls -la $d/.lake/packages 2>/dev/null | grep -- '->'; done; du -sh /root/.cache/mathlib; rm -rf /root/.cache/mathlib; df -h / | tail -1", "rc": 0}
+{"utc": "2026-12-22T08:28:15Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T08:28:44Z", "event": "KERNEL", "id": "FullBSDQ.Frontier.E34_rank2_leading_rational", "status": "UNDECIDED_RESOURCE", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T08:36:13Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T08:46:44Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T08:57:05Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T09:07:29Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T09:17:57Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T09:28:16Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T09:38:34Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T09:48:52Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T09:49:35Z", "event": "MARRIAGE_REFUSED", "why": "no new DMSL step receipt since the last accepted round"}
+{"utc": "2026-12-22T09:59:46Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T10:09:58Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T10:20:09Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T10:30:15Z", "event": "EXEC", "cmd": "bash -s", "rc": 0}
+{"utc": "2026-12-22T10:30:26Z", "event": "EXEC", "cmd": "bash -s", "rc": 2}
+{"utc": "2026-12-22T10:34:15Z", "event": "PUSH", "files": 1, "bytes": 7470, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/limit_lane.lean"], "pip": []}
+{"utc": "2026-12-22T10:34:17Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_limit_lane.log && ( (timeout 800 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/limit_lane.lean > /root/lane_limit_lane.log 2>&1; echo EXIT ", "rc": 0}
+{"utc": "2026-12-22T10:34:40Z", "event": "EXEC", "cmd": "tail -1 /root/lane_limit_lane.log", "rc": 0}
+{"utc": "2026-12-22T10:34:44Z", "event": "EXEC", "cmd": "gzip -c /root/lane_limit_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T10:34:47Z", "event": "EXEC", "cmd": "cut -c 1-580 /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T10:34:53Z", "event": "PUSH", "files": 1, "bytes": 1994, "paths": ["oracle/evidence/solve-strongbsd-20261221/graph/zp_lane.lean"], "pip": []}
+{"utc": "2026-12-22T10:34:56Z", "event": "EXEC", "cmd": "cd /root/proofs && rm -f /root/lane_zp_lane.log && ( (timeout 800 lake env lean /root/job/oracle/evidence/solve-strongbsd-20261221/graph/zp_lane.lean > /root/lane_zp_lane.log 2>&1; echo EXIT $? >> /ro", "rc": 0}
+{"utc": "2026-12-22T10:35:19Z", "event": "EXEC", "cmd": "tail -1 /root/lane_zp_lane.log", "rc": 0}
+{"utc": "2026-12-22T10:35:22Z", "event": "EXEC", "cmd": "gzip -c /root/lane_zp_lane.log | base64 -w0 > /tmp/lanefetch.b64 && wc -c < /tmp/lanefetch.b64", "rc": 0}
+{"utc": "2026-12-22T10:35:25Z", "event": "EXEC", "cmd": "cut -c 1-408 /tmp/lanefetch.b64", "rc": 0}

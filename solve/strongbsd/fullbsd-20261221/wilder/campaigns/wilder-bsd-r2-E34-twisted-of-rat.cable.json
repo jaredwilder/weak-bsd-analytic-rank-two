@@ -1,0 +1,287 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r2-E34-twisted-of-rat",
+ "spec": {
+  "id": "wilder-bsd-r2-E34-twisted-of-rat",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(LE LD LE1 LE2 LD1 : \u2102 \u2192 \u2102)",
+   "(LE3 \u03a9 Reg : \u2102)",
+   "(hE : \u2200 s, HasDerivAt LE (LE1 s) s)",
+   "(hE1 : HasDerivAt LE1 (LE2 1) 1)",
+   "(hD : \u2200 s, HasDerivAt LD (LD1 s) s)",
+   "(hD1 : HasDerivAt LD1 LE3 1)",
+   "(h0 : LE 1 = 0)",
+   "(h1 : LE1 1 = 0)",
+   "(H_rat : LE2 1 = 4 * \u03a9 * Reg)"
+  ],
+  "conclusion": "\u2203 c : \u211a, HasDerivAt (fun s => LE1 s * LD s + LE s * LD1 s) ((c : \u2102) * \u03a9 * Reg * LD 1) 1 \u2227 \u2200 s, HasDerivAt (fun s => LE s * LD s) (LE1 s * LD s + LE s * LD1 s) s",
+  "proof": "by\n  refine \u27e84, ?_, fun s => (hE s).mul (hD s)\u27e9\n  have := ((hE1).mul (hD 1)).add ((hE 1).mul hD1)\n  convert this using 1\n  rw [h0, h1, H_rat]; push_cast; ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 16.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-E34-twisted-of-rat.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 6.7,
+  "declarations": [
+   {
+    "declaration": "msl_wilder_bsd_r2_E34_twisted_of_rat",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r2-E34-twisted-of-rat\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-E34-twisted-of-rat.lean\n  THEOREMS msl_wilder_bsd_r2_E34_twisted_of_rat\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE CLEAN\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r2_E34_twisted_of_rat.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "\u2200 (LE LD LE1 LE2 LD1 : \u2102 \u2192 \u2102) (LE3 \u03a9 Reg : \u2102) (hE : \u2200 s, HasDerivAt LE (LE1 s) s) (hE1 : HasDerivAt LE1 (LE2 1) 1) (hD : \u2200 s, HasDerivAt LD (LD1 s) s) (hD1 : HasDerivAt LD1 LE3 1) (h0 : LE 1 = 0) (h1 : LE1 1 = 0) (H_rat : LE2 1 = 4 * \u03a9 * Reg), \u2203 c : \u211a, HasDerivAt (fun s => LE1 s * LD s + LE s * LD1 s) ((c : \u2102) * \u03a9 * Reg * LD 1) 1 \u2227 \u2200 s, HasDerivAt (fun s => LE s * LD s) (LE1 s * LD s + LE s * LD1 s) s",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "LE LD LE1 LE2 LD1"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "MULTI_NAME_HYPOTHESIS_BINDER",
+     "token": "LE LD LE1 LE2 LD1"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (LE LD LE1 LE2"
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u2102 is not Nat or Int",
+     "token": "\u2102"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NO_COUNTEREXAMPLE_FOUND",
+     "reason": "plausible found none (evidence, not proof)",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "CLEAN",
+   "checked": 0,
+   "unknown": [],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (LE LD LE1 LE2 LD1 : \u2102 \u2192 \u2102) (LE3 \u03a9 Reg : \u2102) (hE : \u2200 s, HasDerivAt LE (LE1 s) s) (hE1 : HasDerivAt LE1 (LE2 1) 1) (hD : \u2200 s, HasDerivAt LD (LD1 s) s) (hD1 : HasDerivAt LD1 LE3 1) (h0 : LE 1 = 0) (h1 : LE1 1 = 0) (H_rat : LE2 1 = 4 * \u03a9 * Reg), \u2203 c : \u211a, HasDerivAt (fun s => LE1 s * LD s + LE s * LD1 s) ((c : \u2102) * \u03a9 * Reg * LD 1) 1 \u2227 \u2200 s, HasDerivAt (fun s => LE s * LD s) (LE1 s * LD s + LE s * LD1 s) s",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r2_E34_twisted_of_rat",
+    "statement": "dance target cable-wilder-bsd-r2-E34-twisted-of-rat || LEAN: \u2200 (LE LD LE1 LE2 LD1 : \u2102 \u2192 \u2102) (LE3 \u03a9 Reg : \u2102) (hE : \u2200 s, HasDerivAt LE (LE1 s) s) (hE1 : HasDerivAt LE1 (LE2 1) 1) (hD : \u2200 s, HasDerivAt LD (LD1 s) s) (hD1 : HasDerivAt LD1 LE3 1) (h0 : LE 1 = 0) (h1 : LE1 1 = 0) (H_rat : LE2 1 = 4 * \u03a9 * Reg), \u2203 c : \u211a, HasDerivAt (fun s => LE1 s * LD s + LE s * LD1 s) ((c : \u2102) * \u03a9 * Reg * LD 1) 1 \u2227 \u2200 s, HasDerivAt (fun s => LE s * LD s) (LE1 s * LD s + LE s * LD1 s) s",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_twisted_of-20261221T193038",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r2_E34_twisted_of_rat.lean",
+    "banked_at": "2026-12-22T03:30:55Z",
+    "sha": "3b47cfa02e253995958ac26cd4de3ccf29a3a9ed087f7b0e5f2f038556961efd"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_twisted_of-20261221T193038",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_twisted_of-20261221T193038\\dance_cable_wilder_bsd_r2_E34_twisted_of_rat.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_twisted_of-20261221T193038\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-22T03:30:58Z"
+}

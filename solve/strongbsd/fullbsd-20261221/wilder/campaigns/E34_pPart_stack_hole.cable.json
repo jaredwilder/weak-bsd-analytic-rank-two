@@ -1,0 +1,89 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "E34_pPart_stack_hole",
+ "spec": {
+  "id": "E34_pPart_stack_hole",
+  "imports": "Mathlib OAI.NumberTheory.BSD.WeakBSD OAI.NumberTheory.ShaFiniteness.Comparator",
+  "hypotheses": [
+   "(E : WeierstrassCurve.Affine \u211a) [E.IsElliptic]",
+   "(hE : (E : WeierstrassCurve \u211a) = ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a))",
+   "(q : \u211a) (hq0 : 0 < q)",
+   "(hShaFin : Finite E.tateShafarevich)"
+  ],
+  "conclusion": "\u2200 p : \u2115, p.Prime \u2192 padicValRat p q = (padicValNat p (Nat.card E.tateShafarevich) : \u2124) + padicValNat p E.toProjective.tamagawaProduct - 2 * padicValNat p (Nat.card (AddCommGroup.torsion E.Point))",
+  "proof": "by\n  intro p hp\n  sorry",
+  "note": "typed hole: fires when /root/oai-stack.DONE; hole = Q2a for E34; route ORD via Rubin MC + PR comparison, SS via Kobayashi/Pollack +/- MC, p in {2,17} local"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL NEED[WeierstrassCurve.Affine]",
+  "((supplied proof)) TYPE.FAIL NEED[msl_E34_pPart_stack_hole]"
+ ],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 3.2,
+   "errors": [
+    "tmpbdqe4w5f.lean:3:38: error(lean.unknownIdentifier): Unknown identifier `WeierstrassCurve.Affine`",
+    "tmpbdqe4w5f.lean:8:14: error(lean.unknownIdentifier): Unknown constant `msl_E34_pPart_stack_hole`"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_E34_pPart_stack_hole.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 1,
+  "seconds": 3.2,
+  "declarations": [
+   {
+    "declaration": "msl_E34_pPart_stack_hole",
+    "clean": false,
+    "axioms": []
+   }
+  ],
+  "errors": [
+   "tmpbdqe4w5f.lean:3:38: error(lean.unknownIdentifier): Unknown identifier `WeierstrassCurve.Affine`",
+   "tmpbdqe4w5f.lean:8:14: error(lean.unknownIdentifier): Unknown constant `msl_E34_pPart_stack_hole`"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT E34_pPart_stack_hole\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_E34_pPart_stack_hole.lean\n  THEOREMS msl_E34_pPart_stack_hole\n  BACKEND windows\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL NEED[WeierstrassCurve.Affine]; ((supplied proof)) TYPE.FAIL NEED[msl_E34_pPart_stack_hole]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke\n  ENGINE OLD_PATH\n  DECIDE PROPOSED via presburger trust TRUSTED\n  NAME_GATE SKIPPED",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH",
+  "errors": [],
+  "statement": "\u2200 (E : WeierstrassCurve.Affine \u211a) [E.IsElliptic] (hE : (E : WeierstrassCurve \u211a) = ({a\u2081 := 0, a\u2082 := 0, a\u2083 := 0, a\u2084 := -1156, a\u2086 := 0} : WeierstrassCurve \u211a)) (q : \u211a) (hq0 : 0 < q) (hShaFin : Finite E.tateShafarevich), \u2200 p : \u2115, p.Prime \u2192 padicValRat p q = (padicValNat p (Nat.card E.tateShafarevich) : \u2124) + padicValNat p E.toProjective.tamagawaProduct - 2 * padicValNat p (Nat.card (AddCommGroup.torsion E.Point))",
+  "decide": {
+   "verdict": "PROPOSED",
+   "blade": "presburger",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "SKIPPED",
+   "why": "imports=Mathlib OAI.NumberTheory.BSD.WeakBSD OAI.NumberTheory.ShaFiniteness.Comparator; the index is pinned Mathlib",
+   "drift": []
+  }
+ },
+ "timestamp": "2026-12-22T09:16:57Z"
+}

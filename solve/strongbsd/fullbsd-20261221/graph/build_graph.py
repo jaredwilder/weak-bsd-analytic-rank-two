@@ -187,7 +187,7 @@ node("F7", FX2, 650, "Tamagawa product ≠ 0", "each c_p finite and ≥ 1", "ope
      decl="Projective.tamagawaProduct_ne_zero (assumed by S2)",
      receipt=VAULT + "solve/strongbsd/fullbsd-20261212/STATE.md (error 2275:8)", date="open",
      note="Nat.card of an infinite set is 0, so each local c_p needs E(ℚ_p)/E₀(ℚ_p) finite. Reduced on the kernel (X3, Y3a) to one "
-          "statement: E(K_v) is a compact topological group with E₀ open (finite_translates_of_addSubgroup accepted). Classical, open.", frontier=True)
+          "statement: E(K_v) is a compact topological group with E₀ open (finite_translates_of_addSubgroup accepted). Classical, open. 12-21 22:3x: every bad-prime piece is kernel-checked in graph/topo_lane.lean (EXIT 0, std axioms: isOpen_E0_intTop, intTop_eq_projTop, compactSpace_intTop, t2Space_intTop, continuous_shiftPts); good primes closed in the parent (RS32a+). OPEN until wired into fullBSD_Q with a receipt.", frontier=True)
 node("F8", FX2, 770, "√|disc ℚ| = 1", "NumberField.discr_rat", "mathlib", "closed",
      decl="NumberField.discr_rat", receipt="Mathlib", date="library")
 for f in ["F1", "F2", "F5", "F6", "F7", "F8"]:
@@ -202,9 +202,12 @@ node("R1", RX[0], 290, "Route S1 · rank split", "r = 0 central value; r ≥ 1 d
 node("R1a", RX[0], 410, "r = 0: L(1) = Ω·|Sha|·∏c_p / |tors|²", "the shot closes it by simp", "open", "open",
      decl="(S1 branch hr)", receipt="", date="open",
      note="This is BSD at rank zero. simp cannot prove it.", frontier=True)
-node("R1b", RX[0], 530, "Coeff = L⁽ʳ⁾(1)/r!", "meromorphicTrailingCoeffAt_eq_iteratedDeriv", "open", "open",
-     decl="AnalyticAt.meromorphicTrailingCoeffAt_eq_iteratedDeriv (assumed)", receipt="name not found in openai/math", date="open",
-     note="True Taylor fact, small; still needs a declaration.")
+node("R1b", RX[0], 530, "Coeff = L⁽ʳ⁾(1)/r!", "trailing_eq_iteratedDeriv + bsd_limit_iff_derivative", "jared", "closed",
+     decl="Q4aProof.trailing_eq_iteratedDeriv, Q4aProof.bsd_limit_iff_derivative (RS57a/b; banked alone as LimitLane.*)",
+     receipt=EV21 + "logs/limit_lane.log: [propext, Classical.choice, Quot.sound] (0 errors, 30 s, Mathlib d13f23b7)",
+     date="2026-12-22",
+     note="For an entire L with a zero of exact order r at 1, the trailing coefficient is L⁽ʳ⁾(1)/r!, and the frozen "
+          "limit (s-1)^(-r)·L(s) → c is equivalent to L⁽ʳ⁾(1)/r! = c. Fired standalone from graph/limit_lane.lean.")
 node("R1c", RX[0], 650, "L⁽ʳ⁾(1)/r! = Ω·Reg·|Sha|·∏c_p/|tors|²", "S1 ends with hlim.trans rfl", "open", "open",
      decl="(S1 final line)", receipt="", date="open", note="The rank ≥ 1 leading-term identity itself.", frontier=True)
 edge("C4", "R1"); edge("R1", "R1a"); edge("R1", "R1b"); edge("R1b", "R1c")
@@ -218,9 +221,12 @@ edge("R1a", "R1a0"); edge("R1a", "R1a5")
 
 node("R2", RX[1], 290, "Route S2 · p-parts", "needs every factor > 0; ratio in ℚ; all p-adic valuations 0", "open", "open",
      decl="S2_fullBSD_Q.lean", receipt=EV21 + "S2_fullBSD_Q.lean", date="2026-12-21")
-node("R2a", RX[1], 410, "Coefficient is real", "L(s̄) = conj L(s)", "open", "open",
-     decl="meromorphicTrailingCoeffAt_im_eq_zero_of_conj (assumed)", receipt="no declaration found", date="open",
-     note="Small: aₙ ∈ ℤ plus identity theorem.")
+node("R2a", RX[1], 410, "Coefficient is real", "L(s̄) = conj L(s)", "jared", "closed",
+     decl="Q4aProof.iteratedDeriv_real_of_LSeries (+ conj_symm_of_LSeries, iteratedDeriv_real; RS57a/b; banked alone as LimitLane.*)",
+     receipt=EV21 + "logs/limit_lane.log: [propext, Classical.choice, Quot.sound] (0 errors, 30 s, Mathlib d13f23b7)",
+     date="2026-12-22",
+     note="An entire L that agrees with an integer-coefficient L-series on Re s > 3/2 has every iterated derivative "
+          "real at s = 1, so L⁽ʳ⁾(1)/r! is a real number. Fired standalone from graph/limit_lane.lean.")
 node("R2b", RX[1], 530, "c / (Ω·Reg) ∈ ℚ", "leadingCoeff_div_bsdQuotient_rat", "open", "open",
      decl="WeierstrassCurve.Affine.Rat.leadingCoeff_div_bsdQuotient_rat (assumed)", receipt="name not in openai/math (code search)",
      date="open", note="Known classically only at rank ≤ 1 (Manin–Drinfeld; Gross–Zagier). STATE 2026-12-21 17:59 (logs/K11, real environment, whole proof 11 errors all named): every rank's leading coefficient is kernel-written as a cofactor value g(1) (L = (z-1)^r g near 1); rank 2 additionally reduced through graph/R2_twist_decoupling.lean (0 errors) so the ONLY rank-2 input left is M8b2c_twisted_higher_GZ: L''(E_K,1) = c·Ω·Reg·L(E^D,1), c ∈ ℚ. Still open (no standard-axiom receipt).", frontier=True)

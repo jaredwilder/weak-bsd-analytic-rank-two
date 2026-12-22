@@ -1,7 +1,7 @@
 MSL_DIALECT v2.2
 MSL_PROFILE MSL-F
-NODE ROUTE round 14 hypothesis-free arithmetic pieces E34/E41 ; batch12 receipts
-LEAN_RESULT batch12 see batch12.log
-WORLD_RESULT P1 c=2 E34,E41 ; Omega34=Gamma(1/4)^2/sqrt(68 pi) ; Omega41=Gamma(1/4)^2/(2 sqrt(82 pi)) RECEIPT gp-local
-NODE WALL leading_ratio_rational_every_rank OPEN ; no hypothesis-free route
-NEXT_MOVE round 15
+WORLD_RESULT box stack build FAILED disk full 40G/40G ; .lake/build 23G ; oai-stack.DONE never written RECEIPT disk.log
+NODE HOLD close HELD.lean unfired ; coordinator order no other shots
+REQUEST KIND COMPUTE box with 80G+ disk ; rerun campaign_box_stack.sh
+NODE WALL leading_ratio_rational_every_rank E34 OPEN
+NEXT_MOVE on stack : fire HELD.lean once
