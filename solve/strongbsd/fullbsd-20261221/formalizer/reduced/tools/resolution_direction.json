@@ -1,0 +1,266 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\resolution_direction.py",
+    "bsd-rank0-manin-drinfeld",
+    "--json"
+  ],
+  "output_tail": "      \"resolution_chars\": 288,\n      \"agrees\": false\n    },\n    {\n      \"problem\": \"1191\",\n      \"db_state\": \"open\",\n      \"db_bucket\": \"OPEN\",\n      \"prose_guess\": \"NO_MARKERS\",\n      \"prose_score\": 0,\n      \"prose_hits\": {},\n      \"resolution_chars\": 549,\n      \"agrees\": false\n    }\n  ],\n  \"unreadable_pages\": [],\n  \"agree\": 10,\n  \"disagree\": 8\n}",
+  "parsed": {
+    "agree": 10,
+    "db_rows": 1217,
+    "db_sha256": "c741a71d71ff1ae0a7d9fbeeba42caa80aa0fad1efb561c805726746cc314983",
+    "disagree": 8,
+    "malformed_db_rows": [],
+    "problems": [
+      {
+        "agrees": false,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "77",
+        "prose_guess": "NO_MARKERS",
+        "prose_hits": {},
+        "prose_score": 0,
+        "resolution_chars": 2314
+      },
+      {
+        "agrees": true,
+        "db_bucket": "DISPROVED",
+        "db_state": "disproved",
+        "problem": "92",
+        "prose_guess": "DISPROVED",
+        "prose_hits": {
+          "DISPROVED": [
+            "\\bdisprov(?:ed|es|al|ing)\\b x1",
+            "\\bdisproof\\b x1",
+            "\\bcounterexample\\b x1"
+          ]
+        },
+        "prose_score": 5,
+        "resolution_chars": 893
+      },
+      {
+        "agrees": true,
+        "db_bucket": "PROVED",
+        "db_state": "solved",
+        "problem": "136",
+        "prose_guess": "PROVED",
+        "prose_hits": {
+          "PROVED": [
+            "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+          ]
+        },
+        "prose_score": 2,
+        "resolution_chars": 364
+      },
+      {
+        "agrees": true,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "146",
+        "prose_guess": "OPEN",
+        "prose_hits": {
+          "OPEN": [
+            "\\bconjectur(?:ed|e[ds]?)\\b x2"
+          ]
+        },
+        "prose_score": 2,
+        "resolution_chars": 418
+      },
+      {
+        "agrees": true,
+        "db_bucket": "PROVED",
+        "db_state": "proved",
+        "problem": "157",
+        "prose_guess": "PROVED",
+        "prose_hits": {
+          "PROVED": [
+            "^yes[,.] x1"
+          ]
+        },
+        "prose_score": 2,
+        "resolution_chars": 37
+      },
+      {
+        "agrees": false,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "161",
+        "prose_guess": "AMBIGUOUS",
+        "prose_hits": {
+          "OPEN": [
+            "\\bconjectur(?:ed|e[ds]?)\\b x2"
+          ],
+          "PROVED": [
+            "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+          ]
+        },
+        "prose_score": 2,
+        "resolution_chars": 1127
+      },
+      {
+        "agrees": false,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "165",
+        "prose_guess": "PROVED",
+        "prose_hits": {
+          "PROVED": [
+            "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1",
+            "\\bwas prov(?:ed|en)\\b x1"
+          ]
+        },
+        "prose_score": 4,
+        "resolution_chars": 998
+      },
+      {
+        "agrees": true,
+        "db_bucket": "PROVED",
+        "db_state": "proved",
+        "problem": "182",
+        "prose_guess": "PROVED",
+        "prose_hits": {
+          "PROVED": [
+            "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+          ]
+        },
+        "prose_score": 2,
+        "resolution_chars": 903
+      },
+      {
+        "agrees": true,
+        "db_bucket": "PROVED",
+        "db_state": "proved",
+        "problem": "339",
+        "prose_guess": "PROVED",
+        "prose_hits": {
+          "PROVED": [
+            "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+          ]
+        },
+        "prose_score": 2,
+        "resolution_chars": 347
+      },
+      {
+        "agrees": true,
+        "db_bucket": "PROVED",
+        "db_state": "proved",
+        "problem": "444",
+        "prose_guess": "PROVED",
+        "prose_hits": {
+          "PROVED": [
+            "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1",
+            "\\bthe answer is yes\\b x1"
+          ]
+        },
+        "prose_score": 4,
+        "resolution_chars": 73
+      },
+      {
+        "agrees": true,
+        "db_bucket": "DISPROVED",
+        "db_state": "disproved",
+        "problem": "449",
+        "prose_guess": "DISPROVED",
+        "prose_hits": {
+          "DISPROVED": [
+            "\\bthis is false\\b x1",
+            "\\bis false\\b x1"
+          ]
+        },
+        "prose_score": 4,
+        "resolution_chars": 554
+      },
+      {
+        "agrees": true,
+        "db_bucket": "PROVED",
+        "db_state": "proved",
+        "problem": "466",
+        "prose_guess": "PROVED",
+        "prose_hits": {
+          "PROVED": [
+            "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+          ]
+        },
+        "prose_score": 2,
+        "resolution_chars": 292
+      },
+      {
+        "agrees": false,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "500",
+        "prose_guess": "NO_MARKERS",
+        "prose_hits": {},
+        "prose_score": 0,
+        "resolution_chars": 528
+      },
+      {
+        "agrees": false,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "601",
+        "prose_guess": "NO_MARKERS",
+        "prose_hits": {},
+        "prose_score": 0,
+        "resolution_chars": 350
+      },
+      {
+        "agrees": false,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "604",
+        "prose_guess": "DISPROVED",
+        "prose_hits": {
+          "DISPROVED": [
+            "\\bdisprov(?:ed|es|al|ing)\\b x1"
+          ]
+        },
+        "prose_score": 2,
+        "resolution_chars": 1192
+      },
+      {
+        "agrees": true,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "687",
+        "prose_guess": "OPEN",
+        "prose_hits": {
+          "OPEN": [
+            "\\bconjectur(?:ed|e[ds]?)\\b x1"
+          ]
+        },
+        "prose_score": 1,
+        "resolution_chars": 982
+      },
+      {
+        "agrees": false,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "712",
+        "prose_guess": "NO_MARKERS",
+        "prose_hits": {},
+        "prose_score": 0,
+        "resolution_chars": 288
+      },
+      {
+        "agrees": false,
+        "db_bucket": "OPEN",
+        "db_state": "open",
+        "problem": "1191",
+        "prose_guess": "NO_MARKERS",
+        "prose_hits": {},
+        "prose_score": 0,
+        "resolution_chars": 549
+      }
+    ],
+    "unreadable_pages": []
+  },
+  "purpose": "separate question and resolution",
+  "returncode": 0,
+  "role": "separate question from positive/negative resolution",
+  "seconds": 1.066,
+  "stage": "source",
+  "status": "PASS",
+  "tool": "resolution_direction.py"
+}

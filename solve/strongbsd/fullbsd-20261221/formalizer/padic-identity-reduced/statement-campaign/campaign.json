@@ -1,0 +1,142 @@
+{
+  "campaign_id": "formalize-9f9d14f433ee",
+  "created_at": "2026-12-22T19:51:57Z",
+  "discovery": {
+    "candidates": [],
+    "frozen_answer": null,
+    "status": "NOT_REQUIRED"
+  },
+  "final_receipt": null,
+  "kbk_promotions": [],
+  "nodes": {
+    "n002-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:51:57Z",
+      "deps": [],
+      "id": "n002-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1250,
+          "graph_node": "n002-lemma",
+          "kind": "source-node",
+          "sha256": "bf022909ec705f4f26d5d33b7aadcdb026dcb1b43534be343a128aa986d01c7b",
+          "start": 984
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:val} Two positive rationals with equal $p$-adic valuation at every prime $p$ are equal; so $t = q(E)$ (Definition~\\ref{def:q}, Definition~\\ref{def:t}) is equivalent to $v_p(t) = v_p(q(E))$ for every prime $p$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-22T19:51:57Z"
+    },
+    "n003-proposition": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:51:57Z",
+      "deps": [],
+      "id": "n003-proposition",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1570,
+          "graph_node": "n003-proposition",
+          "kind": "source-node",
+          "sha256": "5fc6085969dff994948365191fa84c563f2c1f3e2e1e09de4475b822722db50d",
+          "start": 1252
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{prop:mc} For good ordinary $p$, the Iwasawa main conjecture for $E$ (Kato's divisibility with Skinner--Urban's converse) identifies $v_p$ of the $p$-adic leading term with $v_p(|\\text{Ш}(E)[p^\\infty]|\\prod c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2)$.",
+      "tags": [
+        "proposition"
+      ],
+      "updated_at": "2026-12-22T19:51:57Z"
+    },
+    "n004-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:51:57Z",
+      "deps": [],
+      "id": "n004-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1942,
+          "graph_node": "n004-lemma",
+          "kind": "source-node",
+          "sha256": "c2c26de9b3dd8075d26df375be40acf6cbd804a2742f9b560428f8fae2ecc3a1",
+          "start": 1572
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:cmp} At rank $0$ the $p$-adic and archimedean leading terms agree up to the Euler factor $(1-1/\\alpha_p)^2$, so $v_p(t) = v_p$ of the $p$-adic leading term (Definition~\\ref{def:t}); at rank $1$ the same holds by Perrin-Riou's $p$-adic Gross--Zagier formula and the nonvanishing of the $p$-adic height of the Heegner point.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-22T19:51:57Z"
+    },
+    "n005-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:51:57Z",
+      "deps": [
+        "n002-lemma",
+        "n003-proposition",
+        "n004-lemma"
+      ],
+      "id": "n005-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2168,
+          "graph_node": "n005-theorem",
+          "kind": "source-node",
+          "sha256": "728b005171a6ae108ad1d81459adde81a2f8770817730ddf55a10641e3f168f2",
+          "start": 1944
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{thm:main} For every $E/\\mathbb{Q}$ of rank $r$ with leading rational $t$ (Definition~\\ref{def:t}) and every prime $p$, $v_p(t) = v_p(q(E))$ (Definition~\\ref{def:q}).",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-22T19:51:57Z"
+    }
+  },
+  "problem": {
+    "authority_target": "FULL_FORMALIZATION",
+    "hard_mode": false,
+    "research_policy": {
+      "clean_room": false,
+      "knowledge_cutoff": null,
+      "rule": "Task-specific prior solutions may be consulted if provenance is recorded"
+    },
+    "sources": [],
+    "statement": "Faithfully formalize 4 target(s) from padic-identity-source.tex",
+    "statement_sha256": "78e9dd0ab42271dda48396bf094abe95852d5f23e0e2ed381b1f1ef9a4d04ef8"
+  },
+  "root_node": null,
+  "schema": "oracle.frontier-formalizer.v1",
+  "semantic_court": {
+    "accepted_at": null,
+    "accepted_candidate": null,
+    "candidates": {},
+    "min_reviews": 2
+  },
+  "updated_at": "2026-12-22T19:51:57Z"
+}

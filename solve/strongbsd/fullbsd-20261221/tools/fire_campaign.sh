@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fire whole-proof shots on the campaign box (ssh2:14146, /root/oai/lean) once the proof's imports are built there.
+# Fire whole-proof shots on the campaign box (ssh6:15138 instance 67380529; was ssh2:14146, /root/oai/lean) once the proof's imports are built there.
 # Usage: bash rs37/fire_campaign.sh [--wait-min N] [--par K] A.lean [B.lean ...]   (run from solve-strongbsd-20261221/)
 # Writes logs/<stem>.log for each file; prints errors=<n>, secs=<s> and the named goals per file.
 # 12-22 /kbk process r1: (1) CONE GUARD - before firing, /root/job/cone_check.py checks all 15,745 cone oleans in
@@ -7,9 +7,10 @@
 #   /root/job/oai_direct_build.py first; (2) --par K fires K files at once; (3) every file is named literally in the
 #   command line so the combo hook counts each shot. Never touches any other box.
 set -u
+touch "$(dirname "$0")/../graph/BOX-HOLD"   # 12-22: every fire refreshes the hold so box_deadline never destroys a box in use
 KEY=~/.ssh/oracle_vast_ed25519
-SSH="ssh -q -i $KEY -o StrictHostKeyChecking=no -o ConnectTimeout=20 -p 14146 root@ssh2.vast.ai"
-SCP="scp -q -i $KEY -o StrictHostKeyChecking=no -P 14146"
+SSH="ssh -q -i $KEY -o StrictHostKeyChecking=no -o ConnectTimeout=20 -p 15138 root@ssh6.vast.ai"
+SCP="scp -q -i $KEY -o StrictHostKeyChecking=no -P 15138"
 WAIT=0
 PAR=1
 while [ $# -gt 0 ]; do
@@ -66,9 +67,9 @@ if [ "$PAR" -gt "$cap" ]; then echo "MEM CAP: --par $PAR -> $cap (${avail} GB av
 mkdir -p logs
 fire_one() {
   f="$1"; stem=$(basename "$f" .lean)
-  $SCP "$f" root@ssh2.vast.ai:/root/oai/lean/"$stem".lean || { echo "PUSH FAILED $f"; return; }
+  $SCP "$f" root@ssh6.vast.ai:/root/oai/lean/"$stem".lean || { echo "PUSH FAILED $f"; return; }
   $SSH "cd /root/oai/lean && export PATH=\$HOME/.elan/bin:\$PATH && s=\$(date +%s) && timeout 1800 lake env lean $stem.lean > /root/$stem.log 2>&1; echo EXIT \$? secs \$(( \$(date +%s) - s )) >> /root/$stem.log"
-  $SCP root@ssh2.vast.ai:/root/"$stem".log logs/"$stem".log
+  $SCP root@ssh6.vast.ai:/root/"$stem".log logs/"$stem".log
   {
     echo "== $f errors=$(grep -c ': error' logs/$stem.log) $(tail -1 logs/$stem.log)"
     grep -m1 ': error' logs/"$stem".log | cut -c1-240

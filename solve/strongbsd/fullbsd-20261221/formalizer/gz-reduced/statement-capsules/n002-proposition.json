@@ -1,0 +1,53 @@
+{
+  "declared_dependencies": [
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "sha256": "2089ea0dda96b947cb99e562dac3e756b56a4caa041ae342727d4c1370daf583",
+      "statement": "\\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$."
+    }
+  ],
+  "kind": "proposition",
+  "mathlib_grounding": [],
+  "node_id": "n002-proposition",
+  "output_contract": {
+    "declare": [
+      "assumptions_used",
+      "definitions_used",
+      "new_definitions_required",
+      "quantifier_scope",
+      "explanation"
+    ],
+    "must": [
+      "Bind every variable the source binds, with the same quantifier order.",
+      "Carry every hypothesis the source states, including standing assumptions.",
+      "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+      "Do not strengthen, weaken, or specialise the statement.",
+      "Return the proposition only. No proof, no tactic block."
+    ],
+    "want": "ONE Lean 4 proposition that means exactly this source statement"
+  },
+  "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+  "source_sha256": "c72b1c90c1a9276ef359c5172bd2f3be3d2480cc2e2336d701bb06970de58f58",
+  "source_span": [
+    937,
+    1185
+  ],
+  "source_statement": "\\label{prop:bfh} If $E$ has analytic rank $1$, there is $D$ as in Definition~\\ref{def:twist} satisfying the Heegner hypothesis with $L(E^D,1)\\neq0$ (Bump--Friedberg--Hoffstein; Murty--Murty).",
+  "vocabulary": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "sha256": "cc3e109c930576682d4320bb4bcfab7227f9c1f916d97596afd892e141b9af1e",
+      "statement": "\\label{ass:mod} Every elliptic curve over $\\mathbb{Q}$ and every quadratic twist of it is modular (OpenAI, ModularityTheorem.assembled).",
+      "term": "Modularity"
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "sha256": "2089ea0dda96b947cb99e562dac3e756b56a4caa041ae342727d4c1370daf583",
+      "statement": "\\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$.",
+      "term": "Twist and its field"
+    }
+  ]
+}

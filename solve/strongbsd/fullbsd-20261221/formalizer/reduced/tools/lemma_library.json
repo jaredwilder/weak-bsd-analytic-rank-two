@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py",
+    "--search",
+    "\\label{ass:mod} For every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \\in S_2(\\Gamma_0(N))$ with trivial character and $a_n(f) = a_n(E)$ for every $n \\ge 1$. (OpenAI, ModularityTheorem.assembled.) \\label{def:symbol} For cusps $\\alpha, \\beta \\in \\mathbb{P}^1(\\mathbb{Q})$ put $\\{\\alpha,\\beta\\}_f = 2\\pi i \\int_\\alpha^\\beta f(z)\\,dz$. \\label{def:lattice} $\\Lambda_f = \\{ \\{\\alpha, \\gamma\\alpha\\}_f : \\gamma \\in \\Gamma_0(N) \\}$, the periods of $f$ over closed paths on $X_0(N)$. \\label{lem:mellin} Under Assumption~\\ref{ass:mod}, $L(E,1) = L(f,1) = -\\{0, i\\infty\\}_f = 2\\pi \\int_0^\\infty f(iy)\\,dy$. Mellin transform of the $q$-expansion $f(iy) = \\sum a_n e^{-2\\pi n y}$ using Definition~\\ref{def:symbol}. \\label{lem:hecke} For a prime $p \\nmid N$, $(T_p - (p+1))\\{0, i\\infty\\} = \\sum_{k=0}^{p-1} \\{ k/p, 0 \\} + \\{0, i\\infty\\} - \\{p\\cdot 0, p\\cdot i\\infty\\}$, and every summand on the right is of the form $\\{\\alpha, \\gamma\\alpha\\}$ with $\\gamma \\in \\Gamma_0(N)$. \\label{lem:eigen} $T_p f = a_p(f) f$, so $(T_p - (p+1))$ acts on $\\{0,i\\infty\\}_f$ as multiplication by $a_p - p - 1$. \\label{prop:hasse} For a prime $p$ of good reduction, $p + 1 - a_p = \\#E(\\mathbb{F}_",
+    "--limit",
+    "12",
+    "--json"
+  ],
+  "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 655, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 640, in main\n    print(json.dumps(res, indent=1, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2203' in position 866: character maps to <undefined>",
+  "parsed": null,
+  "purpose": "retrieve verified lemma candidates",
+  "returncode": 1,
+  "role": "harvest and rank reusable verified lemmas",
+  "seconds": 0.214,
+  "stage": "retrieve",
+  "status": "FINDING",
+  "tool": "lemma_library.py"
+}

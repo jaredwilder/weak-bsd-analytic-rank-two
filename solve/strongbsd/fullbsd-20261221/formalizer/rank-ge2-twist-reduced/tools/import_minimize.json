@@ -1,0 +1,48 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\import_minimize.py",
+    "--file",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+    "--timeout",
+    "300.0",
+    "--budget",
+    "300.0"
+  ],
+  "output_tail": "    \"blocked\": true,\n    \"timedOut\": false,\n    \"reason\": \"these imports have no built olean reachable from this project: all (searched C:\\\\Users\\\\jared\\\\Local Sites\\\\woocommerce-enterprise\\\\oracle\\\\math\\\\EG411Formal, its .lake packages). Build them, or pass project=/extra_dirs= pointing at the checkout that has them built.\",\n    \"whyNotWsl\": \"not attempted: the missing modules are not Mathlib\",\n    \"ok\": false,\n    \"backend\": null,\n    \"project\": \"C:\\\\Users\\\\jared\\\\Local Sites\\\\woocommerce-enterprise\\\\oracle\\\\math\\\\EG411Formal\",\n    \"returncode\": null,\n    \"out\": \"\",\n    \"seconds\": 0.0,\n    \"narrow\": {\n      \"used\": false,\n      \"reason\": \"no bare `import Mathlib`\"\n    },\n    \"gated\": true\n  },\n  \"file\": \"oracle\\\\evidence\\\\solve-strongbsd-20261221\\\\ALC1c_fullBSD_Q.lean\"\n}",
+  "parsed": {
+    "detail": {
+      "backend": null,
+      "blocked": true,
+      "extraDirs": [],
+      "gated": true,
+      "narrow": {
+        "reason": "no bare `import Mathlib`",
+        "used": false
+      },
+      "needsMathlib": false,
+      "ok": false,
+      "out": "",
+      "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+      "reason": "these imports have no built olean reachable from this project: all (searched C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal, its .lake packages). Build them, or pass project=/extra_dirs= pointing at the checkout that has them built.",
+      "returncode": null,
+      "searchedProject": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+      "seconds": 0.0,
+      "timedOut": false,
+      "unresolvedImports": [
+        "all"
+      ],
+      "whyNotWsl": "not attempted: the missing modules are not Mathlib"
+    },
+    "file": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+    "verdict": "BLOCKED",
+    "why": "no Lean backend could run this file"
+  },
+  "purpose": "remove import search from the model",
+  "returncode": 1,
+  "role": "minimize imports after elaboration",
+  "seconds": 0.332,
+  "stage": "compress",
+  "status": "FINDING",
+  "tool": "import_minimize.py"
+}

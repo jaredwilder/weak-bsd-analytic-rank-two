@@ -1,0 +1,5015 @@
+{
+  "counts": {
+    "BLOCKED": 1,
+    "FINDING": 7,
+    "PASS": 10
+  },
+  "frozen_input_bytes": 262155,
+  "model_capsule_bytes": 8991,
+  "model_surface_ratio": 0.0343,
+  "records": [
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\statement_compiler.py",
+        "--graph",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-graph.json",
+        "--root",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\statement-campaign",
+        "--capsules",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\statement-capsules"
+      ],
+      "output_tail": "{\n  \"campaign\": \"oracle\\\\evidence\\\\solve-strongbsd-20261221\\\\formalizer\\\\padic-identity-reduced\\\\statement-campaign\",\n  \"targets\": 4,\n  \"supports\": 2\n}\ncapsules -> oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\statement-capsules",
+      "parsed": null,
+      "purpose": "turn graph nodes into source-bound proposition capsules",
+      "returncode": 0,
+      "role": "emit source-bound statement capsules",
+      "seconds": 0.287,
+      "stage": "assemble",
+      "status": "PASS",
+      "tool": "statement_compiler.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\citation_authors.py",
+        "bsd-padic-identity",
+        "--json"
+      ],
+      "output_tail": "        \"key\": \"Er80\",\n        \"cited\": true,\n        \"suffix_hint\": \"NONE\",\n        \"hint_evidence\": [],\n        \"suggested\": \"erdos\"\n      }\n    ],\n    \"findings\": [],\n    \"cited_keys\": [\n      \"HaRo66\",\n      \"Er80\"\n    ],\n    \"listed_keys\": [\n      \"Er80\",\n      \"HaRo66\"\n    ]\n  }\n]",
+      "parsed": [
+        {
+          "cited_keys": [
+            "Er88",
+            "CGMS23",
+            "GNNW24",
+            "BBCGHMST24",
+            "Er93"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "BBCGHMST24",
+            "CGMS23",
+            "Er88",
+            "Er93",
+            "GNNW24"
+          ],
+          "problem": "77",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "Er88",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P, Problems and results in combinatorial analysis and graph theory . Discrete Math. (1988), 81-92.",
+              "stem": "erdos",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_upper_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Campos, Marcelo and Griffiths, Simon and Morris, Robert and Sahasrabudhe, Julian",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "CGMS23",
+              "lean_legal": true,
+              "raw": "Campos, Marcelo and Griffiths, Simon and Morris, Robert and Sahasrabudhe, Julian, An exponential improvement for diagonal Ramsey . arXiv:2303.09521 (2023).",
+              "stem": "campos_griffiths_morris_sahasrabudhe",
+              "suffix_hint": "upper_bound",
+              "suggested": "campos_griffiths_morris_sahasrabudhe_upper_bound",
+              "surnames": [
+                "Campos",
+                "Griffiths",
+                "Morris",
+                "Sahasrabudhe"
+              ]
+            },
+            {
+              "authors_field": "Gupta, P. and Ndiaye, N. and Norin, S. and Wei, L.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "GNNW24",
+              "lean_legal": true,
+              "raw": "Gupta, P. and Ndiaye, N. and Norin, S. and Wei, L., Optimizing the CGMS upper bound on Ramsey numbers . arXiv:2407.19026 (2024).",
+              "stem": "gupta_ndiaye_norin_wei",
+              "suffix_hint": "upper_bound",
+              "suggested": "gupta_ndiaye_norin_wei_upper_bound",
+              "surnames": [
+                "Gupta",
+                "Ndiaye",
+                "Norin",
+                "Wei"
+              ]
+            },
+            {
+              "authors_field": "Balister, P. and Bollob\\'{a}s, B. and Campos, M. and Griffiths, S. and Hurley, E. and Morris, R. and Sahasrabudhe, J. and Tiba, M.",
+              "cited": true,
+              "flags": [
+                {
+                  "flag": "LONG_STEM",
+                  "kept": "bbcghmst",
+                  "raw": "66 chars over 8 surnames; short form from the citation key: bbcghmst",
+                  "why": "offered as an alternative, not substituted"
+                }
+              ],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "BBCGHMST24",
+              "lean_legal": true,
+              "raw": "Balister, P. and Bollob\\'{a}s, B. and Campos, M. and Griffiths, S. and Hurley, E. and Morris, R. and Sahasrabudhe, J. and Tiba, M., Upper bounds for multicolour Ramsey numbers . arXiv:2410.17197 (2024).",
+              "short_alt": "bbcghmst",
+              "stem": "balister_bollobas_campos_griffiths_hurley_morris_sahasrabudhe_tiba",
+              "suffix_hint": "upper_bound",
+              "suggested": "balister_bollobas_campos_griffiths_hurley_morris_sahasrabudhe_tiba_upper_bound",
+              "surnames": [
+                "Balister",
+                "Bollobas",
+                "Campos",
+                "Griffiths",
+                "Hurley",
+                "Morris",
+                "Sahasrabudhe",
+                "Tiba"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Er93",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Some of my favorite solved and unsolved problems in graph theory . Quaestiones Math. (1993), 333-350.",
+              "stem": "erdos",
+              "suffix_hint": "NONE",
+              "suggested": "erdos",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "ErFi97",
+            "PaSh92",
+            "JJMT24"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "ErFi97",
+            "JJMT24",
+            "PaSh92"
+          ],
+          "problem": "92",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, Paul and Fishburn, Peter",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\(",
+                "upper:\\\\ll\\b"
+              ],
+              "key": "ErFi97",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul and Fishburn, Peter, Minimum planar sets with maximum equidistance counts . Comput. Geom. (1997), 207--218.",
+              "stem": "erdos_fishburn",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_fishburn_upper_bound",
+              "surnames": [
+                "Erdos",
+                "Fishburn"
+              ]
+            },
+            {
+              "authors_field": "Pach, J\\'{a}nos and Sharir, Micha",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\("
+              ],
+              "key": "PaSh92",
+              "lean_legal": true,
+              "raw": "Pach, J\\'{a}nos and Sharir, Micha, Repeated angles in the plane and related problems . J. Combin. Theory Ser. A (1992), 12--22.",
+              "stem": "pach_sharir",
+              "suffix_hint": "upper_bound",
+              "suggested": "pach_sharir_upper_bound",
+              "surnames": [
+                "Pach",
+                "Sharir"
+              ]
+            },
+            {
+              "authors_field": "B. Janzer, O. Janzer, A. Methuku, and G. Tardos",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b"
+              ],
+              "key": "JJMT24",
+              "lean_legal": true,
+              "raw": "B. Janzer, O. Janzer, A. Methuku, and G. Tardos, Tight bounds for intersection-reverse sequences, edge-ordered graphs and applications . arXiv:2411.07188 (2024).",
+              "stem": "janzer_methuku_tardos",
+              "suffix_hint": "upper_bound",
+              "suggested": "janzer_methuku_tardos_upper_bound",
+              "surnames": [
+                "Janzer",
+                "Janzer",
+                "Methuku",
+                "Tardos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "BCDP22",
+            "JoMu22"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "BCDP22",
+            "JoMu22"
+          ],
+          "problem": "136",
+          "rows": [
+            {
+              "authors_field": "Bennett, P. and Cushman, R. and Dudek, A. and Pralat, P.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "BCDP22",
+              "lean_legal": true,
+              "raw": "Bennett, P. and Cushman, R. and Dudek, A. and Pralat, P., The Erd\\H{o}s-Gy\\'{a}rf\\'{a}s function $f(n,4,5)=\\frac{5}{6}n+o(n)$ - so Gy\\'{a}rf\\'{a}s was right . arXiv:2207.02920 (2022).",
+              "stem": "bennett_cushman_dudek_pralat",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "bennett_cushman_dudek_pralat",
+              "surnames": [
+                "Bennett",
+                "Cushman",
+                "Dudek",
+                "Pralat"
+              ]
+            },
+            {
+              "authors_field": "Joos, F. and Mubayi, D.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "JoMu22",
+              "lean_legal": true,
+              "raw": "Joos, F. and Mubayi, D., Ramsey theory constructions from hypergraph matchings . arXiv:2208.12563 (2022).",
+              "stem": "joos_mubayi",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "joos_mubayi",
+              "surnames": [
+                "Joos",
+                "Mubayi"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "ErSi84",
+            "AKS03"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "AKS03",
+            "ErSi84"
+          ],
+          "problem": "146",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P. and Simonovits, M.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b"
+              ],
+              "key": "ErSi84",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P. and Simonovits, M., Cube-supersaturated graphs and related problems . Progress in graph theory (Waterloo, Ont., 1982) (1984), 203-218.",
+              "stem": "erdos_simonovits",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_simonovits_upper_bound",
+              "surnames": [
+                "Erdos",
+                "Simonovits"
+              ]
+            },
+            {
+              "authors_field": "Alon, Noga and Krivelevich, Michael and Sudakov, Benny",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b"
+              ],
+              "key": "AKS03",
+              "lean_legal": true,
+              "raw": "Alon, Noga and Krivelevich, Michael and Sudakov, Benny, Tur\\'{a}n numbers of bipartite graphs and related Ramsey-type questions . Combin. Probab. Comput. (2003), 477-494.",
+              "stem": "alon_krivelevich_sudakov",
+              "suffix_hint": "upper_bound",
+              "suggested": "alon_krivelevich_sudakov_upper_bound",
+              "surnames": [
+                "Alon",
+                "Krivelevich",
+                "Sudakov"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Pi23"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Pi23"
+          ],
+          "problem": "157",
+          "rows": [
+            {
+              "authors_field": "Pilatte, C.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Pi23",
+              "lean_legal": true,
+              "raw": "Pilatte, C., A solution to the Erd\\H{o}s-S\\'{a}rk\\\"{o}zy-S\\'{o}s problem on asymptotic Sidon bases of order 3 . arXiv:2303.09659 (2023).",
+              "stem": "pilatte",
+              "suffix_hint": "NONE",
+              "suggested": "pilatte",
+              "surnames": [
+                "Pilatte"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Er90b",
+            "CFS11"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "CFS11",
+            "Er90b"
+          ],
+          "problem": "161",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "Er90b",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Problems and results on graphs and hypergraphs: similarities and differences . Mathematics of Ramsey theory (1990), 12-28.",
+              "stem": "erdos",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_upper_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Conlon, David and Fox, Jacob and Sudakov, Benny",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "CFS11",
+              "lean_legal": true,
+              "raw": "Conlon, David and Fox, Jacob and Sudakov, Benny, Large almost monochromatic subsets in hypergraphs . Israel J. Math. (2011), 423--432.",
+              "stem": "conlon_fox_sudakov",
+              "suffix_hint": "lower_bound",
+              "suggested": "conlon_fox_sudakov_lower_bound",
+              "surnames": [
+                "Conlon",
+                "Fox",
+                "Sudakov"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Ki95",
+            "Sh83",
+            "AKS80",
+            "BoKe21",
+            "PGM20",
+            "CJMS25",
+            "HHKP25"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "AKS80",
+            "BoKe21",
+            "CJMS25",
+            "HHKP25",
+            "Ki95",
+            "PGM20",
+            "Sh83"
+          ],
+          "problem": "165",
+          "rows": [
+            {
+              "authors_field": "Kim, J. H.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "Ki95",
+              "lean_legal": true,
+              "raw": "Kim, J. H., The Ramsey number $R(3,t)$ has order of magnitude $t^2/\\log t$ . Random Structures and Algorithms (1995), 173-207.",
+              "stem": "kim",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "kim",
+              "surnames": [
+                "Kim"
+              ]
+            },
+            {
+              "authors_field": "Shearer J.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "Sh83",
+              "lean_legal": true,
+              "raw": "Shearer J., A note on the independence number of triangle-free graphs . Discrete Math. (1983), 83-87.",
+              "stem": "shearer",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "shearer",
+              "surnames": [
+                "Shearer"
+              ]
+            },
+            {
+              "authors_field": "Ajtai, Mikl\\'{o}s and Koml\\'{o}s, J\\'{a}nos and Szemer\\'{e}di, Endre",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "AKS80",
+              "lean_legal": true,
+              "raw": "Ajtai, Mikl\\'{o}s and Koml\\'{o}s, J\\'{a}nos and Szemer\\'{e}di, Endre, A note on Ramsey numbers . J. Combin. Theory Ser. A (1980), 354-360.",
+              "stem": "ajtai_komlos_szemeredi",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "ajtai_komlos_szemeredi",
+              "surnames": [
+                "Ajtai",
+                "Komlos",
+                "Szemeredi"
+              ]
+            },
+            {
+              "authors_field": "Bohman, Tom and Keevash, Peter",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "BoKe21",
+              "lean_legal": true,
+              "raw": "Bohman, Tom and Keevash, Peter, Dynamic concentration of the triangle-free process . Random Structures Algorithms (2021), 221-293.",
+              "stem": "bohman_keevash",
+              "suffix_hint": "lower_bound",
+              "suggested": "bohman_keevash_lower_bound",
+              "surnames": [
+                "Bohman",
+                "Keevash"
+              ]
+            },
+            {
+              "authors_field": "Fiz Pontiveros, Gonzalo and Griffiths, Simon and Morris, Robert",
+              "cited": true,
+              "flags": [
+                {
+                  "flag": "COMPOUND_SURNAME_TRUNCATED",
+                  "kept": "Pontiveros",
+                  "raw": "Fiz Pontiveros",
+                  "why": "a multi-word surname is reduced to its last word for the stem; the full form is kept here so the choice is visible"
+                }
+              ],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "PGM20",
+              "lean_legal": true,
+              "raw": "Fiz Pontiveros, Gonzalo and Griffiths, Simon and Morris, Robert, The triangle-free process and the Ramsey number $R(3,k)$ . Mem. Amer. Math. Soc. (2020), v+125.",
+              "stem": "pontiveros_griffiths_morris",
+              "suffix_hint": "lower_bound",
+              "suggested": "pontiveros_griffiths_morris_lower_bound",
+              "surnames": [
+                "Pontiveros",
+                "Griffiths",
+                "Morris"
+              ]
+            },
+            {
+              "authors_field": "M. Campos, M. Jenssen, M. Michelen, and J. Sahasrabudhe",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "CJMS25",
+              "lean_legal": true,
+              "raw": "M. Campos, M. Jenssen, M. Michelen, and J. Sahasrabudhe, A new lower bound for the Ramsey numbers $R(3,k)$ . arXiv:2505.13371 (2025).",
+              "stem": "campos_jenssen_michelen_sahasrabudhe",
+              "suffix_hint": "lower_bound",
+              "suggested": "campos_jenssen_michelen_sahasrabudhe_lower_bound",
+              "surnames": [
+                "Campos",
+                "Jenssen",
+                "Michelen",
+                "Sahasrabudhe"
+              ]
+            },
+            {
+              "authors_field": "Z. Hefty, P. Horn, D. King, and F. Pfender",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "HHKP25",
+              "lean_legal": true,
+              "raw": "Z. Hefty, P. Horn, D. King, and F. Pfender, Improving $R(3,k)$ in just two bites . arXiv:2510.19718 (2025).",
+              "stem": "hefty_horn_king_pfender",
+              "suffix_hint": "lower_bound",
+              "suggested": "hefty_horn_king_pfender_lower_bound",
+              "surnames": [
+                "Hefty",
+                "Horn",
+                "King",
+                "Pfender"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Er78",
+            "JaSu23",
+            "CJMM24b",
+            "PRS95",
+            "Er75"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "CJMM24b",
+            "Er75",
+            "Er78",
+            "JaSu23",
+            "PRS95"
+          ],
+          "problem": "182",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\("
+              ],
+              "key": "Er78",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Problems and results in combinatorial analysis and combinatorial number theory . Proceedings of the Ninth Southeastern Conference on Combinatorics, Graph Theory, and Computing (Florida Atlantic Univ., Boca Raton, Fla., 1978",
+              "stem": "erdos",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_upper_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Janzer, Oliver and Sudakov, Benny",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\(",
+                "lower:\\bat least\\b"
+              ],
+              "key": "JaSu23",
+              "lean_legal": true,
+              "raw": "Janzer, Oliver and Sudakov, Benny, Resolution of the {E}rd\\H{o}s-Sauer problem on regular subgraphs . Forum Math. Pi (2023), Paper No. e19, 13.",
+              "stem": "janzer_sudakov",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "janzer_sudakov",
+              "surnames": [
+                "Janzer",
+                "Sudakov"
+              ]
+            },
+            {
+              "authors_field": "D. Chakraborti, O. Janzer, A. Methuku, and R. Montgomery",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "lower:\\bat least\\b"
+              ],
+              "key": "CJMM24b",
+              "lean_legal": true,
+              "raw": "D. Chakraborti, O. Janzer, A. Methuku, and R. Montgomery, Regular subgraphs at every density . arXiv:2411.11785 (2024).",
+              "stem": "chakraborti_janzer_methuku_montgomery",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "chakraborti_janzer_methuku_montgomery",
+              "surnames": [
+                "Chakraborti",
+                "Janzer",
+                "Methuku",
+                "Montgomery"
+              ]
+            },
+            {
+              "authors_field": "Pyber, L. and R\\\"{o}dl, V. and Szemer\\'{e}di, E.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b"
+              ],
+              "key": "PRS95",
+              "lean_legal": true,
+              "raw": "Pyber, L. and R\\\"{o}dl, V. and Szemer\\'{e}di, E., Dense subgraphs without 3-regular subgraphs . Journal of Combinatorial Theory, Series B (1995), 41-54.",
+              "stem": "pyber_rodl_szemeredi",
+              "suffix_hint": "upper_bound",
+              "suggested": "pyber_rodl_szemeredi_upper_bound",
+              "surnames": [
+                "Pyber",
+                "Rodl",
+                "Szemeredi"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, P.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\\\ll\\b"
+              ],
+              "key": "Er75",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P., Some recent progress on extremal problems in graph theory . Congr. Numer. (1975), 3-14.",
+              "stem": "erdos",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_upper_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "HHP03"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "HHP03"
+          ],
+          "problem": "339",
+          "rows": [
+            {
+              "authors_field": "Hegyv\\'{a}ri, N. and Hennecart, F. and Plagne, A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "HHP03",
+              "lean_legal": true,
+              "raw": "Hegyv\\'{a}ri, N. and Hennecart, F. and Plagne, A., A proof of two {E}rd\\H{o}s' conjectures on restricted addition and further results . J. Reine Angew. Math. (2003), 199--220.",
+              "stem": "hegyvari_hennecart_plagne",
+              "suffix_hint": "NONE",
+              "suggested": "hegyvari_hennecart_plagne",
+              "surnames": [
+                "Hegyvari",
+                "Hennecart",
+                "Plagne"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "ErSa80"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "ErSa80"
+          ],
+          "problem": "444",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P. and S\\'{a}rk\\\"{o}zy, A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "ErSa80",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P. and S\\'{a}rk\\\"{o}zy, A., Some asymptotic formulas on generalized divisor functions. IV . Studia Sci. Math. Hungar. (1980), 467-479.",
+              "stem": "erdos_sarkozy",
+              "suffix_hint": "NONE",
+              "suggested": "erdos_sarkozy",
+              "surnames": [
+                "Erdos",
+                "Sarkozy"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "HaTe88"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "HaTe88"
+          ],
+          "problem": "449",
+          "rows": [
+            {
+              "authors_field": "Hall, Richard R. and Tenenbaum, G\\'{e}rald",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\bat least\\b"
+              ],
+              "key": "HaTe88",
+              "lean_legal": true,
+              "raw": "Hall, Richard R. and Tenenbaum, G\\'{e}rald, Divisors . (1988), xvi+167.",
+              "stem": "hall_tenenbaum",
+              "suffix_hint": "lower_bound",
+              "suggested": "hall_tenenbaum_lower_bound",
+              "surnames": [
+                "Hall",
+                "Tenenbaum"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Sa76"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Sa76"
+          ],
+          "problem": "466",
+          "rows": [
+            {
+              "authors_field": "S\\'{a}rk\\\"{o}zy, A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Sa76",
+              "lean_legal": true,
+              "raw": "S\\'{a}rk\\\"{o}zy, A., On distances near integers. I, II . Studia Sci. Math. Hungar. (1976), 37-50, 105-111.",
+              "stem": "sarkozy",
+              "suffix_hint": "NONE",
+              "suggested": "sarkozy",
+              "surnames": [
+                "Sarkozy"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Ra10"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Ra10"
+          ],
+          "problem": "500",
+          "rows": [
+            {
+              "authors_field": "Razborov, Alexander A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\("
+              ],
+              "key": "Ra10",
+              "lean_legal": true,
+              "raw": "Razborov, Alexander A., On 3-hypergraphs with forbidden 4-vertex configurations . SIAM J. Discrete Math. (2010), 946-963.",
+              "stem": "razborov",
+              "suffix_hint": "upper_bound",
+              "suggested": "razborov_upper_bound",
+              "surnames": [
+                "Razborov"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "EHM70",
+            "Er82e",
+            "La90"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "EHM70",
+            "Er82e",
+            "La90"
+          ],
+          "problem": "601",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P. and Hajnal, A. and Milner, E. C.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\Omega\\b"
+              ],
+              "key": "EHM70",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P. and Hajnal, A. and Milner, E. C., Set mappings and polarized partition relations . Combinatorial theory and its applications, I-III (Proc. Colloq., Balatonf\\\"{u}red, 1969) (1970), 327-363.",
+              "stem": "erdos_hajnal_milner",
+              "suffix_hint": "lower_bound",
+              "suggested": "erdos_hajnal_milner_lower_bound",
+              "surnames": [
+                "Erdos",
+                "Hajnal",
+                "Milner"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\Omega\\b"
+              ],
+              "key": "Er82e",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Some of my favourite problems which recently have been solved . (1982), 59--79.",
+              "stem": "erdos",
+              "suffix_hint": "lower_bound",
+              "suggested": "erdos_lower_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Larson, Jean A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\Omega\\b"
+              ],
+              "key": "La90",
+              "lean_legal": true,
+              "raw": "Larson, Jean A., Martin's axiom and ordinal graphs: large independent sets or infinite paths . Ann. Pure Appl. Logic (1990), 31-39.",
+              "stem": "larson",
+              "suffix_hint": "lower_bound",
+              "suggested": "larson_lower_bound",
+              "surnames": [
+                "Larson"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Er75f",
+            "Er97e",
+            "KaTa04"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Er75f",
+            "Er97e",
+            "KaTa04"
+          ],
+          "problem": "604",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\gg\\b"
+              ],
+              "key": "Er75f",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, On some problems of elementary and combinatorial geometry . Ann. Mat. Pura Appl. (4) (1975), 99-108.",
+              "stem": "erdos",
+              "suffix_hint": "lower_bound",
+              "suggested": "erdos_lower_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\gg\\b",
+                "lower:\\\\gg\\b"
+              ],
+              "key": "Er97e",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Some of my favourite unsolved problems . Math. Japon. (1997), 527-537.",
+              "stem": "erdos",
+              "suffix_hint": "lower_bound",
+              "suggested": "erdos_lower_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Katz, Nets Hawk and Tardos, G\\'{a}bor",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b"
+              ],
+              "key": "KaTa04",
+              "lean_legal": true,
+              "raw": "Katz, Nets Hawk and Tardos, G\\'{a}bor, A new entropy inequality for the Erd\\H{o}s distance problem . Towards a theory of geometric graphs (2004), 119-126.",
+              "stem": "katz_tardos",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "katz_tardos",
+              "surnames": [
+                "Katz",
+                "Tardos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Iw78",
+            "FGKMT18",
+            "Ra38",
+            "Er80"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Er80",
+            "FGKMT18",
+            "Iw78",
+            "Ra38"
+          ],
+          "problem": "687",
+          "rows": [
+            {
+              "authors_field": "Iwaniec, Henryk",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b"
+              ],
+              "key": "Iw78",
+              "lean_legal": true,
+              "raw": "Iwaniec, Henryk, On the problem of {J}acobsthal . Demonstratio Math. (1978), 225--231.",
+              "stem": "iwaniec",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "iwaniec",
+              "surnames": [
+                "Iwaniec"
+              ]
+            },
+            {
+              "authors_field": "Ford, Kevin and Green, Ben and Konyagin, Sergei and Maynard, James and Tao, Terence",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b"
+              ],
+              "key": "FGKMT18",
+              "lean_legal": true,
+              "raw": "Ford, Kevin and Green, Ben and Konyagin, Sergei and Maynard, James and Tao, Terence, Long gaps between primes . J. Amer. Math. Soc. (2018), 65-105.",
+              "stem": "ford_green_konyagin_maynard_tao",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "ford_green_konyagin_maynard_tao",
+              "surnames": [
+                "Ford",
+                "Green",
+                "Konyagin",
+                "Maynard",
+                "Tao"
+              ]
+            },
+            {
+              "authors_field": "Rankin, R. A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "Ra38",
+              "lean_legal": true,
+              "raw": "Rankin, R. A., The Difference between Consecutive Prime Numbers . J. London Math. Soc. (1938), 242-247.",
+              "stem": "rankin",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "rankin",
+              "surnames": [
+                "Rankin"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b",
+                "upper:\\bO\\("
+              ],
+              "key": "Er80",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, A survey of problems in combinatorial number theory . Ann. Discrete Math. (1980), 89-115.",
+              "stem": "erdos",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "erdos",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Er81"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Er81"
+          ],
+          "problem": "712",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Er81",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P., On the combinatorial problems which I would most like to see solved . Combinatorica (1981), 25-42.",
+              "stem": "erdos",
+              "suffix_hint": "NONE",
+              "suggested": "erdos",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "HaRo66",
+            "Er80"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Er80",
+            "HaRo66"
+          ],
+          "problem": "1191",
+          "rows": [
+            {
+              "authors_field": "Halberstam, H. and Roth, K. F.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "HaRo66",
+              "lean_legal": true,
+              "raw": "Halberstam, H. and Roth, K. F., Sequences. {V}ol. I . (1966), xx+291.",
+              "stem": "halberstam_roth",
+              "suffix_hint": "NONE",
+              "suggested": "halberstam_roth",
+              "surnames": [
+                "Halberstam",
+                "Roth"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Er80",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, A survey of problems in combinatorial number theory . Ann. Discrete Math. (1980), 89-115.",
+              "stem": "erdos",
+              "suffix_hint": "NONE",
+              "suggested": "erdos",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        }
+      ],
+      "purpose": "recover cited actors",
+      "returncode": 0,
+      "role": "recover cited mathematical actors",
+      "seconds": 0.41,
+      "stage": "source",
+      "status": "PASS",
+      "tool": "citation_authors.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\resolution_direction.py",
+        "bsd-padic-identity",
+        "--json"
+      ],
+      "output_tail": "      \"resolution_chars\": 288,\n      \"agrees\": false\n    },\n    {\n      \"problem\": \"1191\",\n      \"db_state\": \"open\",\n      \"db_bucket\": \"OPEN\",\n      \"prose_guess\": \"NO_MARKERS\",\n      \"prose_score\": 0,\n      \"prose_hits\": {},\n      \"resolution_chars\": 549,\n      \"agrees\": false\n    }\n  ],\n  \"unreadable_pages\": [],\n  \"agree\": 10,\n  \"disagree\": 8\n}",
+      "parsed": {
+        "agree": 10,
+        "db_rows": 1217,
+        "db_sha256": "c741a71d71ff1ae0a7d9fbeeba42caa80aa0fad1efb561c805726746cc314983",
+        "disagree": 8,
+        "malformed_db_rows": [],
+        "problems": [
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "77",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 2314
+          },
+          {
+            "agrees": true,
+            "db_bucket": "DISPROVED",
+            "db_state": "disproved",
+            "problem": "92",
+            "prose_guess": "DISPROVED",
+            "prose_hits": {
+              "DISPROVED": [
+                "\\bdisprov(?:ed|es|al|ing)\\b x1",
+                "\\bdisproof\\b x1",
+                "\\bcounterexample\\b x1"
+              ]
+            },
+            "prose_score": 5,
+            "resolution_chars": 893
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "solved",
+            "problem": "136",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 364
+          },
+          {
+            "agrees": true,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "146",
+            "prose_guess": "OPEN",
+            "prose_hits": {
+              "OPEN": [
+                "\\bconjectur(?:ed|e[ds]?)\\b x2"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 418
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "157",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "^yes[,.] x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 37
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "161",
+            "prose_guess": "AMBIGUOUS",
+            "prose_hits": {
+              "OPEN": [
+                "\\bconjectur(?:ed|e[ds]?)\\b x2"
+              ],
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 1127
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "165",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1",
+                "\\bwas prov(?:ed|en)\\b x1"
+              ]
+            },
+            "prose_score": 4,
+            "resolution_chars": 998
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "182",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 903
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "339",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 347
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "444",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1",
+                "\\bthe answer is yes\\b x1"
+              ]
+            },
+            "prose_score": 4,
+            "resolution_chars": 73
+          },
+          {
+            "agrees": true,
+            "db_bucket": "DISPROVED",
+            "db_state": "disproved",
+            "problem": "449",
+            "prose_guess": "DISPROVED",
+            "prose_hits": {
+              "DISPROVED": [
+                "\\bthis is false\\b x1",
+                "\\bis false\\b x1"
+              ]
+            },
+            "prose_score": 4,
+            "resolution_chars": 554
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "466",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 292
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "500",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 528
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "601",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 350
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "604",
+            "prose_guess": "DISPROVED",
+            "prose_hits": {
+              "DISPROVED": [
+                "\\bdisprov(?:ed|es|al|ing)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 1192
+          },
+          {
+            "agrees": true,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "687",
+            "prose_guess": "OPEN",
+            "prose_hits": {
+              "OPEN": [
+                "\\bconjectur(?:ed|e[ds]?)\\b x1"
+              ]
+            },
+            "prose_score": 1,
+            "resolution_chars": 982
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "712",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 288
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "1191",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 549
+          }
+        ],
+        "unreadable_pages": []
+      },
+      "purpose": "separate question and resolution",
+      "returncode": 0,
+      "role": "separate question from positive/negative resolution",
+      "seconds": 1.116,
+      "stage": "source",
+      "status": "PASS",
+      "tool": "resolution_direction.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\numeral_fidelity.py",
+        "--source",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-source.tex",
+        "--artifact",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--json",
+        "--quiet"
+      ],
+      "output_tail": "    \"value\": \"12\",\n    \"as_written\": [\n     \"12\"\n    ],\n    \"where\": \"lean\"\n   }\n  ],\n  \"STRUCTURAL\": [],\n  \"clean\": true,\n  \"counts\": {\n   \"source\": 3,\n   \"lean\": 10\n  },\n  \"artifact\": \"ALC1c_fullBSD_Q.lean\"\n }\n]\n\n1/1 artifacts clean",
+      "parsed": null,
+      "purpose": "remove numeral comparison from model review",
+      "returncode": 0,
+      "role": "compare every source numeral",
+      "seconds": 0.291,
+      "stage": "source",
+      "status": "PASS",
+      "tool": "numeral_fidelity.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quantifier_diff.py",
+        "--source",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-source.tex",
+        "--artifact",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--json",
+        "--quiet"
+      ],
+      "output_tail": "  \"lean\": {\n   \"quantifiers\": \"AAAAAAAAEAAAEEAAAAAAAAAEAAAAAAAAAAAEAAAEAAAEAAAAAAEAEAAAEAAAAAAAAAAAAAEAAAAAAAAAAEEAAAAAAAAEAAAAEAAAAAAAAAAEAAEAAAAAAAAAAEAAAEEAAAAAAAAAAAAAAAAAAAAEAAAEAAAEAEAAAAAAAAAAEEAAAEAAEEAEAAAAAAAAAEEAAEAAAEAEAAEAAAEEAEAAAAAEAAAAEAAAAAEAEAEAAAAAAAAAEAAAEAEEAAAAAAEAEEAAEAEAEEAEAAEAAAAAAEAAEEAEAAAAEAAAAAAAAAAAEAEEAAAAAEAAEAAEAEAEAAAAEAAEAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAEEAAAEEAAEEEEEEEEEEEEEEAAAA\",\n   \"alternation\": \"AEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEA\",\n   \"iff\": true,\n   \"strict\": 337,\n   \"nonstrict\": 160\n  },\n  \"alternation\": \"CONTAINED\",\n  \"iff\": \"ADDED\",\n  \"strictness\": \"PARTIAL\",\n  \"findings\": [],\n  \"declined\": [],\n  \"clean\": true,\n  \"artifact\": \"ALC1c_fullBSD_Q.lean\"\n }\n]\n\n1/1 artifacts clean   alternation {'CONTAINED': 1}",
+      "parsed": null,
+      "purpose": "remove binder-shape comparison from model review",
+      "returncode": 0,
+      "role": "compare source and Lean binder structure",
+      "seconds": 0.15,
+      "stage": "source",
+      "status": "PASS",
+      "tool": "quantifier_diff.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\standing_assumptions.py",
+        "--source",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-source.tex",
+        "--artifact",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--quiet"
+      ],
+      "output_tail": "1/1 artifacts clean   {'MISSING': 0, 'ADDRESSED': 0, 'NOT_IN_SCOPE': 0, 'LOCAL_SCOPE': 0, 'UNCHECKABLE': 0}",
+      "parsed": null,
+      "purpose": "recover prose-scoped assumptions",
+      "returncode": 0,
+      "role": "recover prose-scoped hypotheses",
+      "seconds": 0.151,
+      "stage": "source",
+      "status": "PASS",
+      "tool": "standing_assumptions.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\house_style.py",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean"
+      ],
+      "output_tail": "FAIL  ALC1c_fullBSD_Q.lean               claims=149 proved=150 cats=-\n        [material] CATEGORY_TAG\n\n0/1 pass",
+      "parsed": null,
+      "purpose": "assemble source quote/category/control structure",
+      "returncode": 2,
+      "role": "recover missing authored structure",
+      "seconds": 0.116,
+      "stage": "assemble",
+      "status": "FINDING",
+      "tool": "house_style.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\trap_lint.py",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean"
+      ],
+      "output_tail": "1/1 clean",
+      "parsed": null,
+      "purpose": "attack known semantic misformalizations",
+      "returncode": 0,
+      "role": "detect known semantic misformalizations",
+      "seconds": 0.15,
+      "stage": "attack",
+      "status": "PASS",
+      "tool": "trap_lint.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--json"
+      ],
+      "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py\", line 613, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quality_vector.py\", line 585, in main\n    print(json.dumps(vecs[0], indent=2, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u211a' in position 1877: character maps to <undefined>",
+      "parsed": null,
+      "purpose": "measure the artifact without a model",
+      "returncode": 1,
+      "role": "quantify artifact improvement",
+      "seconds": 0.231,
+      "stage": "measure",
+      "status": "FINDING",
+      "tool": "quality_vector.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\kbk\\engine\\lean_bridge.py",
+        "--file",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean"
+      ],
+      "output_tail": "   \"runner\": \"formal_verification\",\n   \"expectedReceipts\": [\n    \"oracle.run.v1:lean:verify,oracle/evidence/solve-strongbsd-20261221/ALC1c_fullBSD_Q.lean with status VERIFIED and a non-empty axioms list\",\n    \"the kernel's own `depends on axioms: [...]` line in the run output\"\n   ],\n   \"passCriteria\": \"the same query returns status=VERIFIED with every declaration's footprint a subset of {propext, Classical.choice, Quot.sound}.\",\n   \"failCriteria\": \"the kernel runs and reports a real compile error or a footprint containing sorryAx \\u2014 THAT is a result about the proof. Anything that stops at 'unknown module prefix' is a result about this host and must never be recorded against the mathematics.\",\n   \"priority\": 100,\n   \"provenance\": {\n    \"sourceReceiptIds\": [],\n    \"derivedFrom\": \"lean_bridge.verify_file backend probe (measured, not inferred)\"\n   },\n   \"blocked\": false,\n   \"route\": \"ENVIRONMENT_REPAIR\",\n   \"invoke\": \"python oracle/run.py run \\\"lean:verify,oracle/evidence/solve-strongbsd-20261221/ALC1c_fullBSD_Q.lean\\\"\"\n  }\n ]\n}",
+      "parsed": {
+        "backend": null,
+        "declarations": [
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "residueField_finite"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "residueField_card_isPrimePow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "localEulerFactor_isMultiplicative"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "LFunction_isMultiplicative"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "LFunction_one"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "coeff_one_inv"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "good_of_unit_model"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "abs_local_ap_le"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "prime_power_growth"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "two_pow_mul_le_sq"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "residueField_card_eq"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "residueField_card_symm"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "conv_prime_pow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "prod_vanish"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "ofPowerSeries_vanish"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "LFunction_prime_pow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "invOfUnit_recurrence"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "local_recurrence"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "abs_LFunction_prime_pow_le"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "abs_LFunction_le_sq"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "naiveHeight_eq_mw"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "naiveHeight_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "naive_parallelogram"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "dup_bound"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "tate_step"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonical_spec"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonical_parallelogram"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonicalHeight_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonicalHeight_nsmul"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonical_three"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "neronTate_add_left"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "neronTate_comm"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "neronTate_self"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "neronTate_sum_left"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonical_lincomb"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "quad_shift"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "quad_bound"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "regulator_ne_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "naiveHeight_nonneg"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonicalHeight_nonneg"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonicalHeight_neg"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonicalHeight_zsmul"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "canonicalHeight_add_torsion"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "finrank_quotient_torsion"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "gram_index_sq_any_rank"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "pairing_eq_index_sq_mul_reg"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "minimalDiscriminant_ne_bot"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "disc_factor_pos"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "psi2Sq_pos_eventually"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "realPeriod_pos"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "rpow_neg_half_of_neg"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "abs_rpow_neg_half_le"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "intervalIntegrable_sub_rpow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "inv_sqrt_eq_rpow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "three_prod_bound"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "intervalIntegrable_rsub_rpow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "rpow_neg_half_nonneg"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "psi2Sq_three_roots"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "psi2Sq_tails"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "realPeriodIntegrand_integrable"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "finite_translates_of_addSubgroup"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "finite_translates_of_set"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "E0_neg_mem'"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "deriv2_mul_of_double_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "M8b2_of_twisted_identity"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wPoly_map"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wGrad_map"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wPoly_smul"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wPoly_negVec"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "negVec_negVec"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wPoly_shiftVec"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "shiftVec_inv"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wGrad_shiftVec_dot"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wGrad_negVec_ne_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wGrad_shiftVec_ne_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "euler_wPoly"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "taylor_wPoly"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "dot3_cross3_left"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "dot3_cross3_right"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "eq_smul_of_dot3_eq_zero_ne"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "nonsingular_of_line_on_cubic"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "add_map_of_reflect"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "add_map_by_equiv"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "add_map_by_equiv_second"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "equiv_map_of_field_equiv"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "exists_isUnit_of_nonsingular_residue"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "add_eq_smul_of_not_equiv"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "exists_primitive_factor"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "addXYZ_ne_zero_of_map"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "nonsingular_iff_wGrad"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wPoly_map_eq_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wPoly_of_addXYZ_eq_smul"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "dot3_cross3_negVec_addXYZ"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "dot3_chord_primitive"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "third_on_tangent_of_chord"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "equiv_of_cross3_eq_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "cross3_ne_zero_of_map"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "residue_d_eq_zero_of_tangent"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "taylor_tangent_dvd"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "nonsingular_third_of_tangent"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "tangent_of_direction"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "wPoly_of_map_nonsingular"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "reduced_chord_is_tangent"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "smooth_of_good"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "E0_all_of_good"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "finite_E0_quotient"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "piPow_eq_range"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "piPow_mem_iff"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "isClosed_piPow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "exists_finset_coset_reps"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "isOpen_coset_piPow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "isOpen_piPow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "isUnit_iff_not_mem_piPow_one"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "isClosed_isUnit"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "isOpen_isUnit"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "continuous_residue"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "continuous_div_piPow"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "exists_open_nhd_primitive"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "exists_primitive_rep"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "ne_zero_of_nonsingular"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "nonsingular_of_wPoly_zero"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "toPtR_surjective"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "toPtR_eq_iff"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "compactSpace_SR"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "isClosedMap_toPtR"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "compactSpace_intTop"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "t2Space_intTop"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "intTop_eq_projTop"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "continuous_shiftPts"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "continuousAt_toPtK_of_formula"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "isOpen_E0_intTop"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "toPtK_surjective"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "continuousAt_add_right_of_ne"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "continuous_add_right_of_aux"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "finite_E0_quotient_bad"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "point_escape"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "preimage_E0_open"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "sep_add_intTop_full"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "finite_E0_quotient_bad2"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "finite_E0_quotient_bad3"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "trailing_eq_iteratedDeriv"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "bsd_limit_iff_derivative"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "deriv_conj_symm"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "iteratedDeriv_conj_symm"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "iteratedDeriv_real"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "conj_symm_of_LSeries"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "iteratedDeriv_real_of_LSeries"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "rat_eq_of_pos_padic"
+          },
+          {
+            "axioms": [],
+            "clean": false,
+            "declaration": "fullBSD_Q"
+          }
+        ],
+        "file": "oracle/evidence/solve-strongbsd-20261221/ALC1c_fullBSD_Q.lean",
+        "needsMathlib": true,
+        "next_steps": [
+          {
+            "action": "Point the lane at a project that has Mathlib built, then re-run the SAME query. Three routes, cheapest first: (1) restore the WSL backend — `wsl.exe -e bash -lc \"ls /root/erdosfire-bench/proofs/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean\"` should print the file; if WSL itself is down, start it. (2) override the project — set ORACLE_LEAN_PROJECT to a Windows project that has Mathlib built, or ORACLE_LEAN_WSL_PROJECT to a different WSL project. (3) build it — in that project run `lake exe cache get` then `lake build`; the cache download is minutes, a cold build is hours.",
+            "blocked": false,
+            "expectedReceipts": [
+              "oracle.run.v1:lean:verify,oracle/evidence/solve-strongbsd-20261221/ALC1c_fullBSD_Q.lean with status VERIFIED and a non-empty axioms list",
+              "the kernel's own `depends on axioms: [...]` line in the run output"
+            ],
+            "failCriteria": "the kernel runs and reports a real compile error or a footprint containing sorryAx — THAT is a result about the proof. Anything that stops at 'unknown module prefix' is a result about this host and must never be recorded against the mathematics.",
+            "invoke": "python oracle/run.py run \"lean:verify,oracle/evidence/solve-strongbsd-20261221/ALC1c_fullBSD_Q.lean\"",
+            "passCriteria": "the same query returns status=VERIFIED with every declaration's footprint a subset of {propext, Classical.choice, Quot.sound}.",
+            "priority": 100,
+            "provenance": {
+              "derivedFrom": "lean_bridge.verify_file backend probe (measured, not inferred)",
+              "sourceReceiptIds": []
+            },
+            "realityGap": "`oracle/evidence/solve-strongbsd-20261221/ALC1c_fullBSD_Q.lean` imports Mathlib, and no reachable Lean project on this host has Mathlib BUILT. Configured project `C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal` has none; the WSL backend is unusable: not attempted: this PC is low on memory right now. The proof is NOT refuted — it was never checked.",
+            "route": "ENVIRONMENT_REPAIR",
+            "runner": "formal_verification",
+            "stage": "verdict"
+          }
+        ],
+        "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+        "reason": "LOW_MEMORY: 1121 MB free < 3000 MB needed to start Lean (waited 120 s) — the proof was NOT checked, and is NOT refuted",
+        "status": "NO_KERNEL_BACKEND",
+        "unresolvedImports": []
+      },
+      "returncode": 1,
+      "role": "kernel elaboration and footprint",
+      "seconds": 120.411,
+      "stage": "prove",
+      "status": "BLOCKED",
+      "tool": "lean_bridge.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\degenerate_probe.py",
+        "--file",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--seconds",
+        "300",
+        "--json",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\degenerate_probe-native.json"
+      ],
+      "output_tail": "[degenerate_probe] ALC1c_fullBSD_Q.lean: 52 probes in 2 families -> 2 compiles\n   EVAL           4 probes   50.2s  closed=0  UNKNOWN=4\n   BOUND_REFUTE  48 probes    0.1s  closed=0  UNKNOWN=48\nBLOCKED: no Lean backend could compile this file. Environment fact, not a verdict.",
+      "parsed": null,
+      "purpose": "try boundary instances",
+      "returncode": 2,
+      "role": "instantiate boundary and degenerate cases",
+      "seconds": 51.166,
+      "stage": "attack",
+      "status": "FINDING",
+      "tool": "degenerate_probe.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\triviality_probe.py",
+        "--file",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--seconds",
+        "300",
+        "--json",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\triviality_probe-native.json"
+      ],
+      "native_result": {
+        "blocked": false,
+        "controls": [],
+        "file": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "findings": [],
+        "probes": 0
+      },
+      "output_tail": "0 findings (a statement the file leaves unproved that automation CLOSES):",
+      "parsed": null,
+      "purpose": "rediscover claims without proof residue",
+      "returncode": 0,
+      "role": "rediscover claims without their proof residue",
+      "seconds": 0.286,
+      "stage": "attack",
+      "status": "PASS",
+      "tool": "triviality_probe.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\hypothesis_minimize.py",
+        "--file",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--seconds",
+        "300",
+        "--json",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\hypothesis_minimize-native.json"
+      ],
+      "output_tail": "BLOCKED: no Lean backend could compile this file. Environment fact, not a verdict.",
+      "parsed": null,
+      "purpose": "delete/weaken hypotheses",
+      "returncode": 2,
+      "role": "remove or weaken unnecessary hypotheses",
+      "seconds": 0.994,
+      "stage": "attack",
+      "status": "FINDING",
+      "tool": "hypothesis_minimize.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\control_generator.py",
+        "--file",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--budget",
+        "300.0",
+        "--per-compile",
+        "300.0",
+        "--json",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\control_generator-native.json"
+      ],
+      "native_result": [
+        {
+          "candidates": 25,
+          "defs": [
+            "minimalDiscriminantExponent",
+            "minimalDiscriminant",
+            "realPeriodIntegrand",
+            "realPeriod",
+            "complexPeriodIntegrand",
+            "complexPeriod",
+            "period",
+            "canonicalHeight",
+            "neronTatePairing",
+            "neronTateMatrix",
+            "regulator",
+            "nonsingularReduction",
+            "tamagawaNumber",
+            "tamagawaProduct",
+            "_root_",
+            "wPoly",
+            "wGrad",
+            "dot3",
+            "cross3",
+            "negVec",
+            "shiftW",
+            "shiftVec",
+            "piPow",
+            "toPtK",
+            "toPtR",
+            "projTop",
+            "intTop",
+            "bsdQuotient",
+            "StrongBSD"
+          ],
+          "elaborated": 0,
+          "kernel": "measured",
+          "path": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+          "proved": []
+        }
+      ],
+      "output_tail": "COMPILE BUDGET: 300s total, 300s per compile\n-- probing the shared Lean backend --\n  ALC1c_fullBSD_Q.lean: 29 defs, 25 candidates\n    25 proposed / 0 elaborate / 0 PROVED\n\nALC1c_fullBSD_Q.lean 0 controls PROVED unaided\ncompiles: 1   wall 30s\nwrote oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\control_generator-native.json",
+      "parsed": null,
+      "purpose": "generate kernel-surviving controls",
+      "returncode": 0,
+      "role": "generate kernel-proved anti-vacuity controls",
+      "seconds": 77.106,
+      "stage": "attack",
+      "status": "PASS",
+      "tool": "control_generator.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\proof_first_pass.py",
+        "--file",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--budget",
+        "300.0",
+        "--per-file",
+        "300.0",
+        "--json",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\proof_first_pass-native.json"
+      ],
+      "native_result": {
+        "budget_seconds": 300.0,
+        "compiles": 0,
+        "files": [
+          {
+            "attempts": 0,
+            "baseline_seconds": null,
+            "closed": [],
+            "holes": [],
+            "name": "ALC1c_fullBSD_Q.lean",
+            "path": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+            "sorries": 0,
+            "status": "no_sorries"
+          }
+        ],
+        "per_file_cap": 300.0,
+        "question_lock": null,
+        "sorries_attempted": 0,
+        "sorries_closed": 0,
+        "suspicious": [],
+        "wall_seconds": 0.0
+      },
+      "output_tail": "COMPILE BUDGET: 300s over 1 artifacts\nPER-FILE CAP:  300s\n\nsorries attempted: 0   closed by automation: 0   compiles: 0   wall 0s\nwrote oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\proof_first_pass-native.json",
+      "parsed": null,
+      "purpose": "close all stock-tactic proof residue",
+      "returncode": 0,
+      "role": "close proof residue with stock tactics",
+      "seconds": 0.511,
+      "stage": "prove",
+      "status": "PASS",
+      "tool": "proof_first_pass.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\sorry_dependency.py",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--seconds",
+        "300.0",
+        "--json",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\sorry_dependency-native.json"
+      ],
+      "native_result": {
+        "census": {
+          "ASSUMED": 0,
+          "DERIVED_FROM_ASSUMED": 0,
+          "PROVED": 0
+        },
+        "files": [
+          {
+            "attempts": [
+              {
+                "blocked": true,
+                "named_examples": true,
+                "rc": null
+              }
+            ],
+            "backend": null,
+            "blocked": true,
+            "census": {
+              "ASSUMED": 0,
+              "DERIVED_FROM_ASSUMED": 0,
+              "PROVED": 183
+            },
+            "compiled": false,
+            "declarations": [
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.minimalDiscriminantExponent",
+                "kind": "def",
+                "line": 42,
+                "name": "minimalDiscriminantExponent"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.minimalDiscriminant",
+                "kind": "def",
+                "line": 47,
+                "name": "minimalDiscriminant"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.realPeriodIntegrand",
+                "kind": "def",
+                "line": 56,
+                "name": "realPeriodIntegrand"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.realPeriod",
+                "kind": "def",
+                "line": 57,
+                "name": "realPeriod"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.complexPeriodIntegrand",
+                "kind": "def",
+                "line": 62,
+                "name": "complexPeriodIntegrand"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.complexPeriod",
+                "kind": "def",
+                "line": 63,
+                "name": "complexPeriod"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.period",
+                "kind": "def",
+                "line": 68,
+                "name": "period"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.Affine.Point.canonicalHeight",
+                "kind": "def",
+                "line": 82,
+                "name": "canonicalHeight"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.Affine.Point.neronTatePairing",
+                "kind": "def",
+                "line": 84,
+                "name": "neronTatePairing"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.Affine.Point.neronTateMatrix",
+                "kind": "def",
+                "line": 86,
+                "name": "neronTateMatrix"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.Affine.Point.regulator",
+                "kind": "def",
+                "line": 90,
+                "name": "regulator"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.Projective.nonsingularReduction",
+                "kind": "def",
+                "line": 99,
+                "name": "nonsingularReduction"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.Projective.tamagawaNumber",
+                "kind": "def",
+                "line": 104,
+                "name": "tamagawaNumber"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.Projective.tamagawaProduct",
+                "kind": "def",
+                "line": 108,
+                "name": "tamagawaProduct"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.mordellWeilProved",
+                "kind": "instance",
+                "line": 120,
+                "name": "mordellWeilProved"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.residueField_finite",
+                "kind": "theorem",
+                "line": 126,
+                "name": "residueField_finite"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.residueField_card_isPrimePow",
+                "kind": "theorem",
+                "line": 137,
+                "name": "residueField_card_isPrimePow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.localEulerFactor_isMultiplicative",
+                "kind": "theorem",
+                "line": 145,
+                "name": "localEulerFactor_isMultiplicative"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.LFunction_isMultiplicative",
+                "kind": "theorem",
+                "line": 156,
+                "name": "LFunction_isMultiplicative"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.LFunction_one",
+                "kind": "theorem",
+                "line": 162,
+                "name": "LFunction_one"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.coeff_one_inv",
+                "kind": "theorem",
+                "line": 165,
+                "name": "coeff_one_inv"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.good_of_unit_model",
+                "kind": "theorem",
+                "line": 173,
+                "name": "good_of_unit_model"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.abs_local_ap_le",
+                "kind": "theorem",
+                "line": 194,
+                "name": "abs_local_ap_le"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.prime_power_growth",
+                "kind": "theorem",
+                "line": 295,
+                "name": "prime_power_growth"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.two_pow_mul_le_sq",
+                "kind": "theorem",
+                "line": 329,
+                "name": "two_pow_mul_le_sq"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.residueField_card_eq",
+                "kind": "theorem",
+                "line": 335,
+                "name": "residueField_card_eq"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.residueField_card_symm",
+                "kind": "theorem",
+                "line": 345,
+                "name": "residueField_card_symm"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.conv_prime_pow",
+                "kind": "theorem",
+                "line": 350,
+                "name": "conv_prime_pow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.prod_vanish",
+                "kind": "theorem",
+                "line": 367,
+                "name": "prod_vanish"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.ofPowerSeries_vanish",
+                "kind": "theorem",
+                "line": 391,
+                "name": "ofPowerSeries_vanish"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.LFunction_prime_pow",
+                "kind": "theorem",
+                "line": 403,
+                "name": "LFunction_prime_pow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.invOfUnit_recurrence",
+                "kind": "theorem",
+                "line": 456,
+                "name": "invOfUnit_recurrence"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.local_recurrence",
+                "kind": "theorem",
+                "line": 474,
+                "name": "local_recurrence"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.abs_LFunction_prime_pow_le",
+                "kind": "theorem",
+                "line": 519,
+                "name": "abs_LFunction_prime_pow_le"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.abs_LFunction_le_sq",
+                "kind": "theorem",
+                "line": 542,
+                "name": "abs_LFunction_le_sq"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower._root_.WeierstrassCurve.Affine.Point.mwNaiveHeight",
+                "kind": "def",
+                "line": 557,
+                "name": "_root_.WeierstrassCurve.Affine.Point.mwNaiveHeight"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.naiveHeight_eq_mw",
+                "kind": "theorem",
+                "line": 563,
+                "name": "naiveHeight_eq_mw"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.naiveHeight_zero",
+                "kind": "theorem",
+                "line": 566,
+                "name": "naiveHeight_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.naive_parallelogram",
+                "kind": "theorem",
+                "line": 570,
+                "name": "naive_parallelogram"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.dup_bound",
+                "kind": "theorem",
+                "line": 575,
+                "name": "dup_bound"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.tate_step",
+                "kind": "theorem",
+                "line": 584,
+                "name": "tate_step"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonical_spec",
+                "kind": "theorem",
+                "line": 600,
+                "name": "canonical_spec"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonical_parallelogram",
+                "kind": "theorem",
+                "line": 620,
+                "name": "canonical_parallelogram"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonicalHeight_zero",
+                "kind": "theorem",
+                "line": 645,
+                "name": "canonicalHeight_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonicalHeight_nsmul",
+                "kind": "theorem",
+                "line": 650,
+                "name": "canonicalHeight_nsmul"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonical_three",
+                "kind": "theorem",
+                "line": 665,
+                "name": "canonical_three"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.neronTate_add_left",
+                "kind": "theorem",
+                "line": 679,
+                "name": "neronTate_add_left"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.neronTate_comm",
+                "kind": "theorem",
+                "line": 685,
+                "name": "neronTate_comm"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.neronTate_self",
+                "kind": "theorem",
+                "line": 689,
+                "name": "neronTate_self"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.neronTate_sum_left",
+                "kind": "theorem",
+                "line": 695,
+                "name": "neronTate_sum_left"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonical_lincomb",
+                "kind": "theorem",
+                "line": 703,
+                "name": "canonical_lincomb"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.quad_shift",
+                "kind": "theorem",
+                "line": 715,
+                "name": "quad_shift"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.quad_bound",
+                "kind": "theorem",
+                "line": 724,
+                "name": "quad_bound"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.regulator_ne_zero",
+                "kind": "theorem",
+                "line": 740,
+                "name": "regulator_ne_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.naiveHeight_nonneg",
+                "kind": "theorem",
+                "line": 843,
+                "name": "naiveHeight_nonneg"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonicalHeight_nonneg",
+                "kind": "theorem",
+                "line": 847,
+                "name": "canonicalHeight_nonneg"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonicalHeight_neg",
+                "kind": "theorem",
+                "line": 851,
+                "name": "canonicalHeight_neg"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonicalHeight_zsmul",
+                "kind": "theorem",
+                "line": 857,
+                "name": "canonicalHeight_zsmul"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.canonicalHeight_add_torsion",
+                "kind": "theorem",
+                "line": 868,
+                "name": "canonicalHeight_add_torsion"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.finrank_quotient_torsion",
+                "kind": "theorem",
+                "line": 879,
+                "name": "finrank_quotient_torsion"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.gram_index_sq_any_rank",
+                "kind": "theorem",
+                "line": 891,
+                "name": "gram_index_sq_any_rank"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.pairing_eq_index_sq_mul_reg",
+                "kind": "theorem",
+                "line": 1039,
+                "name": "pairing_eq_index_sq_mul_reg"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.minimalDiscriminant_ne_bot",
+                "kind": "theorem",
+                "line": 1078,
+                "name": "minimalDiscriminant_ne_bot"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.disc_factor_pos",
+                "kind": "theorem",
+                "line": 1089,
+                "name": "disc_factor_pos"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.psi2Sq_pos_eventually",
+                "kind": "theorem",
+                "line": 1098,
+                "name": "psi2Sq_pos_eventually"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.realPeriod_pos",
+                "kind": "theorem",
+                "line": 1113,
+                "name": "realPeriod_pos"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.rpow_neg_half_of_neg",
+                "kind": "theorem",
+                "line": 1127,
+                "name": "rpow_neg_half_of_neg"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.abs_rpow_neg_half_le",
+                "kind": "theorem",
+                "line": 1134,
+                "name": "abs_rpow_neg_half_le"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.intervalIntegrable_sub_rpow",
+                "kind": "theorem",
+                "line": 1143,
+                "name": "intervalIntegrable_sub_rpow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.inv_sqrt_eq_rpow",
+                "kind": "theorem",
+                "line": 1150,
+                "name": "inv_sqrt_eq_rpow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.three_prod_bound",
+                "kind": "theorem",
+                "line": 1154,
+                "name": "three_prod_bound"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.intervalIntegrable_rsub_rpow",
+                "kind": "theorem",
+                "line": 1194,
+                "name": "intervalIntegrable_rsub_rpow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.rpow_neg_half_nonneg",
+                "kind": "theorem",
+                "line": 1201,
+                "name": "rpow_neg_half_nonneg"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.psi2Sq_three_roots",
+                "kind": "theorem",
+                "line": 1208,
+                "name": "psi2Sq_three_roots"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.psi2Sq_tails",
+                "kind": "theorem",
+                "line": 1231,
+                "name": "psi2Sq_tails"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDTower.realPeriodIntegrand_integrable",
+                "kind": "theorem",
+                "line": 1275,
+                "name": "realPeriodIntegrand_integrable"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "finite_translates_of_addSubgroup",
+                "kind": "theorem",
+                "line": 1436,
+                "name": "finite_translates_of_addSubgroup"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "finite_translates_of_set",
+                "kind": "theorem",
+                "line": 1452,
+                "name": "finite_translates_of_set"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "WeierstrassCurve.Projective.E0_neg_mem'",
+                "kind": "theorem",
+                "line": 1461,
+                "name": "E0_neg_mem'"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDQ.Frontier.deriv2_mul_of_double_zero",
+                "kind": "theorem",
+                "line": 1481,
+                "name": "deriv2_mul_of_double_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDQ.Frontier.M8b2_of_twisted_identity",
+                "kind": "theorem",
+                "line": 1500,
+                "name": "M8b2_of_twisted_identity"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": null,
+                "kind": "example",
+                "line": 1514,
+                "name": "<anonymous>"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wPoly",
+                "kind": "def",
+                "line": 1535,
+                "name": "wPoly"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wGrad",
+                "kind": "def",
+                "line": 1540,
+                "name": "wGrad"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.dot3",
+                "kind": "def",
+                "line": 1546,
+                "name": "dot3"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.cross3",
+                "kind": "def",
+                "line": 1548,
+                "name": "cross3"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.negVec",
+                "kind": "def",
+                "line": 1551,
+                "name": "negVec"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.shiftW",
+                "kind": "def",
+                "line": 1555,
+                "name": "shiftW"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.shiftVec",
+                "kind": "def",
+                "line": 1562,
+                "name": "shiftVec"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wPoly_map",
+                "kind": "lemma",
+                "line": 1565,
+                "name": "wPoly_map"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wGrad_map",
+                "kind": "lemma",
+                "line": 1570,
+                "name": "wGrad_map"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wPoly_smul",
+                "kind": "lemma",
+                "line": 1575,
+                "name": "wPoly_smul"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wPoly_negVec",
+                "kind": "lemma",
+                "line": 1579,
+                "name": "wPoly_negVec"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.negVec_negVec",
+                "kind": "lemma",
+                "line": 1583,
+                "name": "negVec_negVec"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wPoly_shiftVec",
+                "kind": "lemma",
+                "line": 1587,
+                "name": "wPoly_shiftVec"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.shiftVec_inv",
+                "kind": "lemma",
+                "line": 1591,
+                "name": "shiftVec_inv"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wGrad_shiftVec_dot",
+                "kind": "lemma",
+                "line": 1595,
+                "name": "wGrad_shiftVec_dot"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wGrad_negVec_ne_zero",
+                "kind": "lemma",
+                "line": 1599,
+                "name": "wGrad_negVec_ne_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wGrad_shiftVec_ne_zero",
+                "kind": "lemma",
+                "line": 1621,
+                "name": "wGrad_shiftVec_ne_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.euler_wPoly",
+                "kind": "lemma",
+                "line": 1632,
+                "name": "euler_wPoly"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.taylor_wPoly",
+                "kind": "lemma",
+                "line": 1636,
+                "name": "taylor_wPoly"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.dot3_cross3_left",
+                "kind": "lemma",
+                "line": 1646,
+                "name": "dot3_cross3_left"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.dot3_cross3_right",
+                "kind": "lemma",
+                "line": 1649,
+                "name": "dot3_cross3_right"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.eq_smul_of_dot3_eq_zero_ne",
+                "kind": "lemma",
+                "line": 1655,
+                "name": "eq_smul_of_dot3_eq_zero_ne"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.nonsingular_of_line_on_cubic",
+                "kind": "lemma",
+                "line": 1700,
+                "name": "nonsingular_of_line_on_cubic"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.add_map_of_reflect",
+                "kind": "lemma",
+                "line": 1875,
+                "name": "add_map_of_reflect"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.add_map_by_equiv",
+                "kind": "lemma",
+                "line": 1891,
+                "name": "add_map_by_equiv"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.add_map_by_equiv_second",
+                "kind": "lemma",
+                "line": 1900,
+                "name": "add_map_by_equiv_second"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.equiv_map_of_field_equiv",
+                "kind": "lemma",
+                "line": 1912,
+                "name": "equiv_map_of_field_equiv"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.exists_isUnit_of_nonsingular_residue",
+                "kind": "lemma",
+                "line": 1939,
+                "name": "exists_isUnit_of_nonsingular_residue"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.add_eq_smul_of_not_equiv",
+                "kind": "lemma",
+                "line": 1953,
+                "name": "add_eq_smul_of_not_equiv"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.exists_primitive_factor",
+                "kind": "lemma",
+                "line": 1965,
+                "name": "exists_primitive_factor"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.addXYZ_ne_zero_of_map",
+                "kind": "lemma",
+                "line": 2001,
+                "name": "addXYZ_ne_zero_of_map"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.nonsingular_iff_wGrad",
+                "kind": "lemma",
+                "line": 2012,
+                "name": "nonsingular_iff_wGrad"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wPoly_map_eq_zero",
+                "kind": "lemma",
+                "line": 2035,
+                "name": "wPoly_map_eq_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wPoly_of_addXYZ_eq_smul",
+                "kind": "lemma",
+                "line": 2041,
+                "name": "wPoly_of_addXYZ_eq_smul"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.dot3_cross3_negVec_addXYZ",
+                "kind": "lemma",
+                "line": 2056,
+                "name": "dot3_cross3_negVec_addXYZ"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.dot3_chord_primitive",
+                "kind": "lemma",
+                "line": 2068,
+                "name": "dot3_chord_primitive"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.third_on_tangent_of_chord",
+                "kind": "lemma",
+                "line": 2083,
+                "name": "third_on_tangent_of_chord"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.equiv_of_cross3_eq_zero",
+                "kind": "lemma",
+                "line": 2125,
+                "name": "equiv_of_cross3_eq_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.cross3_ne_zero_of_map",
+                "kind": "lemma",
+                "line": 2155,
+                "name": "cross3_ne_zero_of_map"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.residue_d_eq_zero_of_tangent",
+                "kind": "lemma",
+                "line": 2179,
+                "name": "residue_d_eq_zero_of_tangent"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.taylor_tangent_dvd",
+                "kind": "lemma",
+                "line": 2212,
+                "name": "taylor_tangent_dvd"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.nonsingular_third_of_tangent",
+                "kind": "lemma",
+                "line": 2226,
+                "name": "nonsingular_third_of_tangent"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.tangent_of_direction",
+                "kind": "lemma",
+                "line": 2256,
+                "name": "tangent_of_direction"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.wPoly_of_map_nonsingular",
+                "kind": "lemma",
+                "line": 2266,
+                "name": "wPoly_of_map_nonsingular"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.reduced_chord_is_tangent",
+                "kind": "lemma",
+                "line": 2278,
+                "name": "reduced_chord_is_tangent"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.smooth_of_good",
+                "kind": "lemma",
+                "line": 2392,
+                "name": "smooth_of_good"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.E0_all_of_good",
+                "kind": "lemma",
+                "line": 2417,
+                "name": "E0_all_of_good"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.finite_E0_quotient",
+                "kind": "lemma",
+                "line": 2478,
+                "name": "finite_E0_quotient"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.piPow",
+                "kind": "def",
+                "line": 2502,
+                "name": "piPow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.piPow_eq_range",
+                "kind": "lemma",
+                "line": 2504,
+                "name": "piPow_eq_range"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.piPow_mem_iff",
+                "kind": "lemma",
+                "line": 2507,
+                "name": "piPow_mem_iff"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.isClosed_piPow",
+                "kind": "lemma",
+                "line": 2511,
+                "name": "isClosed_piPow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.exists_finset_coset_reps",
+                "kind": "lemma",
+                "line": 2514,
+                "name": "exists_finset_coset_reps"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.isOpen_coset_piPow",
+                "kind": "lemma",
+                "line": 2541,
+                "name": "isOpen_coset_piPow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.isOpen_piPow",
+                "kind": "lemma",
+                "line": 2550,
+                "name": "isOpen_piPow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.isUnit_iff_not_mem_piPow_one",
+                "kind": "lemma",
+                "line": 2571,
+                "name": "isUnit_iff_not_mem_piPow_one"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.isClosed_isUnit",
+                "kind": "lemma",
+                "line": 2576,
+                "name": "isClosed_isUnit"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.isOpen_isUnit",
+                "kind": "lemma",
+                "line": 2580,
+                "name": "isOpen_isUnit"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.continuous_residue",
+                "kind": "lemma",
+                "line": 2584,
+                "name": "continuous_residue"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.continuous_div_piPow",
+                "kind": "lemma",
+                "line": 2606,
+                "name": "continuous_div_piPow"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.exists_open_nhd_primitive",
+                "kind": "lemma",
+                "line": 2626,
+                "name": "exists_open_nhd_primitive"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.exists_primitive_rep",
+                "kind": "lemma",
+                "line": 2700,
+                "name": "exists_primitive_rep"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.ne_zero_of_nonsingular",
+                "kind": "lemma",
+                "line": 2782,
+                "name": "ne_zero_of_nonsingular"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.nonsingular_of_wPoly_zero",
+                "kind": "lemma",
+                "line": 2789,
+                "name": "nonsingular_of_wPoly_zero"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.SK",
+                "kind": "abbrev",
+                "line": 2806,
+                "name": "SK"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.SR",
+                "kind": "abbrev",
+                "line": 2809,
+                "name": "SR"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.toPtK",
+                "kind": "def",
+                "line": 2812,
+                "name": "toPtK"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.toPtR",
+                "kind": "def",
+                "line": 2815,
+                "name": "toPtR"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.projTop",
+                "kind": "def",
+                "line": 2827,
+                "name": "projTop"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.intTop",
+                "kind": "def",
+                "line": 2831,
+                "name": "intTop"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.toPtR_surjective",
+                "kind": "lemma",
+                "line": 2835,
+                "name": "toPtR_surjective"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.toPtR_eq_iff",
+                "kind": "lemma",
+                "line": 2857,
+                "name": "toPtR_eq_iff"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.compactSpace_SR",
+                "kind": "lemma",
+                "line": 2907,
+                "name": "compactSpace_SR"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.isClosedMap_toPtR",
+                "kind": "lemma",
+                "line": 2919,
+                "name": "isClosedMap_toPtR"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.compactSpace_intTop",
+                "kind": "lemma",
+                "line": 2957,
+                "name": "compactSpace_intTop"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.t2Space_intTop",
+                "kind": "lemma",
+                "line": 2966,
+                "name": "t2Space_intTop"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.intTop_eq_projTop",
+                "kind": "lemma",
+                "line": 2998,
+                "name": "intTop_eq_projTop"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.continuous_shiftPts",
+                "kind": "lemma",
+                "line": 3127,
+                "name": "continuous_shiftPts"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.continuousAt_toPtK_of_formula",
+                "kind": "lemma",
+                "line": 3166,
+                "name": "continuousAt_toPtK_of_formula"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.isOpen_E0_intTop",
+                "kind": "lemma",
+                "line": 3189,
+                "name": "isOpen_E0_intTop"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.toPtK_surjective",
+                "kind": "lemma",
+                "line": 3236,
+                "name": "toPtK_surjective"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.continuousAt_add_right_of_ne",
+                "kind": "lemma",
+                "line": 3246,
+                "name": "continuousAt_add_right_of_ne"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.continuous_add_right_of_aux",
+                "kind": "lemma",
+                "line": 3303,
+                "name": "continuous_add_right_of_aux"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.finite_E0_quotient_bad",
+                "kind": "lemma",
+                "line": 3324,
+                "name": "finite_E0_quotient_bad"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.point_escape",
+                "kind": "theorem",
+                "line": 3342,
+                "name": "point_escape"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.preimage_E0_open",
+                "kind": "lemma",
+                "line": 3376,
+                "name": "preimage_E0_open"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.sep_add_intTop_full",
+                "kind": "lemma",
+                "line": 3476,
+                "name": "sep_add_intTop_full"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.finite_E0_quotient_bad2",
+                "kind": "lemma",
+                "line": 3500,
+                "name": "finite_E0_quotient_bad2"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.finite_E0_quotient_bad3",
+                "kind": "lemma",
+                "line": 3522,
+                "name": "finite_E0_quotient_bad3"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.trailing_eq_iteratedDeriv",
+                "kind": "theorem",
+                "line": 3547,
+                "name": "trailing_eq_iteratedDeriv"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.bsd_limit_iff_derivative",
+                "kind": "theorem",
+                "line": 3611,
+                "name": "bsd_limit_iff_derivative"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.deriv_conj_symm",
+                "kind": "theorem",
+                "line": 3629,
+                "name": "deriv_conj_symm"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.iteratedDeriv_conj_symm",
+                "kind": "theorem",
+                "line": 3639,
+                "name": "iteratedDeriv_conj_symm"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.iteratedDeriv_real",
+                "kind": "theorem",
+                "line": 3652,
+                "name": "iteratedDeriv_real"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.conj_symm_of_LSeries",
+                "kind": "theorem",
+                "line": 3661,
+                "name": "conj_symm_of_LSeries"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.iteratedDeriv_real_of_LSeries",
+                "kind": "theorem",
+                "line": 3691,
+                "name": "iteratedDeriv_real_of_LSeries"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "Q4aProof.rat_eq_of_pos_padic",
+                "kind": "theorem",
+                "line": 3702,
+                "name": "rat_eq_of_pos_padic"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDQ.mordellWeilProved",
+                "kind": "instance",
+                "line": 3747,
+                "name": "mordellWeilProved"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDQ.NumberField.bsdQuotient",
+                "kind": "def",
+                "line": 3757,
+                "name": "bsdQuotient"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDQ.NumberField.StrongBSD",
+                "kind": "def",
+                "line": 3761,
+                "name": "StrongBSD"
+              },
+              {
+                "body_sorry_free": true,
+                "category": "PROVED",
+                "footprint": null,
+                "footprint_source": "body-only",
+                "fqname": "FullBSDQ.fullBSD_Q",
+                "kind": "theorem",
+                "line": 3794,
+                "name": "fullBSD_Q"
+              }
+            ],
+            "file": "ALC1c_fullBSD_Q.lean",
+            "kernel_spoke_for": 0,
+            "original_lines": 4363,
+            "path": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+            "reason": "these imports have no built olean reachable from this project: all (searched C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal, its .lake packages). Build them, or pass project=/extra_dirs= pointing at the checkout that has them built.",
+            "seconds": 0.1
+          }
+        ],
+        "files_that_did_not_compile": [
+          "ALC1c_fullBSD_Q.lean"
+        ],
+        "unverified_not_in_census": {
+          "ASSUMED": 0,
+          "DERIVED_FROM_ASSUMED": 0,
+          "PROVED": 183
+        }
+      },
+      "output_tail": "     ALC1c_fullBSD_Q.lean:3342  Q4aProof.point_escape\n     ALC1c_fullBSD_Q.lean:3376  Q4aProof.preimage_E0_open\n     ALC1c_fullBSD_Q.lean:3476  Q4aProof.sep_add_intTop_full\n     ALC1c_fullBSD_Q.lean:3500  Q4aProof.finite_E0_quotient_bad2\n     ALC1c_fullBSD_Q.lean:3522  Q4aProof.finite_E0_quotient_bad3\n     ALC1c_fullBSD_Q.lean:3547  Q4aProof.trailing_eq_iteratedDeriv\n     ALC1c_fullBSD_Q.lean:3611  Q4aProof.bsd_limit_iff_derivative\n     ALC1c_fullBSD_Q.lean:3629  Q4aProof.deriv_conj_symm\n     ALC1c_fullBSD_Q.lean:3639  Q4aProof.iteratedDeriv_conj_symm\n     ALC1c_fullBSD_Q.lean:3652  Q4aProof.iteratedDeriv_real\n     ALC1c_fullBSD_Q.lean:3661  Q4aProof.conj_symm_of_LSeries\n     ALC1c_fullBSD_Q.lean:3691  Q4aProof.iteratedDeriv_real_of_LSeries\n     ALC1c_fullBSD_Q.lean:3702  Q4aProof.rat_eq_of_pos_padic\n     ALC1c_fullBSD_Q.lean:3747  FullBSDQ.mordellWeilProved\n     ALC1c_fullBSD_Q.lean:3757  FullBSDQ.NumberField.bsdQuotient\n     ALC1c_fullBSD_Q.lean:3761  FullBSDQ.NumberField.StrongBSD\n     ALC1c_fullBSD_Q.lean:3794  FullBSDQ.fullBSD_Q\nwrote oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\sorry_dependency-native.json",
+      "parsed": null,
+      "purpose": "classify proof provenance",
+      "returncode": 2,
+      "role": "classify proved, assumed, and derived declarations",
+      "seconds": 0.341,
+      "stage": "prove",
+      "status": "FINDING",
+      "tool": "sorry_dependency.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py",
+        "--search",
+        "\\label{def:q} For $E/\\mathbb{Q}$ with finite Sha, $q(E) = |\\text{Ш}(E)| \\prod_\\ell c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2 \\in \\mathbb{Q}_{>0}$. \\label{def:t} For $E/\\mathbb{Q}$ of rank $r$ with $L^{(r)}(E,1)/r! = t\\,\\Omega_E\\,\\mathrm{Reg}(E)$ and $t\\in\\mathbb{Q}$, call $t$ the leading rational. \\label{lem:val} Two positive rationals with equal $p$-adic valuation at every prime $p$ are equal; so $t = q(E)$ (Definition~\\ref{def:q}, Definition~\\ref{def:t}) is equivalent to $v_p(t) = v_p(q(E))$ for every prime $p$. \\label{prop:mc} For good ordinary $p$, the Iwasawa main conjecture for $E$ (Kato's divisibility with Skinner--Urban's converse) identifies $v_p$ of the $p$-adic leading term with $v_p(|\\text{Ш}(E)[p^\\infty]|\\prod c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2)$. \\label{lem:cmp} At rank $0$ the $p$-adic and archimedean leading terms agree up to the Euler factor $(1-1/\\alpha_p)^2$, so $v_p(t) = v_p$ of the $p$-adic leading term (Definition~\\ref{def:t}); at rank $1$ the same holds by Perrin-Riou's $p$-adic Gross--Zagier formula and the nonvanishing of the $p$-adic height of the Heegner point. \\label{thm:main} For every $E/\\mathbb{Q}$ of rank $r$ with leading rational $t$ (Defin",
+        "--limit",
+        "12",
+        "--json"
+      ],
+      "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 655, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 640, in main\n    print(json.dumps(res, indent=1, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u211d' in position 240: character maps to <undefined>",
+      "parsed": null,
+      "purpose": "retrieve verified lemma candidates",
+      "returncode": 1,
+      "role": "harvest and rank reusable verified lemmas",
+      "seconds": 0.209,
+      "stage": "retrieve",
+      "status": "FINDING",
+      "tool": "lemma_library.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\import_minimize.py",
+        "--file",
+        "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "--timeout",
+        "300.0",
+        "--budget",
+        "300.0"
+      ],
+      "output_tail": "    \"blocked\": true,\n    \"timedOut\": false,\n    \"reason\": \"these imports have no built olean reachable from this project: all (searched C:\\\\Users\\\\jared\\\\Local Sites\\\\woocommerce-enterprise\\\\oracle\\\\math\\\\EG411Formal, its .lake packages). Build them, or pass project=/extra_dirs= pointing at the checkout that has them built.\",\n    \"whyNotWsl\": \"not attempted: the missing modules are not Mathlib\",\n    \"ok\": false,\n    \"backend\": null,\n    \"project\": \"C:\\\\Users\\\\jared\\\\Local Sites\\\\woocommerce-enterprise\\\\oracle\\\\math\\\\EG411Formal\",\n    \"returncode\": null,\n    \"out\": \"\",\n    \"seconds\": 0.0,\n    \"narrow\": {\n      \"used\": false,\n      \"reason\": \"no bare `import Mathlib`\"\n    },\n    \"gated\": true\n  },\n  \"file\": \"oracle\\\\evidence\\\\solve-strongbsd-20261221\\\\ALC1c_fullBSD_Q.lean\"\n}",
+      "parsed": {
+        "detail": {
+          "backend": null,
+          "blocked": true,
+          "extraDirs": [],
+          "gated": true,
+          "narrow": {
+            "reason": "no bare `import Mathlib`",
+            "used": false
+          },
+          "needsMathlib": false,
+          "ok": false,
+          "out": "",
+          "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+          "reason": "these imports have no built olean reachable from this project: all (searched C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal, its .lake packages). Build them, or pass project=/extra_dirs= pointing at the checkout that has them built.",
+          "returncode": null,
+          "searchedProject": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+          "seconds": 0.0,
+          "timedOut": false,
+          "unresolvedImports": [
+            "all"
+          ],
+          "whyNotWsl": "not attempted: the missing modules are not Mathlib"
+        },
+        "file": "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+        "verdict": "BLOCKED",
+        "why": "no Lean backend could run this file"
+      },
+      "purpose": "remove import search from the model",
+      "returncode": 1,
+      "role": "minimize imports after elaboration",
+      "seconds": 0.28,
+      "stage": "compress",
+      "status": "FINDING",
+      "tool": "import_minimize.py"
+    }
+  ],
+  "residual_obligations": 5,
+  "routes": {
+    "ablation_ledger.py": {
+      "role": "cost/quality memory",
+      "scope": "estate",
+      "stage": "measure"
+    },
+    "ambiguity_map.py": {
+      "role": "count inequivalent kernel readings of one English claim",
+      "scope": "problem",
+      "stage": "source"
+    },
+    "assembly.py": {
+      "role": "one door over every formalizer blade, loop until fixed point",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "binder_fidelity.py": {
+      "role": "diff quantifier ranges and bounds, English vs Lean",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "binding_infer.py": {
+      "role": "infer source-to-artifact bindings",
+      "scope": "estate",
+      "stage": "retrieve"
+    },
+    "blade_ast_batch.py": {
+      "role": "harvest Lean ASTs so blades_ast runs on real syntax",
+      "scope": "multi-artifact",
+      "stage": "retrieve"
+    },
+    "blade_b20_status.py": {
+      "role": "detect live-status drift of the frozen source",
+      "scope": "problem",
+      "stage": "source"
+    },
+    "blade_b31_trust.py": {
+      "role": "trust boundary: 'compiles' is not 'means'",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "blade_b33_transfer.py": {
+      "role": "domain-transfer certificate (B33, B27)",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "blade_gate.py": {
+      "role": "run every semantic blade as one verdict",
+      "scope": "artifact",
+      "stage": "orchestrate"
+    },
+    "blade_regress.py": {
+      "role": "historical regression run of the blades standard",
+      "scope": "release",
+      "stage": "release"
+    },
+    "blades_ast.py": {
+      "role": "Lean-AST lint + boundary/vacuity attack (B01-B12, B26, B28, B29)",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "blades_ir.py": {
+      "role": "source-scope blades, frozen IR vs Lean (B13-B19, B21-B23, B25, B30, B32)",
+      "scope": "source-artifact",
+      "stage": "attack"
+    },
+    "blades_model.py": {
+      "role": "model invariants, object coherence, mutation generator",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "blueprint.py": {
+      "role": "declaration dependency graph of a campaign",
+      "scope": "multi-artifact",
+      "stage": "measure"
+    },
+    "bridge_synth.py": {
+      "role": "synthesize the iff between two renderings",
+      "scope": "multi-artifact",
+      "stage": "prove"
+    },
+    "calibration_gate.py": {
+      "role": "make underclaiming as costly as overclaiming",
+      "scope": "release",
+      "stage": "calibrate"
+    },
+    "campaign.py": {
+      "role": "ingest, formalize, check, compile, repair, manifest at scale",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "canonical_demo.py": {
+      "role": "three-outcome authority control",
+      "scope": "release",
+      "stage": "calibrate"
+    },
+    "citation_authors.py": {
+      "role": "recover cited mathematical actors",
+      "scope": "problem",
+      "stage": "source"
+    },
+    "compile_repair.py": {
+      "role": "repair a failed compile from local indexes, no model",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "completeness_court.py": {
+      "role": "find uncovered source claims",
+      "scope": "multi-artifact",
+      "stage": "source"
+    },
+    "control_audit.py": {
+      "role": "reject a control that cannot see its own error",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "control_generator.py": {
+      "role": "generate kernel-proved anti-vacuity controls",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "corpus_regress.py": {
+      "role": "detect estate regressions",
+      "scope": "release",
+      "stage": "release"
+    },
+    "court_to_blade.py": {
+      "role": "compile model findings into $0 blades",
+      "scope": "estate",
+      "stage": "calibrate"
+    },
+    "daemon.py": {
+      "role": "unattended certified-mathematics loop",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "db_page_crosscheck.py": {
+      "role": "cross-check database and source page",
+      "scope": "estate",
+      "stage": "source"
+    },
+    "def_drift.py": {
+      "role": "find definition drift and reusable siblings",
+      "scope": "estate",
+      "stage": "retrieve"
+    },
+    "defect_repair.py": {
+      "role": "close a defect and keep the artifact",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "degenerate_probe.py": {
+      "role": "instantiate boundary and degenerate cases",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "demote_failed_proofs.py": {
+      "role": "replace a rejected proof by sorry and record the lost control",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "deterministic_reducer.py": {
+      "role": "compose deterministic work into model residue",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "encoding_guard.py": {
+      "role": "refuse subprocess decoding without a pinned encoding",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "entry_ingest.py": {
+      "role": "extract frozen question and resolution",
+      "scope": "source-html",
+      "stage": "source"
+    },
+    "equivalence_court.py": {
+      "role": "discover and prove equivalent renderings",
+      "scope": "multi-artifact",
+      "stage": "retrieve"
+    },
+    "equivalence_forge.py": {
+      "role": "two independent formalizations, kernel-proved equivalent",
+      "scope": "multi-artifact",
+      "stage": "prove"
+    },
+    "erdos_formalize.py": {
+      "role": "one model call per Erdos problem, then the deterministic stages",
+      "scope": "model-boundary",
+      "stage": "assemble"
+    },
+    "factory.py": {
+      "role": "elaborate, classify, cheapest fix, repeat",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "failure_census.py": {
+      "role": "every compile failure grouped by cause",
+      "scope": "estate",
+      "stage": "measure"
+    },
+    "faithfulness_court.py": {
+      "role": "blind bulk check that the Lean says what the English says",
+      "scope": "multi-artifact",
+      "stage": "source"
+    },
+    "filter_verified.py": {
+      "role": "compile one at a time, keep what the kernel accepts",
+      "scope": "release",
+      "stage": "release"
+    },
+    "finite_refuter.py": {
+      "role": "search finite countermodels",
+      "scope": "declaration",
+      "stage": "attack"
+    },
+    "formalize_pipeline.py": {
+      "role": "execute the live source-to-kernel loop",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "free_tiers.py": {
+      "role": "refute then hammer; only survivors reach a model",
+      "scope": "estate",
+      "stage": "prove"
+    },
+    "freeze_source.py": {
+      "role": "freeze an arbitrary statement into a byte-exact source graph",
+      "scope": "source-raw",
+      "stage": "source"
+    },
+    "generalize.py": {
+      "role": "anti-unify proved cases into a forall conjecture",
+      "scope": "goal",
+      "stage": "select"
+    },
+    "house_style.py": {
+      "role": "recover missing authored structure",
+      "scope": "artifact",
+      "stage": "assemble"
+    },
+    "hypothesis_minimize.py": {
+      "role": "remove or weaken unnecessary hypotheses",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "implication_graph.py": {
+      "role": "kernel-certified implication edges between open problems",
+      "scope": "estate",
+      "stage": "prove"
+    },
+    "import_audit.py": {
+      "role": "test every import against real Mathlib, repair the dead",
+      "scope": "estate",
+      "stage": "repair"
+    },
+    "import_minimize.py": {
+      "role": "minimize imports after elaboration",
+      "scope": "artifact",
+      "stage": "compress"
+    },
+    "index_cheat_audit.py": {
+      "role": "convict the five ways to fake an index theorem",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "instance_check.py": {
+      "role": "prove cross-artifact named instances",
+      "scope": "estate",
+      "stage": "retrieve"
+    },
+    "laundering_lint.py": {
+      "role": "catch theorems made to compile by evacuating their mathematics",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "lean_batch_client.py": {
+      "role": "resident native elaborator client (batchd)",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "lean_daemon.py": {
+      "role": "resident Mathlib elaboration over LSP",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "lean_error_triage.py": {
+      "role": "convert compiler output to a repair route",
+      "scope": "diagnostic",
+      "stage": "repair"
+    },
+    "lean_gate.py": {
+      "role": "bound shared kernel concurrency",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "lemma_library.py": {
+      "role": "harvest and rank reusable verified lemmas",
+      "scope": "artifact",
+      "stage": "retrieve"
+    },
+    "line.py": {
+      "role": "problem in, certified Lean statement out, six stages",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "llm_surface.py": {
+      "role": "measure irreducible model surface",
+      "scope": "estate",
+      "stage": "measure"
+    },
+    "mathlib_imports.py": {
+      "role": "resolve declarations to minimal Mathlib imports",
+      "scope": "diagnostic",
+      "stage": "retrieve"
+    },
+    "mathlib_renames.py": {
+      "role": "resolve obsolete or invented identifiers",
+      "scope": "diagnostic",
+      "stage": "repair"
+    },
+    "model_action_ledger.py": {
+      "role": "record model economics and state delta",
+      "scope": "model-boundary",
+      "stage": "measure"
+    },
+    "moonshot.py": {
+      "role": "cold-formalize a named deep theorem; honest refusal scores",
+      "scope": "model-boundary",
+      "stage": "assemble"
+    },
+    "mutation_kill.py": {
+      "role": "corpus mutation kill-rate",
+      "scope": "estate",
+      "stage": "measure"
+    },
+    "narrow_imports.py": {
+      "role": "replace import Mathlib by the modules the proof uses",
+      "scope": "artifact",
+      "stage": "compress"
+    },
+    "nat_arithmetic_trap.py": {
+      "role": "find natural subtraction/division tautologies",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "numeral_fidelity.py": {
+      "role": "compare every source numeral",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "package_release.py": {
+      "role": "emit a Lake project of compiling artifacts only",
+      "scope": "release",
+      "stage": "release"
+    },
+    "pair_sweep.py": {
+      "role": "all-pairs refute-then-hammer on a many-core box",
+      "scope": "estate",
+      "stage": "prove"
+    },
+    "pilot.py": {
+      "role": "five-statement pilot with no dangling obligations",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "polarity_parity.py": {
+      "role": "diff polarity, relation direction and quantifier order",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "pre_lean.py": {
+      "role": "enforce formatting rules in code before elaboration",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "premise_fuse.py": {
+      "role": "fused premise ranking: statement + name + similar-proof kNN",
+      "scope": "goal",
+      "stage": "retrieve"
+    },
+    "premise_select.py": {
+      "role": "type-directed premise ranking (the statement signal)",
+      "scope": "goal",
+      "stage": "retrieve"
+    },
+    "proof_first_pass.py": {
+      "role": "close proof residue with stock tactics",
+      "scope": "artifact",
+      "stage": "prove"
+    },
+    "proof_repair.py": {
+      "role": "model repair fenced away from the mathematics",
+      "scope": "model-boundary",
+      "stage": "repair"
+    },
+    "quality_vector.py": {
+      "role": "quantify artifact improvement",
+      "scope": "artifact",
+      "stage": "measure"
+    },
+    "quantifier_diff.py": {
+      "role": "compare source and Lean binder structure",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "release_court.py": {
+      "role": "certify the complete deterministic estate",
+      "scope": "release",
+      "stage": "release"
+    },
+    "release_triviality_gate.py": {
+      "role": "triviality + degeneracy probes over a release list",
+      "scope": "release",
+      "stage": "release"
+    },
+    "resolution_direction.py": {
+      "role": "separate question from positive/negative resolution",
+      "scope": "problem",
+      "stage": "source"
+    },
+    "sanitize.py": {
+      "role": "mechanical fixes a prompt should never carry",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "self_audit.py": {
+      "role": "hammer our own certified conjectures both directions",
+      "scope": "estate",
+      "stage": "attack"
+    },
+    "shape_templates.py": {
+      "role": "supply verified statement-shape templates",
+      "scope": "estate",
+      "stage": "retrieve"
+    },
+    "sorry_dependency.py": {
+      "role": "classify proved, assumed, and derived declarations",
+      "scope": "artifact",
+      "stage": "prove"
+    },
+    "source_graph.py": {
+      "role": "compile raw mathematics into byte-bound nodes",
+      "scope": "source-raw",
+      "stage": "source"
+    },
+    "source_ir.py": {
+      "role": "freeze the English into an IR before any Lean match",
+      "scope": "source-raw",
+      "stage": "source"
+    },
+    "spec_split.py": {
+      "role": "split specification from controls",
+      "scope": "artifact",
+      "stage": "assemble"
+    },
+    "specialize.py": {
+      "role": "instantiate a stuck forall at small cases: counterexample or threshold",
+      "scope": "goal",
+      "stage": "attack"
+    },
+    "standing_assumptions.py": {
+      "role": "recover prose-scoped hypotheses",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "statement_compiler.py": {
+      "role": "emit source-bound statement capsules",
+      "scope": "graph",
+      "stage": "assemble"
+    },
+    "subgoal_stub.py": {
+      "role": "split a monolithic proof into separately compilable stubs",
+      "scope": "artifact",
+      "stage": "assemble"
+    },
+    "tactic_alias.py": {
+      "role": "rewrite retired tactic names at tactic positions",
+      "scope": "diagnostic",
+      "stage": "repair"
+    },
+    "target_rank.py": {
+      "role": "rank high-leverage research targets",
+      "scope": "estate",
+      "stage": "select"
+    },
+    "targets_join.py": {
+      "role": "emit formalized open targets",
+      "scope": "estate",
+      "stage": "select"
+    },
+    "toolchain_check.py": {
+      "role": "verify the live Lean backend matches recorded revisions",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "trap_lint.py": {
+      "role": "detect known semantic misformalizations",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "triviality_probe.py": {
+      "role": "rediscover claims without their proof residue",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "two_step_forge.py": {
+      "role": "definitions first, then the theorem",
+      "scope": "model-boundary",
+      "stage": "assemble"
+    },
+    "type_fidelity.py": {
+      "role": "match the Lean ambient type to the source's",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "vacuity_gate.py": {
+      "role": "prove the statement is not vacuous",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "witness_certificate.py": {
+      "role": "kernel witnesses both ways: not secretly true, not secretly false",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "work_queue.py": {
+      "role": "construct a diverse measured work queue",
+      "scope": "estate",
+      "stage": "select"
+    }
+  },
+  "schema": "oracle.frontier-formalizer.deterministic-reduction.v1",
+  "tools_run": 18
+}

@@ -1,0 +1,64 @@
+\documentclass{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\begin{document}
+% Source for the Frontier Formalizer: the rank-0 rationality wall of strong BSD over Q (Q2a_hp_symbol_then_manin),
+% after Manin, Izv. Akad. Nauk SSSR 36 (1972) and Drinfeld, Funct. Anal. Appl. 7 (1973); written for
+% oracle/evidence/solve-strongbsd-20261221 (ALC1c_fullBSD_Q.lean), Jared Wilder, 2026-12-22.
+
+\begin{assumption}[Modularity]\label{ass:mod}
+For every elliptic curve $E/\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \in S_2(\Gamma_0(N))$ with
+trivial character and $a_n(f) = a_n(E)$ for every $n \ge 1$. (OpenAI, ModularityTheorem.assembled.)
+\end{assumption}
+
+\begin{definition}[Modular symbol]\label{def:symbol}
+For cusps $\alpha, \beta \in \mathbb{P}^1(\mathbb{Q})$ put $\{\alpha,\beta\}_f = 2\pi i \int_\alpha^\beta f(z)\,dz$.
+\end{definition}
+
+\begin{definition}[Period lattice of f]\label{def:lattice}
+$\Lambda_f = \{ \{\alpha, \gamma\alpha\}_f : \gamma \in \Gamma_0(N) \}$, the periods of $f$ over closed paths on $X_0(N)$.
+\end{definition}
+
+\begin{lemma}[Period integral]\label{lem:mellin}
+Under Assumption~\ref{ass:mod}, $L(E,1) = L(f,1) = -\{0, i\infty\}_f = 2\pi \int_0^\infty f(iy)\,dy$.
+\end{lemma}
+\begin{proof}
+Mellin transform of the $q$-expansion $f(iy) = \sum a_n e^{-2\pi n y}$ using Definition~\ref{def:symbol}.
+\end{proof}
+
+\begin{lemma}[Manin identity]\label{lem:hecke}
+For a prime $p \nmid N$, $(T_p - (p+1))\{0, i\infty\} = \sum_{k=0}^{p-1} \{ k/p, 0 \} + \{0, i\infty\} - \{p\cdot 0, p\cdot i\infty\}$,
+and every summand on the right is of the form $\{\alpha, \gamma\alpha\}$ with $\gamma \in \Gamma_0(N)$.
+\end{lemma}
+
+\begin{lemma}[Hecke eigenvalue]\label{lem:eigen}
+$T_p f = a_p(f) f$, so $(T_p - (p+1))$ acts on $\{0,i\infty\}_f$ as multiplication by $a_p - p - 1$.
+\end{lemma}
+
+\begin{proposition}[Hasse]\label{prop:hasse}
+For a prime $p$ of good reduction, $p + 1 - a_p = \#E(\mathbb{F}_p) > 0$.
+\end{proposition}
+
+\begin{lemma}[Integrality]\label{lem:integral}
+By Lemma~\ref{lem:hecke}, Lemma~\ref{lem:eigen} and Proposition~\ref{prop:hasse}, with $n = p + 1 - a_p > 0$,
+$n \cdot L(E,1) \in \Lambda_f \cap \mathbb{R}$ (Lemma~\ref{lem:mellin}, Definition~\ref{def:lattice}).
+\end{lemma}
+
+\begin{lemma}[Lattice comparison]\label{lem:compare}
+$\Lambda_f \cap \mathbb{R} = r \cdot \Omega_E \cdot \mathbb{Z}$ for some $r \in \mathbb{Q}^\times$: the modular parametrization
+$X_0(N) \to E'$ to the optimal curve and the isogeny $E' \to E$ identify $\Lambda_f$ with a sublattice of finite index in
+the period lattice of $E$, and the Manin constant is a nonzero integer.
+\end{lemma}
+
+\begin{theorem}[Manin--Drinfeld, rank-0 rationality]\label{thm:main}
+For every elliptic curve $E/\mathbb{Q}$, $L(E,1)/\Omega_E \in \mathbb{Q}$. Precisely, there are $\Omega_f \in \mathbb{R}$ and
+$r_1, r_2 \in \mathbb{Q}$ with $L(E,1) = r_1 \Omega_f$ and $\Omega_f = r_2 \Omega_E$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:integral} gives $n L(E,1) \in \Lambda_f \cap \mathbb{R}$; Lemma~\ref{lem:compare} writes that as
+$m \, r\, \Omega_E$ with $m \in \mathbb{Z}$; take $\Omega_f = r \Omega_E$, $r_1 = m/n$, $r_2 = r$.
+\end{proof}
+\end{document}

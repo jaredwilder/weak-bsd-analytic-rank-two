@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py",
+    "--search",
+    "\\label{ass:mod} $E$ and every quadratic twist $E^D$ are modular (OpenAI, ModularityTheorem.assembled). \\label{def:prod} For a fundamental discriminant $D$ prime to $N$, $L(E/K,s) = L(E,s)\\,L(E^D,s)$ with $K = \\mathbb{Q}(\\sqrt D)$. \\label{lem:trail} If $L(E,s)$ has order $r$ at $s=1$ and $L(E^D,1)\\neq0$, the trailing coefficient of $L(E/K,s)$ at $s=1$ is $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1)$, and it is nonzero (campaign pieces r46, r47). \\label{lem:twistmd} $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ when $L(E^D,1)\\neq0$ (Manin--Drinfeld for $E^D$, Assumption~\\ref{ass:mod}). \\label{prop:tht} For $E$ of rank $r \\ge 2$ there is $D$ as in Definition~\\ref{def:prod} with $L(E^D,1)\\neq0$ and $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = c\\cdot\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_{E^D}$ with $c\\in\\mathbb{Q}^\\times$. \\label{thm:main} For $E$ of rank $r\\ge2$ there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and $n_2\\,L(E^D,1) = m_2\\,\\Omega_D$. Proposition~\\ref{prop:tht} with Lemma~\\ref{lem:trail} gives the first relation; Lemma~\\ref{lem:twistmd} gives the second.",
+    "--limit",
+    "12",
+    "--json"
+  ],
+  "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 655, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py\", line 640, in main\n    print(json.dumps(res, indent=1, ensure_ascii=False))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2211' in position 224: character maps to <undefined>",
+  "parsed": null,
+  "purpose": "retrieve verified lemma candidates",
+  "returncode": 1,
+  "role": "harvest and rank reusable verified lemmas",
+  "seconds": 0.217,
+  "stage": "retrieve",
+  "status": "FINDING",
+  "tool": "lemma_library.py"
+}

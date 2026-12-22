@@ -1,0 +1,41 @@
+\documentclass{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\begin{document}
+% Source for the Frontier Formalizer: the rank >= 2 twist pair of strong BSD over Q (Q2a_rank_ge2_twist_pair in
+% ALC1c_fullBSD_Q.lean); the frontier campaigns wilder-bsd-rank2-twisted-height-identity and
+% wilder-bsd-rank-ge3-twisted-height-identity (r30, r36, r39, r46, r47 kernel-checked). Jared Wilder, 2026-12-22.
+
+\begin{assumption}[Modularity]\label{ass:mod}
+$E$ and every quadratic twist $E^D$ are modular (OpenAI, ModularityTheorem.assembled).
+\end{assumption}
+
+\begin{definition}[Twisted product]\label{def:prod}
+For a fundamental discriminant $D$ prime to $N$, $L(E/K,s) = L(E,s)\,L(E^D,s)$ with $K = \mathbb{Q}(\sqrt D)$.
+\end{definition}
+
+\begin{lemma}[Trailing coefficient of the product]\label{lem:trail}
+If $L(E,s)$ has order $r$ at $s=1$ and $L(E^D,1)\neq0$, the trailing coefficient of $L(E/K,s)$ at $s=1$ is
+$\frac{L^{(r)}(E,1)}{r!}\,L(E^D,1)$, and it is nonzero (campaign pieces r46, r47).
+\end{lemma}
+
+\begin{lemma}[Twist rationality]\label{lem:twistmd}
+$L(E^D,1)/\Omega_{E^D}\in\mathbb{Q}^\times$ when $L(E^D,1)\neq0$ (Manin--Drinfeld for $E^D$, Assumption~\ref{ass:mod}).
+\end{lemma}
+
+\begin{proposition}[Twisted height identity]\label{prop:tht}
+For $E$ of rank $r \ge 2$ there is $D$ as in Definition~\ref{def:prod} with $L(E^D,1)\neq0$ and
+$\frac{L^{(r)}(E,1)}{r!}\,L(E^D,1) = c\cdot\Omega_E\,\mathrm{Reg}(E)\,\Omega_{E^D}$ with $c\in\mathbb{Q}^\times$.
+\end{proposition}
+
+\begin{theorem}[Rank $\ge 2$ twist pair]\label{thm:main}
+For $E$ of rank $r\ge2$ there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\Omega_D>0$ with
+$n_1\,\frac{L^{(r)}(E,1)}{r!}\,L(E^D,1) = m_1\,\Omega_E\,\mathrm{Reg}(E)\,\Omega_D$ and $n_2\,L(E^D,1) = m_2\,\Omega_D$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:tht} with Lemma~\ref{lem:trail} gives the first relation; Lemma~\ref{lem:twistmd} gives the second.
+\end{proof}
+\end{document}

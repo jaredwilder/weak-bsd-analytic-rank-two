@@ -1,0 +1,173 @@
+{
+  "campaign_id": "formalize-38527f6ca5f8",
+  "created_at": "2026-12-22T19:45:57Z",
+  "discovery": {
+    "candidates": [],
+    "frozen_answer": null,
+    "status": "NOT_REQUIRED"
+  },
+  "final_receipt": null,
+  "kbk_promotions": [],
+  "nodes": {
+    "n002-proposition": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:45:57Z",
+      "deps": [],
+      "id": "n002-proposition",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1185,
+          "graph_node": "n002-proposition",
+          "kind": "source-node",
+          "sha256": "c72b1c90c1a9276ef359c5172bd2f3be3d2480cc2e2336d701bb06970de58f58",
+          "start": 937
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{prop:bfh} If $E$ has analytic rank $1$, there is $D$ as in Definition~\\ref{def:twist} satisfying the Heegner hypothesis with $L(E^D,1)\\neq0$ (Bump--Friedberg--Hoffstein; Murty--Murty).",
+      "tags": [
+        "proposition"
+      ],
+      "updated_at": "2026-12-22T19:45:57Z"
+    },
+    "n003-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:45:57Z",
+      "deps": [
+        "n002-proposition"
+      ],
+      "id": "n003-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1395,
+          "graph_node": "n003-lemma",
+          "kind": "source-node",
+          "sha256": "b024580ec9c106c92644c2e37c1b3185355e85736b4c7d7e091944492935c54e",
+          "start": 1187
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{lem:twistmd} For $D$ from Proposition~\\ref{prop:bfh}, $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ (Manin--Drinfeld for $E^D$ under Assumption~\\ref{ass:mod}).",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-22T19:45:57Z"
+    },
+    "n004-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:45:57Z",
+      "deps": [
+        "n002-proposition"
+      ],
+      "id": "n004-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1636,
+          "graph_node": "n004-lemma",
+          "kind": "source-node",
+          "sha256": "f53629d6c0c6ee2b6f0447bdacbdd9c03e6beb545c7b366da2aa0f4e9a50d458",
+          "start": 1397
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{lem:gz} For $D$ from Proposition~\\ref{prop:bfh}, $L'(E/K,1) = c\\cdot \\Omega_E\\,\\Omega_{E^D}\\,\\hat h(P_K)$ with $c\\in\\mathbb{Q}^\\times$ and $P_K$ the Heegner point (Definition~\\ref{def:twist}).",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-22T19:45:57Z"
+    },
+    "n005-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:45:57Z",
+      "deps": [],
+      "id": "n005-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1819,
+          "graph_node": "n005-lemma",
+          "kind": "source-node",
+          "sha256": "45af4dee6022d23c84ba72b2ea519bdb5901816efd9c7d075e56d4523e5ce149",
+          "start": 1638
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:koly} If $\\hat h(P_K)\\neq0$ then $E(\\mathbb{Q})$ has rank $1$ and $\\hat h(P_K) = s\\cdot \\mathrm{Reg}(E)$ with $s\\in\\mathbb{Q}^\\times$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-22T19:45:57Z"
+    },
+    "n006-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-22T19:45:57Z",
+      "deps": [
+        "n002-proposition",
+        "n003-lemma",
+        "n004-lemma",
+        "n005-lemma"
+      ],
+      "id": "n006-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2089,
+          "graph_node": "n006-theorem",
+          "kind": "source-node",
+          "sha256": "487e8c58c7f5b9e2625bcb07da0b54053a226408953fab569b09e39fe6226701",
+          "start": 1821
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{thm:main} If $E$ has analytic rank $1$, there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,L'(E,1)\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and $n_2\\,L(E^D,1) = m_2\\,\\Omega_D$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-22T19:45:57Z"
+    }
+  },
+  "problem": {
+    "authority_target": "FULL_FORMALIZATION",
+    "hard_mode": false,
+    "research_policy": {
+      "clean_room": false,
+      "knowledge_cutoff": null,
+      "rule": "Task-specific prior solutions may be consulted if provenance is recorded"
+    },
+    "sources": [],
+    "statement": "Faithfully formalize 5 target(s) from gross-zagier-twist-source.tex",
+    "statement_sha256": "b18c4488a16bb2b71d2abf035142d571d8ca3836ff3e681d4ac27c289f9b395b"
+  },
+  "root_node": null,
+  "schema": "oracle.frontier-formalizer.v1",
+  "semantic_court": {
+    "accepted_at": null,
+    "accepted_candidate": null,
+    "candidates": {},
+    "min_reviews": 2
+  },
+  "updated_at": "2026-12-22T19:45:57Z"
+}

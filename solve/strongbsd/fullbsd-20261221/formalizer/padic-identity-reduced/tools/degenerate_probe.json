@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\degenerate_probe.py",
+    "--file",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC1c_fullBSD_Q.lean",
+    "--seconds",
+    "300",
+    "--json",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-reduced\\tools\\degenerate_probe-native.json"
+  ],
+  "output_tail": "[degenerate_probe] ALC1c_fullBSD_Q.lean: 52 probes in 2 families -> 2 compiles\n   EVAL           4 probes   50.2s  closed=0  UNKNOWN=4\n   BOUND_REFUTE  48 probes    0.1s  closed=0  UNKNOWN=48\nBLOCKED: no Lean backend could compile this file. Environment fact, not a verdict.",
+  "parsed": null,
+  "purpose": "try boundary instances",
+  "returncode": 2,
+  "role": "instantiate boundary and degenerate cases",
+  "seconds": 51.166,
+  "stage": "attack",
+  "status": "FINDING",
+  "tool": "degenerate_probe.py"
+}
