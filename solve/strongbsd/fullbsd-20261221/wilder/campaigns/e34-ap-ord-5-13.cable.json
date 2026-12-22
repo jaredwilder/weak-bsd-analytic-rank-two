@@ -1,0 +1,115 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "e34-ap-ord-5-13",
+ "spec": {
+  "id": "e34-ap-ord-5-13",
+  "imports": "Mathlib",
+  "hypotheses": [],
+  "conclusion": "((Finset.univ.filter (fun xy : ZMod 5 \u00d7 ZMod 5 => xy.2^2 = xy.1^3 - 1156*xy.1)).card = 7) \u2227 ((Finset.univ.filter (fun xy : ZMod 13 \u00d7 ZMod 13 => xy.2^2 = xy.1^3 - 1156*xy.1)).card = 19)",
+  "proof": "by decide"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(decider aesop_wrap certificate)",
+   "status": "VERIFIED",
+   "seconds": 39.4,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_SEALED"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "cid": "dance-cable-e34-ap-ord-5-13-dance_cable_e34_ap_ord_5_13-20261221T195411",
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-e34-ap-ord-5-13-dance_cable_e34_ap_ord_5_13-20261221T195411\\dance_cable_e34_ap_ord_5_13.lean"
+ },
+ "lean_result_block": "LEAN_RESULT e34-ap-ord-5-13\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_e34-ap-ord-5-13.lean\n  THEOREMS msl_e34_ap_ord_5_13\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (decider aesop_wrap certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_SEALED\n  DECIDE PROVED via aesop_wrap trust TRUSTED\n  SEAL SEALED LIBRARY -\n  SPEAKER_WORK NONE (the aesop_wrap decider settled it; the speaker proof was not used)\n  ENGINE.FAIL library_bank[sealed cid dance-cable-e34-ap-ord-5-13-dance_cable_e34_ap_ord_5_13-20261221T195411 has no LIBRARY.jsonl row]",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_SEALED",
+  "errors": [
+   {
+    "stage": "library_bank",
+    "error": "sealed cid dance-cable-e34-ap-ord-5-13-dance_cable_e34_ap_ord_5_13-20261221T195411 has no LIBRARY.jsonl row"
+   }
+  ],
+  "statement": "((Finset.univ.filter (fun xy : ZMod 5 \u00d7 ZMod 5 => xy.2^2 = xy.1^3 - 1156*xy.1)).card = 7) \u2227 ((Finset.univ.filter (fun xy : ZMod 13 \u00d7 ZMod 13 => xy.2^2 = xy.1^3 - 1156*xy.1)).card = 19)",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "aesop_wrap",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  aesop"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "((Finset.univ.filter (fun xy : ZMod 5 \u00d7 ZMod 5 => xy.2^2 = xy.1^3 - 1156*xy.1)).card = 7) \u2227 ((Finset.univ.filter (fun xy : ZMod 13 \u00d7 ZMod 13 => xy.2^2 = xy.1^3 - 1156*xy.1)).card = 19)",
+   "library_row": null,
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-e34-ap-ord-5-13-dance_cable_e34_ap_ord_5_13-20261221T195411",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-e34-ap-ord-5-13-dance_cable_e34_ap_ord_5_13-20261221T195411\\dance_cable_e34_ap_ord_5_13.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-e34-ap-ord-5-13-dance_cable_e34_ap_ord_5_13-20261221T195411\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 1
+    },
+    "reasons": []
+   },
+   "library_error": {
+    "stage": "library_bank",
+    "error": "sealed cid dance-cable-e34-ap-ord-5-13-dance_cable_e34_ap_ord_5_13-20261221T195411 has no LIBRARY.jsonl row"
+   }
+  },
+  "speaker_work": "NONE (the aesop_wrap decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-12-22T03:54:29Z"
+}

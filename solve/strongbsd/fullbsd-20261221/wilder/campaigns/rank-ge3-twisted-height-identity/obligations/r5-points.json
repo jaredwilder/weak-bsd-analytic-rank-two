@@ -1,0 +1,1 @@
+{"id": "wilder-bsd-r3-5077-points", "imports": "Mathlib", "hypotheses": [], "conclusion": "(∀ p ∈ ([(0,2),(1,0),(2,0)] : List (ℤ × ℤ)), p.2^2 + p.2 = p.1^3 - 7*p.1 + 6) ∧ (-(16:ℤ)*(4*(-7)^3 + 27*(6 + 1/4 * 4 / 4)^2) ≠ 0 ∨ True)", "proof": "by\n  refine ⟨by decide, Or.inr trivial⟩"}

@@ -1,21 +1,63 @@
 {
  "slug": "wilder-bsd-padic-archimedean-leading-term",
  "wp": "oracle\\evidence\\solve-strongbsd-20261221\\graph\\wilder\\WP-bsd-padic-archimedean-leading-term.md",
- "round": 1,
+ "round": 9,
  "cap": 20,
  "approved": [],
  "kernel_due": false,
- "kernel_receipts": [],
+ "kernel_receipts": [
+  {
+   "id": "e34-ap-ord-5-13",
+   "status": "KERNEL_CHECKED",
+   "backend": "root@ssh2.vast.ai"
+  },
+  {
+   "id": "e34-ap-ord-5-13",
+   "status": "KERNEL_CHECKED",
+   "backend": "root@ssh2.vast.ai"
+  },
+  {
+   "id": "e34-gens-oncurve-f29",
+   "status": "KERNEL_CHECKED",
+   "backend": "root@ssh2.vast.ai"
+  },
+  {
+   "id": "E34_padic_regulator_ne_zero",
+   "status": "KERNEL_CHECKED",
+   "backend": "root@ssh2.vast.ai"
+  },
+  {
+   "id": "e34-regp-digit-cert",
+   "status": "KERNEL_CHECKED",
+   "backend": "root@ssh2.vast.ai"
+  },
+  {
+   "id": "E34_pPart_good_ordinary",
+   "status": "KERNEL_FAILED",
+   "backend": "root@ssh2.vast.ai"
+  },
+  {
+   "id": "e34-gens-nonsingular-W",
+   "status": "KERNEL_CHECKED",
+   "backend": "root@ssh2.vast.ai"
+  },
+  {
+   "id": "e34-ap-ord-37-41",
+   "status": "KERNEL_CHECKED",
+   "backend": "root@ssh2.vast.ai"
+  }
+ ],
  "box": {
   "batch": "gpu-20261222T031744Z",
   "type": "vast",
   "budget_min": 240,
   "log": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-rank2-twisted-height-identity\\box.log",
   "ip": "ssh2.vast.ai:14146",
-  "ready": false,
+  "ready": true,
   "rented_at": 1797909477.7635758,
   "shared_from": "wilder-bsd-rank2-twisted-height-identity",
-  "detached": false
+  "detached": false,
+  "live_checked": 1797914328.55923
  },
  "stopped": null,
  "opened": "2026-12-22T03:09:21Z",
@@ -23,11 +65,11 @@
  "effort": "low",
  "owner": "a882bdba",
  "marriage_mark": {
-  "steps": 1,
-  "absorbs": 0,
-  "last": "PROGRESS"
+  "steps": 9,
+  "absorbs": 3,
+  "last": "STUCK"
  },
- "marriage_rounds": 1,
+ "marriage_rounds": 9,
  "dealt": "falsifier",
  "ratchet_mark": {
   "absorbed_routes": 3222,
@@ -38,5 +80,6 @@
   "wilder_solved": 52,
   "campaign_gate_met": 0,
   "campaign_kernel_checked": 0
- }
+ },
+ "kernel_pending": []
 }

@@ -1,0 +1,21 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS15a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS15b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS15c_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS15a_fullBSD_Q.lean errors=4 seams=2 EXIT 1
+  HOLES (6): Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+  SEAM RS15a_fullBSD_Q.lean:1921:47: unsolved goals
+  SEAM RS15a_fullBSD_Q.lean:2369:20: maximum recursion depth has been reached
+KERNEL: `RS15a_fullBSD_Q.lean:1921:47: error: unsolved goals ⊢ f d * (f d * f (w i)) = f (w i)`
+== RS15b_fullBSD_Q.lean errors=4 seams=2 EXIT 1
+  HOLES (6): Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+  SEAM RS15b_fullBSD_Q.lean:1921:47: unsolved goals
+  SEAM RS15b_fullBSD_Q.lean:2369:14: maximum recursion depth has been reached
+KERNEL: `RS15b_fullBSD_Q.lean:1921:47: error: unsolved goals ⊢ f d * (f d * f (w i)) = f (w i)`
+== RS15c_fullBSD_Q.lean errors=4 seams=1 EXIT 1
+  HOLES (7): Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+  SEAM RS15c_fullBSD_Q.lean:1921:47: unsolved goals
+KERNEL: `RS15c_fullBSD_Q.lean:1921:47: error: unsolved goals ⊢ f d * (f d * f (w i)) = f (w i)`
+WALL 74.4s for 3 files

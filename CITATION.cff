@@ -1,17 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Birch and Swinnerton-Dyer in Lean 4: strong BSD over Q reduced to three named identities, and kernel-checked weak BSD at analytic rank two"
+title: "Birch and Swinnerton-Dyer in Lean 4: strong BSD over Q to three kernel errors, and kernel-checked weak BSD at analytic rank two"
 abstract: >-
   A whole-theorem Lean 4 proof of FormalConjectures' StrongBSD for every elliptic curve over Q
-  in which every kernel error is a named hole: eight classical holes with published proofs and three
-  frontier identities (the rank-two and rank-three twisted height identities and the exact p-part
-  of the leading term), each with a forged research problem and, for E34, a 60-digit measurement
-  giving analytic Sha = 1. Beneath it: twenty-one unconditional curve-specific weak Birch and
-  Swinnerton-Dyer theorems, including six congruent-number curves of analytic rank two
-  (n = 34, 41, 137, 257, 313, 353), kernel-checked from 2 December 2026 with standard axioms
-  only and no native_decide; and fourteen research packages (203 modules) of formal arithmetic
-  geometry, including native quadratic base change over Q(sqrt(-31)), the discriminant -31 class
-  field, absolute arithmetic Frobenius and eta-quotient arithmetic.
+  that compiles with three kernel errors, every one at named holes: the two open statements of the
+  conjecture in the literature's own form (the leading ratio L^(r)(E,1)/(r! Omega Reg) is rational
+  at every rank, and its p-adic valuation matches |Sha| prod c_p / |E_tors|^2 at every prime) and
+  six local facts from Silverman Chapter VII. The positivity of the leading coefficient, the Gram
+  index at every rank and characteristic-free Silverman VII.2.1 are kernel-checked; a per-rank
+  frame reduces rank two and above to one twisted height identity per rank, attacked by three
+  research campaigns with 60-digit measurements on E34 and 5077a1. Beneath it: twenty-one
+  unconditional curve-specific weak Birch and Swinnerton-Dyer theorems, including six
+  congruent-number curves of analytic rank two (n = 34, 41, 137, 257, 313, 353), kernel-checked
+  from 2 December 2026 with standard axioms only; and fourteen research packages (203 modules)
+  of formal arithmetic geometry.
 type: software
 authors:
   - family-names: Wilder

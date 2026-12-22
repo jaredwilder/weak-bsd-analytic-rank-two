@@ -1,0 +1,20 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS20a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS20b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS20c_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS20a_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (9): Q4a_tangent_nonsingular Q4a_q1_nonsingular_K Q4a_q2_nonsingular_K Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS20a_fullBSD_Q.lean:2416:12: error: unsolved goals ⊢ (Projective.map`
+== RS20b_fullBSD_Q.lean errors=5 seams=2 EXIT 1
+  HOLES (7): Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+  SEAM RS20b_fullBSD_Q.lean:2424:82: Type mismatch
+  SEAM RS20b_fullBSD_Q.lean:2425:82: Type mismatch
+KERNEL: `RS20b_fullBSD_Q.lean:2424:82: error: Type mismatch`
+== RS20c_fullBSD_Q.lean errors=5 seams=2 EXIT 1
+  HOLES (7): Q4a_tangent_nonsingular Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+  SEAM RS20c_fullBSD_Q.lean:2425:126: Application type mismatch: The argument
+  SEAM RS20c_fullBSD_Q.lean:2426:126: Application type mismatch: The argument
+KERNEL: `RS20c_fullBSD_Q.lean:2425:126: error: Application type mismatch: The argument`
+WALL 77.8s for 3 files

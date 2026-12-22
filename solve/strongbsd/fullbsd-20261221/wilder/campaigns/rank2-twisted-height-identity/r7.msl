@@ -1,0 +1,8 @@
+MSL_DIALECT v2.2
+MSL_PROFILE MSL-F
+NODE RETRACT wilder-bsd-r2-E34-twisted-of-rat(-c2) NOT_APPLICABLE answer-as-hypothesis ; withdrawn from progress
+LEAN_RESULT FullBSDQ.Frontier.E34_twisted_height_identity ENV.FAIL rc=1 msl_lean_cable id regex ^[A-Za-z0-9_-]{1,64}$ rejects '.' ; second gate unfixed
+WORLD_RESULT P1 Omega(E34)=Gamma(1/4)^2/sqrt(68*pi) ratio 1.000 (60 digits) RECEIPT gp-local ; CM closed form
+LEAN_RESULT wilder-bsd-r2-E34-gens-on-curve see r14k.log P=(-16,120) Q=(-2,48) on y^2=x^3-1156x
+NODE WALL leading_ratio_rational_every_rank on E34 == exists q:Q, L''(E,1)/2=q*Omega*Reg ; open ; Reg transcendental-type, no closed form
+NEXT_MOVE Lean: Omega as elliptic integral = Gamma(1/4)^2/sqrt(68 pi) ; needs Mathlib Beta/Gamma reflection

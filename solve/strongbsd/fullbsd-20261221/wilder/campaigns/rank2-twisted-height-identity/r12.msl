@@ -1,0 +1,8 @@
+MSL_DIALECT v2.2
+MSL_PROFILE MSL-F
+NODE RETRACT rounds 9..11 integer identities NOT_APPLICABLE ; padding withdrawn ; loop.sh killed
+NODE BOX /root/oai-stack.DONE ABSENT ; stack building
+NODE NAMES IsLFunction=OAI.NumberTheory.EllipticRank.IsLFunction ; WeakBSD=WeierstrassCurve.Affine.NumberField.WeakBSD ; Reg=regulator W (TauCeti MordellWeil/Regulator.lean:91, |det neronTateGramMatrix|) ; Omega real period : NO DEF FOUND in OAI/TauCeti/heights
+NODE SHOT obligations/FullBSDQ.Frontier.E34_rank2_leading_rational.PENDING.json : exists q:Q, meromorphicTrailingCoeffAt L 1 = q*Omega*regulator E34 ; hypotheses carry no answer ; proof sorry = the hole
+REQUEST KIND SOURCE exact Lean name of FormalConjectures real period used by fullBSD_Q
+NEXT_MOVE on oai-stack.DONE + period name: fire PENDING close ; typed failure filed

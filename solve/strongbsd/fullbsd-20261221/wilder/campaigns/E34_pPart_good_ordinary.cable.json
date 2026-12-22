@@ -1,0 +1,121 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "E34_pPart_good_ordinary",
+ "spec": {
+  "id": "E34_pPart_good_ordinary",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(Sha : \u2115)",
+   "(hSha : 0 < Sha)",
+   "(q : \u211a)",
+   "(hq : q = 2)",
+   "(hShaP : \u2200 p \u2208 ({5,13,29,37,41,53,61,73,89,97} : Finset \u2115), \u00ac p \u2223 Sha)"
+  ],
+  "conclusion": "\u2200 p \u2208 ({5,13,29,37,41,53,61,73,89,97} : Finset \u2115), padicValRat p q = padicValRat p (Sha:\u211a) + padicValRat p (32:\u211a) - 2 * padicValRat p (4:\u211a)",
+  "proof": "by\n  intro p hp\n  have hS := hShaP p hp\n  subst hq\n  have h1 : padicValRat p (Sha:\u211a) = 0 := by\n    rw [padicValRat.of_nat]; simp [padicValNat.eq_zero_of_not_dvd hS]\n  rw [h1]\n  simp only [Finset.mem_insert, Finset.mem_singleton] at hp\n  rcases hp with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>\n  \u00b7 simp [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd] <;> norm_num [padicValNat.eq_zero_of_not_dvd]"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 21.1,
+   "errors": [
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+    "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_E34_pPart_good_ordinary.lean",
+  "backend": "ssh:root@ssh2.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 14.7,
+  "declarations": [
+   {
+    "declaration": "msl_E34_pPart_good_ordinary",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals",
+   "/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT E34_pPart_good_ordinary\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_E34_pPart_good_ordinary.lean\n  THEOREMS msl_E34_pPart_good_ordinary\n  BACKEND ssh:root@ssh2.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_HpIfC8A7.lean:14:2: error: unsolved goals]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke\n  ENGINE OLD_PATH\n  DECIDE PROPOSED via presburger trust TRUSTED\n  NAME_GATE UNKNOWN_NAMES",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH",
+  "errors": [],
+  "statement": "\u2200 (Sha : \u2115) (hSha : 0 < Sha) (q : \u211a) (hq : q = 2) (hShaP : \u2200 p \u2208 ({5,13,29,37,41,53,61,73,89,97} : Finset \u2115), \u00ac p \u2223 Sha), \u2200 p \u2208 ({5,13,29,37,41,53,61,73,89,97} : Finset \u2115), padicValRat p q = padicValRat p (Sha:\u211a) + padicValRat p (32:\u211a) - 2 * padicValRat p (4:\u211a)",
+  "decide": {
+   "verdict": "PROPOSED",
+   "blade": "presburger",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 4,
+   "unknown": [
+    "padicValRat.of_nat",
+    "padicValNat.eq_zero_of_not_dvd",
+    "Finset.mem_insert",
+    "Finset.mem_singleton"
+   ],
+   "why": null,
+   "drift": []
+  }
+ },
+ "timestamp": "2026-12-22T04:15:28Z"
+}

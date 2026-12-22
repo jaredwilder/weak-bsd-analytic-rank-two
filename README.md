@@ -4,14 +4,14 @@
 
 ![Birch and Swinnerton-Dyer research program](docs/bsd-overview.svg)
 
-**The strong Birch and Swinnerton-Dyer conjecture for every elliptic curve over $\mathbb Q$, stated word for word as Google DeepMind's FormalConjectures states it, now compiles in Lean down to three named mathematical identities.** Every other step of the proof is either checked by the Lean kernel or is a named classical theorem with a known proof. This repository holds that whole-theorem proof, its kernel logs, the map of every remaining hole, and the program underneath it: **21 unconditional curve-specific weak-BSD theorems**, six of them at analytic rank two, which were kernel-checked from 2 December 2026, seventeen days before the first general weak-BSD proof appeared.
+**The strong Birch and Swinnerton-Dyer conjecture for every elliptic curve over $\mathbb Q$, stated word for word as Google DeepMind's FormalConjectures states it, now compiles in Lean with three kernel errors.** What the kernel still asks for is the open core of the conjecture, in the form the literature states it. First, the leading ratio $L^{(r)}(E,1)/(r!\,\Omega_E\,\mathrm{Reg}_E)$ is a rational number. Second, at every prime $p$ that rational has the $p$-adic valuation of $\lvert\text{Ш}\rvert\prod c_\ell/\lvert E_{\mathrm{tors}}\rvert^2$. Six local facts from Silverman's Chapter VII complete the list. Every other step, from analytic continuation to the positivity of the leading coefficient, is checked by the Lean kernel. Underneath sits the program that got here: **21 unconditional curve-specific weak-BSD theorems**, six of them at analytic rank two, kernel-checked from 2 December 2026, seventeen days before the first general weak-BSD proof appeared.
 
-| **1** | **3** | **8** | **21** | **6** | **203** |
+| **3** | **2** | **6** | **21** | **6** | **203** |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| Whole-theorem Lean proof of strong BSD over $\mathbb Q$ with every kernel error a named hole | Frontier identities left (rank two, rank three and up, exact $p$-part) | Classical holes, each with a known published proof | Unconditional weak-BSD curve theorems | Curves of analytic rank two | Kernel-checked modules in 14 research packages |
-| [The whole theorem](#strong-bsd-over-q-the-whole-theorem) | [The three walls](#the-three-frontier-identities) | [Named-hole map](#the-named-hole-map) | [Curve receipts](docs/CURVE_RECEIPTS.md) | [Rank-two proofs](#analytic-rank-two) | [Package table](#research-packages) |
+| Kernel errors in the whole-theorem proof of strong BSD over $\mathbb Q$, every one at a named hole | Open statements left: the leading ratio is rational, and its $p$-part is exact | Local holes from Silverman Chapter VII, each with a published proof | Unconditional weak-BSD curve theorems | Curves of analytic rank two | Kernel-checked modules in 14 research packages |
+| [The whole theorem](#strong-bsd-over-q-the-whole-theorem) | [The two open statements](#the-named-hole-map) | [Named-hole map](#the-named-hole-map) | [Curve receipts](docs/CURVE_RECEIPTS.md) | [Rank-two proofs](#analytic-rank-two) | [Package table](#research-packages) |
 
-**Go to:** [Strong BSD](#strong-bsd-over-q-the-whole-theorem) · [Theorem table](#theorem-table) · [Named-hole map](#the-named-hole-map) · [E34 measured](#e34-the-rank-two-wall-measured) · [5077a1 measured](#5077a1-the-rank-three-wall-measured) · [Wilder Problems](#the-three-frontier-identities) · [Obligation graph](#the-obligation-graph) · [Weak BSD by curve](#curve-specific-weak-bsd) · [How E34 closes](#how-e34-closes) · [General theorems](#general-theorems) · [Exact certificates](#exact-analytic-certificates) · [Library](#mathematical-library) · [Packages](#research-packages) · [Reproducibility](#proofs-and-reproducibility) · [Credits](#credits-and-provenance) · [How to cite](#how-to-cite)
+**Go to:** [Strong BSD](#strong-bsd-over-q-the-whole-theorem) · [Theorem table](#theorem-table) · [Named-hole map](#the-named-hole-map) · [Per-rank frame](#the-per-rank-frame) · [Campaigns](#the-frontier-campaigns) · [E34 measured](#e34-the-rank-two-wall-measured) · [5077a1 measured](#5077a1-the-rank-three-wall-measured) · [E34 p-adic regulators](#e34-p-adic-regulators) · [Obligation graph](#the-obligation-graph) · [Weak BSD by curve](#curve-specific-weak-bsd) · [How E34 closes](#how-e34-closes) · [General theorems](#general-theorems) · [Exact certificates](#exact-analytic-certificates) · [Library](#mathematical-library) · [Packages](#research-packages) · [Reproducibility](#proofs-and-reproducibility) · [Credits](#credits-and-provenance) · [How to cite](#how-to-cite)
 
 ## Strong BSD over Q: the whole theorem
 
@@ -37,74 +37,84 @@ $$
 {\lvert E(\mathbb Q)_{\mathrm{tors}}\rvert^2}.
 $$
 
-The period, regulator, Tamagawa product and BSD quotient are FormalConjectures' own definitions (commit `3858303e`, `FormalConjectures/Millennium/BSD.lean`), after Dokchitser and Dokchitser, *Annals of Math.* 172 (2010), Conjecture 2.1. The statement was frozen before the first shot ([frozen statement](solve/strongbsd/fullbsd-20261221/Frozen_fullBSD_Q.lean), [question lock](solve/strongbsd/fullbsd-20261221/QUESTION-LOCK.json)). The definitions and statement block in the proof files hash identically to the frozen file after whitespace and the heartbeat option are normalized.
+The period, regulator, Tamagawa product and BSD quotient are FormalConjectures' own definitions (commit `3858303e`, `FormalConjectures/Millennium/BSD.lean`), after Dokchitser and Dokchitser, *Annals of Math.* 172 (2010), Conjecture 2.1. The statement was frozen before the first shot ([frozen statement](solve/strongbsd/fullbsd-20261221/Frozen_fullBSD_Q.lean), [question lock](solve/strongbsd/fullbsd-20261221/QUESTION-LOCK.json)). In the lead proof files (T41a, T46a and RS19b) the definitions and statement block hash identically to the frozen file, once comments, whitespace and the heartbeat option are normalized.
 
-**The proof file.** [`T46a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean) proves `FullBSDQ.fullBSD_Q` in one 2,691-line file. The kernel [log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log) reports 11 errors, and every one of them is an unsolved goal at a hole the proof names. There are 11 distinct named holes: 8 classical and 3 frontier. The Tamagawa holes appear at two sites, and the rank-zero, rank-one and frontier holes at one each. The file contains no `sorry`, `admit`, `native_decide` or added axiom. Above the main theorem, 83 supporting theorems and lemmas compile in the same file with zero errors. The axiom report of the whole theorem is `[propext, sorryAx, Classical.choice, Quot.sound]`, and `sorryAx` enters only through the named holes.
-
-**The Gram index is proved at every rank.** `FullBSDTower.gram_index_sq_any_rank` ([T46a:856](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L856)) states that for $r$ points independent modulo torsion, with $r$ the rank, $\det\mathrm{Gram}(P_1,\dots,P_r)=n^2\,\mathrm{Reg}(E)$ for some integer $n>0$. It is proved with no hole inside it, in two parts. The Néron–Tate Gram matrix is positive semidefinite: $x^{T}Gx\ge0$ for every real $x$, by rounding $Kx$ to integer vectors and letting $K	o\infty$, so $\det G\ge0$ (T44a). The change of basis to a basis of $E(\mathbb Q)/E_{\mathrm{tors}}$ gives $\mathrm{Gram}(P)=M\,G\,M^{T}$ with $\det M
-eq0$, because the pairing ignores torsion (T45a). T46a wires it at rank two and at rank three and above. The [fill file](solve/strongbsd/fullbsd-20261221/lemmas/Gram_any_rank_fill.lean) holds the Obligation Master's version of the same argument. [`RS1_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/RS1_fullBSD_Q.lean) restarts the run from T46a with the same 11 holes ([log](solve/strongbsd/fullbsd-20261221/whole-proof/RS1_fullBSD_Q.log)).
-
-The earlier milestones are vaulted beside it. [`T41a`](solve/strongbsd/fullbsd-20261221/whole-proof/T41a_fullBSD_Q.lean) reached 11 errors at 13 named holes with the Gram index open at ranks two and three. [`T43a`](solve/strongbsd/fullbsd-20261221/whole-proof/T43a_fullBSD_Q.lean) merged those into the one any-rank lemma.
+**The proof file.** [`RS19b_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean) proves `FullBSDQ.fullBSD_Q` in one 2,504-line file. Its kernel [log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log) reports 3 errors, and each one is an unsolved goal at holes the proof names. There are 8 named holes: the two open statements and six local facts. The file contains no `sorry`, `admit`, `native_decide` or added axiom. Above the main theorem, 88 supporting theorems and lemmas compile in the same file with zero errors. The axiom report of the whole theorem is `[propext, sorryAx, Classical.choice, Quot.sound]`, and `sorryAx` enters only through the 8 named holes.
 
 ### How the proof is built
 
 | Conjunct | How it closes in `fullBSD_Q` |
 |---|---|
-| ① Analytic continuation | `L` is OpenAI's entire Hasse–Weil $L$-function, from `OAI.NumberTheory.BSD.RADCOM.main` ([T46a:1992](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1992)). |
+| ① Analytic continuation | `L` is OpenAI's entire Hasse–Weil $L$-function, from `OAI.NumberTheory.BSD.RADCOM.main` ([RS19b:2142](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2142)). |
 | ② Order equals rank | The same call returns OpenAI's weak BSD over $\mathbb Q$ (`Rat.weakBSD`, Lean, 2026-12-19). |
-| ③ Sha is finite | `WeierstrassCurve.Affine.Rat.finite_tateShafarevich` ([T46a:2002](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2002)). Mordell–Weil comes from TauCeti's `fg_point_of_numberField`. |
-| ④ Leading coefficient | **Route Q**, every rank at once. **Q1:** the trailing coefficient is $q\cdot\Omega\cdot\mathrm{Reg}$ with $q\in\mathbb Q$, proved rank by rank. **Q2:** $v_p(q)=v_p(\lvert\text{Ш}\rvert)+v_p(\prod c_\ell)-2v_p(\lvert E_{\mathrm{tors}}\rvert)$ for every prime $p$. **Q3:** $L$ is real and positive on $(1,\infty)$. **Q4:** every local Tamagawa number is finite and nonzero. |
+| ③ Sha is finite | `WeierstrassCurve.Affine.Rat.finite_tateShafarevich` ([RS19b:2152](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2152)). Mordell–Weil comes from TauCeti's `fg_point_of_numberField`. |
+| ④ Leading coefficient | Write $c$ for the trailing coefficient of $L$ at $1$. The proof takes $c=q\cdot\Omega\cdot\mathrm{Reg}$ with $q\in\mathbb Q$ (open statement one, [RS19b:2169](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2169)) and $v_p(q)=v_p(R)$ for every prime $p$, where $R=\lvert\text{Ш}\rvert\prod c_\ell/\lvert E_{\mathrm{tors}}\rvert^2$ (open statement two, [RS19b:2175](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2175)). Everything after that is kernel-checked: $q>0$, then $q=R$ ([RS19b:2487](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2487)), then $c$ equals the BSD quotient. The Tamagawa product is nonzero because every local component group is finite. |
 
-Inside ④ the kernel has already accepted the following steps:
+Inside ④ the kernel has already accepted the following:
 
-- **Rank zero.** The regulator is exactly 1, through the empty determinant ([T46a:2021](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2021)). $L(E,1)$ is real, by the reflection $M(s)=\overline{L(\bar s)}$ and the identity theorem ([T46a:2073](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2073)), so the rank-zero identity lives in $\mathbb R$ and runs through the same twist as every other rank. $L$ is also real on all of $(1,\infty)$ ([T46a:2398](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2398)).
-- **Every positive rank.** The leading coefficient equals the cofactor value $g(1)$, where $L=(s-1)^r g$ near $1$ ([T46a:2129](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2129)). The identity is then spoken on OpenAI's explicit independent points `RADCOM.independent` ([T46a:2138](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2138)).
-- **Twist decoupling at every positive rank.** For an auxiliary twist $L_D$ with $L_D(1)\neq0$, the trailing coefficient of $L\cdot L_D$ is the trailing coefficient of $L$ times $L_D(1)$ (`meromorphicTrailingCoeffAt_mul`, [T46a:2180](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2180)).
-- **Rank one, Gram index closed.** The $1\times1$ Gram determinant on OpenAI's point equals $n^2\,\mathrm{Reg}$ through `FullBSDTower.pairing_eq_index_sq_mul_reg` ([T46a:1004](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1004)). Rank one now rests only on the classical Gross–Zagier formula.
-- **Rank two.** $c=L''(1)/2$ through `deriv2_mul_of_double_zero` ([T46a:1446](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1446)) and `M8b2_of_twisted_identity` ([T46a:1465](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1465)).
-- **The $p$-adic algebra.** The valuation of the BSD rational splits exactly as $v_p\lvert\text{Ш}\rvert+v_p\prod c_\ell-2v_p\lvert E_{\mathrm{tors}}\rvert$ (`halg`, [T46a:2341](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2341)). $q$ is recovered as the BSD rational by cancelling $\Omega>0$ and $\mathrm{Reg}\neq0$.
-- **Positivity.** $\Omega>0$ (`realPeriod_pos`, [T46a:1078](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1078), with integrability at [T46a:1240](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1240)) and $\mathrm{Reg}\neq0$ (`regulator_ne_zero`, [T46a:705](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L705)) are proved from Jared Wilder's Tower. The Tower lemmas now compile inside this file on the openai/math stack (Lean v4.34.1).
-- **Tamagawa numbers.** The identity lies in $E_0$, and $E_0$ is closed under negation (`E0_neg_mem'`, [T46a:1426](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1426)). Addition commutes with reduction whenever equivalence of reductions reflects to the generic fibre (`add_map_of_reflect`). Finite index reduces through `AddSubgroup.quotient_finite_of_isOpen` to the topology of $E(\mathbb Q_p)$. Silverman's Proposition VII.2.1 is proved in every characteristic, including 2 and 3 (`nonsingular_of_line_on_cubic`).
+- **The leading coefficient is a positive real number, for every curve** ([RS19b:2176](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2176)). $L$ has no zero with $\mathrm{Re}\,s>1$, by OpenAI's `RankCircuits.HW.Radial.nonzero` ([RS19b:2179](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2179)). It is real on $(1,\infty)$, by the reflection $M(s)=\overline{L(\bar s)}$ and the identity theorem ([RS19b:2183](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2183)). It tends to $1$ as $\sigma\to\infty$, so it is positive on the whole half-line by the intermediate value theorem ([RS19b:2263](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2263)). The trailing coefficient is the limit of $L(\sigma)/(\sigma-1)^r$, so it is real, nonnegative and nonzero ([RS19b:2280](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2280)).
+- **From valuations to equality.** A positive rational with the same $p$-adic valuation as $R$ at every prime equals $R$ ([RS19b:2487](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2487)).
+- **Positivity of the factors.** $\Omega>0$ (`realPeriod_pos`, [RS19b:1078](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L1078)) and $\mathrm{Reg}\neq0$ (`regulator_ne_zero`, [RS19b:705](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L705)) come from Jared Wilder's Tower, which compiles inside this file on the openai/math stack (Lean v4.34.1).
+- **The Gram index at every rank.** `FullBSDTower.gram_index_sq_any_rank` ([RS19b:856](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L856)) proves $\det\mathrm{Gram}(P_1,\dots,P_r)=n^2\,\mathrm{Reg}(E)$ with $n>0$ for rank-many points independent modulo torsion. The Néron–Tate Gram matrix is positive semidefinite, and the change of basis to $E(\mathbb Q)/E_{\mathrm{tors}}$ gives $\mathrm{Gram}(P)=M\,G\,M^{T}$ with $\det M\neq0$. Its axiom report is standard ([RS12d log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS12d_fullBSD_Q.log), line 871).
+- **Tamagawa numbers: the group law and reduction.**
+  - Silverman's Proposition VII.2.1 holds in every characteristic, including 2 and 3 (`nonsingular_of_line_on_cubic`).
+  - Reduction commutes with addition whenever equivalence reflects (`add_map_of_reflect`) or is supplied (`add_map_by_equiv`, `add_map_by_equiv_second`), for any ring maps.
+  - Equivalence of primitive representatives over a field descends through any ring map (`equiv_map_of_field_equiv`).
+  - A vector with nonsingular reduction is primitive (`exists_isUnit_of_nonsingular_residue`).
+  - Over a discrete valuation ring, every nonzero vector is $\pi^n$ times a primitive one (`exists_primitive_factor`).
+  - In the tangent case, the class of the sum over $K_v$ is the class of the primitive part of the chord point (`add_eq_smul_of_not_equiv`).
+  - With these, the coordinate step over $K_v$, the equivalence case and the tangent case all reduce to the two local facts named below.
 
 ### Theorem table
 
 | Statement | Status | File | Kernel receipt |
 |---|---|---|---|
-| `FullBSDQ.fullBSD_Q`: strong BSD for every $E/\mathbb Q$ | **Compiles; every one of its 11 kernel errors is a named hole (11 holes: 8 classical, 3 frontier)** | [T46a_fullBSD_Q.lean](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log), line 1377 · [shot summary](solve/strongbsd/fullbsd-20261221/whole-proof/shot_T46.out) |
-| **Gram index at every rank**: $\det\mathrm{Gram}(P_1,\dots,P_r)=n^2\,\mathrm{Reg}(E)$, $n>0$, for $r$ = rank points independent modulo torsion (`FullBSDTower.gram_index_sq_any_rank`), with the Gram matrix positive semidefinite | **Kernel-accepted, zero errors, no hole inside** | [T46a:856](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L856) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log): the first error is at line 2041 · [T44a log](solve/strongbsd/fullbsd-20261221/whole-proof/T44a_fullBSD_Q.log) · [T45a log](solve/strongbsd/fullbsd-20261221/whole-proof/T45a_fullBSD_Q.log) |
-| **Silverman VII.2.1, characteristic-free**: a line on a Weierstrass cubic through a singular point cannot meet it in two nonsingular points or be tangent at one (`Q4aProof.nonsingular_of_line_on_cubic`) | **Kernel-checked: `[propext, Classical.choice, Quot.sound]`** | [T46a:1665](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1665) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log), lines 409–411 |
-| Reduction commutes with the group law whenever equivalence reflects, for any ring map and any Weierstrass curve (`Q4aProof.add_map_of_reflect`) | **Kernel-accepted, zero errors** | [T46a:1840](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1840) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log): the first error is at line 2041 |
-| Gram index at rank one: $\langle P,P\rangle = n^2\,\mathrm{Reg}(E)$ for a non-torsion $P$ when the rank is one (`FullBSDTower.pairing_eq_index_sq_mul_reg`) | **Kernel-accepted, zero errors; closes `Gram_index_sq_r1`** | [R1_pairing_index_sq.lean](solve/strongbsd/fullbsd-20261221/lemmas/R1_pairing_index_sq.lean) · [T46a:1004](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1004) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log) |
-| The $1\times1$ Gram determinant wired to the rank-one hole (`Matrix.det_unique` + the lemma above) | **Kernel-accepted inside `fullBSD_Q` since T31a** | [Gram_r1_fill.lean](solve/strongbsd/fullbsd-20261221/lemmas/Gram_r1_fill.lean) · [T46a:2162](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2162) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log) |
+| `FullBSDQ.fullBSD_Q`: strong BSD for every $E/\mathbb Q$ | **Compiles; 3 kernel errors, every one at named holes (8 holes: 2 open statements, 6 local facts)** | [RS19b_fullBSD_Q.lean](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log), line 908 · [shot summary](solve/strongbsd/fullbsd-20261221/whole-proof/restart/shot_RS19b.out) |
+| The same theorem in the per-rank frame | **Compiles; 11 kernel errors, every one a named hole (8 classical, 3 frontier)** | [T46a_fullBSD_Q.lean](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log), line 1377 |
+| The leading coefficient of $L(E,s)$ at $s=1$ is a positive real number, for every $E/\mathbb Q$ | **Kernel-accepted inside `fullBSD_Q`, zero errors** | [RS19b:2176](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L2176) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log) |
+| **Gram index at every rank**: $\det\mathrm{Gram}(P_1,\dots,P_r)=n^2\,\mathrm{Reg}(E)$, $n>0$ (`FullBSDTower.gram_index_sq_any_rank`) | **Kernel-checked: `[propext, Classical.choice, Quot.sound]`** | [RS19b:856](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L856) | [RS12d log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS12d_fullBSD_Q.log), line 871 |
+| **Silverman VII.2.1, characteristic-free**: a line on a Weierstrass cubic through a singular point cannot meet it in two nonsingular points or be tangent at one (`Q4aProof.nonsingular_of_line_on_cubic`) | **Kernel-checked: `[propext, Classical.choice, Quot.sound]`** | [RS19b:1665](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L1665) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log), line 409 |
+| Tangent case of the group law over $K_v$: the sum's class is the primitive part of the chord point (`Q4aProof.add_eq_smul_of_not_equiv`) | **Kernel-checked: `[propext, Classical.choice, Quot.sound]`** | [RS19b:1918](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L1918) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log), line 902 |
+| Nonsingular reduction forces a primitive representative (`Q4aProof.exists_isUnit_of_nonsingular_residue`) | **Kernel-checked: `[propext, Classical.choice, Quot.sound]`** | [RS19b:1904](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L1904) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log), line 905 |
+| Over a DVR every nonzero vector is $\pi^n$ times a primitive vector (`Q4aProof.exists_primitive_factor`) | **Kernel-accepted, zero errors** | [RS19b:1930](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L1930) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log): the main theorem starts at line 2013, and every lemma above it is error-free |
+| Equivalence of primitive representatives descends through any ring map (`Q4aProof.equiv_map_of_field_equiv`); reduction commutes with addition given equivalence (`add_map_by_equiv`, `add_map_by_equiv_second`) or when it reflects (`add_map_of_reflect`) | **Kernel-accepted, zero errors** | [RS19b:1840–1877](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L1840) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log) |
+| Gram index at rank one: $\langle P,P\rangle = n^2\,\mathrm{Reg}(E)$ (`FullBSDTower.pairing_eq_index_sq_mul_reg`) | **Kernel-accepted, zero errors** | [R1_pairing_index_sq.lean](solve/strongbsd/fullbsd-20261221/lemmas/R1_pairing_index_sq.lean) · [RS19b:1004](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L1004) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log) |
 | Rank-two twist decoupling: $L=(s-1)^2g\Rightarrow L''(1)=2g(1)$ (`deriv2_mul_of_double_zero`), and rank-two BSD from a twisted height identity (`M8b2_of_twisted_identity`) | **Kernel-accepted standalone, `EXIT 0`** | [R2_twist_decoupling.lean](solve/strongbsd/fullbsd-20261221/lemmas/R2_twist_decoupling.lean) | [R2 log](solve/strongbsd/fullbsd-20261221/lemmas/R2_twist_decoupling.log) |
-| Translates of a finite-index subgroup are finitely many (`finite_translates_of_addSubgroup`) | **Kernel-accepted, zero errors** | [T46a:1401](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L1401) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log) |
-| $\mathrm{Reg}(E)\neq0$, $\Omega_E>0$, real-period integrability, $\lvert a_n\rvert\le n^2$, multiplicativity of $a_n$ (Jared Wilder's Tower, ported) | **Kernel-accepted inside T46a on Lean v4.34.1** | [T46a:134–1240](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L134) | [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log) |
+| $E_0$ contains the identity and is closed under negation (`E0_neg_mem'`); translates of a finite-index subgroup are finitely many (`finite_translates_of_addSubgroup`) | **Kernel-accepted, zero errors** | [RS19b:1401–1426](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L1401) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log) |
+| $\mathrm{Reg}(E)\neq0$, $\Omega_E>0$, real-period integrability, $\lvert a_n\rvert\le n^2$, multiplicativity of $a_n$ (Jared Wilder's Tower, ported) | **Kernel-accepted inside RS19b on Lean v4.34.1** | [RS19b:134–1240](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.lean#L134) | [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log) |
 
 ### The named-hole map
 
-These are the 11 named holes of `T46a`. Eight have known classical proofs, and three are open mathematics. [`full_proof_distance.py`](solve/strongbsd/fullbsd-20261221/graph/full_proof_distance.py) prints this map from the newest kernel log ([T46a output](solve/strongbsd/fullbsd-20261221/graph/full_proof_distance_T46a.json); earlier: [T41a](solve/strongbsd/fullbsd-20261221/graph/full_proof_distance_T41a.json), [T43a](solve/strongbsd/fullbsd-20261221/graph/full_proof_distance_T43a.json)).
+These are the 8 named holes of `RS19b` ([distance output](solve/strongbsd/fullbsd-20261221/graph/full_proof_distance_RS19b.json)).
 
 | Hole | Kind | What it states | Where its proof lives |
 |---|---|---|---|
-| `GZ_on_OAI_points_r2` | **Frontier** | The rank-two twisted height identity: $L''(E_K,1)=c\cdot\Omega\cdot\mathrm{Reg}\cdot L(E^D,1)$ with $c\in\mathbb Q$, for $K=\mathbb Q(\sqrt D)$ | [Wilder Problem: rank-two identity](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-rank2-twisted-height-identity.md) |
-| `GZ_on_OAI_points_r3` | **Frontier** | The same identity with $L^{(r)}(E_K,1)$ at rank three and above | [Wilder Problem: rank ≥ 3](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-rank-ge3-twisted-height-identity.md) |
-| `Q2a_bsd_leading_formula` | **Frontier** | The rational leading quotient equals $\lvert\text{Ш}\rvert\prod c_\ell/\lvert E_{\mathrm{tors}}\rvert^2$, that is, the exact $p$-part at every prime | [Wilder Problem: exact $p$-part](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-padic-archimedean-leading-term.md). At analytic rank at most one it is known for most primes through Kato, Skinner–Urban and Jetchev–Skinner–Wan. |
-| `GZ_on_OAI_points_r1` | Classical | Rank one: the Gross–Zagier formula, compared with OpenAI's independent point through the Gram index | Gross–Zagier (1986), Kolyvagin (1990) |
-| `M8a_twisted_leading_identity` | Classical | Rank zero: $L(E,1)/\Omega\in\mathbb Q$ | Manin–Drinfeld, through the modular symbol $\{0,\infty\}$ and the Eichler–Shimura period |
-| `Q4a_add_coords_reduce`, `Q4a_reduction_of_sum_tangent` | Classical | Reduction mod $p$ is additive on $E_0(\mathbb Q_p)$, including the tangent case | Silverman, *AEC* VII.2.1, whose core lemma is already kernel-checked here |
-| `Q4a_topology`, `Q4a_sep_continuous_add`, `Q4a_compact`, `Q4a_E0_open` | Classical | $E(\mathbb Q_p)$ is a compact topological group in which $E_0$ is open, so $[E:E_0]$ is finite | Silverman, *AEC* VII.6.1, and Kodaira–Néron. Drafts are in [gemini_q4a_fire_v2.lean](solve/strongbsd/fullbsd-20261221/lemmas/gemini_q4a_fire_v2.lean). |
+| `leading_ratio_rational_every_rank` | **Open statement** | $c/(\Omega\cdot\mathrm{Reg})\in\mathbb Q$ at every rank | At rank $0$ this is Manin–Drinfeld, through the modular symbol $\{0,\infty\}$. At rank $1$ it is Gross–Zagier and Kolyvagin. At rank $\ge2$ it is open, and the [per-rank frame](#the-per-rank-frame) reduces it there to one twisted height identity per rank, each with its [Wilder campaign](#the-frontier-campaigns). |
+| `Q2a_p_part_every_prime` | **Open statement** | $v_p(q)=v_p\lvert\text{Ш}\rvert+v_p\prod c_\ell-2v_p\lvert E_{\mathrm{tors}}\rvert$ at every prime $p$ | Known at analytic rank at most one for most primes, through Kato, Skinner–Urban and Jetchev–Skinner–Wan. [Wilder Problem: exact $p$-part](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-padic-archimedean-leading-term.md). |
+| `Q4a_chord_ne_zero` | Local | The chord point of two distinct points of $E(K_v)$ is a nonzero vector | The chord-and-tangent construction. RS20a reduces it further, to the nonsingularity of the two summands over $K_v$ ([RS20a](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS20a_fullBSD_Q.lean), 3 errors). |
+| `Q4a_tangent_nonsingular` | Local | In the tangent case, the primitive part of the chord point has nonsingular reduction | Silverman, *AEC* VII.2.1, whose core lemma is kernel-checked above |
+| `Q4a_topology`, `Q4a_sep_continuous_add`, `Q4a_compact`, `Q4a_E0_open` | Local | $E(\mathbb Q_p)$ is a compact topological group in which $E_0$ is open, so $[E:E_0]$ is finite | Silverman, *AEC* VII.6.1, and Kodaira–Néron. The pinned Mathlib has no topology on elliptic-curve points yet, so this is built here. Drafts are in [gemini_q4a_fire_v2.lean](solve/strongbsd/fullbsd-20261221/lemmas/gemini_q4a_fire_v2.lean). |
 
-At analytic rank at most one, every hole in the rank-zero and rank-one branches has a published classical proof, and the only frontier input there is the exact $p$-part `Q2a`. At rank two and above, the Gram index is now proved, so each of those branches rests on exactly one twisted height identity.
+### The per-rank frame
 
-### The three frontier identities
+[`T46a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean) proves the same frozen theorem with the rationality statement taken rank by rank. Its [log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log) reports 11 errors at 11 named holes. It shows exactly what `leading_ratio_rational_every_rank` costs at each rank:
 
-Each frontier hole carries a forged Wilder Problem: the capability that is missing, the obstruction, the exact problem, its sub-problems and falsifiers. All three campaigns are running on a rented Lean box ([campaign records](solve/strongbsd/fullbsd-20261221/wilder/campaigns)). Their first kernel-sealed steps are the twist decoupling written out at rank two ([sealed](solve/strongbsd/fullbsd-20261221/wilder/campaigns/dance_cable_wilder_bsd_r2_twist_secondderiv.lean)) and at rank three ([sealed](solve/strongbsd/fullbsd-20261221/wilder/campaigns/dance_cable_wilder_bsd_r3_twist_decouple.lean)).
+- **Rank zero.** The regulator is exactly 1, through the empty determinant ([T46a:2021](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2021)). $L(E,1)$ is real ([T46a:2073](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2073)). What is left is `M8a_twisted_leading_identity`, the classical statement $L(E,1)/\Omega\in\mathbb Q$.
+- **Every positive rank.** The leading coefficient equals the cofactor value $g(1)$, where $L=(s-1)^r g$ near $1$ ([T46a:2129](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2129)). It is then spoken on OpenAI's explicit independent points `RADCOM.independent` ([T46a:2138](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2138)). For an auxiliary twist $L_D$ with $L_D(1)\neq0$, the trailing coefficient of $L\cdot L_D$ is the trailing coefficient of $L$ times $L_D(1)$ ([T46a:2180](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2180)).
+- **Rank one.** The Gram index closes through `pairing_eq_index_sq_mul_reg` ([T46a:2162](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean#L2162)). What is left is `GZ_on_OAI_points_r1`, the classical Gross–Zagier formula.
+- **Rank two, and rank three and up.** The Gram index closes at every rank. What is left is one twisted height identity per rank, `GZ_on_OAI_points_r2` and `GZ_on_OAI_points_r3`: $L^{(r)}(E_K,1)/r! = c\cdot\Omega\cdot\mathrm{Reg}\cdot L(E^D,1)$ with $c\in\mathbb Q$, for $K=\mathbb Q(\sqrt D)$.
 
-| Wilder Problem | The identity | First target |
-|---|---|---|
-| [Rank-two twisted height identity](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-rank2-twisted-height-identity.md) | $L''(E_K,1)=c\cdot\Omega(E)\cdot\mathrm{Reg}(E)\cdot L(E^D,1)$, $c\in\mathbb Q$, a number-field higher Gross–Zagier formula | Jared Wilder's CM curve $E_{34}$, whose rank-two weak BSD is already kernel-closed here. As a Hecke $L$-function of $\mathbb Q(i)$, its $L''$ is computable. |
-| [Rank ≥ 3 twisted height identity](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-rank-ge3-twisted-height-identity.md) | $L'''(E_K,1)/3!=c\cdot\Omega\cdot\mathrm{Reg}\cdot L(E^D,1)$ | 5077a1, the smallest rank-three curve over $\mathbb Q$ |
-| [Exact $p$-part of the leading term](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-padic-archimedean-leading-term.md) | $v_p(q)=v_p\lvert\text{Ш}\rvert+v_p\prod c_\ell-2v_p\lvert E_{\mathrm{tors}}\rvert$ for every good ordinary $5\le p<100$ | $E_{34}$, where Rubin's CM main conjecture holds at every $p\ge3$ |
+The earlier milestones of this frame are vaulted beside it. [`T41a`](solve/strongbsd/fullbsd-20261221/whole-proof/T41a_fullBSD_Q.lean) reached 11 errors with the Gram index open at ranks two and three. [`T43a`](solve/strongbsd/fullbsd-20261221/whole-proof/T43a_fullBSD_Q.lean) merged those into one any-rank lemma, and T44a–T46a proved it.
+
+### The frontier campaigns
+
+Each frontier statement carries a forged Wilder Problem: the capability that is missing, the obstruction, the exact problem, its sub-problems and falsifiers. All three campaigns run on one rented Lean box built on the same import stack as the frozen theorem ([stack lock](solve/strongbsd/fullbsd-20261221/graph/QUESTION-LOCK-campaign-box-stack.json)). Their full records, kernel jobs, sealed lemmas and receipts are in [`wilder/campaigns`](solve/strongbsd/fullbsd-20261221/wilder/campaigns).
+
+| Wilder Problem | The statement it attacks | First target | Snapshot |
+|---|---|---|---|
+| [Rank-two twisted height identity](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-rank2-twisted-height-identity.md) | $L''(E_K,1)=c\cdot\Omega\cdot\mathrm{Reg}\cdot L(E^D,1)$, $c\in\mathbb Q$, a number-field higher Gross–Zagier formula | Jared Wilder's CM curve $E_{34}$, as a Hecke $L$-function of $\mathbb Q(i)$ | Round 13 of 20. 12 kernel-checked pieces: the rank-two twisted derivative rule, the twisted identity derived from a rational leading ratio, and arithmetic data for $E_{34}$ and $E_{41}$ (generators on the curve, 2-torsion, descent, conductor, period and BSD ratios) |
+| [Rank ≥ 3 twisted height identity](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-rank-ge3-twisted-height-identity.md) | $L'''(E_K,1)/3!=c\cdot\Omega\cdot\mathrm{Reg}\cdot L(E^D,1)$ | 5077a1, the smallest rank-three curve over $\mathbb Q$ | Round 10 of 20. 4 kernel-checked pieces: rank-three twist decoupling, order three of $L\cdot L_D$, the three 5077a1 generators on the curve, and the native $L$-function name. [Measured](#5077a1-the-rank-three-wall-measured). |
+| [Exact $p$-part of the leading term](solve/strongbsd/fullbsd-20261221/wilder/WP-bsd-padic-archimedean-leading-term.md) | $v_p(q)=v_p\lvert\text{Ш}\rvert+v_p\prod c_\ell-2v_p\lvert E_{\mathrm{tors}}\rvert$ | $E_{34}$, where Rubin's CM main conjecture holds at every $p\ge3$ | Round 9 of 20. 6 kernel-checked pieces, among them the point counts of $E_{34}$ modulo $p=5,13,29,37,41$ and the leading-digit certificate of the $p$-adic regulators. [Measured](#e34-p-adic-regulators). |
 
 ### E34: the rank-two wall measured
 
@@ -121,11 +131,11 @@ The first rank-two target is $E_{34}:y^2=x^3-1156x$, the congruent-number curve 
 | Tamagawa product, real period $\omega_1$ | $32$, $0.449679160723325597747268705186430478848135364552474114239502$ |
 | **Analytic Sha**, $L''(1)/2\,/\,(c\cdot\mathrm{Reg})$ | $\mathbf{1.00000000000000000000000000000000000000000000000000000000000}$ |
 
-The analytic order of Sha is 1 to all 59 printed digits. Re-running the script on 2026-12-21 reproduced the output byte for byte ([re-run](solve/strongbsd/fullbsd-20261221/wilder/P1/e34_p1.rerun-20261221.out), sha256 `33e6efad1738daef…` for both files).
+The analytic order of Sha is 1 to all 59 printed digits, and the measurement reproduces byte for byte ([re-run](solve/strongbsd/fullbsd-20261221/wilder/P1/e34_p1.rerun-20261221.out), sha256 `33e6efad1738daef…` for both files).
 
 ### 5077a1: the rank-three wall measured
 
-The rank ≥ 3 campaign measured its first target, $E:y^2+y=x^3-7x+6$ (5077a1, conductor 5077), the smallest rank-three curve over $\mathbb Q$, with PARI/GP 2.13.3 at 60 digits ([script](solve/strongbsd/fullbsd-20261221/wilder/campaigns/rank-ge3-twisted-height-identity/p1.gp), [output](solve/strongbsd/fullbsd-20261221/wilder/campaigns/rank-ge3-twisted-height-identity/p1.out)):
+The rank ≥ 3 campaign measured its first target, $E:y^2+y=x^3-7x+6$ (5077a1, conductor 5077), with PARI/GP 2.13.3 at 60 digits ([script](solve/strongbsd/fullbsd-20261221/wilder/campaigns/rank-ge3-twisted-height-identity/p1.gp), [output](solve/strongbsd/fullbsd-20261221/wilder/campaigns/rank-ge3-twisted-height-identity/p1.out)):
 
 | Quantity | Value |
 |---|---|
@@ -136,7 +146,17 @@ The rank ≥ 3 campaign measured its first target, $E:y^2+y=x^3-7x+6$ (5077a1, c
 | Tamagawa product, torsion | $1$, $1$ |
 | **$L'''(E,1)/3!\,/\,(\Omega\cdot\mathrm{Reg})$** | $\mathbf{1.00000000000000000000000000000000000000000000000000000000000}$ |
 
-So $L'''(E,1)/3! = \Omega\cdot\mathrm{Reg}$ at full working precision, which is the strong-BSD prediction with $\lvert\text{Ш}\rvert=1$. Over $K=\mathbb Q(\sqrt D)$ for $D=-3,-4,-7$, the twisted quotient $L'''(E_K,1)/3!\,/\,(\Omega\cdot\mathrm{Reg}\cdot L(E^D,1))$ is the same rational $c=1$ at every one of those $D$. That is the twist decoupling the whole proof uses, seen numerically on the curve the rank-three identity has to be proved for.
+So $L'''(E,1)/3! = \Omega\cdot\mathrm{Reg}$ at full working precision, which is the strong-BSD prediction with $\lvert\text{Ш}\rvert=1$. Over $K=\mathbb Q(\sqrt D)$ for $D=-3,-4,-7$, the twisted quotient $L'''(E_K,1)/3!\,/\,(\Omega\cdot\mathrm{Reg}\cdot L(E^D,1))$ is the same rational $c=1$ at every one of those $D$. That is the twist decoupling of the per-rank frame, measured on the curve the rank-three identity has to be proved for.
+
+### E34 p-adic regulators
+
+The $p$-part campaign measured the $p$-adic regulator of $E_{34}$ at every good ordinary prime $5\le p<100$ with PARI/GP 2.13.3 ([output](solve/strongbsd/fullbsd-20261221/wilder/campaigns/padic-archimedean-leading-term/p1.out)). These are the primes $p\equiv1\pmod 4$, because $E_{34}$ has CM by $\mathbb Z[i]$, other than the bad prime $17$:
+
+| $p$ | 5 | 13 | 29 | 37 | 41 | 53 | 61 | 73 | 89 | 97 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $v_p(\mathrm{Reg}_p(E_{34}))$ | 2 | 2 | 2 | 2 | 2 | 2 | 3 | 2 | 2 | 2 |
+
+The $p$-adic regulator is nonzero at all ten primes. The leading $p$-adic digits of each measured value are kernel-checked ([digit certificate](solve/strongbsd/fullbsd-20261221/wilder/campaigns/e34-regp-digit-cert.cable.json)). Nonvanishing of $\mathrm{Reg}_p$ is the input that Schneider and Perrin-Riou's $p$-adic BSD needs at rank two, and it is open in general. On $E_{34}$ it now stands measured at every prime the Wilder Problem names.
 
 ### The obligation graph
 
@@ -144,7 +164,7 @@ So $L'''(E,1)/3! = \Omega\cdot\mathrm{Reg}$ at full working precision, which is 
 
 The graph draws every obligation under `fullBSD_Q`, coloured by who closed it, and each closed box names its Lean declaration and its kernel receipt. The vaulted build has 53 nodes and 55 edges. Its rule is that a box is closed only by a declaration with no `sorry` and a standard-axiom receipt. [Interactive graph](solve/strongbsd/fullbsd-20261221/graph/obligation-graph.html) · [SVG](solve/strongbsd/fullbsd-20261221/graph/obligation-graph.svg) · [obligations.json](solve/strongbsd/fullbsd-20261221/graph/obligations.json) · [builder](solve/strongbsd/fullbsd-20261221/graph/build_graph.py) · [graph notes](solve/strongbsd/fullbsd-20261221/graph/README.md)
 
-**The whole day's record.** [`SHOTLOG.md`](solve/strongbsd/fullbsd-20261221/SHOTLOG.md) narrates every shot, from the 12-11 freeze to T43a. [`all-shots-20261221.tar.gz`](solve/strongbsd/fullbsd-20261221/all-shots-20261221.tar.gz) holds all 216 whole-theorem files of 2026-12-21, every kernel log, the shot archive, the Obligation Master's inbox and the graph tooling. The [fire tools](solve/strongbsd/fullbsd-20261221/tools) are `shot.py`, `fire.sh` and `fire_gate.py`.
+**The whole day's record.** [`SHOTLOG.md`](solve/strongbsd/fullbsd-20261221/SHOTLOG.md) narrates every shot, from the 12-11 freeze through the restart series RS1–RS20. The restart's milestone shots and their logs are in [`whole-proof/restart`](solve/strongbsd/fullbsd-20261221/whole-proof/restart). [`all-shots-20261221.tar.gz`](solve/strongbsd/fullbsd-20261221/all-shots-20261221.tar.gz) holds all 287 whole-theorem files of 2026-12-21, every kernel log, the shot archive, the Obligation Master's inbox and the graph tooling. The [fire tools](solve/strongbsd/fullbsd-20261221/tools) are `shot.py`, `fire.sh`, `fire_gate.py` and the campaign stack builder.
 
 **The earlier route (2026-12-10 to 12-12).** Before OpenAI's general weak-BSD proof, this program attacked conjuncts ② and ③ directly. That route produced 608 whole-theorem generations, and the best of them, `TB15_285R1_fullBSD_Q.lean`, is 2,386 lines with no `sorry` and five kernel errors. It is archived in full: [source](solve/strongbsd/fullbsd-20261212/TB15_285R1_fullBSD_Q.lean) · [608-generation archive](solve/strongbsd/fullbsd-20261212) · [state record](solve/strongbsd/fullbsd-20261212/STATE.md) · [Tower](solve/strongbsd/tower/Tower.lean) · [cohomology and Kummer modules](solve/strongbsd/sha).
 
@@ -403,10 +423,10 @@ Each completed theorem's compiler receipt records its transitive axiom dependenc
 **Replaying the strong-BSD proof.** From the openai/math `lean/` workspace, the [fire script](solve/strongbsd/fullbsd-20261221/tools/fire.sh) runs
 
 ```sh
-lake env lean T46a_fullBSD_Q.lean
+lake env lean RS19b_fullBSD_Q.lean
 ```
 
-and the kernel prints the 11 named holes and the axiom report recorded in the [T46a log](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.log). The run takes about 64 seconds. [`full_proof_distance.py`](solve/strongbsd/fullbsd-20261221/graph/full_proof_distance.py) turns any such log into the named-hole map.
+and the kernel prints the 3 errors at the 8 named holes and the axiom report recorded in the [RS19b log](solve/strongbsd/fullbsd-20261221/whole-proof/restart/RS19b_fullBSD_Q.log). The run takes about 55 seconds. The per-rank frame replays the same way from [`T46a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/T46a_fullBSD_Q.lean). [`full_proof_distance.py`](solve/strongbsd/fullbsd-20261221/graph/full_proof_distance.py) turns any such log into the named-hole map.
 
 **What each research package contains.** `SOURCE_SHA256SUMS` covers the local Lean sources and launchers. `PEER_SHA256SUMS` pins the compiled peer dependencies; for the E34 packages these hashes are in `MANIFEST.json`. `REPLAY.sh` or `replay.sh` rebuilds the package in dependency order. `REPLAY.full.log` records build completion, and each module has its own `.log` with transitive `#print axioms` output. Finite checks use `decide` and `decide +kernel`; there is no `native_decide`.
 
@@ -425,7 +445,7 @@ lake env lean solve/strongbsd/tower/Tower.lean
 
 | Read next | What it contains |
 |---|---|
-| [Strong-BSD whole proof, 2026-12-21](solve/strongbsd/fullbsd-20261221) | The frozen statement, the newest whole-theorem shots with kernel logs, the lemma files, the obligation graph, the Wilder Problems and the full day's archive |
+| [Strong-BSD whole proof, 2026-12-21](solve/strongbsd/fullbsd-20261221) | The frozen statement, both proof frames with kernel logs, the lemma files, the obligation graph, the Wilder Problems, the live campaign records and the full day's archive |
 | [Curve proofs and receipts](docs/CURVE_RECEIPTS.md) | All 21 curve closures, exact final declarations and direct compiler evidence |
 | [Selected mathematical theorems](docs/SELECTED_THEOREMS.md) | Sixteen complete theorem headers with source-line and receipt links |
 | [Research atlas](docs/RESEARCH_ATLAS.md) | The fourteen research packages, with analytic and algebraic foundations |
@@ -440,7 +460,7 @@ The [historical corpus index](stage1/2026-12-02/index/PASS1_SUMMARY.json), [mast
 
 **Jared Wilder** directs the research and the formal BSD program, chose the routes, and owns the results. The proofs were engineered with several AI agents (GPT, Claude and Gemini models) working on shared Lean machines. Each package README names which agent's earlier modules it builds on.
 
-- **The strong-BSD whole proof (2026-12-21)** stands on OpenAI's kernel-checked theorems in [openai/math](https://github.com/openai/math): the entire Hasse–Weil $L$-function and weak BSD over $\mathbb Q$ (`RADCOM.main`, `Rat.weakBSD`, 2026-12-19), finiteness of Sha (`Rat.finite_tateShafarevich`) and the independent points `RADCOM.independent`. TauCeti supplies Mordell–Weil (`fg_point_of_numberField`) and finite residue fields of completions. The statement and its definitions are FormalConjectures' (Google DeepMind). The characteristic-free Silverman VII.2.1 algebra began as a Gemini draft and was repaired to a kernel-checked proof inside `fullBSD_Q` over shots T30a–T36a.
+- **The strong-BSD whole proof (2026-12-21)** stands on OpenAI's kernel-checked theorems in [openai/math](https://github.com/openai/math): the entire Hasse–Weil $L$-function and weak BSD over $\mathbb Q$ (`RADCOM.main`, `Rat.weakBSD`, 2026-12-19), finiteness of Sha (`Rat.finite_tateShafarevich`) and the independent points `RADCOM.independent`. TauCeti supplies Mordell–Weil (`fg_point_of_numberField`) and finite residue fields of completions. The statement and its definitions are FormalConjectures' (Google DeepMind). The characteristic-free Silverman VII.2.1 algebra began as a Gemini draft and was repaired to a kernel-checked proof inside `fullBSD_Q` over shots T30a–T36a. OpenAI's `RankCircuits.HW.Radial.nonzero` supplies the zero-free half-plane behind the positivity of the leading coefficient.
 - **Claude modules:** `CountJoin.lean`, reused as `CountJoinSafe` (minimal models); `GapDConv1` (absolute convergence and Hasse bounds); `FrozenR2Fam` (eta products, cusp boundaries, modular multipliers, the genuine $g_2$ and translation formulas); and the `lawG_all` Euclidean period descent, adapted in `GaussianPeriods`.
 - **GPT modules:** the native Hasse–Weil coefficients, the primitive Gauss twist, entire continuation, native Fourier and period work, and the unconditional rank-two descent.
 - **CslibFrontier:** character sums and Hasse point counts, used in the CM31 Euler-factor packages.
@@ -456,13 +476,14 @@ The repository ships a [`CITATION.cff`](CITATION.cff), so GitHub's "Cite this re
 ```bibtex
 @software{Wilder_BSD_2026,
   author  = {Wilder, Jared},
-  title   = {Birch and Swinnerton-Dyer in Lean 4: strong BSD over $\mathbb{Q}$ reduced to three
-             named identities, and kernel-checked weak BSD at analytic rank two},
+  title   = {Birch and Swinnerton-Dyer in Lean 4: strong BSD over $\mathbb{Q}$ to three kernel
+             errors, and kernel-checked weak BSD at analytic rank two},
   year    = {2026},
   month   = dec,
   url     = {https://github.com/jaredwilder/weak-bsd-analytic-rank-two},
   note    = {Whole-theorem Lean proof of FormalConjectures' StrongBSD for every elliptic curve over
-             $\mathbb{Q}$ with every kernel error a named hole (8 classical, 3 frontier);
+             $\mathbb{Q}$ at three kernel errors, every one at named holes: the rationality of the
+             leading ratio, its exact $p$-part, and six local facts from Silverman Chapter VII;
              21 unconditional curve-specific weak-BSD theorems, six at analytic rank two
              (n = 34, 41, 137, 257, 313, 353)}
 }
@@ -470,12 +491,13 @@ The repository ships a [`CITATION.cff`](CITATION.cff), so GitHub's "Cite this re
 @misc{Wilder_StrongBSD_Q_2026,
   author       = {Wilder, Jared},
   title        = {Strong {B}irch--{S}winnerton-{D}yer over $\mathbb{Q}$ in {L}ean 4: the whole theorem
-                  down to three identities},
+                  down to its open core},
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/jaredwilder/weak-bsd-analytic-rank-two/tree/main/solve/strongbsd/fullbsd-20261221}},
-  note         = {Lean v4.34.1, Mathlib d13f23b7; frontier: the rank-two and rank-three twisted height
-                  identities and the exact $p$-part of the leading term}
+  note         = {Lean v4.34.1, Mathlib d13f23b7; open statements: the leading ratio
+                  $L^{(r)}(E,1)/(r!\,\Omega\,\mathrm{Reg})$ is rational at every rank, and its
+                  $p$-adic valuation matches the BSD rational at every prime}
 }
 ```
 

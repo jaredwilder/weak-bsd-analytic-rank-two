@@ -1,0 +1,1 @@
+{"id": "e34-gens-oncurve-f29", "imports": "Mathlib", "hypotheses": [], "conclusion": "((120:ℤ)^2 = (-16)^3 - 1156*(-16)) ∧ ((48:ℤ)^2 = (-2)^3 - 1156*(-2)) ∧ ((Finset.univ.filter (fun xy : ZMod 29 × ZMod 29 => xy.2^2 = xy.1^3 - 1156*xy.1)).card = 39)", "proof": "by refine ⟨by norm_num, by norm_num, by decide⟩"}

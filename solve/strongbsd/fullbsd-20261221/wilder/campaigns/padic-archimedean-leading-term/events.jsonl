@@ -5,3 +5,59 @@
 {"utc": "2026-12-22T03:17:58Z", "event": "BOX_SHARED", "batch": "gpu-20261222T031744Z", "src": "wilder-bsd-rank2-twisted-height-identity", "ip": null}
 {"utc": "2026-12-22T03:19:35Z", "event": "MARRIAGE_REFUSED", "why": "no new DMSL step receipt since the last accepted round"}
 {"utc": "2026-12-22T03:22:11Z", "event": "ROUND", "round": 1, "cap": 20, "chars": 775}
+{"utc": "2026-12-22T03:43:46Z", "event": "ROUND", "round": 2, "cap": 20, "chars": 573}
+{"utc": "2026-12-22T03:53:19Z", "event": "BOX_READY", "ip": "ssh2.vast.ai:14146", "batch": "gpu-20261222T031744Z", "has": "CPU only, 8 cores / 32 GB, NO GPU, NO torch/transformers. Lean + Mathlib at /root/proofs (lake env lean). Python venv /root/venv: numpy, sympy, networkx. Repo files under /root/job. Model runs need a GPU box: name the job as an IOU for the operator, do not hunt for one."}
+{"utc": "2026-12-22T03:53:31Z", "event": "KERNEL_SUBMITTED", "id": "e34-ap-ord-5-13", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\e34-ap-ord-5-13.20261222T035331Z.json"}
+{"utc": "2026-12-22T03:53:35Z", "event": "EXEC", "cmd": "which gp sage; python3 -c 'import cypari2;print(1)'", "rc": 1}
+{"utc": "2026-12-22T03:53:46Z", "event": "KERNEL_SUBMITTED", "id": "e34-ap-ord-5-13", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\e34-ap-ord-5-13.20261222T035346Z.json"}
+{"utc": "2026-12-22T03:54:03Z", "event": "EXEC", "cmd": "/root/venv/bin/pip install -q cypari2 && /root/venv/bin/python -c 'import cypari2;print(cypari2.Pari()(\"ellinit([0,0,0,-1156,0]).disc\"))'", "rc": 127}
+{"utc": "2026-12-22T03:54:19Z", "event": "EXEC", "cmd": "(apt-get install -y -q pari-gp >/tmp/apt.log 2>&1 || python3 -m pip install -q --break-system-packages cypari2 >/tmp/pip.log 2>&1); which gp; echo 'E=ellinit([0,0,0,-1156,0]);print(ellanalyticrank(E))", "rc": 0}
+{"utc": "2026-12-22T03:54:21Z", "event": "KERNEL", "id": "e34-ap-ord-5-13", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T03:54:29Z", "event": "KERNEL", "id": "e34-ap-ord-5-13", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T03:54:39Z", "event": "EXEC", "cmd": "cd /root/job 2>/dev/null; cat > /tmp/p1.gp <<'XX'\nE=ellinit([0,0,0,-1156,0]); G=ellsaturation(E,ellrank(E)[4],100);\nprint(\"GENS \",G,\" TORS \",elltors(E)[1],\" TAM \",elltamagawa(E),\" CONDUCTOR \",ellgloba", "rc": 0}
+{"utc": "2026-12-22T03:55:25Z", "event": "KERNEL_COLLECTED", "id": "e34-ap-ord-5-13", "status": "KERNEL_CHECKED", "rc": 0}
+{"utc": "2026-12-22T03:55:25Z", "event": "KERNEL_COLLECTED", "id": "e34-ap-ord-5-13", "status": "KERNEL_CHECKED", "rc": 0}
+{"utc": "2026-12-22T03:55:57Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T03:56:29Z", "event": "EXEC", "cmd": "cat > /tmp/p1.gp <<'XX'\nE=ellinit([0,0,0,-1156,0]); G=[[-16,120],[-2,48]];\nprint(\"VER \",version(),\" ONCURVE \",[ellisoncurve(E,g)|g<-G],\" TORS \",elltors(E),\" TAM \",elltamagawa(E),\" N \",ellglobalred(E)[", "rc": 0}
+{"utc": "2026-12-22T03:57:23Z", "event": "ROUND", "round": 3, "cap": 20, "chars": 483}
+{"utc": "2026-12-22T03:58:24Z", "event": "ROUND", "round": 4, "cap": 20, "chars": 910}
+{"utc": "2026-12-22T03:58:36Z", "event": "EXEC", "cmd": "cat > /tmp/p1b.gp <<'XX'\ndefault(parisizemax,8000000000); E=ellinit([0,0,0,-1156,0]);\nprint(\"BSD \",ellbsd(E));\nforprime(p=5,99,if(p%4==1&&p!=17,iferr(B=ellpadicbsd(E,p,4);print(\"PBSD \",p,\" \",B),e,prin", "rc": 0}
+{"utc": "2026-12-22T03:58:42Z", "event": "KERNEL_SUBMITTED", "id": "e34-gens-oncurve-f29", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\e34-gens-oncurve-f29.20261222T035842Z.json"}
+{"utc": "2026-12-22T03:59:30Z", "event": "KERNEL", "id": "e34-gens-oncurve-f29", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T03:59:39Z", "event": "KERNEL_COLLECTED", "id": "e34-gens-oncurve-f29", "status": "KERNEL_CHECKED", "rc": 0}
+{"utc": "2026-12-22T04:00:38Z", "event": "ROUND", "round": 5, "cap": 20, "chars": 593}
+{"utc": "2026-12-22T04:00:38Z", "event": "MINE_DETACHED", "round": 5}
+{"utc": "2026-12-22T04:00:40Z", "event": "ORE", "round": 5, "packet": "oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\ORE-PACKET.md", "gold": 0, "kills": 0, "witnesses": 0, "demand": 0, "rows": 5}
+{"utc": "2026-12-22T04:06:40Z", "event": "KERNEL_SUBMITTED", "id": "FullBSDQ.Frontier.E34_padic_regulator_ne_zero", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\FullBSDQ.Frontier.E34_padic_regulator_ne_zero.20261222T040640Z.json"}
+{"utc": "2026-12-22T04:06:40Z", "event": "KERNEL_SUBMITTED", "id": "E34_padic_regulator_ne_zero", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\E34_padic_regulator_ne_zero.20261222T040640Z.json"}
+{"utc": "2026-12-22T04:07:53Z", "event": "KERNEL", "id": "E34_padic_regulator_ne_zero", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T04:10:23Z", "event": "KERNEL_COLLECTED", "id": "FullBSDQ.Frontier.E34_padic_regulator_ne_zero", "status": null, "rc": 1}
+{"utc": "2026-12-22T04:10:23Z", "event": "KERNEL_COLLECTED", "id": "E34_padic_regulator_ne_zero", "status": "KERNEL_CHECKED", "rc": 0}
+{"utc": "2026-12-22T04:13:01Z", "event": "KERNEL", "id": "e34-regp-digit-cert", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T04:13:43Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T04:14:08Z", "event": "ROUND", "round": 6, "cap": 20, "chars": 702}
+{"utc": "2026-12-22T04:14:44Z", "event": "KERNEL_SUBMITTED", "id": "FullBSDQ.Frontier.E34_pPart_good_ordinary", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\FullBSDQ.Frontier.E34_pPart_good_ordinary.20261222T041444Z.json"}
+{"utc": "2026-12-22T04:16:05Z", "event": "KERNEL", "id": "E34_pPart_good_ordinary", "status": "KERNEL_FAILED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T04:18:04Z", "event": "METRIC", "values": {"e34_ord_primes_regp_nonzero": 10, "ord_primes": 10}, "where": "box:ssh2.vast.ai:14146"}
+{"utc": "2026-12-22T04:18:51Z", "event": "KERNEL_COLLECTED", "id": "FullBSDQ.Frontier.E34_pPart_good_ordinary", "status": null, "rc": 1}
+{"utc": "2026-12-22T04:20:32Z", "event": "KERNEL", "id": "e34-gens-nonsingular-W", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T04:22:28Z", "event": "ROUND", "round": 7, "cap": 20, "chars": 810}
+{"utc": "2026-12-22T04:22:44Z", "event": "EXEC", "cmd": "ps aux | grep -c '[g]p -q'; uptime", "rc": 0}
+{"utc": "2026-12-22T04:22:58Z", "event": "EXEC", "cmd": "echo 5 13 29 37 41 53 61 73 | tr ' ' '\\n' | xargs -P 8 -I{} sh -c 'echo \"default(parisizemax,3000000000);E=ellinit([0,0,0,-1156,0]);print(\\\"PBSD {} \\\",ellpadicbsd(E,{},2))\" | timeout 2400 gp -q 2>&1'", "rc": 0}
+{"utc": "2026-12-22T04:23:07Z", "event": "KERNEL_SUBMITTED", "id": "e34-ap-ord-37-41", "job": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\evidence\\msl-machine\\campaigns\\wilder-wilder-bsd-padic-archimedean-leading-term\\kernel_jobs\\e34-ap-ord-37-41.20261222T042307Z.json"}
+{"utc": "2026-12-22T04:24:16Z", "event": "KERNEL", "id": "e34-ap-ord-37-41", "status": "KERNEL_CHECKED", "backend": "root@ssh2.vast.ai"}
+{"utc": "2026-12-22T04:24:31Z", "event": "KERNEL_COLLECTED", "id": "e34-ap-ord-37-41", "status": "KERNEL_CHECKED", "rc": 0}
+{"utc": "2026-12-22T04:25:49Z", "event": "EXEC", "cmd": "pkill -f 'gp -q'; for p in 5 13 29 37 41 53 61 73; do setsid sh -c \"echo 'default(parisizemax,3000000000);E=ellinit([0,0,0,-1156,0]);print(\\\"PBSD  \\\",ellpadicbsd(E,,2))' | gp -q > /tmp/pbsd_.out 2>&1\"", "rc": 255}
+{"utc": "2026-12-22T04:25:49Z", "event": "EXEC", "cmd": "cat > /tmp/p1b.gp <<'XX'\ndefault(parisizemax,8000000000)\nE=ellinit([0,0,0,-1156,0])\nforprime(p=5,99,if(p%4==1&&p!=17,iferr(B=ellpadicbsd(E,p,4);print(\"PBSD \",p,\" \",B),e,print(\"PBSDERR \",p,\" \",e))))\nXX", "rc": 255}
+{"utc": "2026-12-22T04:26:08Z", "event": "EXEC", "cmd": "for p in 5 13 29 37 41 53 61 73; do printf \"default(parisizemax,3000000000);E=ellinit([0,0,0,-1156,0]);print(\\\"PBSD %s \\\",ellpadicbsd(E,%s,2))\\n\" $p $p > /tmp/pb_$p.gp; setsid sh -c \"gp -q /tmp/pb_$p.", "rc": 1}
+{"utc": "2026-12-22T04:26:15Z", "event": "EXEC", "cmd": "cat /tmp/pbsd_5.out | head -c 600; ls -la /tmp/pbsd_*", "rc": 0}
+{"utc": "2026-12-22T04:26:30Z", "event": "EXEC", "cmd": "for p in 5 13 29 37 41 53 61 73; do setsid -f sh -c \"gp -q /tmp/pb_$p.gp </dev/null > /tmp/pbsd_$p.out 2>&1\" </dev/null >/dev/null 2>&1; done; sleep 2; pgrep -c gp", "rc": 1}
+{"utc": "2026-12-22T04:26:35Z", "event": "EXEC", "cmd": "pgrep -c gp", "rc": 1}
+{"utc": "2026-12-22T04:26:46Z", "event": "EXEC", "cmd": "timeout 100 gp -q /tmp/pb_5.gp </dev/null; echo rc=$?", "rc": 0}
+{"utc": "2026-12-22T04:27:06Z", "event": "ROUND", "round": 8, "cap": 20, "chars": 423}
+{"utc": "2026-12-22T04:27:30Z", "event": "EXEC", "cmd": "echo \"E=ellinit([0,0,0,-1156,0]);print(\\\"PBSD 5 \\\",ellpadicbsd(E,5,2))\" | timeout 100 gp -q -s 2000000000; echo rc=$?", "rc": 0}
+{"utc": "2026-12-22T04:27:50Z", "event": "EXEC", "cmd": "printf \"default(parisizemax,24000000000)\\nE=ellinit([0,0,0,-1156,0])\\nprint(\\\"PBSD 5 \\\",ellpadicbsd(E,5,2))\\nprint(\\\"PBSD 13 \\\",ellpadicbsd(E,13,2))\\n\" > /tmp/pb.gp; setsid -f sh -c \"gp -q /tmp/pb.gp ", "rc": 0}
+{"utc": "2026-12-22T04:28:02Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE; cd /root/oai/lean 2>/dev/null && grep -rn \"def tateShafarevich\\|def tamagawaProduct\\|finite_tateShafarevich\\|def torsion\" --include=*.lean . | head -20", "rc": 0}
+{"utc": "2026-12-22T04:30:10Z", "event": "MARRIAGE_REFUSED", "why": "the DMSL step said STUCK and no MSL steer went through the absorb gate"}
+{"utc": "2026-12-22T04:31:36Z", "event": "ROUND", "round": 9, "cap": 20, "chars": 729}
+{"utc": "2026-12-22T04:38:52Z", "event": "EXEC", "cmd": "ls /root/oai-stack.DONE; grep -v Warn /tmp/pbsd.out; pgrep -c gp", "rc": 1}

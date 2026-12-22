@@ -1,0 +1,52 @@
+AG
+AR.lean
+AnalyticInput.lean
+Assembly.lean
+AuxCurve.lean
+Base.lean
+C02
+C03
+C04
+C05
+C06
+C07
+C08
+C09
+C10
+C11
+C12
+C13
+C14
+C15
+C16
+Case.lean
+Cat
+Central
+Chebotarev.lean
+Curve.lean
+Dyad.lean
+FParts.lean
+Good.lean
+LogPrime.lean
+MRP
+Prob
+QMx
+RADCOM
+RADCOM.lean
+Statement.lean
+UltrafilterSum.lean
+WeakBSD.lean
+WindowPNT.lean
+71:def HasMeromorphicContinuation (E : WeierstrassCurve K) (L : ℂ → ℂ) : Prop :=
+86:def WeakBSD : Prop :=
+96:theorem weakBSD : NumberField.WeakBSD E := by
+/root/oai/lean/OAI/NumberTheory/BSD/RADCOM.lean:22:    (L : ℂ → ℂ) (hL : EllipticRank.IsLFunction E L)
+/root/oai/lean/OAI/NumberTheory/BSD/Statement.lean:19:    (∃! L : ℂ → ℂ, EllipticRank.IsLFunction E L) ∧
+/root/oai/lean/OAI/NumberTheory/BSD/Statement.lean:20:    ∀ L : ℂ → ℂ, EllipticRank.IsLFunction E L →
+/root/oai/lean/OAI/NumberTheory/BSD/Statement.lean:27:    ∀ L : ℂ → ℂ, EllipticRank.IsLFunction E L →
+/root/oai/lean/OAI/NumberTheory/BSD/WeakBSD.lean:33:    (n : ℕ) : E.LFunction n = A.coeff n := by
+/root/oai/lean/OAI/NumberTheory/BSD/WeakBSD.lean:46:  rw [EC.LFunction_eq]
+/root/oai/lean/OAI/NumberTheory/BSD/WeakBSD.lean:51:    {L : ℂ → ℂ} (hL : EllipticRank.IsLFunction E L) (s : ℂ) (hs : 3 / 2 < s.re) :
+/root/oai/lean/OAI/NumberTheory/BSD/WeakBSD.lean:55:  change HasProd (EllipticRank.localFactor E s) (LSeries (fun n => (E.LFunction n : ℂ)) s)
+Have fun!
+EVENT EXEC {"cmd": "bash -s", "rc": 0}

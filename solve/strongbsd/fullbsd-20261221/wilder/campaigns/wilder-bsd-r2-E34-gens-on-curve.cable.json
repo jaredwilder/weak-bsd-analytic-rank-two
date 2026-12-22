@@ -1,0 +1,118 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "wilder-bsd-r2-E34-gens-on-curve",
+ "spec": {
+  "id": "wilder-bsd-r2-E34-gens-on-curve",
+  "imports": "Mathlib",
+  "hypotheses": [],
+  "conclusion": "((120:\u2124)^2 = (-16)^3 - 1156*(-16)) \u2227 ((48:\u2124)^2 = (-2)^3 - 1156*(-2)) \u2227 ((-16:\u2124) + 2 \u2260 0)",
+  "proof": "by norm_num"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(decider grind_wrap certificate)",
+   "status": "VERIFIED",
+   "seconds": 31.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_SEALED"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "cid": "dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_gens_on_cu-20261221T200927",
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_gens_on_cu-20261221T200927\\dance_cable_wilder_bsd_r2_E34_gens_on_curve.lean"
+ },
+ "lean_result_block": "LEAN_RESULT wilder-bsd-r2-E34-gens-on-curve\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_wilder-bsd-r2-E34-gens-on-curve.lean\n  THEOREMS msl_wilder_bsd_r2_E34_gens_on_curve\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (decider grind_wrap certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_SEALED\n  DECIDE PROVED via grind_wrap trust TRUSTED\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r2_E34_gens_on_curve.lean\n  SPEAKER_WORK NONE (the grind_wrap decider settled it; the speaker proof was not used)",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_SEALED",
+  "errors": [],
+  "statement": "((120:\u2124)^2 = (-16)^3 - 1156*(-16)) \u2227 ((48:\u2124)^2 = (-2)^3 - 1156*(-2)) \u2227 ((-16:\u2124) + 2 \u2260 0)",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "grind_wrap",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  grind"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "((120:\u2124)^2 = (-16)^3 - 1156*(-16)) \u2227 ((48:\u2124)^2 = (-2)^3 - 1156*(-2)) \u2227 ((-16:\u2124) + 2 \u2260 0)",
+   "library_row": {
+    "declaration": "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+    "statement": "dance target cable-wilder-bsd-r2-E34-gens-on-curve || LEAN: ((120:\u2124)^2 = (-16)^3 - 1156*(-16)) \u2227 ((48:\u2124)^2 = (-2)^3 - 1156*(-2)) \u2227 ((-16:\u2124) + 2 \u2260 0)",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_gens_on_cu-20261221T200927",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_wilder_bsd_r2_E34_gens_on_curve.lean",
+    "banked_at": "2026-12-22T04:09:40Z",
+    "sha": "f09cad8a8e36fc36f358c7868e33f477785961e97f01bf19d9cf4ad2fd321973"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_gens_on_cu-20261221T200927",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_gens_on_cu-20261221T200927\\dance_cable_wilder_bsd_r2_E34_gens_on_curve.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-wilder-bsd-r2-E34--dance_cable_wilder_bsd_r2_E34_gens_on_cu-20261221T200927\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  },
+  "speaker_work": "NONE (the grind_wrap decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-12-22T04:09:42Z"
+}

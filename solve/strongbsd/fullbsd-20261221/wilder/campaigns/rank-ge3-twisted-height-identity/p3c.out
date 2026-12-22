@@ -1,0 +1,19 @@
+D -3 Sha_an 4 err 1.1754943508222875080 E-38
+D -4 Sha_an 4 err 0.E-37
+D -7 Sha_an 1 err 0.E-38
+D -40 Sha_an 1 err 2.938735877055718770 E-39
+D -47 Sha_an 4 err 0.E-37
+D -55 Sha_an 1 err 0.E-38
+D -59 Sha_an 4 err 0.E-37
+D -71 Sha_an 1 err 0.E-38
+D -79 Sha_an 4 err 2.350988701644575016 E-38
+D -84 Sha_an 1 err 0.E-38
+D -88 Sha_an 9 err 0.E-37
+D -103 Sha_an 4 err 0.E-37
+D -104 Sha_an 1 err 0.E-38
+D -107 Sha_an 4 err 2.350988701644575016 E-38
+D -115 Sha_an 9 err 0.E-37
+D -120 Sha_an 1 err 0.E-38
+count 16
+Have fun!
+EVENT EXEC {"cmd": "cat > /tmp/p3c.gp <<'X'\ndefault(realprecision,30);\nE=ellinit([0,0,1,-7,6]); n=0;\nforstep(d=-3,-120,-1, if(isfundamental(d), Ed=ellinit(ellminimalmodel(ellinit(elltwist(E,d)))); if(ellrootno(Ed)==1, v=", "rc": 0}

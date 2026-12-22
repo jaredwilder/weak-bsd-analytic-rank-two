@@ -1,0 +1,12 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS16a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS16b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS16a_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (8): Q4a_tangent_nonsingular Q4a_primitive_part Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS16a_fullBSD_Q.lean:2361:12: error: unsolved goals ⊢ (Projective.map`
+== RS16b_fullBSD_Q.lean errors=3 seams=1 EXIT 1
+  HOLES (6): Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+  SEAM RS16b_fullBSD_Q.lean:2371:14: maximum recursion depth has been reached
+KERNEL: `RS16b_fullBSD_Q.lean:2371:14: error: maximum recursion depth has been reached`
+WALL 65.5s for 2 files

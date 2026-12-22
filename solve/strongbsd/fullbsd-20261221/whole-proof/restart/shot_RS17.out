@@ -1,0 +1,6 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS17a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS17a_fullBSD_Q.lean errors=7 seams=0 EXIT 1
+  HOLES (11): M8a_twisted_leading_identity GZ_on_OAI_points_r1 GZ_on_OAI_points_r2 GZ_on_OAI_points_r3 Q4a_tangent_nonsingular Q4a_primitive_part Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime
+KERNEL: `RS17a_fullBSD_Q.lean:2154:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+WALL 63.2s for 1 files

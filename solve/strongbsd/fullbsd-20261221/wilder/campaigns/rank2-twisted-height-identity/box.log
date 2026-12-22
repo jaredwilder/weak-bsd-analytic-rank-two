@@ -1,0 +1,16 @@
+PICK {"winner": {"id": 62683458, "type": "on-demand", "usd_job": 0.2963, "usd_h": 0.058, "wall_h": 4.169, "xfer_h": 0.015, "dc": false, "est_h": 4.0, "net_usd": 0.0545, "gpu": "RTX A2000", "gpus": 1, "cores": 6, "ram_gb": 16, "dlperf": 10.929407031, "rel": 0.9990941, "host_id": 78246, "geo": "Poland, PL", "oversize": [], "cpu_name": "AMD Ryzen 5 5600X 6-Core Processor", "cpu_ghz": 4.6515488, "disk_bw": 1538.0, "disk_usd_h": 0.0058, "dl_usd_gb": 0.0087890625}, "runner_up": [{"id": 66764580, "type": "on-demand", "usd_job": 0.2933, "usd_h": 0.0643, "wall_h": 4.182, "xfer_h": 0.017, "dc": false, "est_h": 4.0, "net_usd": 0.0242, "gpu": "RTX 3060", "gpus": 1, "cores": 4, "ram_gb": 16, "dlperf": 12.404407031, "rel": 0.9963223, "host_id": 166757, "geo": "South Korea, KR", "oversize": [], "cpu_name": "AMD Ryzen Threadripper 1900X 8-Core Processor", "cpu_ghz": 3.8, "disk_bw": 510.3, "disk_usd_h": 0.0088, "dl_usd_gb": 0.00390625}, {"id": 64877967, "type": "on-demand", "usd_job": 0.294, "usd_h": 0.0643, "wall_h": 4.192, "xfer_h": 0.021, "dc": false, "est_h": 4.0, "net_usd": 0.0242, "gpu": "GTX 1660 S", "gpus": 1, "cores": 10, "ram_gb": 16, "dlperf": 1.688407031, "rel": 0.9950536, "host_id": 154155, "geo": "South Korea, KR", "oversize": ["cores"], "cpu_name": "Xeon\u00ae E5-2630 v4", "cpu_ghz": 3.1, "disk_bw": 419.0, "disk_usd_h": 0.0088, "dl_usd_gb": 0.00390625}], "ref": {"speedbook": {}}, "max_out": {"ok": true, "problems": [], "warnings": ["PAID GPU IDLE: vast:RTX A2000 has 1 GPUs, the job uses 0 - run one stream per GPU (CUDA_VISIBLE_DEVICES) or rent the 0-GPU type"], "waiver": "a Lean kernel box idles between rounds by design; the agent submits proofs", "plan": {"box": "vast:RTX A2000", "gpus": [0, 1], "ram_gb": [16, 16], "cores": [4, 6], "side_lanes": 0}}}
+BATCH gpu-20261222T031744Z  (live: python oracle/tools/burst/gpu_job.py boxes)
+[   1.7s] created instance 67248393 on offer 62683458 (RTX A2000 x1, $0.058/h on-demand)
+[  [1045.7s] WATCH STOP - BLIND: last heartbeat 11 min old (limit 10) - box network or heartbeat dead; ending the box, newest snapshot comes home
+[1045.7s] job signalled done after 1045.7s
+results (partial) -> oracle\evidence\burst\gpu-20261222T031003Z
+FETCH BEFORE DESTROY: pack=partial streamed=1/2
+[1046.1s] fetch before destroy: pack=partial streamed=1/2
+[1046.5s] destroy call error HTTP Error 404: Not Found | body: {"success": false, "error": "no_such_instance", "msg": "Instance 67247299 not found."} - proving anyway
+[1047.0s] instance 67247299 gone (proven by listing 3 instances)
+[1068.7s] receipt oracle\evidence\burst\rental-vast-oracle-burst-gpu-20261222T031003Z.json  est $0.01687  ledger $-4.819  our instances left: 3
+FAILED: paid $0.01687, delivered 0 of 1
+results (partial) -> oracle\evidence\burst\gpu-20261222T031003Z
+results (partial) -> oracle\evidence\burst\gpu-20261222T031003Z
+MAX-OUT AUDIT UNDER-USED
+rental: ok=False run=RUN_OK est $0.01687 ledger $-4.819 deleted_and_proven=True left=3

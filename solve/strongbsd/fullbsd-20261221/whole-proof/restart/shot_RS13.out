@@ -1,0 +1,21 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS13a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS13b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS13c_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS13d_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS13a_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (7): Q4a_tangent_reflect Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS13a_fullBSD_Q.lean:2352:12: error: unsolved goals ⊢ ¬⇑(algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))`
+== RS13b_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (7): Q4a_tangent_reflect Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS13b_fullBSD_Q.lean:2351:12: error: unsolved goals ⊢ ¬⇑(algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))`
+== RS13c_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (7): Q4a_res_equiv_lifts Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS13c_fullBSD_Q.lean:2346:12: error: unsolved goals ⊢ ⇑(IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)) ∘ q1 ≈`
+== RS13d_fullBSD_Q.lean errors=3 seams=0 EXIT 1
+  HOLES (7): Q4a_tangent_reflect Q4a_topology Q4a_sep_continuous_add Q4a_compact Q4a_E0_open Q2a_p_part_every_prime leading_ratio_rational_every_rank
+KERNEL: `RS13d_fullBSD_Q.lean:2351:12: error: unsolved goals ⊢ ¬⇑(algebraMap (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))`
+WALL 82.1s for 4 files

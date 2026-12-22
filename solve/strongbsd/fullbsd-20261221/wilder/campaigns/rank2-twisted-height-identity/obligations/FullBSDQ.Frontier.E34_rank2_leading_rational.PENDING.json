@@ -1,0 +1,14 @@
+{
+ "id": "FullBSDQ.Frontier.E34_rank2_leading_rational",
+ "imports": "OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.EllipticRank.Statement\nimport TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator",
+ "definitions": [
+  "-- prelude: definitions block of oracle/evidence/solve-strongbsd-20261221/Frozen_fullBSD_Q.lean (WeierstrassCurve.period, Affine.Point.regulator, FullBSDQ.NumberField.bsdQuotient) spliced verbatim",
+  "noncomputable def E34 : WeierstrassCurve.Affine ℚ := ⟨0, 0, 0, -1156, 0⟩"
+ ],
+ "hypotheses": [
+  "[E34.IsElliptic]",
+  "(L : ℂ → ℂ) (hL : HasseWeil.HasMeromorphicContinuation E34 L)"
+ ],
+ "conclusion": "∃ q : ℚ, meromorphicTrailingCoeffAt L 1 = (q : ℂ) * ((E34 : WeierstrassCurve ℚ).period : ℂ) * (WeierstrassCurve.Affine.Point.regulator E34 : ℂ)",
+ "proof": "by sorry"
+}

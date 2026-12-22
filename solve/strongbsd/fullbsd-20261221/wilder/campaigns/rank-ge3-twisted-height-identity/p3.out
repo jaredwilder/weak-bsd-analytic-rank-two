@@ -1,0 +1,9 @@
+[0;31m  ***   Warning: new stack size = 8000000000 (7629.395 Mbytes).[0m
+D -7 deriv 0 0.E-59
+D -7 deriv 1 1.06292868718033618288656697436 E-39
+D -7 deriv 2 1.04075561102805177100720190309 E-38
+D -7 deriv 3 46.5184287231101967242507041818
+ELD rank-ish analytic order of E^-7: 0
+E order: 3
+Have fun!
+EVENT EXEC {"cmd": "cat > /tmp/p3.gp <<'X'\ndefault(realprecision,30); default(parisize,8*10^9);\nE=ellinit([0,0,1,-7,6]); Ed=ellinit(elltwist(E,-7)); L=lfunmul(E,Ed);\nfor(k=0,3, print(\"D -7 deriv \",k,\" \",lfun(L,1,k)));\npr", "rc": 0}

@@ -1,0 +1,161 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "E34_padic_regulator_ne_zero",
+ "spec": {
+  "id": "E34_padic_regulator_ne_zero",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "[Fact (Nat.Prime 5)]",
+   "[Fact (Nat.Prime 13)]",
+   "[Fact (Nat.Prime 29)]",
+   "[Fact (Nat.Prime 37)]",
+   "[Fact (Nat.Prime 41)]",
+   "[Fact (Nat.Prime 53)]",
+   "[Fact (Nat.Prime 61)]",
+   "[Fact (Nat.Prime 73)]",
+   "[Fact (Nat.Prime 89)]",
+   "[Fact (Nat.Prime 97)]",
+   "(R5 : \u2124_[5])",
+   "(h5 : PadicInt.toZModPow 3 R5 = ((3*5^2 : \u2115) : ZMod (5^3)))",
+   "(R13 : \u2124_[13])",
+   "(h13 : PadicInt.toZModPow 3 R13 = ((7*13^2 : \u2115) : ZMod (13^3)))",
+   "(R29 : \u2124_[29])",
+   "(h29 : PadicInt.toZModPow 3 R29 = ((7*29^2 : \u2115) : ZMod (29^3)))",
+   "(R37 : \u2124_[37])",
+   "(h37 : PadicInt.toZModPow 3 R37 = ((2*37^2 : \u2115) : ZMod (37^3)))",
+   "(R41 : \u2124_[41])",
+   "(h41 : PadicInt.toZModPow 3 R41 = ((36*41^2 : \u2115) : ZMod (41^3)))",
+   "(R53 : \u2124_[53])",
+   "(h53 : PadicInt.toZModPow 3 R53 = ((20*53^2 : \u2115) : ZMod (53^3)))",
+   "(R61 : \u2124_[61])",
+   "(h61 : PadicInt.toZModPow 4 R61 = ((42*61^3 : \u2115) : ZMod (61^4)))",
+   "(R73 : \u2124_[73])",
+   "(h73 : PadicInt.toZModPow 3 R73 = ((4*73^2 : \u2115) : ZMod (73^3)))",
+   "(R89 : \u2124_[89])",
+   "(h89 : PadicInt.toZModPow 3 R89 = ((88*89^2 : \u2115) : ZMod (89^3)))",
+   "(R97 : \u2124_[97])",
+   "(h97 : PadicInt.toZModPow 3 R97 = ((2*97^2 : \u2115) : ZMod (97^3)))"
+  ],
+  "conclusion": "R5 \u2260 0 \u2227 R13 \u2260 0 \u2227 R29 \u2260 0 \u2227 R37 \u2260 0 \u2227 R41 \u2260 0 \u2227 R53 \u2260 0 \u2227 R61 \u2260 0 \u2227 R73 \u2260 0 \u2227 R89 \u2260 0 \u2227 R97 \u2260 0",
+  "proof": "by\n  have key : \u2200 {p : \u2115} [Fact p.Prime] {k : \u2115} (R : \u2124_[p]) (c : ZMod (p^k)), PadicInt.toZModPow k R = c \u2192 c \u2260 0 \u2192 R \u2260 0 := by\n    intro p _ k R c h hc h0\n    subst h0\n    rw [map_zero] at h\n    exact hc h.symm\n  exact \u27e8key R5 _ h5 (by decide), key R13 _ h13 (by decide), key R29 _ h29 (by decide), key R37 _ h37 (by decide), key R41 _ h41 (by decide), key R53 _ h53 (by decide), key R61 _ h61 (by decide), key R73 _ h73 (by decide), key R89 _ h89 (by decide), key R97 _ h97 (by decide)\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(decider grind_wrap certificate)",
+   "status": "VERIFIED",
+   "seconds": 50.1,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_SEALED"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "cid": "dance-cable-E34-padic-regulato-dance_cable_E34_padic_regulator_ne_zero-20261221T200710",
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-E34-padic-regulato-dance_cable_E34_padic_regulator_ne_zero-20261221T200710\\dance_cable_E34_padic_regulator_ne_zero.lean"
+ },
+ "lean_result_block": "LEAN_RESULT E34_padic_regulator_ne_zero\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_E34_padic_regulator_ne_zero.lean\n  THEOREMS msl_E34_padic_regulator_ne_zero\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (decider grind_wrap certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_SEALED\n  DECIDE PROVED via grind_wrap trust TRUSTED\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_E34_padic_regulator_ne_zero.lean\n  SPEAKER_WORK NONE (the grind_wrap decider settled it; the speaker proof was not used)",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_SEALED",
+  "errors": [],
+  "statement": "\u2200 [Fact (Nat.Prime 5)] [Fact (Nat.Prime 13)] [Fact (Nat.Prime 29)] [Fact (Nat.Prime 37)] [Fact (Nat.Prime 41)] [Fact (Nat.Prime 53)] [Fact (Nat.Prime 61)] [Fact (Nat.Prime 73)] [Fact (Nat.Prime 89)] [Fact (Nat.Prime 97)] (R5 : \u2124_[5]) (h5 : PadicInt.toZModPow 3 R5 = ((3*5^2 : \u2115) : ZMod (5^3))) (R13 : \u2124_[13]) (h13 : PadicInt.toZModPow 3 R13 = ((7*13^2 : \u2115) : ZMod (13^3))) (R29 : \u2124_[29]) (h29 : PadicInt.toZModPow 3 R29 = ((7*29^2 : \u2115) : ZMod (29^3))) (R37 : \u2124_[37]) (h37 : PadicInt.toZModPow 3 R37 = ((2*37^2 : \u2115) : ZMod (37^3))) (R41 : \u2124_[41]) (h41 : PadicInt.toZModPow 3 R41 = ((36*41^2 : \u2115) : ZMod (41^3))) (R53 : \u2124_[53]) (h53 : PadicInt.toZModPow 3 R53 = ((20*53^2 : \u2115) : ZMod (53^3))) (R61 : \u2124_[61]) (h61 : PadicInt.toZModPow 4 R61 = ((42*61^3 : \u2115) : ZMod (61^4))) (R73 : \u2124_[73]) (h73 : PadicInt.toZModPow 3 R73 = ((4*73^2 : \u2115) : ZMod (73^3))) (R89 : \u2124_[89]) (h89 : PadicInt.toZModPow 3 R89 = ((88*89^2 : \u2115) : ZMod (89^3))) (R97 : \u2124_[97]) (h97 : PadicInt.toZModPow 3 R97 = ((2*97^2 : \u2115) : ZMod (97^3))), R5 \u2260 0 \u2227 R13 \u2260 0 \u2227 R29 \u2260 0 \u2227 R37 \u2260 0 \u2227 R41 \u2260 0 \u2227 R53 \u2260 0 \u2227 R61 \u2260 0 \u2227 R73 \u2260 0 \u2227 R89 \u2260 0 \u2227 R97 \u2260 0",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "grind_wrap",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  grind"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 [Fact (Nat.Prime 5)] [Fact (Nat.Prime 13)] [Fact (Nat.Prime 29)] [Fact (Nat.Prime 37)] [Fact (Nat.Prime 41)] [Fact (Nat.Prime 53)] [Fact (Nat.Prime 61)] [Fact (Nat.Prime 73)] [Fact (Nat.Prime 89)] [Fact (Nat.Prime 97)] (R5 : \u2124_[5]) (h5 : PadicInt.toZModPow 3 R5 = ((3*5^2 : \u2115) : ZMod (5^3))) (R13 : \u2124_[13]) (h13 : PadicInt.toZModPow 3 R13 = ((7*13^2 : \u2115) : ZMod (13^3))) (R29 : \u2124_[29]) (h29 : PadicInt.toZModPow 3 R29 = ((7*29^2 : \u2115) : ZMod (29^3))) (R37 : \u2124_[37]) (h37 : PadicInt.toZModPow 3 R37 = ((2*37^2 : \u2115) : ZMod (37^3))) (R41 : \u2124_[41]) (h41 : PadicInt.toZModPow 3 R41 = ((36*41^2 : \u2115) : ZMod (41^3))) (R53 : \u2124_[53]) (h53 : PadicInt.toZModPow 3 R53 = ((20*53^2 : \u2115) : ZMod (53^3))) (R61 : \u2124_[61]) (h61 : PadicInt.toZModPow 4 R61 = ((42*61^3 : \u2115) : ZMod (61^4))) (R73 : \u2124_[73]) (h73 : PadicInt.toZModPow 3 R73 = ((4*73^2 : \u2115) : ZMod (73^3))) (R89 : \u2124_[89]) (h89 : PadicInt.toZModPow 3 R89 = ((88*89^2 : \u2115) : ZMod (89^3))) (R97 : \u2124_[97]) (h97 : PadicInt.toZModPow 3 R97 = ((2*97^2 : \u2115) : ZMod (97^3))), R5 \u2260 0 \u2227 R13 \u2260 0 \u2227 R29 \u2260 0 \u2227 R37 \u2260 0 \u2227 R41 \u2260 0 \u2227 R53 \u2260 0 \u2227 R61 \u2260 0 \u2227 R73 \u2260 0 \u2227 R89 \u2260 0 \u2227 R97 \u2260 0",
+   "library_row": {
+    "declaration": "dance_cable_E34_padic_regulator_ne_zero",
+    "statement": "dance target cable-E34_padic_regulator_ne_zero || LEAN: \u2200 [Fact (Nat.Prime 5)] [Fact (Nat.Prime 13)] [Fact (Nat.Prime 29)] [Fact (Nat.Prime 37)] [Fact (Nat.Prime 41)] [Fact (Nat.Prime 53)] [Fact (Nat.Prime 61)] [Fact (Nat.Prime 73)] [Fact (Nat.Prime 89)] [Fact (Nat.Prime 97)] (R5 : \u2124_[5]) (h5 : PadicInt.toZModPow 3 R5 = ((3*5^2 : \u2115) : ZMod (5^3))) (R13 : \u2124_[13]) (h13 : PadicInt.toZModPow 3 R13 = ((7*13^2 : \u2115) : ZMod (13^3))) (R29 : \u2124_[29]) (h29 : PadicInt.toZModPow 3 R29 = ((7*29^2 : \u2115) : ZMod (29^3))) (R37 : \u2124_[37]) (h37 : PadicInt.toZModPow 3 R37 = ((2*37^2 : \u2115) : ZMod (37^3))) (R41 : \u2124_[41]) (h41 : PadicInt.toZModPow 3 R41 = ((36*41^2 : \u2115) : ZMod (41^3))) (R53 : \u2124_[53]) (h53 : PadicInt.toZModPow 3 R53 = ((20*53^2 : \u2115) : ZMod (53^3))) (R61 : \u2124_[61]) (h61 : PadicInt.toZModPow 4 R61 = ((42*61^3 : \u2115) : ZMod (61^4))) (R73 : \u2124_[73]) (h73 : PadicInt.toZModPow 3 R73 = ((4*73^2 : \u2115) : ZMod (73^3))) (R89 : \u2124_[89]) (h89 : PadicInt.toZModPow 3 R89 = ((88*89^2 : \u2115) : ZMod (89^3))) (R97 : \u2124_[97]) (h97 : PadicInt.toZModPow 3 R97 = ((2*97^2 : \u2115) : ZMod (97^3))), R5 \u2260 0 \u2227 R13 \u2260 0 \u2227 R29 \u2260 0 \u2227 R37 \u2260 0 \u2227 R41 \u2260 0 \u2227 R53 \u2260 0 \u2227 R61 \u2260 0 \u2227 R73 \u2260 0 \u2227 R89 \u2260 0 \u2227 R97 \u2260 0",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-E34-padic-regulato-dance_cable_E34_padic_regulator_ne_zero-20261221T200710",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_E34_padic_regulator_ne_zero.lean",
+    "banked_at": "2026-12-22T04:07:32Z",
+    "sha": "20b0c8514dd9b1f023ab28383043451e0f6224ed392a1130c59009a4cd404f59"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-E34-padic-regulato-dance_cable_E34_padic_regulator_ne_zero-20261221T200710",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-E34-padic-regulato-dance_cable_E34_padic_regulator_ne_zero-20261221T200710\\dance_cable_E34_padic_regulator_ne_zero.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-E34-padic-regulato-dance_cable_E34_padic_regulator_ne_zero-20261221T200710\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "PadicInt.toZModPow",
+       "line": 2,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name2_ZMod_pow_card_sub_one_eq_one",
+        "dance_cable_name2_ZMod_card_units",
+        "dance_cable_name2_ZMod_val_natCast",
+        "dance_cable_name2_ZMod_wilsons_lemma"
+       ]
+      }
+     ],
+     "checked": 2
+    },
+    "reasons": []
+   }
+  },
+  "speaker_work": "NONE (the grind_wrap decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-12-22T04:07:34Z"
+}

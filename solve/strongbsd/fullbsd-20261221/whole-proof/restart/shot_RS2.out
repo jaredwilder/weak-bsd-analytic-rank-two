@@ -1,0 +1,119 @@
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS2a_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS2b_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS2c_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+FIRE GATE RS2d_fullBSD_Q.lean: FIRE (0 refuse, 1 warn)
+== RS2a_fullBSD_Q.lean errors=7 seams=0 EXIT 1
+RS2a_fullBSD_Q.lean:2054:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+RS2a_fullBSD_Q.lean:2063:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS2a_fullBSD_Q.lean:2076:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+RS2a_fullBSD_Q.lean:2358:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+RS2a_fullBSD_Q.lean:2367:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS2a_fullBSD_Q.lean:2380:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+RS2a_fullBSD_Q.lean:1883:77: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 =
+KERNEL: `RS2a_fullBSD_Q.lean:2054:12: error: unsolved goals ⊢ (Projective.baseChange`
+== RS2b_fullBSD_Q.lean errors=8 seams=0 EXIT 1
+RS2b_fullBSD_Q.lean:2043:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+RS2b_fullBSD_Q.lean:2125:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+RS2b_fullBSD_Q.lean:2187:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r2]
+⊢ ∃ LD,
+RS2b_fullBSD_Q.lean:2253:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3]
+⊢ ∃ LD,
+RS2b_fullBSD_Q.lean:2522:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+RS2b_fullBSD_Q.lean:2531:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS2b_fullBSD_Q.lean:2544:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+RS2b_fullBSD_Q.lean:1883:77: error: unsolved goals
+  [HOLE Q2a_p_part_every_prime]
+⊢ ∀ (p : ℕ), Nat.Prime p → padicValRat p q = padicValRat p R
+KERNEL: `RS2b_fullBSD_Q.lean:2043:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== RS2c_fullBSD_Q.lean errors=11 seams=0 EXIT 1
+RS2c_fullBSD_Q.lean:2043:62: error: unsolved goals
+  [HOLE M8a_twisted_leading_identity]
+⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1
+RS2c_fullBSD_Q.lean:2125:6: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r1]
+⊢ ∃ LD,
+RS2c_fullBSD_Q.lean:2187:8: error: unsolved goals
+  [HOLE GZ_rank2_core]
+⊢ ∃ c, deriv (deriv L) 1 * ↑n ^ 2 = ↑c * ↑(period E) * ↑(Affine.Point.neronTateMatrix P).det
+RS2c_fullBSD_Q.lean:2260:8: error: unsolved goals
+  [HOLE GZ_on_OAI_points_r3]
+⊢ ∃ LD,
+RS2c_fullBSD_Q.lean:2326:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+RS2c_fullBSD_Q.lean:2335:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS2c_fullBSD_Q.lean:2348:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+RS2c_fullBSD_Q.lean:2361:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+RS2c_fullBSD_Q.lean:2627:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+RS2c_fullBSD_Q.lean:2636:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS2c_fullBSD_Q.lean:2649:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+KERNEL: `RS2c_fullBSD_Q.lean:2043:62: error: unsolved goals ⊢ ∃ LD, AnalyticAt ℂ LD 1 ∧ LD 1 ≠ 0 ∧ ∃ c, L 1 * LD 1 = ↑c * ↑(period E) * LD 1`
+== RS2d_fullBSD_Q.lean errors=8 seams=0 EXIT 1
+RS2d_fullBSD_Q.lean:2051:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce']
+⊢ (Projective.baseChange
+RS2d_fullBSD_Q.lean:2060:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent',Q4a_reduction_of_sum_tangent']
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS2d_fullBSD_Q.lean:2073:16: error: unsolved goals
+  [HOLE Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open',Q4a_topology',Q4a_sep_continuous_add',Q4a_compact',Q4a_E0_open']
+⊢ TopologicalSpace
+RS2d_fullBSD_Q.lean:2086:71: error: unsolved goals
+  [HOLE Q2a_bsd_leading_formula]
+⊢ meromorphicTrailingCoeffAt L 1 = ↑R * ↑(period E) * ↑(Affine.Point.regulator E)
+RS2d_fullBSD_Q.lean:2352:12: error: unsolved goals
+  [HOLE Q4a_add_coords_reduce]
+⊢ (Projective.baseChange
+RS2d_fullBSD_Q.lean:2361:14: error: unsolved goals
+  [HOLE Q4a_reduction_of_sum_tangent,Q4a_reduction_of_sum_tangent]
+⊢ (IsLocalRing.residue ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v))
+RS2d_fullBSD_Q.lean:2374:16: error: unsolved goals
+  [HOLE Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open,Q4a_topology,Q4a_sep_continuous_add,Q4a_compact,Q4a_E0_open]
+⊢ TopologicalSpace
+RS2d_fullBSD_Q.lean:1883:77: error: unsolved goals
+  [HOLE leading_ratio_rational_every_rank]
+⊢ ∃ q, meromorphicTrailingCoeffAt L 1 = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)
+KERNEL: `RS2d_fullBSD_Q.lean:2051:12: error: unsolved goals ⊢ (Projective.baseChange`
+WALL 95.2s for 4 files

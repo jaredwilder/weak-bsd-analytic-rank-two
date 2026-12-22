@@ -1,0 +1,9 @@
+MSL_DIALECT v2.2
+MSL_PROFILE MSL-F
+NODE ROUTE close E34_twisted_height_identity: skeleton r5-skeleton-c2 + have H_rat := sorry (single typed hole)
+LEAN_RESULT E34_twisted_height_identity ENV.FAIL REFUSED CL8: id regex ^[A-Za-z0-9_-]{1,64}$ vs HARD name FullBSDQ.Frontier.E34_twisted_height_identity
+LEAN_RESULT E34-twisted-of-rat-c2 ENV.FAIL REFUSED CL8 piece cap 3, close unfireable
+NODE FRICTION B-infra wilder.py cmd_kernel id regex forbids dots; msl_close_first.status splits job name at first dot; HARD close ids dotted => CL8 deadlock
+REQUEST KIND VERIFIER operator: strip FullBSDQ.Frontier. prefix in msl_close_first.closes or allow dots in obligation id
+NODE WALL H_rat : L''(E34,1)=2*Omega*Reg == open rank-2 strong BSD; c=2 measured 50 digits
+NEXT_MOVE await VERIFIER repair; then fire r5-close then r5-skeleton-c2

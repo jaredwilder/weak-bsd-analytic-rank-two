@@ -1,0 +1,16 @@
+[0;31m  ***   Warning: new maximum stack size = 8000000000 (7629.395 Mbytes).[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 16000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 32000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 64000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 128000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 256000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 512000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 1024000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 2048000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 4096000000.[0m
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 8000000000.[0m
+PBSDERR 5 error("the PARI stack overflows !\n  current stack size: 8000000000 (7629.395 Mbytes)\n  [hint] you can increase 'parisizemax' using default()\n")
+PBSDERR 13 error("the PARI stack overflows !\n  current stack size: 8000000000 (7629.395 Mbytes)\n  [hint] you can increase 'parisizemax' using default()\n")
+PBSDERR 29 error("the PARI stack overflows !\n  current stack size: 8000000000 (7629.395 Mbytes)\n  [hint] you can increase 'parisizemax' using default()\n")
+Have fun!
+EVENT EXEC {"cmd": "cat > /tmp/p1b.gp <<'XX'\ndefault(parisizemax,8000000000)\nE=ellinit([0,0,0,-1156,0])\nforprime(p=5,99,if(p%4==1&&p!=17,iferr(B=ellpadicbsd(E,p,4);print(\"PBSD \",p,\" \",B),e,print(\"PBSDERR \",p,\" \",e))))\nXX", "rc": 255}

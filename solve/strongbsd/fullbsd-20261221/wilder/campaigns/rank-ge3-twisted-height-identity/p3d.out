@@ -1,0 +1,29 @@
+D -127 Sha_an 16 err 0.E-37
+D -131 Sha_an 4 err 0.E-37
+D -136 Sha_an 1 err 0.E-38
+D -155 Sha_an 1 err 0.E-38
+D -163 Sha_an 121 err 0.E-36
+D -179 Sha_an 4 err 1.1754943508222875080 E-38
+D -183 Sha_an 1 err 0.E-38
+D -184 Sha_an 4 err 1.1754943508222875080 E-38
+D -187 Sha_an 25 err 9.403954806578300064 E-38
+D -195 Sha_an 1 err 0.E-38
+D -199 Sha_an 4 err 1.1754943508222875080 E-38
+D -212 Sha_an 16 err 9.403954806578300064 E-38
+D -215 Sha_an 1 err 2.938735877055718770 E-39
+D -223 Sha_an 16 err 4.701977403289150032 E-38
+D -228 Sha_an 16 err 0.E-37
+D -232 Sha_an 81 err 0.E-36
+D -244 Sha_an 1 err 2.938735877055718770 E-39
+D -248 Sha_an 1 err 2.938735877055718770 E-39
+D -260 Sha_an 1 err 2.938735877055718770 E-39
+D -264 Sha_an 1 err 0.E-38
+D -267 Sha_an 256 err 0.E-35
+D -280 Sha_an 1 err 0.E-38
+D -283 Sha_an 16 err 0.E-37
+D -291 Sha_an 9 err 4.701977403289150032 E-38
+D -296 Sha_an 1 err 0.E-38
+D -299 Sha_an 1 err 2.938735877055718770 E-39
+count 26
+Have fun!
+EVENT EXEC {"cmd": "cat > /tmp/p3d.gp <<'X'\ndefault(realprecision,30);\nE=ellinit([0,0,1,-7,6]); n=0;\nforstep(d=-121,-300,-1, if(isfundamental(d), Ed=ellinit(ellminimalmodel(ellinit(elltwist(E,d)))); if(ellrootno(Ed)==1, ", "rc": 0}

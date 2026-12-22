@@ -32,6 +32,18 @@ def lint(text: str) -> list:
             bad.append((i + 1, "exact ?hole (no case line)"))
         if re.match(r"^\s*obtain\b", l) and (re.search(r":=\s*\?[A-Za-z_]", l) or (l.rstrip().endswith(":=") and re.match(r"^\s*\?[A-Za-z_]", nxt))):
             bad.append((i + 1, "obtain ... := ?hole (VANISHES from the error list)"))
+        elif re.match(r"^\s*obtain\b", l) and ":=" not in l:
+            # multi-line `obtain ⟨..⟩ : <long type>\n ... := ?hole` (RS15c hid Q4a_primitive_part this way)
+            ind = len(l) - len(l.lstrip())
+            for k in range(i + 1, min(i + 8, len(lines))):
+                lk = lines[k]
+                if lk.strip() and len(lk) - len(lk.lstrip()) <= ind:
+                    break
+                # named args like `(W' := X)` also contain `:=`; only a `:= ?hole` counts
+                if re.search(r":=\s*\?[A-Za-z_]", lk) or (lk.rstrip().endswith(":=") and k + 1 < len(lines)
+                                                           and re.match(r"^\s*\?[A-Za-z_]", lines[k + 1])):
+                    bad.append((i + 1, "multi-line obtain ... := ?hole (VANISHES from the error list)"))
+                    break
     return bad
 
 
@@ -69,7 +81,21 @@ def error_map(src: str, log: str) -> list:
     return out
 
 
-def fire(files: list) -> None:
+def brief_rows(name: str, em: list) -> list:
+    """One screen per file: count line, every named hole once, every seam with its line - no pipe needed
+    (12-21: 40 refused calls this session, most from `| grep` / `| head` after a fire tripping the blind-run guard)."""
+    holes, seams = [], []
+    for e in em:
+        if e[2] == "SEAM":
+            seams.append(f"  SEAM {name}:{e[0]}:{e[1]}: {e[3][:80]}")
+        else:
+            for h in e[2][5:].split(","):
+                if h and h not in holes:
+                    holes.append(h)
+    return ([f"  HOLES ({len(holes)}): " + " ".join(holes)] if holes else []) + seams
+
+
+def fire(files: list, brief: bool = False) -> None:
     for f in files:
         if "fullBSD_Q" in Path(f).name:  # the Obligation Master's pre-fire gate: duplicate / use-before-decl pastes
             r = subprocess.run([sys.executable, str(HERE / "graph" / "fire_gate.py"), f], capture_output=True, text=True)
@@ -94,7 +120,9 @@ def fire(files: list) -> None:
         em = error_map(src, log)
         seams = [e for e in em if e[2] == "SEAM"]
         print(f"== {Path(f).name} errors={len(em)} seams={len(seams)} {log.strip().splitlines()[-1] if log.strip() else ''}")
-        for e in em:
+        for b in (brief_rows(Path(f).name, em) if brief else []):
+            print(b)
+        for e in ([] if brief else em):
             # kernel-format line first (what the combo hook parses), then its case and goal
             print(f"{Path(f).name}:{e[0]}:{e[1]}: error: {e[3]}")
             print(f"  [{e[2]}]")
@@ -133,7 +161,13 @@ def selftest() -> None:
     buf = io.StringIO()
     em2 = error_map("a\n  b\n", "Z.lean:2:2: error: unsolved goals\ncase Q\n⊢ x = y\n")
     assert em2[0][2] == "HOLE Q" and em2[0][4] == "⊢ x = y"
-    print("selftest 6/6 PASS (collision reproduced + fixed, duplicate refused, hole vs seam mapped, hiding holes linted, goal carried)")
+    br = brief_rows("X.lean", em)
+    assert br[0] == "  HOLES (2): Q3e2_q M8a" and br[1].startswith("  SEAM X.lean:3:2:"), br  # one screen, holes once
+    ml = "  obtain ⟨d, w⟩ : ∃ d w,\n      f (W' := X) d w := ?Q4a_primitive_part\n  have h : P := ?ok\n"
+    assert [b[0] for b in lint(ml)] == [1], lint(ml)  # RS15c: two-line obtain hid Q4a_primitive_part
+    assert lint("  have hprim : ∃ d,\n      P d := ?Q4a_primitive_part\n  obtain ⟨d⟩ := hprim\n") == []  # the fix form is clean
+    print("selftest 8/8 PASS (multi-line obtain hole) |")
+    print("selftest 7/7 PASS (collision reproduced + fixed, duplicate refused, hole vs seam mapped, hiding holes linted, goal carried, brief one-screen)")
 
 
 if __name__ == "__main__":
@@ -147,6 +181,7 @@ if __name__ == "__main__":
         Path(out).write_text(txt, encoding="utf-8")
         print(f"filled {out}")
     elif a[:1] in (["fire"], ["fire.sh"]):  # 'fire.sh' alias: the combo hook counts a kernel run by that word
-        fire(a[1:])
+        rest = a[1:]
+        fire([x for x in rest if x != "--brief"], brief="--brief" in rest)
     else:
         print(__doc__)
