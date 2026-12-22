@@ -1,4 +1,7 @@
-overlay          40G   38G  2.3G  95% /
+overlay          40G   40G  224K 100% /
+751666 bash -c cd /root/oai/lean && export PATH=/root/.elan/bin:$PATH && (nohup nice -n 5 lake build OAI.NumberTheory.Tr
+751668 bash -c cd /root/oai/lean && export PATH=/root/.elan/bin:$PATH && (nohup nice -n 5 lake build OAI.NumberTheory.Tr
+751669 /root/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lake build OAI.NumberTheory.Transcendence.Proofs.ZetaAndCu
 ✔ [16249/16435] Built OAI.NumberTheory.RankCircuits.LT.Whit.Lyric (11s)
 ✔ [16250/16435] Built OAI.NumberTheory.RankCircuits.LT.Finite.Slot (10s)
 ✔ [16251/16435] Built OAI.NumberTheory.RankCircuits.LT.Match.Prism (11s)

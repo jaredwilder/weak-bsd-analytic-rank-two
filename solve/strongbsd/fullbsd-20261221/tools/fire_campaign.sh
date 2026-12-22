@@ -36,6 +36,14 @@ if ! echo "$cg" | grep -q "^MISSING 0 "; then
   echo "CONE GUARD: refilling missing modules before firing"
   $SSH "cd /root/job && python3 /root/job/oai_direct_build.py OAI.NumberTheory.BSD.WeakBSD OAI.NumberTheory.ShaFiniteness.Comparator OAI.NumberTheory.EllipticRank.Main OAI.NumberTheory.RankCircuits.Analytic.HW.Radial --jobs 6 > /root/job/cone_refill.log 2>&1; tail -1 /root/job/cone_refill.log; python3 /root/job/cone_check.py | head -1"
 fi
+# IMPORT-AWARE REFILL (12-22 /kbk process r1): the fixed BSD cone list missed the modularity imports a peer
+# `lake build` deleted (Arith.Local.Action, Modularity.EC.Basic, Modularity.EC.Tate) and 3 whole-proof fires died at
+# 1:0. Every OAI module a shot imports is handed to the direct builder, which builds only what is missing.
+imps=$(cat "$@" 2>/dev/null | grep -oE '^(public )?import OAI\.[A-Za-z0-9_.]+' | awk '{print $NF}' | sort -u | tr '\n' ' ')
+if [ -n "$imps" ]; then
+  echo "IMPORT REFILL: $imps"
+  $SSH "cd /root/job && python3 /root/job/oai_direct_build.py $imps --jobs 6 > /root/job/import_refill.log 2>&1; head -1 /root/job/import_refill.log; tail -1 /root/job/import_refill.log"
+fi
 # NAME GATE (12-22 /kbk process): a bare lemma name absent from the pinned Mathlib kills the fire after minutes of
 # box time; graph/pin_index.py answers in ~0.6 s on the PC. A file with BARE-ABSENT names is held back
 # unless FORCE_NAMES=1. NAMESPACED-ONLY names are printed (with the namespace that has them) but not held.
