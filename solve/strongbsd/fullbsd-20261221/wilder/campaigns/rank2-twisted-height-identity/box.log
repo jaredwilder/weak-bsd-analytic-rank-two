@@ -2,3 +2,14 @@ PICK {"winner": {"id": 62683458, "type": "on-demand", "usd_job": 0.2963, "usd_h"
 BATCH gpu-20261222T183907Z  (live: python oracle/tools/burst/gpu_job.py boxes)
 [   1.8s] created instance 67375699 on offer 62683458 (RTX A2000 x1, $0.058/h on-demand)
 [  17.7s] running after 18s
+[14122.1s] job signalled done after 14122.1s
+results (final) -> oracle\evidence\burst\gpu-20261222T183907Z
+FETCH BEFORE DESTROY: pack=final streamed=0/2
+[14122.2s] fetch before destroy: pack=final streamed=0/2
+[14123.4s] instance 67375699 gone (proven by listing 2 instances)
+[14144.7s] receipt oracle\evidence\burst\rental-vast-oracle-burst-gpu-20261222T183907Z.json  est $0.22754  ledger $-2.85425  our instances left: 1
+DELIVERED: paid $0.22754, delivered 1 of 1
+results (final) -> oracle\evidence\burst\gpu-20261222T183907Z
+results (final) -> oracle\evidence\burst\gpu-20261222T183907Z
+MAX-OUT AUDIT UNDER-USED
+rental: ok=True run=RUN_OK est $0.22754 ledger $-2.85425 deleted_and_proven=True left=1

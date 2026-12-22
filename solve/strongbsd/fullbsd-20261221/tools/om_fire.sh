@@ -21,6 +21,9 @@ fi
 # 12-22 /kbk process (/solve 3 step 3): OM28a/OM28b/OM32u each burned a 55-60 s fire on a bracket typo in a one-line
 # tactic block. graph/paren_gate.py (stack match, selftest 6/6) refuses them before the push.
 if [ "${OM_SKIP_GATE:-0}" != 1 ]; then PYTHONUTF8=1 python graph/paren_gate.py "$@" || { echo "OM GATE REFUSED: bracket mismatch"; exit 3; }; fi
+# 12-22 /kbk process r1: 6 of 48 OM fires died on a hole applied as a function ("Function expected at ?h") and
+# 25 of 48 went into the trace-match lineage nothing consumes; graph/hole_lint.py (selftest 7/7) refuses both before the push.
+if [ "${OM_SKIP_GATE:-0}" != 1 ]; then PYTHONUTF8=1 python graph/hole_lint.py "$@" || { echo "OM GATE REFUSED: hole lint"; exit 4; }; fi
 # 12-22 /kbk process r5 (c16e2f73): a shot importing Proofs/ZetaAndCurvePeriods sat 2 h+ behind a 9,863-module build.
 # While that module has no .olean on the box, such shots route through graph/slim_fire.sh (exact .ilean closure, ~55 s
 # to a verdict, statement hash checked); the slim twin imports no ZetaAndCurvePeriods, so this never recurses.

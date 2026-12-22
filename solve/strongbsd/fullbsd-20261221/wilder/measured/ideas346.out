@@ -1,0 +1,23 @@
+== idea 3: modular degree of optimal curves
+11a1 N=11 deg(X0(N)->E)=1
+37a1 N=37 deg(X0(N)->E)=2
+389a1 N=389 deg(X0(N)->E)=40
+5077a1 N=5077 deg(X0(N)->E)=1984
+== idea 4: Heegner points, rank 1
+37a1 h(Heeg)/h(gen)=1 square=1
+43a1 h(Heeg)/h(gen)=1 square=1
+53a1 h(Heeg)/h(gen)=1 square=1
+57a1 h(Heeg)/h(gen)=1 square=1
+58a1 h(Heeg)/h(gen)=1 square=1
+== idea 6: p-adic BSD, analytic Sha_p
+11a1 p=3 ellpadicbsd=[0, 1 + O(3^6)]
+11a1 p=5 ellpadicbsd=[0, 1 + O(5^5)]
+11a1 p=7 ellpadicbsd=[0, 1 + O(7^6)]
+37a1 p=5 ellpadicbsd=[1, 5 + 5^2 + 5^3 + O(5^5)]
+37a1 p=7 ellpadicbsd=[1, 7 + 7^2 + 3*7^3 + 7^4 + 6*7^5 + O(7^6)]
+389a1 p=3 ERR error("the PARI stack overflows !\n  current stack size: 8000000 (7.629 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+389a1 p=5 ERR error("the PARI stack overflows !\n  current stack size: 8000000 (7.629 Mbytes)\n  [hint] set 'parisizemax' to a nonzero value in your GPRC\n")
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 64000000.[0m
+389a1 p=5 ap=-3 ellpadicbsd=[2, 5^2 + 2*5^3 + 2*5^4 + O(5^5)]
+[0;31m  *** ellpadicbsd: Warning: increasing stack size to 128000000.[0m
+389a1 p=7 ap=-5 ellpadicbsd=[2, 6*7^2 + 3*7^4 + O(7^5)]

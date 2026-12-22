@@ -181,6 +181,21 @@ Two other shots reached the same verdict:
 
 The single-error record [OM5](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean) stands beside it. OM5 holds the formula as one error with six cases; ALC1h holds it as six classical statements with modularity proved inside.
 
+**Manin–Drinfeld, piece by piece, on OpenAI's modular symbols.** [`ALC1l_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1l_fullBSD_Q.lean) is again the frozen theorem with exactly the six named statements open ([log](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1l_fullBSD_Q.log)). It now also proves the following, every theorem on `[propext, Classical.choice, Quot.sound]`:
+
+| Formalizer contract | Lean theorem | What it says |
+|---|---|---|
+| `lem:mellin`, first piece | `Eichler.eichler_at_zero_symbol`, `Eichler.eichler_at_zero_of_curve` | For the newform of every elliptic curve over $\mathbb Q$, the Eichler integral along $iy$ tends to the modular symbol $\{0,i\infty\}_f$ (OpenAI's `symbol S f`) as $y\to0^+$ |
+| `prop:hasse` | `Hasse.holds` | $p+1-a_p>0$ at every good prime, from OpenAI's Hasse bound |
+| `def:lattice`, lattice half of `lem:integral` | `Lattice.period_add`, `period_pow`, `lattice_nsmul`, `curve_period_add` | The closed $\Gamma_1(N)$-periods of the newform of every elliptic curve over $\mathbb Q$ add and scale: $\Lambda_f$ is a group |
+| `lem:hecke` | `Lattice.HeckeOnSymbol` (stated) | The Manin identity: $(p+1-a_p)\{0,i\infty\}_f$ is a $\mathbb Z$-combination of closed periods |
+
+The other statements were measured with PARI on Cremona's table ([ideas346.out](solve/strongbsd/fullbsd-20261221/wilder/measured/ideas346.out), [rank3.out](solve/strongbsd/fullbsd-20261221/wilder/measured/twist-pair/rank3.out)):
+- **Rank 3:** the twist pair and the analytic Sha hold on 5 of 5 curves: 5077a1, 11197a1, 11642a1, 12279a1 and 13766a1.
+- **Rank 1:** the Heegner point equals the generator up to torsion on 5 of 5 curves.
+- **Modular degrees:** 11a1 → 1, 37a1 → 2, 389a1 → 40, 5077a1 → 1,984.
+- **p-adic:** 11a1's leading term is a p-adic unit at $p=3,5,7$, and 389a1's p-adic $L$-function has order 2 at $p=5,7$, matching its rank.
+
 ### The rationality half: modularity and twists inside the whole proof
 
 From OM10 to OM25f the Obligation Master drove the left-hand column of that table into the classical proofs, still inside the one theorem with the same frozen statement.
