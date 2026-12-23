@@ -12,18 +12,26 @@ O+=(-o ConnectTimeout=30 -o ServerAliveInterval=20)
 # 12-22 /kbk process r1: OM21c spent a whole 5-min fire to learn `Rat.pow_den` does not exist - fire_gate already knew
 # (PIN-ABSENT). Every file is gated first; a PIN-ABSENT name not in graph/om_pin_known.txt refuses that file.
 # OM_SKIP_GATE=1 bypasses.
+# 12-23 /kbk process r1 (solve 4 step 3): a refusal used to `exit` the WHOLE volley - OM111 (3 files) died on one bad
+# name in OM111b and OM112 (3 files) on one bracket in OM112c, so 4 good files lost their fire. Every gate now drops
+# only the file it refuses; the survivors fire. Exit 3/4 only when nothing is left.
 if [ "${OM_SKIP_GATE:-0}" != 1 ]; then
+  keep=()
   for f in "$@"; do
     bad=$(PYTHONUTF8=1 python graph/fire_gate.py "$f" 2>&1 | grep -oE 'PIN-ABSENT [^ ]+' | cut -d' ' -f2 | grep -vxFf <(grep -v '^#' graph/om_pin_known.txt) || true)
-    [ -n "$bad" ] && { echo "OM GATE REFUSED $f: unknown name(s): $(echo $bad)"; exit 3; }
+    if [ -n "$bad" ]; then echo "OM GATE REFUSED $f: unknown name(s): $(echo $bad)"; continue; fi
+    # 12-22 /kbk process (/solve 3 step 3): OM28a/OM28b/OM32u each burned a 55-60 s fire on a bracket typo in a one-line
+    # tactic block. graph/paren_gate.py (stack match, selftest 6/6) refuses them before the push.
+    if ! PYTHONUTF8=1 python graph/paren_gate.py "$f"; then echo "OM GATE REFUSED $f: bracket mismatch"; continue; fi
+    # 12-22 /kbk process r1: 6 of 48 OM fires died on a hole applied as a function ("Function expected at ?h") and
+    # 25 of 48 went into the trace-match lineage nothing consumes; graph/hole_lint.py (selftest 7/7) refuses both.
+    if ! PYTHONUTF8=1 python graph/hole_lint.py "$f"; then echo "OM GATE REFUSED $f: hole lint"; continue; fi
+    keep+=("$f")
   done
+  [ ${#keep[@]} -eq 0 ] && { echo "OM GATE REFUSED: every file refused, nothing fired"; exit 3; }
+  [ ${#keep[@]} -lt $# ] && echo "OM GATE: firing ${#keep[@]} of $# files (refused ones dropped, survivors fire)"
+  set -- "${keep[@]}"
 fi
-# 12-22 /kbk process (/solve 3 step 3): OM28a/OM28b/OM32u each burned a 55-60 s fire on a bracket typo in a one-line
-# tactic block. graph/paren_gate.py (stack match, selftest 6/6) refuses them before the push.
-if [ "${OM_SKIP_GATE:-0}" != 1 ]; then PYTHONUTF8=1 python graph/paren_gate.py "$@" || { echo "OM GATE REFUSED: bracket mismatch"; exit 3; }; fi
-# 12-22 /kbk process r1: 6 of 48 OM fires died on a hole applied as a function ("Function expected at ?h") and
-# 25 of 48 went into the trace-match lineage nothing consumes; graph/hole_lint.py (selftest 7/7) refuses both before the push.
-if [ "${OM_SKIP_GATE:-0}" != 1 ]; then PYTHONUTF8=1 python graph/hole_lint.py "$@" || { echo "OM GATE REFUSED: hole lint"; exit 4; }; fi
 # 12-22 /kbk process r5 (c16e2f73): a shot importing Proofs/ZetaAndCurvePeriods sat 2 h+ behind a 9,863-module build.
 # While that module has no .olean on the box, such shots route through graph/slim_fire.sh (exact .ilean closure, ~55 s
 # to a verdict, statement hash checked); the slim twin imports no ZetaAndCurvePeriods, so this never recurses.
