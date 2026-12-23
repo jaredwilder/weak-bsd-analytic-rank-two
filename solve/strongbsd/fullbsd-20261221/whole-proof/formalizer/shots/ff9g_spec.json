@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "/-- Eichler-Shimura for the period group of `f`",
+   "new": "/-- The lattice ℤu + ℤv as an additive subgroup of ℂ (FF9). -/\ndef latt (u v : ℂ) : AddSubgroup ℂ where\n  carrier := {z | ∃ m n : ℤ, z = (m : ℂ) * u + (n : ℂ) * v}\n  add_mem' := by rintro _ _ ⟨m, n, rfl⟩ ⟨m', n', rfl⟩; exact ⟨m + m', n + n', by push_cast; ring⟩\n  zero_mem' := ⟨0, 0, by simp⟩\n  neg_mem' := by rintro _ ⟨m, n, rfl⟩; exact ⟨-m, -n, by push_cast; ring⟩\n\n/-- Manin's integrality puts (p + 1 - a_p){S}_f in the period lattice (FF9g). -/\ntheorem S_in_lattice (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (hf1 : f.eps = 1) (p : ℕ) (hp : p.Prime) (hpN : ¬ p ∣ f.level) (u v : ℂ) (hes : ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * u + (n : ℂ) * v) :\n    ((p : ℂ) + 1 - f.a p) * OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S f ∈ latt u v := by\n  obtain ⟨δ, hδ, hI⟩ := FullBSDQ.Formalizer.MD.integrality f hf1 p hp hpN\n  rw [hI]\n  refine neg_mem (AddSubgroup.sum_mem _ fun j hj => ?_)\n  obtain ⟨m, n, h⟩ := hes (δ j) (hδ j hj)\n  exact ⟨m, n, h⟩\n\n/-- Eichler-Shimura for the period group of `f`",
+   "count": 1
+  }
+ ],
+ "note": "FF9g (jspace idea 7, Manin integrality puts (p+1-a_p){S}_f in the period lattice)"
+}

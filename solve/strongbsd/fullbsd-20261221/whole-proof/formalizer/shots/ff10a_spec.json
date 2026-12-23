@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "/-- The lattice ℤu + ℤv as an additive subgroup of ℂ (FF9).",
+   "new": "/-- The period of T vanishes (FF10a): J_shift at p = 1 and ZMod 1 trivial give J(0) = {S} + {T} = {S}. -/\ntheorem symT_zero (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (hf1 : f.eps = 1) : OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.T f = 0 := by\n  have hT : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 f.level := by\n    rw [CongruenceSubgroup.Gamma0_mem]\n    simp [ModularGroup.T]\n  have h := FullBSDQ.Formalizer.MD.J_shift f hf1 1 1 ModularGroup.T hT (by simp [ModularGroup.T]) (by simp [ModularGroup.T])\n  have h0 := FullBSDQ.Formalizer.MD.J_zero f 1\n  rw [show (((1 : ℕ) : ℤ) : ZMod 1) = ((0 : ℤ) : ZMod 1) from Subsingleton.elim _ _, h0] at h\n  linear_combination -h\n\n/-- The lattice ℤu + ℤv as an additive subgroup of ℂ (FF9).",
+   "count": 1
+  }
+ ],
+ "note": "FF10a (thinkbigger idea 1, the period of T vanishes)"
+}

@@ -1,0 +1,11 @@
+{
+ "replace": [
+  {
+   "old": " ?Q2a_ff_rect:",
+   "new": " (FullBSDQ.Formalizer.LatticeReal.rect_of_real E.period (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S (⇑f.form)) (by have h0 := Q4aProof.iteratedDeriv_real_of_LSeries hLf.1 (fun n => WeierstrassCurve.LFunction (E : WeierstrassCurve ℚ) n) (fun s hs => by rw [hL.2 s hs]; rfl) 0; simp only [iteratedDeriv_zero] at h0; rw [← FullBSDQ.Formalizer.PeriodLink.period_link (E : WeierstrassCurve ℚ) f hfa L hLf]; exact h0) (?Q2a_ff_manin_rational : ∃ c : ℚ, c ≠ 0 ∧ ∃ m : ℤ, (c : ℝ) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S (⇑f.form)).re = (m : ℝ) * E.period)) :",
+   "count": 3
+  }
+ ],
+ "lemmas": "/-- The rectangular Manin capsule when the symbol is real (FF2i, 12-23): a real `σ` with `c Re σ = m P` sits in\n`ℤ P + ℤ (i P)` with no `i P` component, so the capsule is exactly the rationality of `Re σ / P`. -/\ntheorem rect_of_real (P : ℝ) (σ : ℂ) (hreal : σ = ((σ.re : ℝ) : ℂ))\n    (h : ∃ c : ℚ, c ≠ 0 ∧ ∃ m : ℤ, (c : ℝ) * σ.re = (m : ℝ) * P) :\n    ∃ c : ℚ, c ≠ 0 ∧ ∃ m n : ℤ, (c : ℂ) * σ = (m : ℂ) * (P : ℂ) + (n : ℂ) * (Complex.I * (P : ℂ)) := by\n  obtain ⟨c, hc, m, hm⟩ := h\n  refine ⟨c, hc, m, 0, ?_⟩\n  rw [hreal]\n  simp only [Int.cast_zero, zero_mul, add_zero]\n  exact_mod_cast hm",
+ "note": "FF3a (kbk process r1): FF2i rebuilt by graph/ff_shot.py from FF2h + one spec; the symbol is real, Q2a_ff_rect -> Q2a_ff_manin_rational"
+}

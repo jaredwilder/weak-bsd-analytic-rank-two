@@ -1,0 +1,8 @@
+ERRORS 2  HOLES 6: Q2a_ff_manin_rational Q2a_ff_rank0_value Q2a_ff_rank1_rational Q2a_ff_rank1_value Q2a_ff_rank_ge2_rational Q2a_ff_rank_ge2_value
+  GOAL Q2a_ff_manin_rational | ⊢ ∃ c, c ≠ 0 ∧ ∃ m, ↑c * ((symbol ModularGroup.S) ⇑f.form).re = ↑m * period E FF3a_fullBSD_Q.lean:4768:68: error: unsolved goals
+  GOAL Q2a_ff_rank0_value | ⊢ t = q
+  GOAL Q2a_ff_rank1_rational | ⊢ ∃ q, (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial = ↑q * (period E * Affine.Point.regulator E)
+  GOAL Q2a_ff_rank1_value | ⊢ t = q
+  GOAL Q2a_ff_rank_ge2_rational | ⊢ ∃ q, (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial = ↑q * (period E * Affine.Point.regulator E)
+  GOAL Q2a_ff_rank_ge2_value | ⊢ t = q FF3a_fullBSD_Q.lean:4780:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead. If you'd rather continue using `push_neg` in your project, you can implement it as follows: ``` open Lean.Parser.Tactic in macro "push_neg" cfg:optConfig loc:(location)? : tactic => `(tactic
+KERNEL: FF3a_fullBSD_Q.lean:4768:506: error: unsolved goals

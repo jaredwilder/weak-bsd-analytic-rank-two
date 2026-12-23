@@ -1,0 +1,15 @@
+{
+ "replace": [
+  {
+   "old": "/-- Manin's comparison read directly on the generators (FF17)",
+   "new": "/-- A generator's real period that is a rational multiple q·P lies in ℤ(P / D), D the product of the generators'\ndenominators (FF17c). -/\ntheorem gen_in_multiples {ι : Type*} (s : Finset ι) (q : ι → ℚ) (P : ℝ) (y : ι) (hy : y ∈ s) (x : ℝ)\n    (hx : x = q y * P) : x ∈ AddSubgroup.zmultiples (P / (∏ j ∈ s, (q j).den : ℕ)) := by\n  have hD : ((∏ j ∈ s, (q j).den : ℕ) : ℝ) ≠ 0 := by exact_mod_cast prod_dens_ne_zero s q\n  obtain ⟨m, hm⟩ := den_dvd_prod_dens s q y hy\n  exact ⟨(q y).num * m, show (((q y).num * m : ℤ)) • (P / (∏ j ∈ s, (q j).den : ℕ)) = _ by\n    rw [zsmul_eq_mul, hx, rat_mul_eq_int_mul (q y) P _ m hm hD]⟩\n\n/-- Manin's comparison read directly on the generators (FF17)",
+   "count": 1
+  },
+  {
+   "old": "        obtain ⟨m, hm⟩ := den_dvd_prod_dens gens q y hy\n        exact ⟨(q y).num * m, show (((q y).num * m : ℤ)) • (E.period / D) = _ by\n          rw [zsmul_eq_mul, hq' y hy, rat_mul_eq_int_mul (q y) E.period D m hm hD]⟩",
+   "new": "        exact gen_in_multiples gens q E.period y hy _ (hq' y hy)",
+   "count": 1
+  }
+ ],
+ "note": "FF17c (thinkbigger idea 3: a generator's rational real period lies in Z(P/D), gen_in_multiples)"
+}

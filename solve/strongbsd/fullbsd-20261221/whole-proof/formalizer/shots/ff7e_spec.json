@@ -1,0 +1,15 @@
+{
+ "replace": [
+  {
+   "old": "/-- Eichler-Shimura for the period group of `f`",
+   "new": "/-- Multiplicity one from OpenAI's own GaloisTheory (FF7c, 12-23): `GaloisTheory.assembled` carries\n`a_injective`, so the newform of `E` (rational coefficients) is its own Galois conjugate, and `conj_J` gives\nconj J(x) = J(-x). -/\ntheorem conj_J_self' (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ) (hfa : ∀ n, f.a n = E.LFunction n)\n    {K : ℕ} [NeZero K] (x : ZMod K) : (starRingEnd ℂ) (f.J x) = f.J (-x) := by\n  haveI : OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory := OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.assembled\n  have hbar : f.bar = f := OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.a_injective (funext fun n => by rw [OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.bar_a, hfa n]; simp)\n  have h := OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.conj_J f x\n  rw [hbar] at h\n  exact h\n\n/-- The symbol at S is real, from OpenAI's conjugation (FF7e): J(0) = {S}_f and -0 = 0. -/\ntheorem symbol_S_real' (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ) (hfa : ∀ n, f.a n = E.LFunction n) :\n    (starRingEnd ℂ) (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S f) = OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S f := by\n  have h := conj_J_self' f E hfa (K := 2) ((0 : ℤ) : ZMod 2)\n  rw [show -(((0 : ℤ)) : ZMod 2) = ((0 : ℤ) : ZMod 2) by simp, FullBSDQ.Formalizer.MD.J_zero f 2] at h\n  exact h\n\n/-- Eichler-Shimura for the period group of `f`",
+   "count": 1
+  },
+  {
+   "old": "import all OAI.NumberTheory.BSD.WeakBSD",
+   "new": "import all OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.Transcendence.MixedTate.Modular.Calibration\nimport OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+   "count": 1
+  }
+ ],
+ "note": "FF7e (idea 5, the symbol at S is real from OpenAI's conjugation): symbol_S_real'"
+}

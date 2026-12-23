@@ -1,0 +1,11 @@
+{
+ "replace": [
+  {
+   "old": " ?Q2a_ff_md_hcmp)",
+   "new": " (FullBSDQ.Formalizer.LatticeReal.hcmp_of_lattice f E.period ?Q2a_ff_lattice_incl))",
+   "count": 3
+  }
+ ],
+ "lemmas": "/-- The closed-period comparison from a lattice inclusion (FF4d, 12-23): if `c Λ_f ⊆ ℤ P + ℤ ω₂` for a lattice stable under\nconjugation, then `Re (c {δ}_f) ∈ (P/2) ℤ` for every `δ ∈ Γ₀(N)` (re_half_lattice), so `r = 1/(2c)`. -/\ntheorem hcmp_of_lattice (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (P : ℝ)\n    (h : ∃ c : ℚ, c ≠ 0 ∧ ∃ (ω₂ : ℂ) (a b : ℤ), ω₂.im ≠ 0 ∧ (starRingEnd ℂ) ω₂ = (a : ℂ) * P + (b : ℂ) * ω₂ ∧\n      ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ,\n        (c : ℂ) * OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * P + (n : ℂ) * ω₂) :\n    ∃ r : ℚ, ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m : ℤ,\n      (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f).re = m * r * P := by\n  obtain ⟨c, hc, ω₂, a, b, him, hconj, hδ⟩ := h\n  refine ⟨1 / (2 * c), fun δ hδ' => ?_⟩\n  obtain ⟨m, n, hmn⟩ := hδ δ hδ'\n  obtain ⟨k, hk⟩ := re_half_lattice P ω₂ him a b hconj m n\n  rw [← hmn] at hk\n  have hre : ((c : ℂ) * OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f).re =\n      (c : ℝ) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f).re := by\n    simp [Complex.mul_re]\n  rw [hre] at hk\n  refine ⟨k, ?_⟩\n  have hc' : (c : ℝ) ≠ 0 := by exact_mod_cast hc\n  push_cast\n  field_simp\n  linear_combination hk",
+ "note": "FF4d (the shot at Q2a_ff_md_hcmp): closed-period comparison from the lattice inclusion c Lambda_f in Z Omega + Z omega2 (hcmp_of_lattice, re_half_lattice)"
+}

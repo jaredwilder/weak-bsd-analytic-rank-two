@@ -1,0 +1,11 @@
+{
+ "replace": [
+  {
+   "old": " ?Q2a_ff_lattice_incl)",
+   "new": " (FullBSDQ.Formalizer.LatticeReal.lattice_incl_of_isogeny f E.period ?Q2a_ff_es_isogeny))",
+   "count": 3
+  }
+ ],
+ "lemmas": "/-- The lattice inclusion from Eichler-Shimura and an isogeny (FF5b, 12-23): if every closed period of `f` lies in\n`ℤ u + ℤ v` and a rational `c` carries `u` and `v` into `ℤ P + ℤ ω₂`, then `c Λ_f ⊆ ℤ P + ℤ ω₂`. -/\ntheorem lattice_incl_of_isogeny (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (P : ℝ)\n    (h : ∃ u v : ℂ, (∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * u + (n : ℂ) * v) ∧\n      ∃ c : ℚ, c ≠ 0 ∧ ∃ (ω₂ : ℂ) (a b a1 b1 a2 b2 : ℤ), ω₂.im ≠ 0 ∧\n        (starRingEnd ℂ) ω₂ = (a : ℂ) * P + (b : ℂ) * ω₂ ∧\n        (c : ℂ) * u = (a1 : ℂ) * P + (b1 : ℂ) * ω₂ ∧ (c : ℂ) * v = (a2 : ℂ) * P + (b2 : ℂ) * ω₂) :\n    ∃ c : ℚ, c ≠ 0 ∧ ∃ (ω₂ : ℂ) (a b : ℤ), ω₂.im ≠ 0 ∧ (starRingEnd ℂ) ω₂ = (a : ℂ) * P + (b : ℂ) * ω₂ ∧\n      ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ,\n        (c : ℂ) * OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * P + (n : ℂ) * ω₂ := by\n  obtain ⟨u, v, hes, c, hc, ω₂, a, b, a1, b1, a2, b2, him, hconj, hu, hv⟩ := h\n  refine ⟨c, hc, ω₂, a, b, him, hconj, fun δ hδ => ?_⟩\n  obtain ⟨m, n, hmn⟩ := hes δ hδ\n  refine ⟨m * a1 + n * a2, m * b1 + n * b2, ?_⟩\n  rw [hmn]\n  push_cast\n  linear_combination (m : ℂ) * hu + (n : ℂ) * hv",
+ "note": "FF5b (/impossible avenue 2, hardest wall): lattice inclusion from Eichler-Shimura (Lambda_f in Z u + Z v) and an isogeny matrix (lattice_incl_of_isogeny)"
+}

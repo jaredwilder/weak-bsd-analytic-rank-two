@@ -1,0 +1,19 @@
+== FF22a_fullBSD_Q.lean
+ERRORS 6  HOLES 5  WALL 81s: Q2a_ff_rank0_support Q2a_ff_rank1_rational Q2a_ff_rank1_support Q2a_ff_rank_ge2_rational Q2a_ff_rank_ge2_support
+  ERR FF22a_fullBSD_Q.lean:5276:227: error: ring failed, ring expressions not equal
+  ERR FF22a_fullBSD_Q.lean:5281:4: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.generator_hecke_relations`
+  ERR FF22a_fullBSD_Q.lean:5288:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ERR FF22a_fullBSD_Q.lean:5295:4: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.real_period_one_loop`
+  ERR FF22a_fullBSD_Q.lean:5943:506: error: unsolved goals
+  ERR FF22a_fullBSD_Q.lean:5943:68: error: unsolved goals
+KERNEL: FF22a_fullBSD_Q.lean:5276:227: error: ring failed, ring expressions not equal
+== FF22b_fullBSD_Q.lean
+ERRORS 6  HOLES 5  WALL 81s: Q2a_ff_rank0_support Q2a_ff_rank1_rational Q2a_ff_rank1_support Q2a_ff_rank_ge2_rational Q2a_ff_rank_ge2_support
+  ERR FF22b_fullBSD_Q.lean:5276:227: error: ring failed, ring expressions not equal
+  ERR FF22b_fullBSD_Q.lean:5281:4: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.generator_hecke_relations`
+  ERR FF22b_fullBSD_Q.lean:5288:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ERR FF22b_fullBSD_Q.lean:5295:4: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.real_period_one_loop`
+  ERR FF22b_fullBSD_Q.lean:5943:506: error: unsolved goals
+  ERR FF22b_fullBSD_Q.lean:5943:68: error: unsolved goals
+KERNEL: FF22b_fullBSD_Q.lean:5276:227: error: ring failed, ring expressions not equal
+FIRED 2: FF22a_fullBSD_Q=6 FF22b_fullBSD_Q=6

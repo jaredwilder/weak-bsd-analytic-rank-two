@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "    OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.modular_parametrization f E hfa\n",
+   "new": "    by\n      -- the periods of f split into a real line ℤΩ⁺ and an imaginary line ℤΩ⁻ (doubled parts)\n      obtain ⟨Ωp, Ωm, hp, hm, hparts⟩ : ∃ Ωp Ωm : ℝ, 0 < Ωp ∧ 0 < Ωm ∧ ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ a b : ℤ,\n          (2 : ℝ) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f).re = a * Ωp ∧ (2 : ℝ) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f).im = b * Ωm :=\n        OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_parts_all f (fun n => (hfa n).trans rfl)\n      -- the real line of f against the real period of E: l Ω⁺ = k Ω_E\n      obtain ⟨k, l, hl, hk⟩ : ∃ k : ℤ, ∃ l : ℕ, l ≠ 0 ∧ (l : ℝ) * Ωp = k * E.period :=\n        OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.real_line_comparison f E hfa Ωp\n      -- the lattice ℤΩ_E + ℤω₂ with ω₂ = iΩ⁻/2: conjugation sends ω₂ to -ω₂, and 2l·{δ}_f lands in it\n      refine ⟨Complex.I * ((Ωm / 2 : ℝ) : ℂ), ?_, 0, -1, ?_, 2 * l, by omega, fun δ hδ => ?_⟩\n      · rw [show (Complex.I * ((Ωm / 2 : ℝ) : ℂ)).im = Ωm / 2 by simp]\n        positivity\n      · simp only [map_mul, Complex.conj_I, Complex.conj_ofReal]\n        push_cast\n        ring\n      · obtain ⟨a, b, ha, hb⟩ := hparts δ hδ\n        refine ⟨a * k, 2 * b * (l : ℤ), ?_⟩\n        apply Complex.ext\n        · simp [Complex.mul_re, Complex.mul_im]\n          linear_combination (l : ℝ) * ha + (a : ℝ) * hk\n        · simp [Complex.mul_re, Complex.mul_im]\n          linear_combination (l : ℝ) * hb\n",
+   "count": 1
+  }
+ ],
+ "note": "FF8a (the parametrization written out): omega2 := i Omega-/2, d := 2l; d{delta}_f in Z Omega_E + Z omega2 from the parts of the periods and l Omega+ = k Omega_E"
+}

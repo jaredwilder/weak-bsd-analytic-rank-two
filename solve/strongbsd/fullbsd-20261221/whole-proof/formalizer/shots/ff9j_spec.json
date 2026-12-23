@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "  -- rank two from the real and imaginary parts: f has the real Hecke eigenvalues of E (hfa), so its periods\n  -- split into a real line ℤΩ⁺ and an imaginary line ℤiΩ⁻ up to index 2\n  obtain ⟨Ωp, Ωm, hp, hm, hparts⟩ : ∃ Ωp Ωm : ℝ, 0 < Ωp ∧ 0 < Ωm ∧ ∀ g ∈ (gens : Set (CongruenceSubgroup.Gamma0 f.level)),\n      ∃ a b : ℤ, ((2 : ℕ) : ℝ) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) f).re = a * Ωp ∧\n        ((2 : ℕ) : ℝ) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) f).im = b * Ωm :=\n    OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_parts f (fun n => (hfa n).trans rfl)\n  obtain ⟨u, v, huv, hgen'⟩ := rank_two_of_parts (fun g : CongruenceSubgroup.Gamma0 f.level => OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) f)\n    (gens : Set (CongruenceSubgroup.Gamma0 f.level)) Ωp Ωm hp hm 2 two_ne_zero hparts\n  have hgen : ∀ g ∈ gens, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) f = (m : ℂ) * u + (n : ℂ) * v :=\n    fun g hg => hgen' g (Finset.mem_coe.mpr hg)",
+   "new": "  -- rank two: the generators' periods are periods of Γ₀(N), and those lie in the period lattice ℤu + ℤv\n  obtain ⟨u, v, huv, hall⟩ : ∃ u v : ℂ, (u * (starRingEnd ℂ) v).im ≠ 0 ∧\n      ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * u + (n : ℂ) * v :=\n    OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_lattice_of_curve f (fun n => (hfa n).trans rfl)\n  have hgen : ∀ g ∈ gens, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) f = (m : ℂ) * u + (n : ℂ) * v :=\n    fun g _ => hall (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) g.2",
+   "count": 1
+  }
+ ],
+ "note": "FF9j (the shot at period_parts: es_lattice's rank-two step from the period lattice of the curve, the generators being periods of Gamma0(N))"
+}

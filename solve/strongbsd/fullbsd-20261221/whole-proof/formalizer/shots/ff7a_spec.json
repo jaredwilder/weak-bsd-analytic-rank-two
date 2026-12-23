@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "/-- Eichler-Shimura for the period group of `f`",
+   "new": "/-- Conjugation of the newform's cusp symbols (FF7a, 12-23): `f` has the integer coefficients of `E`, so its Galois\nconjugate `f.bar` is `f` itself, and OpenAI's `conj_J` becomes conj J(x) = J(-x) for the newform of `E`. -/\ntheorem conj_J_self (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ) (hfa : ∀ n, f.a n = E.LFunction n)\n    {K : ℕ} [NeZero K] (x : ZMod K) : (starRingEnd ℂ) (f.J x) = f.J (-x) := by\n  -- the Galois conjugate has the conjugate coefficients, and E's coefficients are rational\n  have hcoef : ∀ n, f.bar.a n = f.a n := fun n => by\n    rw [OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.bar_a, hfa n]\n    simp\n  -- a newform is determined by its coefficients (multiplicity one), so f.bar = f\n  have hbar : f.bar = f := OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eq_of_a hcoef\n  have h := OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.conj_J f x\n  rw [hbar] at h\n  exact h\n\n/-- Eichler-Shimura for the period group of `f`",
+   "count": 1
+  }
+ ],
+ "note": "FF7a (jspace idea 1, conjugation of the newform's cusp symbols from OpenAI's conj_J): conj_J_self"
+}

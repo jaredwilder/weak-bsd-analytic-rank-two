@@ -1,0 +1,15 @@
+{
+ "replace": [
+  {
+   "old": "/-- The uniform gap for the real parts, from the generators (FF13a)",
+   "new": "/-- A positive element of ℤΩ (Ω > 0) is at least Ω (FF13d). -/\ntheorem pos_ge_of_mem_zmultiples (Ω x : ℝ) (hΩ : 0 < Ω) (hx : x ∈ AddSubgroup.zmultiples Ω) (hpos : 0 < x) :\n    Ω ≤ x := by\n  obtain ⟨k, hk⟩ := hx\n  have hk' : x = k * Ω := by\n    have h := hk\n    simp only [zsmul_eq_mul] at h\n    linarith\n  have hkpos : (0 : ℝ) < k := by\n    by_contra hneg\n    push_neg at hneg\n    nlinarith\n  have hk1 : (1 : ℝ) ≤ k := by\n    have h0 : (0 : ℤ) < k := Int.cast_pos.mp hkpos\n    exact_mod_cast h0\n  nlinarith\n\n/-- The uniform gap for the real parts, from the generators (FF13a)",
+   "count": 1
+  },
+  {
+   "old": "  obtain ⟨k, hk⟩ := hsub hx\n  have hk' : x = k * Ω := by\n    have h := hk\n    simp only [zsmul_eq_mul] at h\n    linarith\n  have hkpos : (0 : ℝ) < k := by\n    by_contra hneg\n    push_neg at hneg\n    nlinarith\n",
+   "new": "  exact pos_ge_of_mem_zmultiples Ω x hΩ (hsub hx) hpos\n",
+   "count": 1
+  }
+ ],
+ "note": "FF13d (kbk round 1 idea 4: a positive element of Z Omega is at least Omega, pos_ge_of_mem_zmultiples)"
+}

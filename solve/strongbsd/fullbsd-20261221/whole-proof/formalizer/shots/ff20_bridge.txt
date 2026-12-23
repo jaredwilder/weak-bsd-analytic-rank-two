@@ -1,0 +1,143 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+==== MixedTate/Elliptic/WeierstrassBridge.lean
+module
+
+
+/-!
+# Weierstrass curves and abelian varieties
+
+Bridge via complex uniformization and classification by j.
+-/
+
+@[expose] public section
+noncomputable section
+
+open CategoryTheory AlgebraicGeometry UpperHalfPlane PeriodPair
+open OAI.NumberTheory.Transcendence.MixedTate.Elliptic OAI.NumberTheory.Transcendence.Analytic
+
+namespace OAI.NumberTheory.Transcendence.Modularity.EC
+
+open AGp
+
+variable (τ : ℍ)
+
+local notation "b" => Sp.pt (RingHom.id ℂ)
+
+def expLine : ℂ →+ (Short τ).agp.pt b :=
+  ((Short τ).agpPoints (RingHom.id ℂ)).symm.toAddMonoidHom.comp (unif τ)
+
+lemma expLine_val (z) :
+    (expLine τ z).val = (Short τ).lift (RingHom.id ℂ) (unif τ z) := rfl
+
+
+set_option backward.isDefEq.respectTransparency false in
+lemma expLine_hol : HolAt (expLine τ) 0 := by
+  obtain ⟨a,ha⟩ := (punct_off (stdPair τ) 0).exists
+  have : HolAt (expLine τ) a := by
+    apply regAt_pt_iff.mpr
+29:def expLine : ℂ →+ (Short τ).agp.pt b :=
+32:lemma expLine_val (z) :
+37:lemma expLine_hol : HolAt (expLine τ) 0 := by
+57:lemma expLine_zero (z : ℂ) : expLine τ z = 0 ↔ z ∈ lat τ :=
+62:lemma shortStd : ∃ p : Std (Short τ).agp b τ,
+82:lemma expLine_apply (z) :
+86:theorem ShortHom.assemblyStep [HomTheory] : ShortHom where
+106:lemma std_j_iff {k : Type} [Field k] (E : EC k) (i : k →+* ℂ) :
+119:lemma curve_agp (E : EC qbar) : EllipticCurve E.agp := ⟨E.av, E.dim_agp⟩
+121:lemma jInvariant_eq (E : EC qbar) : jInvariant E.agp = E.j := by
+132:theorem WeierstrassBridge.assemblyStep [AGp.ExpTheory] [EllipticClassification] : WeierstrassBridge where
+==== IteratedPeriods/EllipticCohomologyComparison.lean
+module
+
+
+
+/-!
+## Part 1. Differential reduction on the affine coordinate_equation
+
+Modified adaptation, including code, from
+`Seven/TatePlus/Marlin/` (`Chart`, `Restrict`, also `Spec`).
+-/
+
+noncomputable section
+
+namespace OAI.NumberTheory.Transcendence.IteratedPeriods.EllipticCohomologyFrame
+
+open Modularity AlgebraicGeometry CategoryTheory
+open Geo LogFam Cell
+
+variable {K : Type} [Field K]
+variable (s : ShortWeierstrassModel K)
+
+section
+BoundedDen.lean
+CM.lean
+Capstone.lean
+Classes.lean
+Classification.lean
+CombinedSpec.lean
+Cubic.lean
+CubicSmooth.lean
+CurvePackage.lean
+CycleSpec.lean
+Cycles.lean
+Dimension.lean
+Edge.lean
+EdgeDLog.lean
+EllipticAlgebra.lean
+EllipticSpec.lean
+FD.lean
+Family.lean
+FamilyCoords.lean
+Fay.lean
+Group.lean
+HPlot.lean
+History.lean
+HistorySpec.lean
+Ideal.lean
+IdealSpec.lean
+Independence.lean
+J.lean
+KSModel.lean
+Kuga.lean
+KugaExt.lean
+KugaOps.lean
+LambertData.lean
+Lattice.lean
+MCurveAffine.lean
+MCurveArithmeticSpec.lean
+MCurveCoordinates.lean
+MCurveDisks.lean
+MCurveExpansion.lean
+MCurveGalois.lean
+MCurveLevel.lean
+MCurveNormal.lean
+MCurvePackage.lean
+MCurveTaylor.lean
+MCurveTimes.lean
+MCurveTorsion.lean
+MCurveWeak.lean
+Marked.lean
+Model.lean
+Normal.lean
+PeriodSpec.lean
+PlaneBridge.lean
+QGalois.lean
+QuasiMatrices.lean
+QuasiSpec.lean
+Quasis.lean
+SL.lean
+Scale.lean
+Theorem.lean
+Theta.lean
+Total.lean
+Triple.lean
+Unif.lean
+Upper.lean
+Volume.lean
+Weierstrass.lean
+WeierstrassBridge.lean
+WeierstrassSpec.lean
+Weighted.lean
+WeightedProof.lean
+Wheel.lean

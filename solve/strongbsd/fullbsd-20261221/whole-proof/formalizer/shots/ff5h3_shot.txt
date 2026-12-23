@@ -1,0 +1,7 @@
+ERRORS 6  HOLES 5: Q2a_ff_rank0_support Q2a_ff_rank1_rational Q2a_ff_rank1_support Q2a_ff_rank_ge2_rational Q2a_ff_rank_ge2_support
+  GOAL Q2a_ff_rank0_support | ⊢ ∀ (p : ℕ), Nat.Prime p → p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den → padicValRat p t = padicValRat p q FF5h3_fullBSD_Q.lean:5441:68: error: unsolved goals
+  GOAL Q2a_ff_rank1_rational | ⊢ ∃ q, (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial = ↑q * (period E * Affine.Point.regulator E)
+  GOAL Q2a_ff_rank1_support | ⊢ ∀ (p : ℕ), Nat.Prime p → p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den → padicValRat p t = padicValRat p q
+  GOAL Q2a_ff_rank_ge2_rational | ⊢ ∃ q, (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial = ↑q * (period E * Affine.Point.regulator E)
+  GOAL Q2a_ff_rank_ge2_support | ⊢ ∀ (p : ℕ), Nat.Prime p → p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den → padicValRat p t = padicValRat p q FF5h3_fullBSD_Q.lean:5453:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead. If you'd rather continue using `push_neg` in your project, you can implement it as fol
+KERNEL: FF5h3_fullBSD_Q.lean:4807:4: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_rank_two`

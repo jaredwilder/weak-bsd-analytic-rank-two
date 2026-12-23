@@ -25,7 +25,19 @@ def check(draft: str, door: str) -> dict:
         files += f[:1]
     dup = sorted({f for f in files if files.count(f) > 1})
     missing = [k for k in range(1, len(ideas) + 1) if k not in tested]
-    return {"ideas": ideas, "tested": tested, "missing": missing, "dup_files": dup}
+    head = combo.POSTED.get(door)
+    no_head = bool(head) and not re.search(r"(?m)^\W*" + re.escape(head) + r"\b", draft)
+    handoff = combo.handoff_gap(draft)
+    return {"ideas": ideas, "tested": tested, "missing": missing, "dup_files": dup,
+            "no_heading": head if no_head else None, "handoff": handoff}
+
+
+def kernel_quote_ok(draft: str, logs: str) -> tuple[bool, str]:
+    """The KERNEL line must quote a file:line:col that the kernel actually printed (step-5 refusal, /solve 4)."""
+    m = re.search(r"KERNEL:\s*`?([^\s`]+\.lean:\d+:\d+)", draft)
+    if not m:
+        return (False, "no KERNEL: file.lean:line:col line in the draft")
+    return (m.group(1) in logs, m.group(1))
 
 
 def selftest() -> None:
@@ -45,7 +57,19 @@ def selftest() -> None:
     assert len(g["ideas"]) == 3 and g["missing"] == [] and g["dup_files"] == [], g
     d = check(good.replace("RS31c_fullBSD_Q.lean", "RS31b_fullBSD_Q.lean"), "thinkbigger")
     assert d["dup_files"] == ["RS31b_fullBSD_Q.lean"], d                 # a file may be used once per step
-    print("selftest 3/3 PASS (step-18 sub-bullet inflation reproduced, flat list clean, duplicate TESTED file caught)")
+    # /solve 4 step 10 refusal, reproduced: ideas posted without the THINK BIGGER heading
+    nh = check(good.replace("# THINK BIGGER", "## Step 10"), "thinkbigger")
+    assert nh["no_heading"] == "THINK BIGGER", nh
+    assert check(good, "thinkbigger")["no_heading"] is None
+    # /solve 4 step 6 refusal, reproduced: a handoff sentence in the reply
+    ho = check(good + "\nThe real core stayed handed off to the other session.\n", "thinkbigger")
+    assert ho["handoff"], ho
+    assert check(good, "thinkbigger")["handoff"] is None
+    # /solve 4 step 5 refusal, reproduced: the quoted file:line:col was not in the last run's output
+    log = "S4_07e_fullBSD_Q.lean:5712:4402: error: `simp` made no progress"
+    assert kernel_quote_ok("KERNEL: `S4_07a_fullBSD_Q.lean:5712:4402: error`", log)[0] is False
+    assert kernel_quote_ok("KERNEL: `S4_07e_fullBSD_Q.lean:5712:4402: error`", log)[0] is True
+    print("selftest 6/6 PASS (+ KERNEL quote must be in the kernel log) | (step-18 sub-bullet inflation, flat list clean, duplicate TESTED file, missing door heading, handoff sentence)")
 
 
 if __name__ == "__main__":
@@ -60,4 +84,15 @@ if __name__ == "__main__":
         for i, s in enumerate(r["ideas"], 1):
             print(f"  {i}. {s[:90]}")
         print(f"TESTED {sorted(r['tested'])}  MISSING {r['missing']}  DUPLICATE FILES {r['dup_files']}")
-        sys.exit(1 if r["missing"] or r["dup_files"] else 0)
+        bad_k = False
+        if "--log" in a:
+            logs = "\n".join(Path(x).read_text(encoding="utf-8", errors="replace") for x in a[a.index("--log") + 1:] if not x.startswith("--"))
+            ok, q = kernel_quote_ok(Path(a[0]).read_text(encoding="utf-8"), logs)
+            if not ok:
+                bad_k = True
+                print(f"REFUSE: KERNEL quote {q} is not in the given kernel logs")
+        if r["no_heading"]:
+            print(f"REFUSE: no `{r['no_heading']}` heading line in the draft")
+        if r["handoff"]:
+            print(f"REFUSE: handoff wording: {r['handoff'][:160]}")
+        sys.exit(1 if r["missing"] or r["dup_files"] or r["no_heading"] or r["handoff"] or bad_k else 0)

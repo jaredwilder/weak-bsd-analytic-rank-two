@@ -74,7 +74,11 @@ fire_one() {
   $SSH "cd /root/oai/lean && export PATH=\$HOME/.elan/bin:\$PATH && s=\$(date +%s) && timeout 1800 lake env lean $stem.lean > /root/$stem.log 2>&1; echo EXIT \$? secs \$(( \$(date +%s) - s )) >> /root/$stem.log"
   $SCP root@ssh6.vast.ai:/root/"$stem".log logs/"$stem".log
   {
-    echo "== $f errors=$(grep -c ': error' logs/$stem.log) $(tail -1 logs/$stem.log)"
+    # /solve 5 step 11: a tactic that admits its goal (apply?, exact? fallbacks) leaves only a
+    # "declaration uses `sorry`" warning - count it, so 2 errors + a hidden sorry never reads as progress
+    sorries=$(grep -c 'declaration uses .sorry.' logs/$stem.log)
+    echo "== $f errors=$(grep -c ': error' logs/$stem.log) sorry=$sorries $(tail -1 logs/$stem.log)"
+    [ "$sorries" -gt 0 ] && echo "NOT CLEAN: $sorries declaration(s) admitted by sorry - $(grep -m1 'declaration uses .sorry.' logs/$stem.log | cut -c1-120)"
     grep -m1 ': error' logs/"$stem".log | cut -c1-240
     grep -E '^case Q2a_' logs/"$stem".log | sort -u | tr '\n' ' '; echo
   } > logs/"$stem".summary

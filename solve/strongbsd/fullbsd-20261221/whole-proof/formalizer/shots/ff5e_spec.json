@@ -1,0 +1,11 @@
+{
+ "replace": [
+  {
+   "old": " ?Q2a_ff_es_isogeny)",
+   "new": " (FullBSDQ.Formalizer.LatticeReal.es_isogeny_of_es f E hfa ?Q2a_ff_es))",
+   "count": 3
+  }
+ ],
+ "lemmas": "/-- The isogeny input (FF5e, 12-23): for a lattice `ℤ u + ℤ v ⊇ Λ_f` with `u, v` independent over ℝ, the complex torus\n`ℂ / (ℤ u + ℤ v)` has the L-function of `E`, so it is isogenous to `E(ℂ) = ℂ / Λ_E` (isogeny theorem); the isogeny is a\nrational multiple `c` on lattices after Manin's normalization, and `Λ_E = ℤ P + ℤ ω₂` with `ω₂` the second period. -/\ntheorem iso_of_lattice (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ) [E.IsElliptic]\n    (hfa : ∀ n, f.a n = E.LFunction n) (u v : ℂ)\n    (hes : ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * u + (n : ℂ) * v) :\n    ∃ c : ℚ, c ≠ 0 ∧ ∃ (ω₂ : ℂ) (a b a1 b1 a2 b2 : ℤ), ω₂.im ≠ 0 ∧\n      (starRingEnd ℂ) ω₂ = (a : ℂ) * E.period + (b : ℂ) * ω₂ ∧\n      (c : ℂ) * u = (a1 : ℂ) * E.period + (b1 : ℂ) * ω₂ ∧ (c : ℂ) * v = (a2 : ℂ) * E.period + (b2 : ℂ) * ω₂ := by\n  obtain ⟨φ, hφ⟩ := OAI.NumberTheory.Transcendence.Modularity.EC.isogeny_of_LFunction E u v hfa\n  obtain ⟨c, hc, ω₂, a, b, a1, b1, a2, b2, h⟩ := hφ\n  exact ⟨c, hc, ω₂, a, b, a1, b1, a2, b2, h⟩\n\ntheorem es_isogeny_of_es (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ)\n    [E.IsElliptic] (hfa : ∀ n, f.a n = E.LFunction n)\n    (hes : ∃ u v : ℂ, ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * u + (n : ℂ) * v) :\n    ∃ u v : ℂ, (∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * u + (n : ℂ) * v) ∧\n      ∃ c : ℚ, c ≠ 0 ∧ ∃ (ω₂ : ℂ) (a b a1 b1 a2 b2 : ℤ), ω₂.im ≠ 0 ∧\n        (starRingEnd ℂ) ω₂ = (a : ℂ) * E.period + (b : ℂ) * ω₂ ∧\n        (c : ℂ) * u = (a1 : ℂ) * E.period + (b1 : ℂ) * ω₂ ∧ (c : ℂ) * v = (a2 : ℂ) * E.period + (b2 : ℂ) * ω₂ := by\n  obtain ⟨u, v, hl⟩ := hes\n  exact ⟨u, v, hl, iso_of_lattice f E hfa u v hl⟩",
+ "note": "FF5e (idea 4, the isogeny input): iso_of_lattice - the torus C/(Zu+Zv) has E's L-function, isogenous to E(C); Q2a_ff_es_isogeny -> iso_of_lattice + Q2a_ff_es"
+}

@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "/-- Eichler-Shimura for the period group of `f`",
+   "new": "/-- The family's real parts are cusp-symbol real parts (FF7g): J(j/p) = {S}_f + {δ}_f (J_shift), so\nRe {δ}_f = Re J(j/p) - Re {S}_f. -/\ntheorem family_re_of_cusps (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (hf1 : f.eps = 1) (p : ℕ) [NeZero p] (j : ℕ)\n    (δ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (hδ : δ ∈ CongruenceSubgroup.Gamma0 f.level) (h01 : δ 0 1 = j) (h11 : δ 1 1 = p) :\n    (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f).re = (f.J (((j : ℤ) : ZMod p))).re - (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S f).re := by\n  have h := FullBSDQ.Formalizer.MD.J_shift f hf1 p j δ hδ h01 h11\n  have h2 := congrArg Complex.re h\n  rw [Complex.add_re] at h2\n  linarith\n\n/-- Eichler-Shimura for the period group of `f`",
+   "count": 1
+  }
+ ],
+ "note": "FF7g (idea 7, the family's real parts are cusp-symbol real parts): family_re_of_cusps from J_shift"
+}
