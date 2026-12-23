@@ -70,5 +70,6 @@ done
 # 12-23 /kbk process r1 (/solve 4 step 3): the hook judges the KERNEL line against the LAST file fired in the LAST
 # call; a hand-picked line from an earlier fire was refused (step 2 miss 1). Print the ready line for the last file.
 last=$(basename "${@: -1}"); last=${last%.lean}
-kl=$(grep -a -m1 -E ': error(\([^)]*\))?:' logs/$last.log | cut -c1-200)
-echo "KERNEL: ${kl:-CLEAN ($last)}" | tee logs/LAST_KERNEL.txt
+# 12-23 /kbk process r1 (/solve 4 step 11): prefer the first error that is not a named-hole `unsolved goals`, and warn
+# WALL-ONLY (five SAME WALL refusals came from printing the top-level unsolved goals while a real error sat inside).
+PYTHONUTF8=1 python graph/kernel_line.py logs/$last.log --record | tee logs/LAST_KERNEL.txt

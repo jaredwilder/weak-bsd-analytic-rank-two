@@ -1,0 +1,111 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+
+end Newform
+
+/-! ### Lattice -/
+
+namespace Orbit
+
+variable (O : Orbit)
+
+/-- Period vector; defined on all δ using the symbol. -/
+def vector (δ : SL(2, ℤ)) (f : O) : ℂ := symbol δ f.val
+
+theorem vector_eq (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma1 O.level) :
+    O.vector γ = fun f : O => f.val.period γ :=
+  funext fun f => (f.val.period_eq (by rwa [level_eq])).symm
+
+theorem vector_mem (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma1 O.level) : O.vector γ ∈ O.lattice :=
+  Submodule.subset_span ⟨γ, hγ, O.vector_eq γ hγ⟩
+
+theorem vector_mul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 O.level) (δ : SL(2, ℤ)) :
+    O.vector (γ*δ) = O.vector γ + O.vector δ :=
+  funext fun f => (f.val.global.mul_period (invAt _) (by rwa [level_eq]) δ).trans (add_comm _ _)
+
+theorem lattice_le (W : Submodule ℚ (O → ℂ)) (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
+    (h : ∀ γ ∈ Γ, O.vector γ ∈ W) : O.lattice ≤ W := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨γ,hγ,rfl⟩
+  rw [← O.vector_eq γ hγ]
+  obtain ⟨n,hn,_,hg⟩ := Subgroup.exists_pow_mem_of_index_ne_zero
+    (show Γ.index ≠ 0 from Subgroup.index_ne_zero_of_finite) γ
+  have e : O.vector (γ^n) = (n : ℚ) • O.vector γ := by
+    funext f
+    rw [Pi.smul_apply, Rat.smul_def, Rat.cast_natCast]
+    exact f.val.global.pow_period (invAt _) (by rwa [level_eq]) n
+  exact (W.smul_mem_iff (Nat.cast_ne_zero.mpr hn.ne')).mp (e ▸ h _ hg)
+
+/-- Fricke operator linearized. -/
+=====CLASS
+=====CUSPARCH
+module
+
+public import OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspHodge
+public import OAI.NumberTheory.Transcendence.MumfordTate.Realization.ArchTheory
+public import OAI.NumberTheory.Transcendence.MumfordTate.Realization.ConjJump
+public import OAI.NumberTheory.Transcendence.MumfordTate.G.ArchTheorem
+import OAI.NumberTheory.Transcendence.MumfordTate.CForms.Plane
+import OAI.NumberTheory.Transcendence.Groups.RSys.SubGroup
+import OAI.NumberTheory.Transcendence.Groups.Hodge.Action
+import OAI.NumberTheory.Transcendence.Groups.BotTwist
+
+/-!
+# Relative classes and jumps
+
+Newforms give top classes transforming well in Betti and de Rham
+coordinates. Deduce via the CForms packet argument that their
+planes are stable under jumps.
+-/
+
+@[expose] public section
+noncomputable section
+
+open Matrix CongruenceSubgroup
+open scoped ComplexConjugate
+
+namespace OAI.NumberTheory.Transcendence.MixedTate.Elliptic.CurveModel
+
+open OAI.NumberTheory.Transcendence.MixedTate.Modular
+open Geo Cell Groups MumfordTate
+
+variable {M : ℕ} (S : CurveModel M)
+
+local notation "qι" => algebraMap ℚ ℂ
+local notation "F'" => S.pairCell.F qι 1 1
+local notation "conjB" => S.pairCell.barB qι 1
+
+/-- Raise a newform to level M; declared zero if level doesn't divide. -/
+def raiseForm (M : ℕ) (f : Newform) : Forms M :=
+  if h : f.level ∣ M then
+    f.global.bundle ((invAt f.form).mono (gamma1_le h))
+  else 0
+
+theorem coe_raiseForm {f : Newform} (h : f.level ∣ M) : ⇑(raiseForm M f) = ⇑f := by
+  rw [raiseForm, dite_eq_left h]
+  rfl
+
+theorem raiseForm_li {O : Orbit} (h : O.level ∣ M) :
+    LinearIndependent ℂ (fun f : O => raiseForm M f.val) := by
+  apply LinearIndependent.of_comp (coeLinear _ _)
+  simpa only [Function.comp_def, show ∀ f : O, coeLinear _ _ (raiseForm M f.val) = ⇑f.val
+    from fun f => coe_raiseForm (by rwa [Orbit.level_eq])] using O.linearIndependent
+
+variable {I : Type} [Fintype I]
+variable (r : S.pairCell.Frames qι 1 I)
+
+open scoped MatrixGroups
+
+/-- A Betti cycle test in coordinates. -/
+def symCoord (γ : SL(2,ℤ)) (i : I) : ℂ := S.symTest γ (r.bc i)
+
+theorem dotProduct_symCoord (γ : SL(2,ℤ)) (x : I → ℂ) :
+    x ⬝ᵥ S.symCoord r γ = S.symTest γ (r.B x) := by
+  simp only [Frames.B_apply, map_sum, map_smul]
+  rfl
+
+omit [Fintype I] in
+theorem rat_symCoord (γ : SL(2,ℤ)) : IsRationalPoint ℚ (S.symCoord r γ) := by
+  intro σ _
+  ext i
+  change σ.toRingHom.toAddMonoidHom _ = _

@@ -1,0 +1,15 @@
+{
+ "replace": [
+  {
+   "old": "/-- Manin-Drinfeld through ONE prime's family, measured against Ω_E",
+   "new": "/-- FF24c: as FF24a with the classical dichotomy for a real lattice: Re ω₂ = 0 (rectangular) or 2 Re ω₂ = Ω_E\n(non-rectangular); either way 2 Re ω₂ ∈ ℤΩ_E. -/\ntheorem family_of_line (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ) [E.IsElliptic]\n    (hfa : ∀ n, f.a n = E.LFunction n) (p : ℕ) :\n    ∀ δ : ℕ → Matrix.SpecialLinearGroup (Fin 2) ℤ, (∀ j ∈ Finset.Ico 1 p, δ j ∈ CongruenceSubgroup.Gamma0 f.level) →\n      ∀ j ∈ Finset.Ico 1 p, ∃ q : ℚ, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δ j) f).re = q * E.period := by\n  obtain ⟨c, hc, ω₂, hdich, hlat⟩ : ∃ c : ℚ, c ≠ 0 ∧ ∃ ω₂ : ℂ, (ω₂.re = 0 ∨ 2 * ω₂.re = E.period) ∧\n      ∀ γ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ, (((c : ℝ)) : ℂ) * OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ f = (m : ℂ) * (E.period : ℂ) + (n : ℂ) * ω₂ :=\n    OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.parametrization_period_lattice_real f E hfa\n  obtain ⟨a, ha⟩ : ∃ a : ℤ, 2 * ω₂.re = a * E.period := by\n    rcases hdich with h | h\n    · exact ⟨0, by rw [h]; simp⟩\n    · exact ⟨1, by rw [h]; simp⟩\n  intro δ hδ j hj\n  obtain ⟨m, n, hmn⟩ := hlat (δ j) (hδ j hj)\n  have h := congrArg Complex.re hmn\n  rw [Complex.re_ofReal_mul] at h\n  simp only [Complex.add_re, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, Complex.ofReal_re,\n    Complex.ofReal_im, zero_mul, mul_zero, sub_zero] at h\n  have hc' : (c : ℝ) ≠ 0 := by exact_mod_cast hc\n  have h2c : (2 * (c : ℝ)) ≠ 0 := mul_ne_zero two_ne_zero hc'\n  refine ⟨(2 * m + n * a) / (2 * c), ?_⟩\n  push_cast\n  rw [div_mul_eq_mul_div, eq_div_iff h2c]\n  linear_combination 2 * h + (n : ℝ) * ha\n\n/-- Manin-Drinfeld through ONE prime's family, measured against Ω_E",
+   "count": 1
+  },
+  {
+   "old": "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.integrality_family_real_rational f E hfa p hp hpN",
+   "new": "family_of_line f E hfa p",
+   "count": 1
+  }
+ ],
+ "note": "FF24c (thinkbigger idea 3, whole proof: the same with the rectangular / non-rectangular dichotomy)"
+}

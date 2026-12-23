@@ -1,0 +1,62 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+./ComparatorChallenges/BalancedThreeStack.lean:159:def PeriodicAfterOne (v : Velocity) : Prop :=
+./ComparatorChallenges/ClassicalON.lean:16:structure LatticeGraph where
+./ComparatorChallenges/CoarseAssembly.lean:713:def latticeRadius (u : LatticeVertex) : ℤ :=
+./ComparatorChallenges/CoarseAssembly.lean:752:def latticeCharge (u v : LatticeVertex) : ℤ :=
+./ComparatorChallenges/CoveringDensity.lean:12:structure LatticeCover {n : ℕ} (K : Set (Space n)) where
+./ComparatorChallenges/CubicTorus.lean:26:def latticeVector (n : Fin 3 → ℤ) : Cover := WithLp.toLp 2 (fun i => (n i : ℝ))
+./ComparatorChallenges/CurvePeriodApproximation.lean:23:def curvePeriodField : IntermediateField ℚ̄ ℂ :=
+./ComparatorChallenges/CurvePeriodSubspace.lean:23:def curvePeriodField : IntermediateField ℚ̄ ℂ :=
+./ComparatorChallenges/DukePrimeDegree.lean:41:def rowLattice {n : ℕ} (g : Matrix (Fin n) (Fin n) ℝ) : Submodule ℤ (Fin n → ℝ) :=
+./ComparatorChallenges/DukePrimeDegree.lean:44:structure FullLattice (n : ℕ) (K : Type*) [Field K] [NumberField K] where
+./ComparatorChallenges/DukePrimeDegree.lean:73:def normalizedLattice {n : ℕ} {K : Type*} [Field K] [NumberField K]
+./ComparatorChallenges/DukePrimeDegree.lean:78:def latticePoint {n : ℕ} {K : Type*} [Field K] [NumberField K]
+./ComparatorChallenges/DukePrimeDegree.lean:120:def periodGroup {d : ℕ} (x : X (d + 1)) : AddSubgroup (LogCoordinates d) where
+./ComparatorChallenges/DukePrimeDegree.lean:149:def completedLattice {n : ℕ} {K : Type*} [Field K] [NumberField K]
+./ComparatorChallenges/EvenBarker.lean:15:def aperiodic {n : ℕ} (h : Fin n → ℤ) (k : ℕ) : ℤ :=
+./ComparatorChallenges/FiniteCircle.lean:98:def period (h : ℕ) (p : ℕ → ℕ → ℕ) (l : ℕ) : ℕ := ∏ k : Fin h, p l k
+./ComparatorChallenges/ForcedNavierStokesComputation.lean:157:def PeriodicAfterOne (v : Velocity) : Prop :=
+./ComparatorChallenges/FourierLLogL.lean:8:instance circlePeriod_pos : Fact (0 < 2 * Real.pi) :=
+./ComparatorChallenges/HeckeSevenEighths.lean:201:def latticeL {N : ℕ} [NeZero N] (w : Fin N × Fin N → ℂ) (s : ℂ) : ℂ :=
+./ComparatorChallenges/HeckeSevenEighths.lean:233:def continuedLattice (χ : Character) : ℂ → ℂ := HeckeTheta.latticeL (coefficients χ)
+./ComparatorChallenges/LogKodairaFiberNegative.lean:91:def regularPluriformLattice (X : SmoothProjectiveVariety) (U : X.scheme.affineOpens)
+./ComparatorChallenges/NavierStokesVelocity.lean:254:def periodic (f : Space → ℝ) : Prop := ∀ X z, f (X, z + 1) = f (X, z)
+./ComparatorChallenges/NavierStokesVelocity.lean:727:def periodic (f : Space → ℝ) : Prop := FactorsThrough f PeriodicSpace.cover
+./ComparatorChallenges/NavierStokesVelocity.lean:992:def periodize (R : ℕ) (e : Code) : Code :=
+./ComparatorChallenges/PeriodicGroup.lean:37:def Periodic (G : Type u) [Group G] : Prop := ∀ g : G, ∃ m : ℕ, 0 < m ∧ g ^ m = 1
+./ComparatorChallenges/PeriodicTilingThree.lean:18:def Period (A : Set G) (v : G) : Prop :=
+./ComparatorChallenges/PeriodicTilingThree.lean:21:def FullyPeriodic (A : Set G) : Prop :=
+./ComparatorChallenges/PeriodicTilingThree.lean:28:def castLattice {d : ℕ} : Lattice d →+ Space d where
+./ComparatorChallenges/PeriodicTilingThree.lean:41:def latticeOfBasis {d : ℕ} (b : Module.Basis (Fin d) ℝ (Space d)) :
+./ComparatorChallenges/PeriodicTilingThree.lean:44:def EuclideanFullyPeriodic {d : ℕ} (A : Set (Space d)) : Prop :=
+./ComparatorChallenges/PeriodicTilingThree.lean:47:def HasTileWithoutPeriodicComplement (d : ℕ) : Prop :=
+./ComparatorChallenges/PeriodicTilingThree.lean:52:theorem periodic_tiling_counterexample_and_minimality :
+./ComparatorChallenges/PolycyclicRecognition.lean:75:def IsUniformLattice [TopologicalSpace G] (Λ : Subgroup G) : Prop :=
+./ComparatorChallenges/PolycyclicRecognition.lean:106:def IsFiniteCovolumeLattice {G : Type} [Group G] [TopologicalSpace G]
+./ComparatorChallenges/PolycyclicRecognition.lean:236:theorem lattice_recognition
+./ComparatorChallenges/QuinticLienard.lean:15:def IsPeriodicOrbit (F : Polynomial ℝ) (C : Set Plane) : Prop :=
+./ComparatorChallenges/SingleLatticeCovering.lean:17:def LatticeCovers {n : ℕ} (K : Set (Space n)) (L : Submodule ℤ (Space n)) : Prop :=
+./ComparatorChallenges/SingleLatticeCovering.lean:20:theorem single_lattice_covering :
+./ComparatorChallenges/SolenoidalSheetPrograms.lean:66:def SpatiallyPeriodic {E : Type*} (g : ℝ → Space → E) : Prop :=
+./ComparatorChallenges/SolenoidalSheetPrograms.lean:100:def OnePeriodic (u : Field) : Prop := ∀ t x, u (t + 1) x = u t x
+./ComparatorChallenges/StandardMapComponents.lean:13:lemma sine_periodic : Function.Periodic (fun x : ℝ => Real.sin (2 * Real.pi * x)) 1 := by
+./ComparatorChallenges/StandardMapComponents.lean:29:lemma cosine_periodic : Function.Periodic (fun x : ℝ => Real.cos (2*Real.pi*x)) 1 := by
+./ComparatorChallenges/StandardMapEntropy.lean:13:lemma sine_periodic : Function.Periodic (fun x : ℝ => Real.sin (2 * Real.pi * x)) 1 := by
+./ComparatorChallenges/StandardMapLyapunov.lean:13:lemma sine_periodic : Function.Periodic (fun x : ℝ => Real.sin (2 * Real.pi * x)) 1 := by
+./ComparatorChallenges/StandardMapLyapunov.lean:47:lemma cosine_periodic : Function.Periodic (fun x : ℝ => Real.cos (2*Real.pi*x)) 1 := by
+./ComparatorChallenges/TriangularEnergy.lean:62:def latticeEnergy (g : ℝ → ℝ) : ℝ≥0∞ :=
+./OAI/Algebra/DepthFive/DegreeWeight.lean:12:def latticeMajorant (q d : ℝ) (z : ℤ) : ℝ :=
+./OAI/Algebra/DepthFive/DegreeWeight.lean:15:lemma latticeMajorant_nonneg {q : ℝ} (hq : 0 ≤ q) (d : ℝ) (z : ℤ) :
+./OAI/Algebra/DepthFive/DegreeWeight.lean:22:lemma hasSum_latticeMajorant {q : ℝ} (hq : 0 ≤ q) (hq1 : q < 1) (d : ℝ) :
+./OAI/Algebra/DepthFive/DegreeWeight.lean:51:lemma rpow_abs_sub_le_latticeMajorant {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1)
+./OAI/Algebra/DepthFive/DegreeWeight.lean:77:lemma sum_lattice_rpow_le {q : ℝ} (hq : 0 < q) (hq1 : q < 1)
+./OAI/Algebra/Determinantal/BranchConductor.lean:377:lemma polynomial_lattice_local_global (f : S[X])
+./OAI/Algebra/Determinantal/ConductorBounds.lean:176:theorem exists_normalizing_lattice_element (f : A →ₐ[Q] (γ → L))
+./OAI/Algebra/Determinantal/ConductorBounds.lean:392:theorem conductor_mem_adjugate_of_lattice (T : Matrix ι ι S)
+./OAI/Algebra/Drinfeld/Foundations.lean:2021:def lattice : Submodule ℤ (AQ α) := Submodule.span ℤ (Set.range word)
+./OAI/Algebra/Drinfeld/Foundations.lean:2022:def lieLattice : LieSubalgebra ℤ (AQ α) := LieSubalgebra.lieSpan ℤ (AQ α) (Set.range atom)
+./OAI/Algebra/Drinfeld/Ihara.lean:493:def lattice (E : Submodule ℚ (ι → ℚ)) : Submodule ℤ (ι → ℤ) :=
+./OAI/Algebra/Drinfeld/Ihara.lean:661:theorem lattice_image (wt : α → ℕ) (n : ℕ) :
+./OAI/Algebra/Drinfeld/Ihara.lean:1209:theorem lattice_lift (n : ℕ) (u : LatticeDimension.lattice (image n)) :
+./OAI/Algebra/Drinfeld/Ihara.lean:1228:def reduceLattice (n : ℕ) (hn : 2<n) (q : LieGrading.homogeneousLie (R:=ℤ) wt n)

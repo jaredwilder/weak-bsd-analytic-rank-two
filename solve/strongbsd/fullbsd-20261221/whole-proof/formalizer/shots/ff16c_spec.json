@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "/-- The uniform gap for the real parts, from the generators (FF14b",
+   "new": "/-- A rational as numerator over denominator in ℝ (FF16a). -/\ntheorem rat_num_den_real (q : ℚ) : (q : ℝ) = (q.num : ℝ) / (q.den : ℝ) := by\n  rw [Rat.cast_def]\n\n/-- Each denominator divides the product of the denominators (FF16b). -/\ntheorem den_dvd_prod_dens {ι : Type*} (s : Finset ι) (q : ι → ℚ) (i : ι) (hi : i ∈ s) :\n    (q i).den ∣ ∏ j ∈ s, (q j).den :=\n  Finset.dvd_prod_of_mem _ hi\n\n/-- The product of the denominators is nonzero (FF16c). -/\ntheorem prod_dens_ne_zero {ι : Type*} (s : Finset ι) (q : ι → ℚ) : ∏ j ∈ s, (q j).den ≠ 0 :=\n  Finset.prod_ne_zero_iff.mpr (fun j _ => (q j).den_nz)\n\n/-- The uniform gap for the real parts, from the generators (FF14b",
+   "count": 1
+  }
+ ],
+ "note": "FF16c (jspace idea 3: the product of the denominators is nonzero)"
+}

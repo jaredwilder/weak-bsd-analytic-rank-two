@@ -1,0 +1,73 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+OAI/NumberTheory/Transcendence/MixedTate/Modular
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ASD.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ArDeck.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ArithmeticTwist.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/CompactQuotient.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Comparison.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ConeDifferential.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/CuspHodge.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/DeckProof.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Denominators.lean
+OAI/NumberTheory/Transcendence/MixedTate/Modular/AffineCurves.lean:15:class AffineCurves : Prop where
+OAI/NumberTheory/Transcendence/MixedTate/Modular/AffineCurvesProof.lean:23:lemma IsCurve.exists_boundary (h : IsCurve X) (j : U ⟶ X)
+OAI/NumberTheory/Transcendence/MixedTate/Modular/AffineCurvesProof.lean:51:lemma AffineCurves.assemblyStep [Purity] [AnRegular] (a : WeakLefschetz.Affine) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Bottom.lean:141:class Bottom : Prop extends Comparison, Extraction, DrCmp, GmPeriodDlog where
+OAI/NumberTheory/Transcendence/MixedTate/Modular/BottomProof.lean:43:theorem Bottom.assemblyStep [DrCmp] [GmPeriodDlog] : Bottom where
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:27:theorem eps_neg (f : Newform) : f.eps (-1) = 1 := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:41:theorem bar_level : f.bar.level = f.level := gal_level _ f
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:43:theorem conj_w [FrickeTheory] : conj f.w = f.bar.w := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:57:theorem w_times [FrickeTheory] : f.w * f.bar.w = 1 := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:68:theorem conj_eichler (z : ℂ) : conj (f.eichler z) = f.bar.eichler (-conj z) := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:71:theorem conj_J {M : ℕ} [NeZero M] (x : ZMod M) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:86:def vector (δ : SL(2, ℤ)) (f : O) : ℂ := symbol δ f.val
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:88:theorem vector_eq (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma1 O.level) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:92:theorem vector_mem (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma1 O.level) : O.vector γ ∈ O.lattice :=
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:95:theorem vector_mul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 O.level) (δ : SL(2, ℤ)) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:99:theorem lattice_le (W : Submodule ℚ (O → ℂ)) (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:113:def flipLinear : (O → ℂ) →ₗ[ℂ] (O → ℂ) where
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:120:theorem flip_mem : Set.MapsTo O.wFlip O.lattice O.lattice := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:134:theorem flip_twice (x : O → ℂ) : O.wFlip (O.wFlip x) = x := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:138:theorem fricke_lattice : O.FrickeLattice :=
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:149:def signedLoop (γ : SL(2, ℤ)) (f : O) : ℂ :=
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:152:theorem signed_ne (f : O) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:164:theorem signed_lower (γ : SL(2, ℤ)) (c : ℤ) (hc : (O.level : ℤ) ∣ c) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:172:theorem signed_ne_prime (f : O) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:201:theorem J_one (hd : O.level ∣ M) (f : O) : f.val.J (1 : ZMod M) = 0 := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:208:theorem J_pos (hc : γ 1 0 = M) (f : O) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:214:theorem J_neg_vec (hγ : γ ∈ Gamma1 O.level) (hc : γ 1 0 = M) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:226:theorem J_neg_one (hd : O.level ∣ M) (f : O) : f.val.J (-1 : ZMod M) = 0 := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:229:theorem signed_eq (hd : O.level ∣ M) (hc : γ 1 0 = M) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:235:theorem signed_conj (a : ZMod M) (f : O) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:241:theorem signed_mem (hγ : γ ∈ Gamma1 O.level) (hd : O.level ∣ M) (hc : γ 1 0 = M) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Calibration.lean:249:theorem Calibration.assemblyStep [GaloisTheory] [FrickeTheory] : Calibration := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Comparison.lean:50:lemma irrational [Rankin.LValues] : ¬ IsRationalPoint ℚ p.u := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Comparison.lean:111:lemma regulatorMat_rat : IsRationalPoint qbar p.regulatorMat := p.regulator.choose_spec.1
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ConeDifferential.lean:72:theorem isBeta (u) : p.IsBeta m X.toCurveModel u (p.β X m u) := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ConeDifferential.lean:80:def normOne (m : ℕ) : ℂ := (tatePeriod ^ (m+2))⁻¹
+OAI/NumberTheory/Transcendence/MixedTate/Modular/CuspArch.lean:67:theorem rat_symCoord (γ : SL(2,ℤ)) : IsRationalPoint ℚ (S.symCoord r γ) := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/CuspArch.lean:135:theorem gal_period_topVec (σ : GalC) {f : Newform} (h : f.level ∣ M) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/CuspArch.lean:168:theorem rational_c [ConjJump] : IsRationalPoint ℚ c' :=
+OAI/NumberTheory/Transcendence/MixedTate/Modular/CuspHodge.lean:109:theorem periodF_cuspClass (x : S.pairCell.FD 1 1) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/CuspHodge.lean:194:theorem PeriodsGal.assemblyStep [Geo.Mixed] [Geo.Extraction]
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Denominators.lean:98:def rationals : Subring ℂ := (algebraMap ℚ ℂ).range
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Denominators.lean:100:theorem eventually_localize {c : ℂ} (hc : c ∈ rationals) : ∀ᶠ n in atTop, c ∈ localize n := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Denominators.lean:110:theorem localize_le (n) : localize n ≤ rationals := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Denominators.lean:156:theorem eisenstein (hy : y ∈ series rationals) (hP0 : P ≠ 0) (h : P.eval y = 0)
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Detection.lean:144:theorem detect_real (hf : Global k f) [Γ.FiniteIndex] (hin : InvAt k Γ f)
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Edge.lean:45:lemma IsRationalPoint.exists_inner_inverse {K m n : Type} [Field K] [Algebra K ℂ]
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Edge.lean:142:lemma real_square : B.jump ccGal * B.jump ccGal = 1 := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Edge.lean:174:lemma rat_blift : IsRationalPoint ℚ e.blift := e.exists_blift.choose_spec.2.1
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Edge.lean:175:lemma real_blift : (B.jump ccGal).val *ᵥ e.blift = e.blift := e.exists_blift.choose_spec.2.2
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Edge.lean:177:lemma exists_factor : ∃ z, IsRationalPoint ℚ z ∧ z * e.f = e.h := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Edge.lean:186:lemma rat_z : IsRationalPoint ℚ e.z := e.exists_factor.choose_spec.1
+OAI/NumberTheory/Transcendence/MixedTate/Modular/Edge.lean:219:lemma real_u : e.u = (V.jump ccGal).val *ᵥ twist ccGal e.u := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ExamplesProof.lean:29:lemma curve_geomY : IsCurve (geomY X).toSFT where
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ExamplesProof.lean:197:lemma one_source [CurveOne] : ArOne (source X m) := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ExamplesProof.lean:207:lemma kit_exists [LowDegree] [Reflection] [CurveOne]
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ExtensionsProof.lean:28:lemma real_jump (H : HomologyData O m) : H.V.jump conjGal = O.c := H.W.jump_conj
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ExtensionsProof.lean:30:lemma real_iff (H : HomologyData O m) (u : O.Ax → ℂ) :
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ExtensionsProof.lean:120:lemma real_ar (hv : ar V) : IsRationalPoint ℚ (V.jump conjGal).val := by
+OAI/NumberTheory/Transcendence/MixedTate/Modular/ExtractB.lean:27:def periodF (A : Cell (SchFT K)) (s : K →+* ℂ) (i p : ℤ) :

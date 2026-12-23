@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "/-- Eichler-Shimura for the period group of `f`",
+   "new": "/-- The lattice ℤu + ℤv as an additive subgroup of ℂ (FF9). -/\ndef latt (u v : ℂ) : AddSubgroup ℂ where\n  carrier := {z | ∃ m n : ℤ, z = (m : ℂ) * u + (n : ℂ) * v}\n  add_mem' := by rintro _ _ ⟨m, n, rfl⟩ ⟨m', n', rfl⟩; exact ⟨m + m', n + n', by push_cast; ring⟩\n  zero_mem' := ⟨0, 0, by simp⟩\n  neg_mem' := by rintro _ ⟨m, n, rfl⟩; exact ⟨-m, -n, by push_cast; ring⟩\n\n/-- Twice the real part of a family period lies in the period lattice (FF9a). -/\ntheorem family_two_re_lattice (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ) (hfa : ∀ n, f.a n = E.LFunction n)\n    (hf1 : f.eps = 1) (p : ℕ) [NeZero p] (hp : p.Prime) (hpN : ¬ p ∣ f.level) (j : ℕ) (hpj : ¬ p ∣ j)\n    (δ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (hδ : δ ∈ CongruenceSubgroup.Gamma0 f.level) (h01 : δ 0 1 = j) (h11 : δ 1 1 = p) (u v : ℂ) (hes : ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ m n : ℤ, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f = (m : ℂ) * u + (n : ℂ) * v) :\n    ((((2 : ℝ) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ f).re : ℝ)) : ℂ) ∈ latt u v := by\n  obtain ⟨δ', hδ', h⟩ := two_re_family f E hfa hf1 p hp hpN j hpj δ hδ h01 h11\n  obtain ⟨m1, n1, h1⟩ := hes δ hδ\n  obtain ⟨m2, n2, h2⟩ := hes δ' hδ'\n  rw [h, h1, h2]\n  exact ⟨m1 + m2, n1 + n2, by push_cast; ring⟩\n\n/-- Eichler-Shimura for the period group of `f`",
+   "count": 1
+  }
+ ],
+ "note": "FF9a (jspace idea 1, twice the real part of a family period lies in the period lattice)"
+}

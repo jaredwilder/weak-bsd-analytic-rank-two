@@ -1,0 +1,10 @@
+{
+ "replace": [
+  {
+   "old": "/-- The uniform gap for the real parts, from the generators (FF14b",
+   "new": "/-- A rational as numerator over denominator in ℝ (FF16a). -/\ntheorem rat_num_den_real (q : ℚ) : (q : ℝ) = (q.num : ℝ) / (q.den : ℝ) := by\n  rw [Rat.cast_def]\n\n/-- The uniform gap for the real parts, from the generators (FF14b",
+   "count": 1
+  }
+ ],
+ "note": "FF16a (jspace idea 1: a rational as numerator over denominator in R)"
+}

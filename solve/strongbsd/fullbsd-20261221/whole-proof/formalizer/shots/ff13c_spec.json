@@ -1,0 +1,15 @@
+{
+ "replace": [
+  {
+   "old": "/-- The uniform gap for the real parts, from the generators (FF13a)",
+   "new": "/-- The period of an inverse is minus the period (FF13c): {γ γ⁻¹} = {γ⁻¹} + {γ} and {1} = 0. -/\ntheorem neg_period (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (hinv : OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt (2 : ℤ) (CongruenceSubgroup.Gamma0 f.level) f) (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (hγ : γ ∈ CongruenceSubgroup.Gamma0 f.level) :\n    OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ⁻¹ f = -OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ f := by\n  have h1 := (OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.global f).mul_period hinv hγ γ⁻¹\n  rw [mul_inv_cancel, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol_one] at h1\n  linear_combination (-1 : ℂ) * h1\n\n/-- The uniform gap for the real parts, from the generators (FF13a)",
+   "count": 1
+  },
+  {
+   "old": "        have h1 := hhom y y.2 ((y : Matrix.SpecialLinearGroup (Fin 2) ℤ)⁻¹)\n        rw [mul_inv_cancel, OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol_one] at h1\n        rw [show OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ((y : Matrix.SpecialLinearGroup (Fin 2) ℤ)⁻¹) f = -OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (y : Matrix.SpecialLinearGroup (Fin 2) ℤ) f from by linear_combination (-1 : ℂ) * h1,\n          Complex.neg_re, mul_neg]",
+   "new": "        rw [neg_period f hinv y y.2, Complex.neg_re, mul_neg]",
+   "count": 1
+  }
+ ],
+ "note": "FF13c (kbk round 1 idea 3: the closure induction's inverse step, neg_period)"
+}

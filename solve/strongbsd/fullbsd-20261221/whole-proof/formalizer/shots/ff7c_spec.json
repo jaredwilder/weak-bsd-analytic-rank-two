@@ -1,0 +1,15 @@
+{
+ "replace": [
+  {
+   "old": "/-- Eichler-Shimura for the period group of `f`",
+   "new": "/-- Multiplicity one from OpenAI's own GaloisTheory (FF7c, 12-23): `GaloisTheory.assembled` carries\n`a_injective`, so the newform of `E` (rational coefficients) is its own Galois conjugate, and `conj_J` gives\nconj J(x) = J(-x). -/\ntheorem conj_J_self' (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ) (hfa : ∀ n, f.a n = E.LFunction n)\n    {K : ℕ} [NeZero K] (x : ZMod K) : (starRingEnd ℂ) (f.J x) = f.J (-x) := by\n  haveI : OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory := OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.assembled\n  have hbar : f.bar = f := OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.a_injective (funext fun n => by rw [OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.bar_a, hfa n]; simp)\n  have h := OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.conj_J f x\n  rw [hbar] at h\n  exact h\n\n/-- Eichler-Shimura for the period group of `f`",
+   "count": 1
+  },
+  {
+   "old": "import all OAI.NumberTheory.BSD.WeakBSD",
+   "new": "import all OAI.NumberTheory.BSD.WeakBSD\nimport OAI.NumberTheory.Transcendence.MixedTate.Modular.Calibration\nimport OAI.NumberTheory.Transcendence.Proofs.GeometricPeriodFields",
+   "count": 1
+  }
+ ],
+ "note": "FF7c (idea 3, multiplicity one from OpenAI's GaloisTheory.assembled): conj_J_self' with Calibration + GeometricPeriodFields imported"
+}

@@ -1,0 +1,20 @@
+== FF10f3_fullBSD_Q.lean
+ERRORS 5  HOLES 5: Q2a_ff_rank0_support Q2a_ff_rank1_rational Q2a_ff_rank1_support Q2a_ff_rank_ge2_rational Q2a_ff_rank_ge2_support
+  ERR FF10f3_fullBSD_Q.lean:5037:12: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_lattice_of_curve`
+  ERR FF10f3_fullBSD_Q.lean:5068:8: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.real_line_comparison`
+  ERR FF10f3_fullBSD_Q.lean:5229:4: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_lattice_of_curve`
+  ERR FF10f3_fullBSD_Q.lean:5842:506: error: unsolved goals
+  ERR FF10f3_fullBSD_Q.lean:5842:68: error: unsolved goals
+KERNEL: FF10f3_fullBSD_Q.lean:5037:12: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_lattice_of_curve`
+== FF10e3_fullBSD_Q.lean
+ERRORS 6  HOLES 5: Q2a_ff_rank0_support Q2a_ff_rank1_rational Q2a_ff_rank1_support Q2a_ff_rank_ge2_rational Q2a_ff_rank_ge2_support
+  ERR FF10e3_fullBSD_Q.lean:5037:12: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_lattice_of_curve`
+  ERR FF10e3_fullBSD_Q.lean:5040:12: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.conj_period_all`
+  ERR FF10e3_fullBSD_Q.lean:5068:8: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.real_line_comparison`
+  ERR FF10e3_fullBSD_Q.lean:5229:4: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_lattice_of_curve`
+  ERR FF10e3_fullBSD_Q.lean:5842:506: error: unsolved goals
+  ERR FF10e3_fullBSD_Q.lean:5842:68: error: unsolved goals
+KERNEL: FF10e3_fullBSD_Q.lean:5037:12: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_lattice_of_curve`
+== NOPE_fullBSD_Q.lean
+REFUSED MISSING: NOPE_fullBSD_Q.lean
+FIRED 3: FF10f3_fullBSD_Q=5 FF10e3_fullBSD_Q=6 NOPE_fullBSD_Q=REFUSED

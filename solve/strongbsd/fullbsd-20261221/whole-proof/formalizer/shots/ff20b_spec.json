@@ -1,0 +1,15 @@
+{
+ "replace": [
+  {
+   "old": "/-- Manin-Drinfeld through ONE prime's family, measured against Ω_E",
+   "new": "/-- FF20b: (A) obtained from the ℚ-rank of the span of the real periods being at most one\n(rank_le_one_iff gives the generator), then (B) one loop, then algebra. -/\ntheorem family_of_line (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ) [E.IsElliptic]\n    (hfa : ∀ n, f.a n = E.LFunction n) (p : ℕ) :\n    ∀ δ : ℕ → Matrix.SpecialLinearGroup (Fin 2) ℤ, (∀ j ∈ Finset.Ico 1 p, δ j ∈ CongruenceSubgroup.Gamma0 f.level) →\n      ∀ j ∈ Finset.Ico 1 p, ∃ q : ℚ, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δ j) f).re = q * E.period := by\n  -- (A) the ℚ-span of the real periods of f over Γ0(N) has rank at most one\n  obtain ⟨Ω, hΩ⟩ : ∃ Ω : ℝ, ∀ γ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ q : ℚ, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ f).re = q * Ω := by\n    have hrank : Module.rank ℚ (Submodule.span ℚ (Set.range fun γ : ↥(CongruenceSubgroup.Gamma0 f.level) => (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) f).re)) ≤ 1 :=\n      OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.real_period_span_rank_le_one f\n    obtain ⟨v, hv⟩ := rank_le_one_iff.mp hrank\n    refine ⟨(v : ℝ), fun γ hγ => ?_⟩\n    obtain ⟨c, hc⟩ := hv ⟨(OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ f).re, Submodule.subset_span ⟨⟨γ, hγ⟩, rfl⟩⟩\n    refine ⟨c, ?_⟩\n    have h1 := congrArg Subtype.val hc\n    simp only [Submodule.coe_smul] at h1\n    rw [← h1, Rat.smul_def]\n  -- (B) Eichler-Shimura, one number: some loop of Γ0(N) has a nonzero real period that is a rational multiple of Ω_E\n  obtain ⟨γ₀, hγ₀, hne, r, hr⟩ : ∃ γ₀ ∈ CongruenceSubgroup.Gamma0 f.level, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ₀ f).re ≠ 0 ∧ ∃ r : ℚ, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ₀ f).re = r * E.period :=\n    OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.real_period_one_loop f E hfa\n  obtain ⟨q₀, hq₀⟩ := hΩ γ₀ hγ₀\n  have hq₀ne : (q₀ : ℝ) ≠ 0 := by\n    intro h0; apply hne; rw [hq₀, h0, zero_mul]\n  intro δ hδ j hj\n  obtain ⟨q, hq⟩ := hΩ (δ j) (hδ j hj)\n  refine ⟨q * r / q₀, ?_⟩\n  have hΩe : Ω = (r / q₀ : ℚ) * E.period := by\n    push_cast\n    field_simp\n    linarith [hq₀, hr]\n  rw [hq, hΩe]\n  push_cast\n  ring\n\n/-- Manin-Drinfeld through ONE prime's family, measured against Ω_E",
+   "count": 1
+  },
+  {
+   "old": "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.integrality_family_real_rational f E hfa p hp hpN",
+   "new": "family_of_line f E hfa p",
+   "count": 1
+  }
+ ],
+ "note": "FF20b (impossible avenue 2, whole proof: Manin's line from the rank of the real-period span, then (B))"
+}
