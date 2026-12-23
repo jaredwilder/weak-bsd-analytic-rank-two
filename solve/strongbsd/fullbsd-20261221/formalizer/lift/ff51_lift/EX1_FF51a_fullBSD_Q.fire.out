@@ -1,0 +1,18 @@
+PAREN GATE OK EX1_FF51a_fullBSD_Q.lean
+HOLE LINT OK EX1_FF51a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== EX1_FF51a_fullBSD_Q errors=7 EXIT 1 holes: case ff_bsd_ratio_rational_rank_ge_two case ff_iwasawa_control_p_part case ff_real_periods_rational 
+EX1_FF51a_fullBSD_Q.lean:5249:20: error: unsolved goals
+logs/EX1_FF51a_fullBSD_Q.log: 7 errors, 0 named holes
+  ERROR EX1_FF51a_fullBSD_Q.lean:5884:13368: Unknown identifier `hQ`
+    EX1_FF51a_fullBSD_Q.lean:5884:16238: error(lean.unknownIdentifier): Unknown identifier `hQ`
+    EX1_FF51a_fullBSD_Q.lean:5884:4889: warning: Try this: 
+  ERROR EX1_FF51a_fullBSD_Q.lean:5884:16238: Unknown identifier `hQ`
+    EX1_FF51a_fullBSD_Q.lean:5884:4889: warning: Try this: 
+      haveI̵
+  ERROR EX1_FF51a_fullBSD_Q.lean:5884:19007: mod_cast has type
+      (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+        ↑q * period E * Affine.Point.regulator E
+  holes: 
+KERNEL: EX1_FF51a_fullBSD_Q.lean:5884:13368: error(lean.unknownIdentifier): Unknown identifier `hQ`

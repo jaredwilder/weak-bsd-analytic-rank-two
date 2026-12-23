@@ -132,6 +132,10 @@ ROUTES: dict[str, Route] = {
     "offense_needs.py": Route("measure", "what the campaign still needs: goals across best states, common wall, missing library results", "campaign"),
     "offense_probe.py": Route("calibrate", "a small Lean file asked of the campaign's own kernel, read per declaration", "campaign"),
     "offense_hoist.py": Route("compress", "a goal owed at several places under a case split is stated once above the split", "campaign"),
+    "offense_suite.py": Route("calibrate", "the offense set as one unit: every selftest, every route, the kernel fact", "release"),
+    "offense_golden.py": Route("calibrate", "the offense set against real kernel logs with recorded answers", "release"),
+    "offense_lift.py": Route("assemble", "every open goal of a head written by the kernel as a standalone theorem statement", "campaign"),
+    "offense_errors.py": Route("measure", "every kernel error that is not an open goal as structured data; a campaign's most repeated walls", "campaign"),
     "offense_fire.py": Route("prove", "place, fire and judge a shot against its base by obligation", "campaign"),
     "laundering_lint.py": Route("attack", "catch theorems made to compile by evacuating their mathematics", "artifact"),
     "index_cheat_audit.py": Route("attack", "convict the five ways to fake an index theorem", "artifact"),
@@ -471,6 +475,32 @@ class Reducer:
         for tool, args, purpose in estate:
             self.run(tool, args, purpose=purpose, timeout=max(self.seconds, 300))
 
+    def campaign_phase(self, campaign: Path, hours: float = 6.0):
+        """A live whole-proof campaign (a folder of shots and their kernel logs) is reduced by the offense set: what
+        every proof line still owes, read from the kernel's own prints, becomes the residual. Each distinct open goal
+        is one residual obligation, with the lines that carry it; a library result a stopped line cites that the
+        library does not hold is one too. Nothing here is a model's reading of the proof."""
+        needs_dir = self.out / ("campaign-needs-%s" % time.strftime("%Y%m%dT%H%M%S"))
+        rec = self.run("offense_needs.py", ["needs", "--root", str(campaign), "--window-h", str(hours), "--out", str(needs_dir)],
+                       purpose="what the campaign still needs, from the kernel's prints", timeout=max(self.seconds, 300),
+                       parser=lambda text: {"tail": text.strip().splitlines()[:3]})
+        path = needs_dir / "NEEDS.json"
+        if rec["status"] != "PASS" or not path.exists():
+            self.add_residual("campaign-unreadable", "offense_needs.py", "the campaign folder could not be read: " + rec["output_tail"][-300:])
+            return
+        needs = json.loads(path.read_text(encoding="utf-8"))
+        self.context["campaign"] = {"folder": str(campaign), "lines": needs["states"], "obligations": needs["obligations"],
+                                    "distinct_goals": len(needs["needs"]), "receipt": str(path)}
+        for n in needs["needs"]:
+            self.add_residual("campaign-need", "offense_needs.py",
+                              "%s%s: %s" % ("COMMON WALL" if n["common"] else "line " + ",".join(n["lines"]),
+                                            " x%d" % n["obligations"] if n["obligations"] > 1 else "", n["goal"][:400]),
+                              data={"names": n["names"], "shared_hypotheses": n.get("shared_hyps", [])[-14:],
+                                    "copies": [{"lines": v["lines"], "only_here": v["only_here"][:6]} for v in n.get("variants", [])]})
+        for m in needs["missing"]:
+            self.add_residual("library-result-missing", "offense_needs.py",
+                              "cited by stopped line(s) %s, held nowhere in the library: %s" % (",".join(m["lines"]), m["name"]))
+
     def _goal_query(self) -> str:
         if self.graph and self.graph.exists():
             g = json.loads(self.graph.read_text(encoding="utf-8"))
@@ -556,6 +586,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=False)
     ap.add_argument("--seconds", type=float, default=300.0)
     ap.add_argument("--estate", action="store_true")
+    ap.add_argument("--campaign", help="a whole-proof campaign folder (shots + kernel logs): its open needs become the residual")
+    ap.add_argument("--campaign-hours", type=float, default=6.0, help="how far back a proof line's head may be")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
     if args.selftest:
@@ -568,6 +600,8 @@ def main(argv=None) -> int:
                       problem_id=args.problem_id, seconds=args.seconds)
     if args.estate:
         reducer.estate_phase()
+    if args.campaign:
+        reducer.campaign_phase(Path(args.campaign), args.campaign_hours)
     reducer.source_phase()
     reducer.source_artifact_phase()
     reducer.artifact_phase()

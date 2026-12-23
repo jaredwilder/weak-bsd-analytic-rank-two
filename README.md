@@ -15,6 +15,25 @@
 
 ## Strong BSD over Q: the whole theorem
 
+**The Lean kernel accepts the full Birch and Swinnerton-Dyer formula for every elliptic curve over $\mathbb Q$ from four named hypotheses, two of them published theorems.**
+
+The proof is [`COND53a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND53a_fullBSD_Q.lean), with its kernel log beside it. The kernel reports 0 errors and exactly four `sorry` warnings, one at each hypothesis, and `#print axioms FullBSDQ.fullBSD_Q` gives `[propext, sorryAx, Classical.choice, Quot.sound]`.
+
+| # | Hypothesis | Status |
+|---|---|---|
+| 1 | one finite generating set of $\Gamma_0(N)$ has real periods in $\mathbb Q\,\Omega_E$ | published (Eichler–Shimura, modular parametrization) |
+| 2 | the $p$-part of the formula, for every prime $p$ | proved for many primes (Kato, Skinner–Urban, later work) |
+| 3 | at rank 1, the BSD ratio is rational | published (Gross–Zagier) |
+| 4 | at rank $\ge 2$, the BSD ratio is rational | no proof in any source checked |
+
+The file proves the rest itself:
+- weak BSD and finiteness of Sha, taken from OpenAI's kernel-checked library;
+- the closure induction that carries hypothesis 1 from the generators to every loop;
+- the Manin constant and rank-0 rationality;
+- the $p$-adic assembly of the formula.
+
+At ranks 0 and 1, only hypotheses 1, 2 and 3 are used. The full record, with all four statements quoted exactly as the kernel checked them, is [STRONG-BSD-CONDITIONAL-CERTIFICATE.md](solve/strongbsd/fullbsd-20261221/STRONG-BSD-CONDITIONAL-CERTIFICATE.md).
+
 The target is the full conjecture, for every elliptic curve over $\mathbb Q$, with nothing weakened:
 
 ```lean
@@ -272,6 +291,13 @@ Each step below is a whole proof of the frozen theorem, with the statement chara
 | [FF36c](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF36c_fullBSD_Q.lean) | 11 | **The rank-$\ge2$ Gram index proved from the proof's own lemma.** The higher-derivative step now takes $r$ independent points, and `gram_index_sq_any_rank` gives $\det\mathrm{Gram}(P)=n^2\,\mathrm{Reg}_E$ for them, so the Heegner-cycle Gram index is a kernel-checked step and no longer an input |
 | [FF36a](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF36a_fullBSD_Q.lean) | 12 | **The rank-two step at rank $0$ kernel-checked.** A closure induction carries the property "$k$-scaled real and imaginary parts lie in $\mathbb Z\Omega^+$ and $\mathbb Z\Omega^-$" from the generators of $\Gamma_0(N)$ to every period of $f$, and the file's own `rank_two_of_parts` returns the basis $u,v$; the Gram index is wired in as in FF36c. What stays at rank $0$ is the generators' period parts and the isogeny on that basis |
 | [FF37a](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF37a_fullBSD_Q.lean) | 11 | **The rank-$0$ input written down to the modular parametrization.** The kernel checks that the period of $f$ along every loop $\gamma\in\Gamma_0(N)$ equals the modular symbol $\{\gamma\}_f$ (OpenAI's `period_eq` argument carried from $\Gamma_1(N)$ to $\Gamma_0(N)$ by the newform's $\Gamma_0$-invariance), so $c\,\{\gamma\}_f\in\mathbb Z\Omega_E+\mathbb Z\omega_2$ follows from one classical input: $c$ times the Eichler integral of $f$ changes by a point of $\Lambda_E$ under $\Gamma_0(N)$, the modular parametrization $X_0(N)\to E$ in analytic form. No named hole and no tactic error |
+| [FF38a](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF38a_fullBSD_Q.lean) | 10 | **The rank-1 twist value proved from the proof's own rank-0 theorem**, applied to the twist curve, so `twist_rank0_value` is no longer an input |
+| [FF41a](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF41a_fullBSD_Q.lean) | 4 | **The $p$-part and the rank $\ge1$ rationality each stated once, above the case split** |
+| [FF44a2](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF44a2_fullBSD_Q.lean) | 5 | **The period statement reduced to the finitely many generators of $\Gamma_0(N)$** by the cocycle identity and closure induction |
+| [FF46a](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF46a_fullBSD_Q.lean) | 5 | **The Manin constant built inside the proof** ($c=D$, the product of the denominators) |
+| [FF48a](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF48a_fullBSD_Q.lean) | 3 | **Only real periods are needed**: the imaginary half of the lattice is removed from the proof |
+| [FF50a](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF50a_fullBSD_Q.lean) | 4 | **Inputs split by status**: rank $\ge2$ rests only on rationality of the BSD ratio |
+| [FF53a](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF53a_fullBSD_Q.lean) | 4 | **The weakest hypotheses so far**: one finite generating set for the periods, and rationality alone at rank 1. [COND53a](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND53a_fullBSD_Q.lean) compiles against them with 0 errors |
 
 Each file has its kernel log beside it. **The Manin constant now rests on classical inputs written as Lean inside the whole proof: the Eichler–Shimura argument is kernel-checked down to its rank-two line (FF5g3, 3 errors), and the isogeny argument is kernel-checked on the second period, the modular parametrization and a finite index (FF5h3).** The Obligation Master's line reaches the same place from the other side. [OM109b](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM109b_fullBSD_Q.lean) compiles with no error inside any attempt and 8 named holes, and [OM110a](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM110a_fullBSD_Q.lean) names its period hole `n004_gamma1_period_lattice`, which is the same input as the Formalizer's `es_lattice`.
 

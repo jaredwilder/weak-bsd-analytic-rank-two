@@ -1,0 +1,22 @@
+{
+ "verdict": "BROKEN",
+ "shot": "EX1_FF51a_fullBSD_Q",
+ "base": "FF51a_fullBSD_Q",
+ "before": 3,
+ "after": 4,
+ "gone": [],
+ "new": [
+  {
+   "name": "unnamed_db0b3b43",
+   "goal": "⊢ ↑(iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial = ↑q * ↑(period E) * ↑(Affine.Point.regulator E)",
+   "owner": "fullBSD_Q"
+  }
+ ],
+ "real_errors": [
+  "5884:13368 Unknown identifier `hQ`",
+  "5884:16238 Unknown identifier `hQ`",
+  "5884:19007 mod_cast has type"
+ ],
+ "clean": false,
+ "culprits": []
+}
