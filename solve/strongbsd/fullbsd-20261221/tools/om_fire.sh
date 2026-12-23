@@ -29,6 +29,15 @@ if [ "${OM_SKIP_GATE:-0}" != 1 ]; then
     # 12-23 /kbk process step 25: OM141c lost an idea to `have hP := by assumption; rw ...` (the by swallowed the rw).
     # Warn (not refuse) on every swallowing `have ... := by` so the shot is repaired before its 130 s fire.
     PYTHONUTF8=1 python graph/swallow_lint.py "$f" | sed 's/^/OM GATE WARN /' || true
+    # 12-23 (operator: "USE THE UPDATED FRONTIER FORMALIZER"): the Formalizer's name truth against the campaign's
+    # declaration map. NOWHERE refuses the shot (121 of 1,580 campaign fires died on such a name); MOVED / NEAR /
+    # UNIMPORTED print their fix and the shot still fires. OM_ALLOW_UNKNOWN=1 overrides.
+    if [ -f graph/oai_decls.tsv.gz ] && [ -z "${OM_ALLOW_UNKNOWN:-}" ]; then
+      if ! PYTHONUNBUFFERED=1 PYTHONUTF8=1 python ../../frontier_formalizer/offense_names.py names --map graph/oai_decls.tsv.gz --shot "$f" > "logs/names_$(basename "${f%.lean}").txt" 2>&1; then
+        echo "OM GATE REFUSED $f: Formalizer name truth found a NOWHERE name"; sed 's/^/  /' "logs/names_$(basename "${f%.lean}").txt"; continue
+      fi
+      grep -E "^  (MOVED|NEAR|UNIMPORTED)" -A1 "logs/names_$(basename "${f%.lean}").txt" | sed 's/^/OM GATE WARN name: /' || true
+    fi
     keep+=("$f")
   done
   [ ${#keep[@]} -eq 0 ] && { echo "OM GATE REFUSED: every file refused, nothing fired"; exit 3; }
