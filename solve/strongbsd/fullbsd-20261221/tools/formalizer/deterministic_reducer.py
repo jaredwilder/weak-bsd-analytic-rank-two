@@ -136,6 +136,8 @@ ROUTES: dict[str, Route] = {
     "offense_golden.py": Route("calibrate", "the offense set against real kernel logs with recorded answers", "release"),
     "offense_lift.py": Route("assemble", "every open goal of a head written by the kernel as a standalone theorem statement", "campaign"),
     "offense_errors.py": Route("measure", "every kernel error that is not an open goal as structured data; a campaign's most repeated walls", "campaign"),
+    "offense_carve.py": Route("repair", "carve: a block inside a big proof moved into its own lemma by a fixed rule, statement written by the kernel", "campaign"),
+    "offense_gate.py": Route("repair", "one pre-fire command: identical shot, missing name, known wall, known-broken declaration; where a shot becomes new", "campaign"),
     "offense_fire.py": Route("prove", "place, fire and judge a shot against its base by obligation", "campaign"),
     "laundering_lint.py": Route("attack", "catch theorems made to compile by evacuating their mathematics", "artifact"),
     "index_cheat_audit.py": Route("attack", "convict the five ways to fake an index theorem", "artifact"),

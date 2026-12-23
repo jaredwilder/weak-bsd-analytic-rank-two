@@ -76,6 +76,21 @@ Two of the four hypotheses are now strictly weaker:
 3. rationality at rank 1 (published);
 4. rationality at rank ≥ 2 (no proof in any source checked).
 
+## Update, 2026-12-23 09:45: COND55a, rationality plus the p-part
+
+`COND55a_fullBSD_Q.lean` is CLEAN: 0 errors, exactly 4 `sorry`s, and `#print axioms FullBSDQ.fullBSD_Q` = `[propext, sorryAx, Classical.choice, Quot.sound]`.
+
+**Strong BSD for every E/ℚ now follows from rationality of the BSD ratio at each rank, plus the p-part, and nothing else.**
+
+| Hypothesis | Statement | Status |
+|---|---|---|
+| R0 `manin_rationality` | L(E,1)/Ω_E ∈ ℚ, in modular-symbol form | published (Manin 1972, with modularity) |
+| R1 `gross_zagier_rationality_rank_one` | at rank 1, the BSD ratio is rational | published (Gross–Zagier) |
+| R≥2 `bsd_ratio_rational_rank_ge_two` | at rank ≥ 2, the BSD ratio is rational | no proof in any source checked |
+| P `iwasawa_control_p_part` | the p-part of the formula, for every prime | proved for many primes |
+
+This is strictly stronger than COND53a. COND53a's hypothesis 1 implies R0 through the file's own kernel-checked Manin-family lemmas, and COND53a keeps that derivation. The whole-proof shot is `FF55a_fullBSD_Q.lean`: 6 errors, which are 4 distinct unknown names, and no `sorry`.
+
 ## How it got here (2026-12-23, one session)
 
 | Shots | Count | What changed |

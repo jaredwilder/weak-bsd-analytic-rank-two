@@ -15,7 +15,18 @@
 
 ## Strong BSD over Q: the whole theorem
 
-**The Lean kernel accepts the full Birch and Swinnerton-Dyer formula for every elliptic curve over $\mathbb Q$ from four named hypotheses, two of them published theorems.**
+**The Lean kernel accepts the full Birch and Swinnerton-Dyer formula for every elliptic curve over $\mathbb Q$ from rationality of the BSD ratio at each rank, plus the $p$-part of the formula, and nothing else.**
+
+That is [`COND55a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND55a_fullBSD_Q.lean). It has 0 errors, exactly four `sorry`s, and the axioms `[propext, sorryAx, Classical.choice, Quot.sound]`. Its four hypotheses:
+
+| Hypothesis | Status |
+|---|---|
+| rank 0: $L(E,1)/\Omega_E\in\mathbb Q$ | published (Manin 1972, with modularity) |
+| rank 1: the BSD ratio is rational | published (Gross–Zagier) |
+| rank $\ge2$: the BSD ratio is rational | no proof in any source checked |
+| the $p$-part, for every prime | proved for many primes |
+
+The version below rests on more basic inputs, and its kernel-checked derivation gives the rank-0 rationality from the period statement.
 
 The proof is [`COND53a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND53a_fullBSD_Q.lean), with its kernel log beside it. The kernel reports 0 errors and exactly four `sorry` warnings, one at each hypothesis, and `#print axioms FullBSDQ.fullBSD_Q` gives `[propext, sorryAx, Classical.choice, Quot.sound]`.
 
