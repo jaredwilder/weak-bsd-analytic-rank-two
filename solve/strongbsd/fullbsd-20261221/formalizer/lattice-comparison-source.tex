@@ -1,0 +1,58 @@
+\documentclass{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\begin{document}
+% Source for the Frontier Formalizer: the lattice comparison wall of rank-0 rationality in strong BSD over Q
+% (Q2a_hp_manin_c / Q2a_hp_period_eq on the OM line; lem:compare of manin-drinfeld-source.tex), after
+% Shimura (1971), Manin (1972), Edixhoven (1991), Cremona (1997, sec. II.2); written for
+% oracle/evidence/solve-strongbsd-20261221 (OM53 line), Jared Wilder, 2026-12-22.
+
+\begin{assumption}[Modularity]\label{ass:mod}
+For every elliptic curve $E/\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \in S_2(\Gamma_0(N))$ with
+trivial character and $a_n(f) = a_n(E)$ for every $n \ge 1$, and $L(E,s) = L(f,s)$. (OpenAI, ModularityTheorem.assembled;
+kernel-checked period link L(E,1) = $\{0,i\infty\}_f$, ALC1z5.)
+\end{assumption}
+
+\begin{definition}[Period lattice of f]\label{def:lambdaf}
+$\Lambda_f = \{ 2\pi i \int_{\alpha}^{\gamma\alpha} f(z)\,dz : \gamma \in \Gamma_0(N) \}$, a lattice in $\mathbb{C}$.
+\end{definition}
+
+\begin{definition}[Period lattice of E]\label{def:lambdae}
+$\Lambda_E = \{ \int_c \omega : c \in H_1(E(\mathbb{C}),\mathbb{Z}) \}$ for a Neron differential $\omega$ of $E$, and
+$\Omega_E$ the real period: the least positive real element of $\Lambda_E$ times the number of real components.
+\end{definition}
+
+\begin{theorem}[Modular parametrization]\label{thm:param}
+Under Assumption~\ref{ass:mod} there is a nonconstant morphism $\varphi : X_0(N) \to E$ defined over $\mathbb{Q}$ with
+$\varphi(\infty) = O$, and a rational number $c_E \neq 0$ (the Manin constant) such that
+$\varphi^{*}\omega = c_E \cdot 2\pi i f(z)\,dz$.
+\end{theorem}
+
+\begin{lemma}[Pullback of periods]\label{lem:pullback}
+Under Theorem~\ref{thm:param}, integrating $\varphi^{*}\omega$ over the image in $X_0(N)$ of the path from $\alpha$ to
+$\gamma\alpha$ gives $\varphi_{*}$ of a closed cycle on $E$; hence $c_E \cdot \Lambda_f \subseteq \Lambda_E$.
+\end{lemma}
+\begin{proof}
+The path from $\alpha$ to $\gamma\alpha$ is closed on $X_0(N)$ for $\gamma \in \Gamma_0(N)$ (Definition~\ref{def:lambdaf});
+apply the change of variables of Theorem~\ref{thm:param}.
+\end{proof}
+
+\begin{lemma}[Finite index]\label{lem:index}
+Under Theorem~\ref{thm:param}, $\varphi_{*} : H_1(X_0(N),\mathbb{Z}) \to H_1(E,\mathbb{Z})$ is surjective after replacing
+$E$ by the optimal curve of its isogeny class, so $c_E \cdot \Lambda_f$ has finite index in $\Lambda_E$, with index dividing
+the degree of the isogeny to the optimal curve.
+\end{lemma}
+
+\begin{theorem}[Lattice comparison]\label{thm:compare}
+Under Assumption~\ref{ass:mod}, there is a nonzero rational $r$ with $\mathrm{Re}\,\{0,i\infty\}_f = r \cdot \Omega_E$.
+\end{theorem}
+\begin{proof}
+$\{0,i\infty\}_f$ is real (the $a_n$ are real) and lies in $\Lambda_f$ (Definition~\ref{def:lambdaf} with the cusps $0$ and
+$\infty$ joined by $S$); Lemma~\ref{lem:pullback} puts $c_E\{0,i\infty\}_f$ in $\Lambda_E \cap \mathbb{R}$, which is
+$\mathbb{Z}\cdot\Omega_E$ up to the factor 2 of Definition~\ref{def:lambdae}; Lemma~\ref{lem:index} and $c_E \neq 0$
+give $r \neq 0$.
+\end{proof}
+\end{document}

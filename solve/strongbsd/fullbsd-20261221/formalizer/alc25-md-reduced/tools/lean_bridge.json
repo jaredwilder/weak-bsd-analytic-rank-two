@@ -1,0 +1,1635 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\kbk\\engine\\lean_bridge.py",
+    "--file",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC25a_fullBSD_Q.lean"
+  ],
+  "output_tail": "   \"runner\": \"formal_verification\",\n   \"expectedReceipts\": [\n    \"oracle.run.v1:lean:verify,oracle/evidence/solve-strongbsd-20261221/ALC25a_fullBSD_Q.lean with status VERIFIED and a non-empty axioms list\",\n    \"the kernel's own `depends on axioms: [...]` line in the run output\"\n   ],\n   \"passCriteria\": \"the same query returns status=VERIFIED with every declaration's footprint a subset of {propext, Classical.choice, Quot.sound}.\",\n   \"failCriteria\": \"the kernel runs and reports a real compile error or a footprint containing sorryAx \\u2014 THAT is a result about the proof. Anything that stops at 'unknown module prefix' is a result about this host and must never be recorded against the mathematics.\",\n   \"priority\": 100,\n   \"provenance\": {\n    \"sourceReceiptIds\": [],\n    \"derivedFrom\": \"lean_bridge.verify_file backend probe (measured, not inferred)\"\n   },\n   \"blocked\": false,\n   \"route\": \"ENVIRONMENT_REPAIR\",\n   \"invoke\": \"python oracle/run.py run \\\"lean:verify,oracle/evidence/solve-strongbsd-20261221/ALC25a_fullBSD_Q.lean\\\"\"\n  }\n ]\n}",
+  "parsed": {
+    "backend": null,
+    "declarations": [
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.BoundedDen.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Effective.EffQE.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Geo.SA.QE.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Geo.SATopology.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Betti.AnRegular.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Cell.HBFinite.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Resolution.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.TopSite.LocalSlice.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.BettiExcision.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.ZigComparison.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.SchFTInduction.ChartFacts.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.ResolutionInduction.HeightFacts.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.ResolutionInduction.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.SchFTInduction.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtCoherence.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.SiteTower.Continuity.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtLocalBC.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtIntegralBC.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtRpushContinuous.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtCompareDevissage.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtCompareChow.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.StrictIntegral.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Deep.PBC.LineSpecialization.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtProperBaseChange.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtExcision.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtaleAnFacts.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtBettiOneExists.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtHasLineSymbol.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtHasLineGenerator.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtHomotopy.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Curves.CurveKillOne.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Curves.CurveVanish.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.ArtinCurve.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.ArtinProper.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.ArtinComparison.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.ArtinKit.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtCellContinuous.assembled."
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Betti.Purity.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Betti.TracePurity.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Betti.SupportProducts.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Betti.Poincare.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Analytic.SmoothResolution.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Analytic.DrCmp.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtLineLocalSurj.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.EtFinite.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Hecke.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Bridge.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.ProductTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Levels.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.IwahoriInputs.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Classify.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Principal.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Spherical.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Packets.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Readout.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Types.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Theory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Multiplicity.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Surface.Theory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.LiftTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.WeilTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.LevelWeilTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Model.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.KernelTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.ShortHom.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.IntegralJ.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Moves.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.Tracks.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.Eichler.Complete.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.EtBridge.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.HLevel.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.StrataSpec.MarkerLaw.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.StrataSpec.HighJet.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.StrataSpec.StableLaw.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.CNL.NormalPowerSeries.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.StrataSpec.GoodLaw.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.StrataSpec.LabelLaw.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.StrataSpec.ALaw.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.StrataSpec.VolumeGC.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Strata.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Tube.FiniteNearby.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Nearby.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.QA.HilbertTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Definite.Theory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JLSS.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.ParES.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.HolCurves.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JL.GeoTrace.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JL.Match.Global.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JL.SplitSS.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JL.TraceIdentity.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JL.Density.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.EllipticTrace.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JL.Match.Rich.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JLSingle.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Supersing.CurveFacts.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.SSFGlue.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.ResKit.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LLC.Spec.Kit.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.LocalKW.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.DelPar.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.DelTwo.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.FiniteInput.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.SymbolLifting.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.ParBoundary.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.EichlerInjection.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.Weight.Lattice.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Weighted.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Seed.Domains.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.BoxDimension.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.Realization.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.Detection.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Mazur.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.ClipLaws.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.GlobalStats.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.Counts.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JLSurj.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Dq.NrdSurjective.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.JLResult.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Raise.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.GLq.Whittaker.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.QC.API.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Multiplier.Extension.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Multiplier.DiamondTheorem.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.CNL.CoproductTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Def.SESUpgrade.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP.Theory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.CNL.CICriterion.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Def.Wild.SliceBound.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Def.WildBound.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Def.Sieve.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Def.SelmerBound.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Def.SystemExists.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Pat.PanelTraces.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Integrality.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Classicality.Detection.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Coeff.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Volume.Height.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.CNL.VolumeLoss.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Volume.GrowthTheory.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Volume.BM.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Lower.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Multiplier.TraceTheorem.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Extraction.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Classicality.Extraction.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Classicality.Recognize.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Classicality.Criterion.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Descent.Criterion.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Volume.Lift.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Seed.NormalLift.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.CM.Seed.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Seed.Splicing.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.WeakLift.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.DelExtract.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.Switch.OutlierTheorem.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.WeakTheorem.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "residueField_finite"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "residueField_card_isPrimePow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "localEulerFactor_isMultiplicative"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "LFunction_isMultiplicative"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "LFunction_one"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "coeff_one_inv"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "good_of_unit_model"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "abs_local_ap_le"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "prime_power_growth"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "two_pow_mul_le_sq"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "residueField_card_eq"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "residueField_card_symm"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "conv_prime_pow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "prod_vanish"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "ofPowerSeries_vanish"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "LFunction_prime_pow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "invOfUnit_recurrence"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "local_recurrence"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "abs_LFunction_prime_pow_le"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "abs_LFunction_le_sq"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "naiveHeight_eq_mw"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "naiveHeight_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "naive_parallelogram"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "dup_bound"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "tate_step"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonical_spec"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonical_parallelogram"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonicalHeight_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonicalHeight_nsmul"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonical_three"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "neronTate_add_left"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "neronTate_comm"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "neronTate_self"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "neronTate_sum_left"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonical_lincomb"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "quad_shift"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "quad_bound"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "regulator_ne_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "naiveHeight_nonneg"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonicalHeight_nonneg"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonicalHeight_neg"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonicalHeight_zsmul"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "canonicalHeight_add_torsion"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "finrank_quotient_torsion"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "gram_index_sq_any_rank"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "pairing_eq_index_sq_mul_reg"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "minimalDiscriminant_ne_bot"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "disc_factor_pos"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "psi2Sq_pos_eventually"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "realPeriod_pos"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "rpow_neg_half_of_neg"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "abs_rpow_neg_half_le"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "intervalIntegrable_sub_rpow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "inv_sqrt_eq_rpow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "three_prod_bound"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "intervalIntegrable_rsub_rpow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "rpow_neg_half_nonneg"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "psi2Sq_three_roots"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "psi2Sq_tails"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "realPeriodIntegrand_integrable"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "finite_translates_of_addSubgroup"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "finite_translates_of_set"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "E0_neg_mem'"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "deriv2_mul_of_double_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "M8b2_of_twisted_identity"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wPoly_map"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wGrad_map"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wPoly_smul"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wPoly_negVec"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "negVec_negVec"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wPoly_shiftVec"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "shiftVec_inv"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wGrad_shiftVec_dot"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wGrad_negVec_ne_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wGrad_shiftVec_ne_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "euler_wPoly"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "taylor_wPoly"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "dot3_cross3_left"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "dot3_cross3_right"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "eq_smul_of_dot3_eq_zero_ne"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "nonsingular_of_line_on_cubic"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "add_map_of_reflect"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "add_map_by_equiv"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "add_map_by_equiv_second"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "equiv_map_of_field_equiv"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "exists_isUnit_of_nonsingular_residue"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "add_eq_smul_of_not_equiv"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "exists_primitive_factor"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "addXYZ_ne_zero_of_map"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "nonsingular_iff_wGrad"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wPoly_map_eq_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wPoly_of_addXYZ_eq_smul"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "dot3_cross3_negVec_addXYZ"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "dot3_chord_primitive"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "third_on_tangent_of_chord"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "equiv_of_cross3_eq_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "cross3_ne_zero_of_map"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "residue_d_eq_zero_of_tangent"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "taylor_tangent_dvd"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "nonsingular_third_of_tangent"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "tangent_of_direction"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "wPoly_of_map_nonsingular"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "reduced_chord_is_tangent"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "smooth_of_good"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "E0_all_of_good"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "finite_E0_quotient"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "piPow_eq_range"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "piPow_mem_iff"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "isClosed_piPow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "exists_finset_coset_reps"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "isOpen_coset_piPow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "isOpen_piPow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "isUnit_iff_not_mem_piPow_one"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "isClosed_isUnit"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "isOpen_isUnit"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "continuous_residue"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "continuous_div_piPow"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "exists_open_nhd_primitive"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "exists_primitive_rep"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "ne_zero_of_nonsingular"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "nonsingular_of_wPoly_zero"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "toPtR_surjective"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "toPtR_eq_iff"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "compactSpace_SR"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "isClosedMap_toPtR"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "compactSpace_intTop"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "t2Space_intTop"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "intTop_eq_projTop"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "continuous_shiftPts"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "continuousAt_toPtK_of_formula"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "isOpen_E0_intTop"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "toPtK_surjective"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "continuousAt_add_right_of_ne"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "continuous_add_right_of_aux"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "finite_E0_quotient_bad"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "point_escape"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "preimage_E0_open"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "sep_add_intTop_full"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "finite_E0_quotient_bad2"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "finite_E0_quotient_bad3"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "trailing_eq_iteratedDeriv"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "bsd_limit_iff_derivative"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "deriv_conj_symm"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "iteratedDeriv_conj_symm"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "iteratedDeriv_real"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "conj_symm_of_LSeries"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "iteratedDeriv_real_of_LSeries"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "rat_eq_of_pos_padic"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "form_of_curve"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "plain_one"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "L_one_eq_integral"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "fullBSD_Q"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "hole_of_main"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "padic_hole"
+      },
+      {
+        "axioms": [],
+        "clean": false,
+        "declaration": "twist_hole"
+      }
+    ],
+    "file": "oracle/evidence/solve-strongbsd-20261221/ALC25a_fullBSD_Q.lean",
+    "needsMathlib": false,
+    "next_steps": [
+      {
+        "action": "Point the lane at a project that has Mathlib built, then re-run the SAME query. Three routes, cheapest first: (1) restore the WSL backend — `wsl.exe -e bash -lc \"ls /root/erdosfire-bench/proofs/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean\"` should print the file; if WSL itself is down, start it. (2) override the project — set ORACLE_LEAN_PROJECT to a Windows project that has Mathlib built, or ORACLE_LEAN_WSL_PROJECT to a different WSL project. (3) build it — in that project run `lake exe cache get` then `lake build`; the cache download is minutes, a cold build is hours.",
+        "blocked": false,
+        "expectedReceipts": [
+          "oracle.run.v1:lean:verify,oracle/evidence/solve-strongbsd-20261221/ALC25a_fullBSD_Q.lean with status VERIFIED and a non-empty axioms list",
+          "the kernel's own `depends on axioms: [...]` line in the run output"
+        ],
+        "failCriteria": "the kernel runs and reports a real compile error or a footprint containing sorryAx — THAT is a result about the proof. Anything that stops at 'unknown module prefix' is a result about this host and must never be recorded against the mathematics.",
+        "invoke": "python oracle/run.py run \"lean:verify,oracle/evidence/solve-strongbsd-20261221/ALC25a_fullBSD_Q.lean\"",
+        "passCriteria": "the same query returns status=VERIFIED with every declaration's footprint a subset of {propext, Classical.choice, Quot.sound}.",
+        "priority": 100,
+        "provenance": {
+          "derivedFrom": "lean_bridge.verify_file backend probe (measured, not inferred)",
+          "sourceReceiptIds": []
+        },
+        "realityGap": "`oracle/evidence/solve-strongbsd-20261221/ALC25a_fullBSD_Q.lean` imports Mathlib, and no reachable Lean project on this host has Mathlib BUILT. Configured project `C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal` has none; the WSL backend is unusable: not attempted: the missing modules are not Mathlib. The proof is NOT refuted — it was never checked.",
+        "route": "ENVIRONMENT_REPAIR",
+        "runner": "formal_verification",
+        "stage": "verdict"
+      }
+    ],
+    "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+    "reason": "these imports have no built olean reachable from this project: all (searched C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal, its .lake packages). Build them, or pass project=/extra_dirs= pointing at the checkout that has them built. — the proof was NOT checked, and is NOT refuted",
+    "status": "NO_KERNEL_BACKEND",
+    "unresolvedImports": [
+      "all"
+    ]
+  },
+  "returncode": 1,
+  "role": "kernel elaboration and footprint",
+  "seconds": 1.189,
+  "stage": "prove",
+  "status": "BLOCKED",
+  "tool": "lean_bridge.py"
+}

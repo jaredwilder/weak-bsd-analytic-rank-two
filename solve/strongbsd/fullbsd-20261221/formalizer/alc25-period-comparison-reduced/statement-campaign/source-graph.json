@@ -1,0 +1,160 @@
+{
+  "edges": [
+    {
+      "from": "n002-lemma",
+      "to": "n000-assumption",
+      "token": "ass:two",
+      "via": "label"
+    },
+    {
+      "from": "n004-lemma",
+      "to": "n001-definition",
+      "token": "def:period",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n003-lemma",
+      "token": "lem:subst",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n002-lemma",
+      "token": "lem:same",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n004-lemma",
+      "token": "lem:eichler",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n005-theorem",
+      "token": "proof follows statement",
+      "via": "adjacency"
+    }
+  ],
+  "environments": {},
+  "nodes": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "label": "ass:two",
+      "name": "Two modularity outputs",
+      "number": null,
+      "provenance": {
+        "bytes": 368,
+        "end": 760,
+        "sha256": "0d0e384e4efd94e4d967e136a646bb1b30eef8d3f88fb8ce05f1ac3f0a0ccc27",
+        "start": 392
+      },
+      "statement": "\\label{ass:two} For $E/\\mathbb{Q}$ elliptic, OpenAI's RankCircuits.LT.modularity gives a level $N$ and a weight-$2$ cusp form $F$ on $\\Gamma_0(N)$ whose Atlas coefficients are the coefficients $a_n(E)$ of $L(E,s)$; OpenAI's ModularityTheorem.assembled gives a newform $f$ with $f.a\\,n = a_n(E)$ for every $n$."
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "label": "def:period",
+      "name": "Eichler period",
+      "number": null,
+      "provenance": {
+        "bytes": 219,
+        "end": 981,
+        "sha256": "e7798bdf7fe9f8d7c8774690e48187fc6d7157e2a6b364bbc76c42abc3285fab",
+        "start": 762
+      },
+      "statement": "\\label{def:period} $\\mathrm{symbol}_S f = F_f(S\\cdot i) - (F_f|S)(i)$, where $F_f$ is the Eichler primitive of $f$, with $F_f' = 2\\pi i f$ and $F_f \\to 0$ at $i\\infty$."
+    },
+    {
+      "id": "n002-lemma",
+      "kind": "lemma",
+      "label": "lem:same",
+      "name": "Same function",
+      "number": null,
+      "provenance": {
+        "bytes": 252,
+        "end": 1235,
+        "sha256": "dc4d668f098468860a9aedc2f1bec4b7655cbb9ea6b50b32e9c6ce9f15e17f85",
+        "start": 983
+      },
+      "statement": "\\label{lem:same} $F(z) = f(z)$ for every $z$ in the upper half-plane: both are $q$-series $\\sum_{n\\ge1} a_n(E) q^n$ with the same coefficients (Assumption~\\ref{ass:two}), and a $q$-series determines its function."
+    },
+    {
+      "id": "n003-lemma",
+      "kind": "lemma",
+      "label": "lem:subst",
+      "name": "Change of variable",
+      "number": null,
+      "provenance": {
+        "bytes": 167,
+        "end": 1404,
+        "sha256": "9babcd18fe5c609d01807f334a523868e26d39124f4ad142118a6a3e477d7ae4",
+        "start": 1237
+      },
+      "statement": "\\label{lem:subst} $\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx = 2\\pi\\int_0^\\infty F(iy)\\,dy$, by $y = x/\\sqrt N$."
+    },
+    {
+      "id": "n004-lemma",
+      "kind": "lemma",
+      "label": "lem:eichler",
+      "name": "Eichler period as an integral",
+      "number": null,
+      "provenance": {
+        "bytes": 266,
+        "end": 1672,
+        "sha256": "e4d8e756b9bb5805399b96db7aef2f2fc38e9b1ea44dd963278057fcbe71ab3e",
+        "start": 1406
+      },
+      "statement": "\\label{lem:eichler} $2\\pi\\int_0^\\infty f(iy)\\,dy = \\mathrm{symbol}_S f$, a real number (Definition~\\ref{def:period}; the primitive vanishes at $i\\infty$ and its value at the cusp $0$ is $-\\mathrm{symbol}_S f$)."
+    },
+    {
+      "id": "n005-theorem",
+      "kind": "theorem",
+      "label": "thm:compare",
+      "name": "Period comparison",
+      "number": null,
+      "provenance": {
+        "bytes": 181,
+        "end": 1855,
+        "sha256": "b1a83ec16d2243c1b5deddf4ff785d2f117a8ce53b99ec94b109ee62f247661a",
+        "start": 1674
+      },
+      "statement": "\\label{thm:compare} $\\mathrm{Re}\\left(\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx\\right) = \\mathrm{Re}(\\mathrm{symbol}_S f)$."
+    },
+    {
+      "id": "n006-proof",
+      "kind": "proof",
+      "label": null,
+      "name": null,
+      "number": null,
+      "provenance": {
+        "bytes": 256,
+        "end": 2113,
+        "sha256": "ce39c7d833d3debec090047b0bde6c7cc56eebcda5ecd117a505685ac74f38fa",
+        "start": 1857
+      },
+      "statement": "By Lemma~\\ref{lem:subst} the left side is $\\mathrm{Re}(2\\pi\\int_0^\\infty F(iy)\\,dy)$; by Lemma~\\ref{lem:same} this is $\\mathrm{Re}(2\\pi\\int_0^\\infty f(iy)\\,dy)$; by Lemma~\\ref{lem:eichler} it is $\\mathrm{Re}(\\mathrm{symbol}_S f)$."
+    }
+  ],
+  "schema": "oracle.frontier-formalizer.source-graph.v1",
+  "source": {
+    "bytes": 2130,
+    "name": "period-comparison-source.tex",
+    "sha256": "18ea36b59d4df43a05c04e3b4b47d8f760032ebca3e688cb6f8172605a89f3b2"
+  },
+  "summary": {
+    "by_kind": {
+      "assumption": 1,
+      "definition": 1,
+      "lemma": 3,
+      "proof": 1,
+      "theorem": 1
+    },
+    "edges": 6,
+    "nodes": 7,
+    "targets": 4,
+    "unresolved_refs": []
+  }
+}

@@ -1,0 +1,45 @@
+\documentclass{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\begin{document}
+% Source for the Frontier Formalizer: the rank-0 period comparison of strong BSD over Q
+% (Q12_coda_integral_equals_newform_period in ALC25a_fullBSD_Q.lean). Jared Wilder, 2026-12-22.
+
+\begin{assumption}[Two modularity outputs]\label{ass:two}
+For $E/\mathbb{Q}$ elliptic, OpenAI's RankCircuits.LT.modularity gives a level $N$ and a weight-$2$ cusp form $F$ on
+$\Gamma_0(N)$ whose Atlas coefficients are the coefficients $a_n(E)$ of $L(E,s)$; OpenAI's
+ModularityTheorem.assembled gives a newform $f$ with $f.a\,n = a_n(E)$ for every $n$.
+\end{assumption}
+
+\begin{definition}[Eichler period]\label{def:period}
+$\mathrm{symbol}_S f = F_f(S\cdot i) - (F_f|S)(i)$, where $F_f$ is the Eichler primitive of $f$, with
+$F_f' = 2\pi i f$ and $F_f \to 0$ at $i\infty$.
+\end{definition}
+
+\begin{lemma}[Same function]\label{lem:same}
+$F(z) = f(z)$ for every $z$ in the upper half-plane: both are $q$-series $\sum_{n\ge1} a_n(E) q^n$ with the same
+coefficients (Assumption~\ref{ass:two}), and a $q$-series determines its function.
+\end{lemma}
+
+\begin{lemma}[Change of variable]\label{lem:subst}
+$\frac{2\pi}{\sqrt N}\int_0^\infty F(ix/\sqrt N)\,dx = 2\pi\int_0^\infty F(iy)\,dy$, by $y = x/\sqrt N$.
+\end{lemma}
+
+\begin{lemma}[Eichler period as an integral]\label{lem:eichler}
+$2\pi\int_0^\infty f(iy)\,dy = \mathrm{symbol}_S f$, a real number (Definition~\ref{def:period}; the primitive
+vanishes at $i\infty$ and its value at the cusp $0$ is $-\mathrm{symbol}_S f$).
+\end{lemma}
+
+\begin{theorem}[Period comparison]\label{thm:compare}
+$\mathrm{Re}\left(\frac{2\pi}{\sqrt N}\int_0^\infty F(ix/\sqrt N)\,dx\right) = \mathrm{Re}(\mathrm{symbol}_S f)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:subst} the left side is $\mathrm{Re}(2\pi\int_0^\infty F(iy)\,dy)$; by Lemma~\ref{lem:same} this is
+$\mathrm{Re}(2\pi\int_0^\infty f(iy)\,dy)$; by Lemma~\ref{lem:eichler} it is $\mathrm{Re}(\mathrm{symbol}_S f)$.
+\end{proof}
+
+\end{document}

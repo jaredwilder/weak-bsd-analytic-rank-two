@@ -1,0 +1,116 @@
+{
+ "declared_dependencies": [],
+ "kind": "lemma",
+ "mathlib_grounding": [
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.Eichler.Complete.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Pat.EichlerInjection.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Pat.SymbolLifting.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.EichlerTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.EtHasLineSymbol.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Coeff.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.IntegralJ.assembled",
+  "OAI.NumberTheory.Transcendence.Deep.PM.Primitive.assembled",
+  "OAI.NumberTheory.Transcendence.Deep.PrimitiveComparison.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodLists.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRank.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRealLaw.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiPeriod.assembled",
+  "OAI.NumberTheory.Transcendence.Cell.Frames.PeriodBC.assembled",
+  "OAI.NumberTheory.Transcendence.Deep.Period.RightOK.assembled",
+  "OAI.NumberTheory.Transcendence.Deep.Period.TateCalculation.assembled",
+  "OAI.NumberTheory.Transcendence.GmPeriodDlog.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.PeriodDirichlet.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.PeriodMZV.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.LevelWeilTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.HLevel.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IntegralBoxTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.EtIntegralBC.assembled",
+  "OAI.NumberTheory.Transcendence.StrictIntegral.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.DelTwo.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SESUpgrade.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SelmerBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Sieve.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SystemExists.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Wild.SliceBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.WildBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.EllipticTrace.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.PathSpan.AtlasExistence.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Bridge.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CM.Seed.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.CICriterion.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.CoproductTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.NormalPowerSeries.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.VolumeLoss.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Classicality.Criterion.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Classicality.Detection.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Classicality.Extraction.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Classicality.Recognize.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Definite.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.DelExtract.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.DelPar.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Descent.Criterion.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Dq.NrdSurjective.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.FiniteInput.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.KernelTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.LiftTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ShortHom.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.WeakTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.WeilTheory.assembled"
+ ],
+ "node_id": "n003-lemma",
+ "output_contract": {
+  "declare": [
+   "assumptions_used",
+   "definitions_used",
+   "new_definitions_required",
+   "quantifier_scope",
+   "explanation"
+  ],
+  "must": [
+   "Bind every variable the source binds, with the same quantifier order.",
+   "Carry every hypothesis the source states, including standing assumptions.",
+   "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+   "Do not strengthen, weaken, or specialise the statement.",
+   "Return the proposition only. No proof, no tactic block."
+  ],
+  "want": "ONE Lean 4 proposition that means exactly this source statement"
+ },
+ "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+ "source_sha256": "9babcd18fe5c609d01807f334a523868e26d39124f4ad142118a6a3e477d7ae4",
+ "source_span": [
+  1237,
+  1404
+ ],
+ "source_statement": "\\label{lem:subst} $\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx = 2\\pi\\int_0^\\infty F(iy)\\,dy$, by $y = x/\\sqrt N$.",
+ "vocabulary": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "0d0e384e4efd94e4d967e136a646bb1b30eef8d3f88fb8ce05f1ac3f0a0ccc27",
+   "statement": "\\label{ass:two} For $E/\\mathbb{Q}$ elliptic, OpenAI's RankCircuits.LT.modularity gives a level $N$ and a weight-$2$ cusp form $F$ on $\\Gamma_0(N)$ whose Atlas coefficients are the coefficients $a_n(E)$ of $L(E,s)$; OpenAI's ModularityTheorem.assembled gives a newform $f$ with $f.a\\,n = a_n(E)$ for every $n$.",
+   "term": "Two modularity outputs"
+  },
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "e7798bdf7fe9f8d7c8774690e48187fc6d7157e2a6b364bbc76c42abc3285fab",
+   "statement": "\\label{def:period} $\\mathrm{symbol}_S f = F_f(S\\cdot i) - (F_f|S)(i)$, where $F_f$ is the Eichler primitive of $f$, with $F_f' = 2\\pi i f$ and $F_f \\to 0$ at $i\\infty$.",
+   "term": "Eichler period"
+  }
+ ],
+ "offense_ground": {
+  "cited": [
+   "ModularityTheorem.assembled",
+   "RankCircuits.LT.modularity",
+   "f.a"
+  ],
+  "neighbourhood": 515,
+  "k": 60
+ }
+}

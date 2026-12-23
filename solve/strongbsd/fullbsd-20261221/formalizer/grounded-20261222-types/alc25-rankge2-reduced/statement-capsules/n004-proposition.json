@@ -1,0 +1,121 @@
+{
+ "declared_dependencies": [
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "17cc0a86bc6e30d3ca268a799a3fb82a6caf2cc32ad6f8e89ca9c326b8ddd96b",
+   "statement": "\\label{def:prod} For a fundamental discriminant $D$ prime to $N$, $L(E/K,s) = L(E,s)\\,L(E^D,s)$ with $K = \\mathbb{Q}(\\sqrt D)$."
+  }
+ ],
+ "kind": "proposition",
+ "mathlib_grounding": [
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.prime_coeff",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.PrimeHeckeTheory",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.heckeCoeff_prime",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.prime_coeff",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.op_prime",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.conjugate_prime",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.pairing_prime",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.prime_ne",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.PrimeHeckeTheory.assemblyStep",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.char_ext_prime",
+  "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Exclusion.0.OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.detection_prime",
+  "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Exclusion.0.OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.find_prime",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SESUpgrade.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SelmerBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Sieve.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SystemExists.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Wild.SliceBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.WildBound.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Extraction.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Integrality.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.EichlerTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory.assembled",
+  "OAI.NumberTheory.RankCircuits.XL.North.instAlgebraZModValNatPrimeKL",
+  "OAI.NumberTheory.RankCircuits.XL.North.instIsAlgClosureZModValNatPrimeKL",
+  "OAI.NumberTheory.RankCircuits.XL.North.instIsGaloisZModValNatPrimeKL",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.LevelOneTwist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.GoodEigen.twist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Recurs.twist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.LevelOneTwist.assemblyStep",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.op_mod_one",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.WeakModular",
+  "_private.OAI.NumberTheory.Transcendence.Modularity.GalEC.EulerProof.0.OAI.NumberTheory.Transcendence.Modularity.EC.matches_prime",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.galTate_def",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.tiles_modular",
+  "OAI.NumberTheory.Transcendence.MixedTate.DAK.TwistCancel.assembled",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_prime",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.cut_prime",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.rough_prime",
+  "OAI.NumberTheory.RankCircuits.XL.primeFact",
+  "OAI.NumberTheory.RankCircuits.XL.North.instAlgebraPadicIntValNatPrimeQL",
+  "OAI.NumberTheory.RankCircuits.XL.North.instIsAlgClosurePadicValNatPrimeQL",
+  "OAI.NumberTheory.RankCircuits.XL.North.instIsScalarTowerPadicIntValNatPrimePadicQL",
+  "OAI.NumberTheory.RankCircuits.XL.North.instNormedAlgebraPadicValNatPrimeQL",
+  "OAI.NumberTheory.RankCircuits.XL.North.OL.instNormSMulClassPadicIntValNatPrime",
+  "OAI.NumberTheory.RankCircuits.XL.North.instAlgebraPadicIntValNatPrimeOL",
+  "OAI.NumberTheory.RankCircuits.XL.North.instCharPKLValNatPrime",
+  "OAI.NumberTheory.RankCircuits.XL.North.instIsIntegralPadicIntValNatPrimeOL",
+  "OAI.NumberTheory.RankCircuits.XL.North.instIsLocalHomPadicIntValNatPrimeOLRingHomAlgebraMap",
+  "OAI.NumberTheory.RankCircuits.XL.North.instIsScalarTowerPadicIntValNatPrimeOLQL",
+  "OAI.NumberTheory.RankCircuits.XL.North.instNormSMulClassPadicIntValNatPrimeQL",
+  "OAI.NumberTheory.RankCircuits.XL.North.Neck.prime_label",
+  "_private.OAI.NumberTheory.RankCircuits.XL.North.Steer.0.OAI.NumberTheory.RankCircuits.XL.North.prime_fixed",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.WeakMod.twist",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Tone.inv_smul_def",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Tone.smul_def"
+ ],
+ "node_id": "n004-proposition",
+ "output_contract": {
+  "declare": [
+   "assumptions_used",
+   "definitions_used",
+   "new_definitions_required",
+   "quantifier_scope",
+   "explanation"
+  ],
+  "must": [
+   "Bind every variable the source binds, with the same quantifier order.",
+   "Carry every hypothesis the source states, including standing assumptions.",
+   "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+   "Do not strengthen, weaken, or specialise the statement.",
+   "Return the proposition only. No proof, no tactic block."
+  ],
+  "want": "ONE Lean 4 proposition that means exactly this source statement"
+ },
+ "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+ "source_sha256": "aed2026630a3ef6abbbf77e9ae9fefab884673339590320871c6ae38fab5eb2f",
+ "source_span": [
+  1315,
+  1603
+ ],
+ "source_statement": "\\label{prop:tht} For $E$ of rank $r \\ge 2$ there is $D$ as in Definition~\\ref{def:prod} with $L(E^D,1)\\neq0$ and $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = c\\cdot\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_{E^D}$ with $c\\in\\mathbb{Q}^\\times$.",
+ "vocabulary": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "72bcc31a07bd1a42aa79ad5658b134217a44043bf2195b2cd6adcd500710f5d0",
+   "statement": "\\label{ass:mod} $E$ and every quadratic twist $E^D$ are modular (OpenAI, ModularityTheorem.assembled).",
+   "term": "Modularity"
+  },
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "17cc0a86bc6e30d3ca268a799a3fb82a6caf2cc32ad6f8e89ca9c326b8ddd96b",
+   "statement": "\\label{def:prod} For a fundamental discriminant $D$ prime to $N$, $L(E/K,s) = L(E,s)\\,L(E^D,s)$ with $K = \\mathbb{Q}(\\sqrt D)$.",
+   "term": "Twisted product"
+  }
+ ],
+ "offense_ground": {
+  "cited": [
+   "ModularityTheorem.assembled"
+  ],
+  "neighbourhood": 2653,
+  "k": 60
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\statement_compiler.py",
+    "--graph",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\param-inclusion-graph.json",
+    "--root",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\param-inclusion-reduced-grounded\\statement-campaign",
+    "--capsules",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\param-inclusion-reduced-grounded\\statement-capsules",
+    "--ground-oai",
+    "oracle/frontier_formalizer/ground/oai_decls.tsv.gz",
+    "--ground-mathlib",
+    "oracle/evidence/solve-strongbsd-20261221/graph/.mathlib_d13f23b.idx",
+    "--ground-types",
+    "oracle/frontier_formalizer/ground/type_closure_bsd.tsv"
+  ],
+  "output_tail": "{\n  \"campaign\": \"oracle\\\\evidence\\\\solve-strongbsd-20261221\\\\formalizer\\\\param-inclusion-reduced-grounded\\\\statement-campaign\",\n  \"targets\": 5,\n  \"supports\": 3\n}\ncapsules -> oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\param-inclusion-reduced-grounded\\statement-capsules  (grounded: 60 closers each)",
+  "parsed": null,
+  "purpose": "turn graph nodes into source-bound proposition capsules, each grounded with its closers",
+  "returncode": 0,
+  "role": "emit source-bound statement capsules",
+  "seconds": 19.919,
+  "stage": "assemble",
+  "status": "PASS",
+  "tool": "statement_compiler.py"
+}

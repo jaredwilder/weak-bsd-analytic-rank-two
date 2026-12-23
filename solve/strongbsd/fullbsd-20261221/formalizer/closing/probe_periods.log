@@ -1,0 +1,32 @@
+EXIT 0
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_eq : ∀
+  (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ},
+  γ ∈ CongruenceSubgroup.Gamma1 f.level →
+    f.period γ = (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ) ⇑f.form
+def OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform →
+  Matrix.SpecialLinearGroup (Fin 2) ℤ → ℂ :=
+fun f γ => f.eichler ↑(γ • UpperHalfPlane.I) - f.eichler ↑UpperHalfPlane.I
+OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRealLaw.assembled : OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRealLaw
+@OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRank.assembled : OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRank
+OAI.NumberTheory.Transcendence.Curves.CurveComponents.assembled : OAI.NumberTheory.Transcendence.Curves.CurveComponents
+def OAI.NumberTheory.Transcendence.CurvePeriods.PeriodReal : IntermediateField ℚ ℝ :=
+IntermediateField.comap (algebraMap ℝ ℂ).toRatAlgHom OAI.NumberTheory.Transcendence.CurvePeriods.PeriodComplex
+structure OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealLaw (E : IntermediateField ℚ ℝ) : Prop
+number of parameters: 1
+fields:
+  OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealLaw.headline : ∀ x ∈ E,
+      Transcendental ℚ x → OAI.NumberTheory.Transcendence.CurvePeriods.Approx.Headline x
+  OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealLaw.irrational : ∀ x ∈ E,
+      Irrational x → OAI.NumberTheory.Transcendence.Arith.irrationalityExponent x = 2
+constructor:
+  OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealLaw.mk {E : IntermediateField ℚ ℝ}
+    (headline : ∀ x ∈ E, Transcendental ℚ x → OAI.NumberTheory.Transcendence.CurvePeriods.Approx.Headline x)
+    (irrational : ∀ x ∈ E, Irrational x → OAI.NumberTheory.Transcendence.Arith.irrationalityExponent x = 2) :
+    OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealLaw E
+def OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RankLaw : IntermediateField ℚ ℝ → Prop :=
+fun E =>
+  ∀ {m n : Type} [inst : Fintype m] [inst_1 : Fintype n] (A : Matrix m n ℝ),
+    A ≠ 0 → (∀ (i : m) (j : n), A i j ∈ E) → OAI.NumberTheory.Transcendence.CurvePeriods.Approx.Rank.Conclusion A
+'OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRealLaw.assembled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

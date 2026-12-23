@@ -1,0 +1,1973 @@
+{
+  "counts": {
+    "BLOCKED": 0,
+    "FINDING": 0,
+    "PASS": 3
+  },
+  "frozen_input_bytes": 10844,
+  "model_capsule_bytes": 1059,
+  "model_surface_ratio": 0.0977,
+  "records": [
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\statement_compiler.py",
+        "--graph",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\param-inclusion-graph.json",
+        "--root",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\param-inclusion-reduced\\statement-campaign",
+        "--capsules",
+        "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\param-inclusion-reduced\\statement-capsules"
+      ],
+      "output_tail": "{\n  \"campaign\": \"oracle\\\\evidence\\\\solve-strongbsd-20261221\\\\formalizer\\\\param-inclusion-reduced\\\\statement-campaign\",\n  \"targets\": 5,\n  \"supports\": 3\n}\ncapsules -> oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\param-inclusion-reduced\\statement-capsules",
+      "parsed": null,
+      "purpose": "turn graph nodes into source-bound proposition capsules",
+      "returncode": 0,
+      "role": "emit source-bound statement capsules",
+      "seconds": 0.406,
+      "stage": "assemble",
+      "status": "PASS",
+      "tool": "statement_compiler.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\citation_authors.py",
+        "strongbsd-param-inclusion",
+        "--json"
+      ],
+      "output_tail": "        \"key\": \"Er80\",\n        \"cited\": true,\n        \"suffix_hint\": \"NONE\",\n        \"hint_evidence\": [],\n        \"suggested\": \"erdos\"\n      }\n    ],\n    \"findings\": [],\n    \"cited_keys\": [\n      \"HaRo66\",\n      \"Er80\"\n    ],\n    \"listed_keys\": [\n      \"Er80\",\n      \"HaRo66\"\n    ]\n  }\n]",
+      "parsed": [
+        {
+          "cited_keys": [
+            "Er88",
+            "CGMS23",
+            "GNNW24",
+            "BBCGHMST24",
+            "Er93"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "BBCGHMST24",
+            "CGMS23",
+            "Er88",
+            "Er93",
+            "GNNW24"
+          ],
+          "problem": "77",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "Er88",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P, Problems and results in combinatorial analysis and graph theory . Discrete Math. (1988), 81-92.",
+              "stem": "erdos",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_upper_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Campos, Marcelo and Griffiths, Simon and Morris, Robert and Sahasrabudhe, Julian",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "CGMS23",
+              "lean_legal": true,
+              "raw": "Campos, Marcelo and Griffiths, Simon and Morris, Robert and Sahasrabudhe, Julian, An exponential improvement for diagonal Ramsey . arXiv:2303.09521 (2023).",
+              "stem": "campos_griffiths_morris_sahasrabudhe",
+              "suffix_hint": "upper_bound",
+              "suggested": "campos_griffiths_morris_sahasrabudhe_upper_bound",
+              "surnames": [
+                "Campos",
+                "Griffiths",
+                "Morris",
+                "Sahasrabudhe"
+              ]
+            },
+            {
+              "authors_field": "Gupta, P. and Ndiaye, N. and Norin, S. and Wei, L.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "GNNW24",
+              "lean_legal": true,
+              "raw": "Gupta, P. and Ndiaye, N. and Norin, S. and Wei, L., Optimizing the CGMS upper bound on Ramsey numbers . arXiv:2407.19026 (2024).",
+              "stem": "gupta_ndiaye_norin_wei",
+              "suffix_hint": "upper_bound",
+              "suggested": "gupta_ndiaye_norin_wei_upper_bound",
+              "surnames": [
+                "Gupta",
+                "Ndiaye",
+                "Norin",
+                "Wei"
+              ]
+            },
+            {
+              "authors_field": "Balister, P. and Bollob\\'{a}s, B. and Campos, M. and Griffiths, S. and Hurley, E. and Morris, R. and Sahasrabudhe, J. and Tiba, M.",
+              "cited": true,
+              "flags": [
+                {
+                  "flag": "LONG_STEM",
+                  "kept": "bbcghmst",
+                  "raw": "66 chars over 8 surnames; short form from the citation key: bbcghmst",
+                  "why": "offered as an alternative, not substituted"
+                }
+              ],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "BBCGHMST24",
+              "lean_legal": true,
+              "raw": "Balister, P. and Bollob\\'{a}s, B. and Campos, M. and Griffiths, S. and Hurley, E. and Morris, R. and Sahasrabudhe, J. and Tiba, M., Upper bounds for multicolour Ramsey numbers . arXiv:2410.17197 (2024).",
+              "short_alt": "bbcghmst",
+              "stem": "balister_bollobas_campos_griffiths_hurley_morris_sahasrabudhe_tiba",
+              "suffix_hint": "upper_bound",
+              "suggested": "balister_bollobas_campos_griffiths_hurley_morris_sahasrabudhe_tiba_upper_bound",
+              "surnames": [
+                "Balister",
+                "Bollobas",
+                "Campos",
+                "Griffiths",
+                "Hurley",
+                "Morris",
+                "Sahasrabudhe",
+                "Tiba"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Er93",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Some of my favorite solved and unsolved problems in graph theory . Quaestiones Math. (1993), 333-350.",
+              "stem": "erdos",
+              "suffix_hint": "NONE",
+              "suggested": "erdos",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "ErFi97",
+            "PaSh92",
+            "JJMT24"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "ErFi97",
+            "JJMT24",
+            "PaSh92"
+          ],
+          "problem": "92",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, Paul and Fishburn, Peter",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\(",
+                "upper:\\\\ll\\b"
+              ],
+              "key": "ErFi97",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul and Fishburn, Peter, Minimum planar sets with maximum equidistance counts . Comput. Geom. (1997), 207--218.",
+              "stem": "erdos_fishburn",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_fishburn_upper_bound",
+              "surnames": [
+                "Erdos",
+                "Fishburn"
+              ]
+            },
+            {
+              "authors_field": "Pach, J\\'{a}nos and Sharir, Micha",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\("
+              ],
+              "key": "PaSh92",
+              "lean_legal": true,
+              "raw": "Pach, J\\'{a}nos and Sharir, Micha, Repeated angles in the plane and related problems . J. Combin. Theory Ser. A (1992), 12--22.",
+              "stem": "pach_sharir",
+              "suffix_hint": "upper_bound",
+              "suggested": "pach_sharir_upper_bound",
+              "surnames": [
+                "Pach",
+                "Sharir"
+              ]
+            },
+            {
+              "authors_field": "B. Janzer, O. Janzer, A. Methuku, and G. Tardos",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b"
+              ],
+              "key": "JJMT24",
+              "lean_legal": true,
+              "raw": "B. Janzer, O. Janzer, A. Methuku, and G. Tardos, Tight bounds for intersection-reverse sequences, edge-ordered graphs and applications . arXiv:2411.07188 (2024).",
+              "stem": "janzer_methuku_tardos",
+              "suffix_hint": "upper_bound",
+              "suggested": "janzer_methuku_tardos_upper_bound",
+              "surnames": [
+                "Janzer",
+                "Janzer",
+                "Methuku",
+                "Tardos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "BCDP22",
+            "JoMu22"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "BCDP22",
+            "JoMu22"
+          ],
+          "problem": "136",
+          "rows": [
+            {
+              "authors_field": "Bennett, P. and Cushman, R. and Dudek, A. and Pralat, P.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "BCDP22",
+              "lean_legal": true,
+              "raw": "Bennett, P. and Cushman, R. and Dudek, A. and Pralat, P., The Erd\\H{o}s-Gy\\'{a}rf\\'{a}s function $f(n,4,5)=\\frac{5}{6}n+o(n)$ - so Gy\\'{a}rf\\'{a}s was right . arXiv:2207.02920 (2022).",
+              "stem": "bennett_cushman_dudek_pralat",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "bennett_cushman_dudek_pralat",
+              "surnames": [
+                "Bennett",
+                "Cushman",
+                "Dudek",
+                "Pralat"
+              ]
+            },
+            {
+              "authors_field": "Joos, F. and Mubayi, D.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "JoMu22",
+              "lean_legal": true,
+              "raw": "Joos, F. and Mubayi, D., Ramsey theory constructions from hypergraph matchings . arXiv:2208.12563 (2022).",
+              "stem": "joos_mubayi",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "joos_mubayi",
+              "surnames": [
+                "Joos",
+                "Mubayi"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "ErSi84",
+            "AKS03"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "AKS03",
+            "ErSi84"
+          ],
+          "problem": "146",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P. and Simonovits, M.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b"
+              ],
+              "key": "ErSi84",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P. and Simonovits, M., Cube-supersaturated graphs and related problems . Progress in graph theory (Waterloo, Ont., 1982) (1984), 203-218.",
+              "stem": "erdos_simonovits",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_simonovits_upper_bound",
+              "surnames": [
+                "Erdos",
+                "Simonovits"
+              ]
+            },
+            {
+              "authors_field": "Alon, Noga and Krivelevich, Michael and Sudakov, Benny",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b"
+              ],
+              "key": "AKS03",
+              "lean_legal": true,
+              "raw": "Alon, Noga and Krivelevich, Michael and Sudakov, Benny, Tur\\'{a}n numbers of bipartite graphs and related Ramsey-type questions . Combin. Probab. Comput. (2003), 477-494.",
+              "stem": "alon_krivelevich_sudakov",
+              "suffix_hint": "upper_bound",
+              "suggested": "alon_krivelevich_sudakov_upper_bound",
+              "surnames": [
+                "Alon",
+                "Krivelevich",
+                "Sudakov"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Pi23"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Pi23"
+          ],
+          "problem": "157",
+          "rows": [
+            {
+              "authors_field": "Pilatte, C.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Pi23",
+              "lean_legal": true,
+              "raw": "Pilatte, C., A solution to the Erd\\H{o}s-S\\'{a}rk\\\"{o}zy-S\\'{o}s problem on asymptotic Sidon bases of order 3 . arXiv:2303.09659 (2023).",
+              "stem": "pilatte",
+              "suffix_hint": "NONE",
+              "suggested": "pilatte",
+              "surnames": [
+                "Pilatte"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Er90b",
+            "CFS11"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "CFS11",
+            "Er90b"
+          ],
+          "problem": "161",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b"
+              ],
+              "key": "Er90b",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Problems and results on graphs and hypergraphs: similarities and differences . Mathematics of Ramsey theory (1990), 12-28.",
+              "stem": "erdos",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_upper_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Conlon, David and Fox, Jacob and Sudakov, Benny",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "CFS11",
+              "lean_legal": true,
+              "raw": "Conlon, David and Fox, Jacob and Sudakov, Benny, Large almost monochromatic subsets in hypergraphs . Israel J. Math. (2011), 423--432.",
+              "stem": "conlon_fox_sudakov",
+              "suffix_hint": "lower_bound",
+              "suggested": "conlon_fox_sudakov_lower_bound",
+              "surnames": [
+                "Conlon",
+                "Fox",
+                "Sudakov"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Ki95",
+            "Sh83",
+            "AKS80",
+            "BoKe21",
+            "PGM20",
+            "CJMS25",
+            "HHKP25"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "AKS80",
+            "BoKe21",
+            "CJMS25",
+            "HHKP25",
+            "Ki95",
+            "PGM20",
+            "Sh83"
+          ],
+          "problem": "165",
+          "rows": [
+            {
+              "authors_field": "Kim, J. H.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "Ki95",
+              "lean_legal": true,
+              "raw": "Kim, J. H., The Ramsey number $R(3,t)$ has order of magnitude $t^2/\\log t$ . Random Structures and Algorithms (1995), 173-207.",
+              "stem": "kim",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "kim",
+              "surnames": [
+                "Kim"
+              ]
+            },
+            {
+              "authors_field": "Shearer J.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "Sh83",
+              "lean_legal": true,
+              "raw": "Shearer J., A note on the independence number of triangle-free graphs . Discrete Math. (1983), 83-87.",
+              "stem": "shearer",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "shearer",
+              "surnames": [
+                "Shearer"
+              ]
+            },
+            {
+              "authors_field": "Ajtai, Mikl\\'{o}s and Koml\\'{o}s, J\\'{a}nos and Szemer\\'{e}di, Endre",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "AKS80",
+              "lean_legal": true,
+              "raw": "Ajtai, Mikl\\'{o}s and Koml\\'{o}s, J\\'{a}nos and Szemer\\'{e}di, Endre, A note on Ramsey numbers . J. Combin. Theory Ser. A (1980), 354-360.",
+              "stem": "ajtai_komlos_szemeredi",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "ajtai_komlos_szemeredi",
+              "surnames": [
+                "Ajtai",
+                "Komlos",
+                "Szemeredi"
+              ]
+            },
+            {
+              "authors_field": "Bohman, Tom and Keevash, Peter",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "BoKe21",
+              "lean_legal": true,
+              "raw": "Bohman, Tom and Keevash, Peter, Dynamic concentration of the triangle-free process . Random Structures Algorithms (2021), 221-293.",
+              "stem": "bohman_keevash",
+              "suffix_hint": "lower_bound",
+              "suggested": "bohman_keevash_lower_bound",
+              "surnames": [
+                "Bohman",
+                "Keevash"
+              ]
+            },
+            {
+              "authors_field": "Fiz Pontiveros, Gonzalo and Griffiths, Simon and Morris, Robert",
+              "cited": true,
+              "flags": [
+                {
+                  "flag": "COMPOUND_SURNAME_TRUNCATED",
+                  "kept": "Pontiveros",
+                  "raw": "Fiz Pontiveros",
+                  "why": "a multi-word surname is reduced to its last word for the stem; the full form is kept here so the choice is visible"
+                }
+              ],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "PGM20",
+              "lean_legal": true,
+              "raw": "Fiz Pontiveros, Gonzalo and Griffiths, Simon and Morris, Robert, The triangle-free process and the Ramsey number $R(3,k)$ . Mem. Amer. Math. Soc. (2020), v+125.",
+              "stem": "pontiveros_griffiths_morris",
+              "suffix_hint": "lower_bound",
+              "suggested": "pontiveros_griffiths_morris_lower_bound",
+              "surnames": [
+                "Pontiveros",
+                "Griffiths",
+                "Morris"
+              ]
+            },
+            {
+              "authors_field": "M. Campos, M. Jenssen, M. Michelen, and J. Sahasrabudhe",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "CJMS25",
+              "lean_legal": true,
+              "raw": "M. Campos, M. Jenssen, M. Michelen, and J. Sahasrabudhe, A new lower bound for the Ramsey numbers $R(3,k)$ . arXiv:2505.13371 (2025).",
+              "stem": "campos_jenssen_michelen_sahasrabudhe",
+              "suffix_hint": "lower_bound",
+              "suggested": "campos_jenssen_michelen_sahasrabudhe_lower_bound",
+              "surnames": [
+                "Campos",
+                "Jenssen",
+                "Michelen",
+                "Sahasrabudhe"
+              ]
+            },
+            {
+              "authors_field": "Z. Hefty, P. Horn, D. King, and F. Pfender",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\blower bound\\b"
+              ],
+              "key": "HHKP25",
+              "lean_legal": true,
+              "raw": "Z. Hefty, P. Horn, D. King, and F. Pfender, Improving $R(3,k)$ in just two bites . arXiv:2510.19718 (2025).",
+              "stem": "hefty_horn_king_pfender",
+              "suffix_hint": "lower_bound",
+              "suggested": "hefty_horn_king_pfender_lower_bound",
+              "surnames": [
+                "Hefty",
+                "Horn",
+                "King",
+                "Pfender"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Er78",
+            "JaSu23",
+            "CJMM24b",
+            "PRS95",
+            "Er75"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "CJMM24b",
+            "Er75",
+            "Er78",
+            "JaSu23",
+            "PRS95"
+          ],
+          "problem": "182",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\("
+              ],
+              "key": "Er78",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Problems and results in combinatorial analysis and combinatorial number theory . Proceedings of the Ninth Southeastern Conference on Combinatorics, Graph Theory, and Computing (Florida Atlantic Univ., Boca Raton, Fla., 1978",
+              "stem": "erdos",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_upper_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Janzer, Oliver and Sudakov, Benny",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\(",
+                "lower:\\bat least\\b"
+              ],
+              "key": "JaSu23",
+              "lean_legal": true,
+              "raw": "Janzer, Oliver and Sudakov, Benny, Resolution of the {E}rd\\H{o}s-Sauer problem on regular subgraphs . Forum Math. Pi (2023), Paper No. e19, 13.",
+              "stem": "janzer_sudakov",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "janzer_sudakov",
+              "surnames": [
+                "Janzer",
+                "Sudakov"
+              ]
+            },
+            {
+              "authors_field": "D. Chakraborti, O. Janzer, A. Methuku, and R. Montgomery",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "lower:\\bat least\\b"
+              ],
+              "key": "CJMM24b",
+              "lean_legal": true,
+              "raw": "D. Chakraborti, O. Janzer, A. Methuku, and R. Montgomery, Regular subgraphs at every density . arXiv:2411.11785 (2024).",
+              "stem": "chakraborti_janzer_methuku_montgomery",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "chakraborti_janzer_methuku_montgomery",
+              "surnames": [
+                "Chakraborti",
+                "Janzer",
+                "Methuku",
+                "Montgomery"
+              ]
+            },
+            {
+              "authors_field": "Pyber, L. and R\\\"{o}dl, V. and Szemer\\'{e}di, E.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b"
+              ],
+              "key": "PRS95",
+              "lean_legal": true,
+              "raw": "Pyber, L. and R\\\"{o}dl, V. and Szemer\\'{e}di, E., Dense subgraphs without 3-regular subgraphs . Journal of Combinatorial Theory, Series B (1995), 41-54.",
+              "stem": "pyber_rodl_szemeredi",
+              "suffix_hint": "upper_bound",
+              "suggested": "pyber_rodl_szemeredi_upper_bound",
+              "surnames": [
+                "Pyber",
+                "Rodl",
+                "Szemeredi"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, P.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\\\ll\\b"
+              ],
+              "key": "Er75",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P., Some recent progress on extremal problems in graph theory . Congr. Numer. (1975), 3-14.",
+              "stem": "erdos",
+              "suffix_hint": "upper_bound",
+              "suggested": "erdos_upper_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "HHP03"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "HHP03"
+          ],
+          "problem": "339",
+          "rows": [
+            {
+              "authors_field": "Hegyv\\'{a}ri, N. and Hennecart, F. and Plagne, A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "HHP03",
+              "lean_legal": true,
+              "raw": "Hegyv\\'{a}ri, N. and Hennecart, F. and Plagne, A., A proof of two {E}rd\\H{o}s' conjectures on restricted addition and further results . J. Reine Angew. Math. (2003), 199--220.",
+              "stem": "hegyvari_hennecart_plagne",
+              "suffix_hint": "NONE",
+              "suggested": "hegyvari_hennecart_plagne",
+              "surnames": [
+                "Hegyvari",
+                "Hennecart",
+                "Plagne"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "ErSa80"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "ErSa80"
+          ],
+          "problem": "444",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P. and S\\'{a}rk\\\"{o}zy, A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "ErSa80",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P. and S\\'{a}rk\\\"{o}zy, A., Some asymptotic formulas on generalized divisor functions. IV . Studia Sci. Math. Hungar. (1980), 467-479.",
+              "stem": "erdos_sarkozy",
+              "suffix_hint": "NONE",
+              "suggested": "erdos_sarkozy",
+              "surnames": [
+                "Erdos",
+                "Sarkozy"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "HaTe88"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "HaTe88"
+          ],
+          "problem": "449",
+          "rows": [
+            {
+              "authors_field": "Hall, Richard R. and Tenenbaum, G\\'{e}rald",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\bat least\\b"
+              ],
+              "key": "HaTe88",
+              "lean_legal": true,
+              "raw": "Hall, Richard R. and Tenenbaum, G\\'{e}rald, Divisors . (1988), xvi+167.",
+              "stem": "hall_tenenbaum",
+              "suffix_hint": "lower_bound",
+              "suggested": "hall_tenenbaum_lower_bound",
+              "surnames": [
+                "Hall",
+                "Tenenbaum"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Sa76"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Sa76"
+          ],
+          "problem": "466",
+          "rows": [
+            {
+              "authors_field": "S\\'{a}rk\\\"{o}zy, A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Sa76",
+              "lean_legal": true,
+              "raw": "S\\'{a}rk\\\"{o}zy, A., On distances near integers. I, II . Studia Sci. Math. Hungar. (1976), 37-50, 105-111.",
+              "stem": "sarkozy",
+              "suffix_hint": "NONE",
+              "suggested": "sarkozy",
+              "surnames": [
+                "Sarkozy"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Ra10"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Ra10"
+          ],
+          "problem": "500",
+          "rows": [
+            {
+              "authors_field": "Razborov, Alexander A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\("
+              ],
+              "key": "Ra10",
+              "lean_legal": true,
+              "raw": "Razborov, Alexander A., On 3-hypergraphs with forbidden 4-vertex configurations . SIAM J. Discrete Math. (2010), 946-963.",
+              "stem": "razborov",
+              "suffix_hint": "upper_bound",
+              "suggested": "razborov_upper_bound",
+              "surnames": [
+                "Razborov"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "EHM70",
+            "Er82e",
+            "La90"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "EHM70",
+            "Er82e",
+            "La90"
+          ],
+          "problem": "601",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P. and Hajnal, A. and Milner, E. C.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\Omega\\b"
+              ],
+              "key": "EHM70",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P. and Hajnal, A. and Milner, E. C., Set mappings and polarized partition relations . Combinatorial theory and its applications, I-III (Proc. Colloq., Balatonf\\\"{u}red, 1969) (1970), 327-363.",
+              "stem": "erdos_hajnal_milner",
+              "suffix_hint": "lower_bound",
+              "suggested": "erdos_hajnal_milner_lower_bound",
+              "surnames": [
+                "Erdos",
+                "Hajnal",
+                "Milner"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\Omega\\b"
+              ],
+              "key": "Er82e",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Some of my favourite problems which recently have been solved . (1982), 59--79.",
+              "stem": "erdos",
+              "suffix_hint": "lower_bound",
+              "suggested": "erdos_lower_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Larson, Jean A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\Omega\\b"
+              ],
+              "key": "La90",
+              "lean_legal": true,
+              "raw": "Larson, Jean A., Martin's axiom and ordinal graphs: large independent sets or infinite paths . Ann. Pure Appl. Logic (1990), 31-39.",
+              "stem": "larson",
+              "suffix_hint": "lower_bound",
+              "suggested": "larson_lower_bound",
+              "surnames": [
+                "Larson"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Er75f",
+            "Er97e",
+            "KaTa04"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Er75f",
+            "Er97e",
+            "KaTa04"
+          ],
+          "problem": "604",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\gg\\b"
+              ],
+              "key": "Er75f",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, On some problems of elementary and combinatorial geometry . Ann. Mat. Pura Appl. (4) (1975), 99-108.",
+              "stem": "erdos",
+              "suffix_hint": "lower_bound",
+              "suggested": "erdos_lower_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "lower:\\\\gg\\b",
+                "lower:\\\\gg\\b"
+              ],
+              "key": "Er97e",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, Some of my favourite unsolved problems . Math. Japon. (1997), 527-537.",
+              "stem": "erdos",
+              "suffix_hint": "lower_bound",
+              "suggested": "erdos_lower_bound",
+              "surnames": [
+                "Erdos"
+              ]
+            },
+            {
+              "authors_field": "Katz, Nets Hawk and Tardos, G\\'{a}bor",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b"
+              ],
+              "key": "KaTa04",
+              "lean_legal": true,
+              "raw": "Katz, Nets Hawk and Tardos, G\\'{a}bor, A new entropy inequality for the Erd\\H{o}s distance problem . Towards a theory of geometric graphs (2004), 119-126.",
+              "stem": "katz_tardos",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "katz_tardos",
+              "surnames": [
+                "Katz",
+                "Tardos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Iw78",
+            "FGKMT18",
+            "Ra38",
+            "Er80"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Er80",
+            "FGKMT18",
+            "Iw78",
+            "Ra38"
+          ],
+          "problem": "687",
+          "rows": [
+            {
+              "authors_field": "Iwaniec, Henryk",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b"
+              ],
+              "key": "Iw78",
+              "lean_legal": true,
+              "raw": "Iwaniec, Henryk, On the problem of {J}acobsthal . Demonstratio Math. (1978), 225--231.",
+              "stem": "iwaniec",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "iwaniec",
+              "surnames": [
+                "Iwaniec"
+              ]
+            },
+            {
+              "authors_field": "Ford, Kevin and Green, Ben and Konyagin, Sergei and Maynard, James and Tao, Terence",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bupper bound\\b",
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b"
+              ],
+              "key": "FGKMT18",
+              "lean_legal": true,
+              "raw": "Ford, Kevin and Green, Ben and Konyagin, Sergei and Maynard, James and Tao, Terence, Long gaps between primes . J. Amer. Math. Soc. (2018), 65-105.",
+              "stem": "ford_green_konyagin_maynard_tao",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "ford_green_konyagin_maynard_tao",
+              "surnames": [
+                "Ford",
+                "Green",
+                "Konyagin",
+                "Maynard",
+                "Tao"
+              ]
+            },
+            {
+              "authors_field": "Rankin, R. A.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b",
+                "lower:\\blower bound\\b"
+              ],
+              "key": "Ra38",
+              "lean_legal": true,
+              "raw": "Rankin, R. A., The Difference between Consecutive Prime Numbers . J. London Math. Soc. (1938), 242-247.",
+              "stem": "rankin",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "rankin",
+              "surnames": [
+                "Rankin"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [
+                "upper:\\\\ll\\b",
+                "upper:\\bO\\(",
+                "lower:\\\\gg\\b",
+                "upper:\\bO\\("
+              ],
+              "key": "Er80",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, A survey of problems in combinatorial number theory . Ann. Discrete Math. (1980), 89-115.",
+              "stem": "erdos",
+              "suffix_hint": "AMBIGUOUS",
+              "suggested": "erdos",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "Er81"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Er81"
+          ],
+          "problem": "712",
+          "rows": [
+            {
+              "authors_field": "Erd\\H{o}s, P.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Er81",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, P., On the combinatorial problems which I would most like to see solved . Combinatorica (1981), 25-42.",
+              "stem": "erdos",
+              "suffix_hint": "NONE",
+              "suggested": "erdos",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        },
+        {
+          "cited_keys": [
+            "HaRo66",
+            "Er80"
+          ],
+          "findings": [],
+          "listed_keys": [
+            "Er80",
+            "HaRo66"
+          ],
+          "problem": "1191",
+          "rows": [
+            {
+              "authors_field": "Halberstam, H. and Roth, K. F.",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "HaRo66",
+              "lean_legal": true,
+              "raw": "Halberstam, H. and Roth, K. F., Sequences. {V}ol. I . (1966), xx+291.",
+              "stem": "halberstam_roth",
+              "suffix_hint": "NONE",
+              "suggested": "halberstam_roth",
+              "surnames": [
+                "Halberstam",
+                "Roth"
+              ]
+            },
+            {
+              "authors_field": "Erd\\H{o}s, Paul",
+              "cited": true,
+              "flags": [],
+              "hint_evidence": [],
+              "key": "Er80",
+              "lean_legal": true,
+              "raw": "Erd\\H{o}s, Paul, A survey of problems in combinatorial number theory . Ann. Discrete Math. (1980), 89-115.",
+              "stem": "erdos",
+              "suffix_hint": "NONE",
+              "suggested": "erdos",
+              "surnames": [
+                "Erdos"
+              ]
+            }
+          ]
+        }
+      ],
+      "purpose": "recover cited actors",
+      "returncode": 0,
+      "role": "recover cited mathematical actors",
+      "seconds": 0.578,
+      "stage": "source",
+      "status": "PASS",
+      "tool": "citation_authors.py"
+    },
+    {
+      "command": [
+        "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\resolution_direction.py",
+        "strongbsd-param-inclusion",
+        "--json"
+      ],
+      "output_tail": "      \"resolution_chars\": 288,\n      \"agrees\": false\n    },\n    {\n      \"problem\": \"1191\",\n      \"db_state\": \"open\",\n      \"db_bucket\": \"OPEN\",\n      \"prose_guess\": \"NO_MARKERS\",\n      \"prose_score\": 0,\n      \"prose_hits\": {},\n      \"resolution_chars\": 549,\n      \"agrees\": false\n    }\n  ],\n  \"unreadable_pages\": [],\n  \"agree\": 10,\n  \"disagree\": 8\n}",
+      "parsed": {
+        "agree": 10,
+        "db_rows": 1217,
+        "db_sha256": "c741a71d71ff1ae0a7d9fbeeba42caa80aa0fad1efb561c805726746cc314983",
+        "disagree": 8,
+        "malformed_db_rows": [],
+        "problems": [
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "77",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 2314
+          },
+          {
+            "agrees": true,
+            "db_bucket": "DISPROVED",
+            "db_state": "disproved",
+            "problem": "92",
+            "prose_guess": "DISPROVED",
+            "prose_hits": {
+              "DISPROVED": [
+                "\\bdisprov(?:ed|es|al|ing)\\b x1",
+                "\\bdisproof\\b x1",
+                "\\bcounterexample\\b x1"
+              ]
+            },
+            "prose_score": 5,
+            "resolution_chars": 893
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "solved",
+            "problem": "136",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 364
+          },
+          {
+            "agrees": true,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "146",
+            "prose_guess": "OPEN",
+            "prose_hits": {
+              "OPEN": [
+                "\\bconjectur(?:ed|e[ds]?)\\b x2"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 418
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "157",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "^yes[,.] x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 37
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "161",
+            "prose_guess": "AMBIGUOUS",
+            "prose_hits": {
+              "OPEN": [
+                "\\bconjectur(?:ed|e[ds]?)\\b x2"
+              ],
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 1127
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "165",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1",
+                "\\bwas prov(?:ed|en)\\b x1"
+              ]
+            },
+            "prose_score": 4,
+            "resolution_chars": 998
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "182",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 903
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "339",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 347
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "444",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1",
+                "\\bthe answer is yes\\b x1"
+              ]
+            },
+            "prose_score": 4,
+            "resolution_chars": 73
+          },
+          {
+            "agrees": true,
+            "db_bucket": "DISPROVED",
+            "db_state": "disproved",
+            "problem": "449",
+            "prose_guess": "DISPROVED",
+            "prose_hits": {
+              "DISPROVED": [
+                "\\bthis is false\\b x1",
+                "\\bis false\\b x1"
+              ]
+            },
+            "prose_score": 4,
+            "resolution_chars": 554
+          },
+          {
+            "agrees": true,
+            "db_bucket": "PROVED",
+            "db_state": "proved",
+            "problem": "466",
+            "prose_guess": "PROVED",
+            "prose_hits": {
+              "PROVED": [
+                "\\bprov(?:ed|en) (?:by|in|independently|that)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 292
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "500",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 528
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "601",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 350
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "604",
+            "prose_guess": "DISPROVED",
+            "prose_hits": {
+              "DISPROVED": [
+                "\\bdisprov(?:ed|es|al|ing)\\b x1"
+              ]
+            },
+            "prose_score": 2,
+            "resolution_chars": 1192
+          },
+          {
+            "agrees": true,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "687",
+            "prose_guess": "OPEN",
+            "prose_hits": {
+              "OPEN": [
+                "\\bconjectur(?:ed|e[ds]?)\\b x1"
+              ]
+            },
+            "prose_score": 1,
+            "resolution_chars": 982
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "712",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 288
+          },
+          {
+            "agrees": false,
+            "db_bucket": "OPEN",
+            "db_state": "open",
+            "problem": "1191",
+            "prose_guess": "NO_MARKERS",
+            "prose_hits": {},
+            "prose_score": 0,
+            "resolution_chars": 549
+          }
+        ],
+        "unreadable_pages": []
+      },
+      "purpose": "separate question and resolution",
+      "returncode": 0,
+      "role": "separate question from positive/negative resolution",
+      "seconds": 3.169,
+      "stage": "source",
+      "status": "PASS",
+      "tool": "resolution_direction.py"
+    }
+  ],
+  "residual_obligations": 0,
+  "routes": {
+    "ablation_ledger.py": {
+      "role": "cost/quality memory",
+      "scope": "estate",
+      "stage": "measure"
+    },
+    "ambiguity_map.py": {
+      "role": "count inequivalent kernel readings of one English claim",
+      "scope": "problem",
+      "stage": "source"
+    },
+    "assembly.py": {
+      "role": "one door over every formalizer blade, loop until fixed point",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "binder_fidelity.py": {
+      "role": "diff quantifier ranges and bounds, English vs Lean",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "binding_infer.py": {
+      "role": "infer source-to-artifact bindings",
+      "scope": "estate",
+      "stage": "retrieve"
+    },
+    "blade_ast_batch.py": {
+      "role": "harvest Lean ASTs so blades_ast runs on real syntax",
+      "scope": "multi-artifact",
+      "stage": "retrieve"
+    },
+    "blade_b20_status.py": {
+      "role": "detect live-status drift of the frozen source",
+      "scope": "problem",
+      "stage": "source"
+    },
+    "blade_b31_trust.py": {
+      "role": "trust boundary: 'compiles' is not 'means'",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "blade_b33_transfer.py": {
+      "role": "domain-transfer certificate (B33, B27)",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "blade_gate.py": {
+      "role": "run every semantic blade as one verdict",
+      "scope": "artifact",
+      "stage": "orchestrate"
+    },
+    "blade_regress.py": {
+      "role": "historical regression run of the blades standard",
+      "scope": "release",
+      "stage": "release"
+    },
+    "blades_ast.py": {
+      "role": "Lean-AST lint + boundary/vacuity attack (B01-B12, B26, B28, B29)",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "blades_ir.py": {
+      "role": "source-scope blades, frozen IR vs Lean (B13-B19, B21-B23, B25, B30, B32)",
+      "scope": "source-artifact",
+      "stage": "attack"
+    },
+    "blades_model.py": {
+      "role": "model invariants, object coherence, mutation generator",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "blueprint.py": {
+      "role": "declaration dependency graph of a campaign",
+      "scope": "multi-artifact",
+      "stage": "measure"
+    },
+    "bridge_synth.py": {
+      "role": "synthesize the iff between two renderings",
+      "scope": "multi-artifact",
+      "stage": "prove"
+    },
+    "calibration_gate.py": {
+      "role": "make underclaiming as costly as overclaiming",
+      "scope": "release",
+      "stage": "calibrate"
+    },
+    "campaign.py": {
+      "role": "ingest, formalize, check, compile, repair, manifest at scale",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "canonical_demo.py": {
+      "role": "three-outcome authority control",
+      "scope": "release",
+      "stage": "calibrate"
+    },
+    "citation_authors.py": {
+      "role": "recover cited mathematical actors",
+      "scope": "problem",
+      "stage": "source"
+    },
+    "compile_repair.py": {
+      "role": "repair a failed compile from local indexes, no model",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "completeness_court.py": {
+      "role": "find uncovered source claims",
+      "scope": "multi-artifact",
+      "stage": "source"
+    },
+    "control_audit.py": {
+      "role": "reject a control that cannot see its own error",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "control_generator.py": {
+      "role": "generate kernel-proved anti-vacuity controls",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "corpus_regress.py": {
+      "role": "detect estate regressions",
+      "scope": "release",
+      "stage": "release"
+    },
+    "court_to_blade.py": {
+      "role": "compile model findings into $0 blades",
+      "scope": "estate",
+      "stage": "calibrate"
+    },
+    "daemon.py": {
+      "role": "unattended certified-mathematics loop",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "db_page_crosscheck.py": {
+      "role": "cross-check database and source page",
+      "scope": "estate",
+      "stage": "source"
+    },
+    "def_drift.py": {
+      "role": "find definition drift and reusable siblings",
+      "scope": "estate",
+      "stage": "retrieve"
+    },
+    "defect_repair.py": {
+      "role": "close a defect and keep the artifact",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "degenerate_probe.py": {
+      "role": "instantiate boundary and degenerate cases",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "demote_failed_proofs.py": {
+      "role": "replace a rejected proof by sorry and record the lost control",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "deterministic_reducer.py": {
+      "role": "compose deterministic work into model residue",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "encoding_guard.py": {
+      "role": "refuse subprocess decoding without a pinned encoding",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "entry_ingest.py": {
+      "role": "extract frozen question and resolution",
+      "scope": "source-html",
+      "stage": "source"
+    },
+    "equivalence_court.py": {
+      "role": "discover and prove equivalent renderings",
+      "scope": "multi-artifact",
+      "stage": "retrieve"
+    },
+    "equivalence_forge.py": {
+      "role": "two independent formalizations, kernel-proved equivalent",
+      "scope": "multi-artifact",
+      "stage": "prove"
+    },
+    "erdos_formalize.py": {
+      "role": "one model call per Erdos problem, then the deterministic stages",
+      "scope": "model-boundary",
+      "stage": "assemble"
+    },
+    "factory.py": {
+      "role": "elaborate, classify, cheapest fix, repeat",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "failure_census.py": {
+      "role": "every compile failure grouped by cause",
+      "scope": "estate",
+      "stage": "measure"
+    },
+    "faithfulness_court.py": {
+      "role": "blind bulk check that the Lean says what the English says",
+      "scope": "multi-artifact",
+      "stage": "source"
+    },
+    "filter_verified.py": {
+      "role": "compile one at a time, keep what the kernel accepts",
+      "scope": "release",
+      "stage": "release"
+    },
+    "finite_refuter.py": {
+      "role": "search finite countermodels",
+      "scope": "declaration",
+      "stage": "attack"
+    },
+    "formalize_pipeline.py": {
+      "role": "execute the live source-to-kernel loop",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "free_tiers.py": {
+      "role": "refute then hammer; only survivors reach a model",
+      "scope": "estate",
+      "stage": "prove"
+    },
+    "freeze_source.py": {
+      "role": "freeze an arbitrary statement into a byte-exact source graph",
+      "scope": "source-raw",
+      "stage": "source"
+    },
+    "generalize.py": {
+      "role": "anti-unify proved cases into a forall conjecture",
+      "scope": "goal",
+      "stage": "select"
+    },
+    "house_style.py": {
+      "role": "recover missing authored structure",
+      "scope": "artifact",
+      "stage": "assemble"
+    },
+    "hypothesis_minimize.py": {
+      "role": "remove or weaken unnecessary hypotheses",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "implication_graph.py": {
+      "role": "kernel-certified implication edges between open problems",
+      "scope": "estate",
+      "stage": "prove"
+    },
+    "import_audit.py": {
+      "role": "test every import against real Mathlib, repair the dead",
+      "scope": "estate",
+      "stage": "repair"
+    },
+    "import_minimize.py": {
+      "role": "minimize imports after elaboration",
+      "scope": "artifact",
+      "stage": "compress"
+    },
+    "index_cheat_audit.py": {
+      "role": "convict the five ways to fake an index theorem",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "instance_check.py": {
+      "role": "prove cross-artifact named instances",
+      "scope": "estate",
+      "stage": "retrieve"
+    },
+    "laundering_lint.py": {
+      "role": "catch theorems made to compile by evacuating their mathematics",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "lean_batch_client.py": {
+      "role": "resident native elaborator client (batchd)",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "lean_daemon.py": {
+      "role": "resident Mathlib elaboration over LSP",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "lean_error_triage.py": {
+      "role": "convert compiler output to a repair route",
+      "scope": "diagnostic",
+      "stage": "repair"
+    },
+    "lean_gate.py": {
+      "role": "bound shared kernel concurrency",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "lemma_library.py": {
+      "role": "harvest and rank reusable verified lemmas",
+      "scope": "artifact",
+      "stage": "retrieve"
+    },
+    "line.py": {
+      "role": "problem in, certified Lean statement out, six stages",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "llm_surface.py": {
+      "role": "measure irreducible model surface",
+      "scope": "estate",
+      "stage": "measure"
+    },
+    "mathlib_imports.py": {
+      "role": "resolve declarations to minimal Mathlib imports",
+      "scope": "diagnostic",
+      "stage": "retrieve"
+    },
+    "mathlib_renames.py": {
+      "role": "resolve obsolete or invented identifiers",
+      "scope": "diagnostic",
+      "stage": "repair"
+    },
+    "model_action_ledger.py": {
+      "role": "record model economics and state delta",
+      "scope": "model-boundary",
+      "stage": "measure"
+    },
+    "moonshot.py": {
+      "role": "cold-formalize a named deep theorem; honest refusal scores",
+      "scope": "model-boundary",
+      "stage": "assemble"
+    },
+    "mutation_kill.py": {
+      "role": "corpus mutation kill-rate",
+      "scope": "estate",
+      "stage": "measure"
+    },
+    "narrow_imports.py": {
+      "role": "replace import Mathlib by the modules the proof uses",
+      "scope": "artifact",
+      "stage": "compress"
+    },
+    "nat_arithmetic_trap.py": {
+      "role": "find natural subtraction/division tautologies",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "numeral_fidelity.py": {
+      "role": "compare every source numeral",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "package_release.py": {
+      "role": "emit a Lake project of compiling artifacts only",
+      "scope": "release",
+      "stage": "release"
+    },
+    "pair_sweep.py": {
+      "role": "all-pairs refute-then-hammer on a many-core box",
+      "scope": "estate",
+      "stage": "prove"
+    },
+    "pilot.py": {
+      "role": "five-statement pilot with no dangling obligations",
+      "scope": "pipeline",
+      "stage": "orchestrate"
+    },
+    "polarity_parity.py": {
+      "role": "diff polarity, relation direction and quantifier order",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "pre_lean.py": {
+      "role": "enforce formatting rules in code before elaboration",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "premise_fuse.py": {
+      "role": "fused premise ranking: statement + name + similar-proof kNN",
+      "scope": "goal",
+      "stage": "retrieve"
+    },
+    "premise_select.py": {
+      "role": "type-directed premise ranking (the statement signal)",
+      "scope": "goal",
+      "stage": "retrieve"
+    },
+    "proof_first_pass.py": {
+      "role": "close proof residue with stock tactics",
+      "scope": "artifact",
+      "stage": "prove"
+    },
+    "proof_repair.py": {
+      "role": "model repair fenced away from the mathematics",
+      "scope": "model-boundary",
+      "stage": "repair"
+    },
+    "quality_vector.py": {
+      "role": "quantify artifact improvement",
+      "scope": "artifact",
+      "stage": "measure"
+    },
+    "quantifier_diff.py": {
+      "role": "compare source and Lean binder structure",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "release_court.py": {
+      "role": "certify the complete deterministic estate",
+      "scope": "release",
+      "stage": "release"
+    },
+    "release_triviality_gate.py": {
+      "role": "triviality + degeneracy probes over a release list",
+      "scope": "release",
+      "stage": "release"
+    },
+    "resolution_direction.py": {
+      "role": "separate question from positive/negative resolution",
+      "scope": "problem",
+      "stage": "source"
+    },
+    "sanitize.py": {
+      "role": "mechanical fixes a prompt should never carry",
+      "scope": "artifact",
+      "stage": "repair"
+    },
+    "self_audit.py": {
+      "role": "hammer our own certified conjectures both directions",
+      "scope": "estate",
+      "stage": "attack"
+    },
+    "shape_templates.py": {
+      "role": "supply verified statement-shape templates",
+      "scope": "estate",
+      "stage": "retrieve"
+    },
+    "sorry_dependency.py": {
+      "role": "classify proved, assumed, and derived declarations",
+      "scope": "artifact",
+      "stage": "prove"
+    },
+    "source_graph.py": {
+      "role": "compile raw mathematics into byte-bound nodes",
+      "scope": "source-raw",
+      "stage": "source"
+    },
+    "source_ir.py": {
+      "role": "freeze the English into an IR before any Lean match",
+      "scope": "source-raw",
+      "stage": "source"
+    },
+    "spec_split.py": {
+      "role": "split specification from controls",
+      "scope": "artifact",
+      "stage": "assemble"
+    },
+    "specialize.py": {
+      "role": "instantiate a stuck forall at small cases: counterexample or threshold",
+      "scope": "goal",
+      "stage": "attack"
+    },
+    "standing_assumptions.py": {
+      "role": "recover prose-scoped hypotheses",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "statement_compiler.py": {
+      "role": "emit source-bound statement capsules",
+      "scope": "graph",
+      "stage": "assemble"
+    },
+    "subgoal_stub.py": {
+      "role": "split a monolithic proof into separately compilable stubs",
+      "scope": "artifact",
+      "stage": "assemble"
+    },
+    "tactic_alias.py": {
+      "role": "rewrite retired tactic names at tactic positions",
+      "scope": "diagnostic",
+      "stage": "repair"
+    },
+    "target_rank.py": {
+      "role": "rank high-leverage research targets",
+      "scope": "estate",
+      "stage": "select"
+    },
+    "targets_join.py": {
+      "role": "emit formalized open targets",
+      "scope": "estate",
+      "stage": "select"
+    },
+    "toolchain_check.py": {
+      "role": "verify the live Lean backend matches recorded revisions",
+      "scope": "infrastructure",
+      "stage": "schedule"
+    },
+    "trap_lint.py": {
+      "role": "detect known semantic misformalizations",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "triviality_probe.py": {
+      "role": "rediscover claims without their proof residue",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "two_step_forge.py": {
+      "role": "definitions first, then the theorem",
+      "scope": "model-boundary",
+      "stage": "assemble"
+    },
+    "type_fidelity.py": {
+      "role": "match the Lean ambient type to the source's",
+      "scope": "source-artifact",
+      "stage": "source"
+    },
+    "vacuity_gate.py": {
+      "role": "prove the statement is not vacuous",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "witness_certificate.py": {
+      "role": "kernel witnesses both ways: not secretly true, not secretly false",
+      "scope": "artifact",
+      "stage": "attack"
+    },
+    "work_queue.py": {
+      "role": "construct a diverse measured work queue",
+      "scope": "estate",
+      "stage": "select"
+    }
+  },
+  "schema": "oracle.frontier-formalizer.deterministic-reduction.v1",
+  "tools_run": 3
+}

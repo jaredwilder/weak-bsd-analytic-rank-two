@@ -1,0 +1,133 @@
+{
+  "declared_dependencies": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "sha256": "c7d42cf26b184453db543af854028114960b7772edb92458a80bea804947f51e",
+      "statement": "\\label{ass:mod} For every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \\in S_2(\\Gamma_0(N))$ with trivial character and $a_n(f) = a_n(E) \\in \\mathbb{Z}$, and $L(E,1) = \\{0,i\\infty\\}_f$ (OpenAI ModularityTheorem.assembled; PeriodLink.period_link_of_curve, ALC1z5)."
+    },
+    {
+      "id": "n005-lemma",
+      "kind": "lemma",
+      "sha256": "8bda8e2b5e8d986092d3e0c8de681f49597d2830cf65c7a23cd84b8fbd27dcc4",
+      "statement": "\\label{lem:maninc} Under Theorems~\\ref{thm:es} and~\\ref{thm:faltings} there is $c \\in \\mathbb{Q}^\\times$ with $c\\,\\Lambda_f \\subseteq \\Lambda_E$."
+    },
+    {
+      "id": "n007-lemma",
+      "kind": "lemma",
+      "sha256": "ce90473e0c6fe040093edd3b930a338182c460dafaa876af33f32b569baed2eb",
+      "statement": "\\label{lem:real} If $\\Lambda = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ with $\\omega_1 \\in \\mathbb{R}$, $\\operatorname{Im}\\omega_2 \\neq 0$, and $\\overline{\\omega_2} \\in \\Lambda$, then $\\operatorname{Re}\\lambda \\in \\tfrac{\\omega_1}{2}\\mathbb{Z}$ for every $\\lambda \\in \\Lambda$."
+    }
+  ],
+  "kind": "theorem",
+  "mathlib_grounding": [
+    "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRealLaw.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodLists.assembled",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRank.assembled",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiPeriod.assembled",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.IntegralBoxTheorem.assembled",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealCore.assembled",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.IQReal.assembled",
+    "OAI.NumberTheory.Transcendence.Curves.CurveComponents.assembled",
+    "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.CurvePackages.assembled",
+    "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period",
+    "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_eq",
+    "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral.0.OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.pos",
+    "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral.0.OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.term",
+    "OAI.NumberTheory.Transcendence.Cell.Frames.PeriodBC.assembled",
+    "OAI.NumberTheory.Transcendence.Deep.Period.RightOK.assembled",
+    "OAI.NumberTheory.Transcendence.Deep.Period.TateCalculation.assembled",
+    "OAI.NumberTheory.Transcendence.GmPeriodDlog.assembled",
+    "OAI.NumberTheory.Transcendence.MixedTate.PeriodDirichlet.assembled",
+    "OAI.NumberTheory.Transcendence.MixedTate.PeriodMZV.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP.Theory.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.Def.SESUpgrade.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.Def.SelmerBound.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.Def.Sieve.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.Def.SystemExists.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.Def.Wild.SliceBound.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.Def.WildBound.assembled",
+    "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem",
+    "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.IntegralJ.assembled",
+    "_private.OAI.NumberTheory.Transcendence.PeriodRelations.Frobenius.CharacterSums.0.OAI.NumberTheory.Transcendence.PeriodRelations.Frobenius.CharacterSums.summand_re",
+    "MeasureTheory.integrableOn_Ioi_of_intervalIntegral_norm_bounded",
+    "MeasureTheory.integrableOn_Ioi_of_intervalIntegral_norm_tendsto",
+    "Real.ContfracLegendre.Ass",
+    "MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi",
+    "DirichletCharacter.conductor",
+    "DirichletCharacter.conductorSet",
+    "DirichletCharacter.conductor_changeLevel",
+    "DirichletCharacter.conductor_dvd_level",
+    "DirichletCharacter.conductor_dvd_of_mem_conductorSet",
+    "DirichletCharacter.conductor_eq_zero_iff_level_eq_zero",
+    "DirichletCharacter.conductor_inv",
+    "DirichletCharacter.conductor_le_conductor_mem_conductorSet",
+    "DirichletCharacter.conductor_mem_conductorSet",
+    "DirichletCharacter.conductor_mul_dvd_lcm_conductor",
+    "DirichletCharacter.conductor_ne_zero",
+    "DirichletCharacter.conductor_one",
+    "DirichletCharacter.conductor_one_dvd",
+    "DirichletCharacter.conductor_pow_dvd",
+    "DirichletCharacter.conductor_zpow_dvd",
+    "DirichletCharacter.eq_one_iff_conductor_eq_one",
+    "DirichletCharacter.factorsThrough_conductor",
+    "DirichletCharacter.level_mem_conductorSet",
+    "DirichletCharacter.mem_conductorSet_dvd",
+    "DirichletCharacter.mem_conductorSet_iff",
+    "DirichletCharacter.mem_conductorSet_iff_conductor_dvd",
+    "DirichletCharacter.mem_subgroupOfCoprimeConductor",
+    "DirichletCharacter.subgroupOfCoprimeConductor",
+    "DirichletCharacter.zero_ne_mem_conductorSet",
+    "_private.OAI.NumberTheory.Transcendence.Exponential.CM.PosDef.0.OAI.NumberTheory.Transcendence.Exponential.re_real_dot"
+  ],
+  "node_id": "n008-theorem",
+  "output_contract": {
+    "declare": [
+      "assumptions_used",
+      "definitions_used",
+      "new_definitions_required",
+      "quantifier_scope",
+      "explanation"
+    ],
+    "must": [
+      "Bind every variable the source binds, with the same quantifier order.",
+      "Carry every hypothesis the source states, including standing assumptions.",
+      "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+      "Do not strengthen, weaken, or specialise the statement.",
+      "Return the proposition only. No proof, no tactic block."
+    ],
+    "want": "ONE Lean 4 proposition that means exactly this source statement"
+  },
+  "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+  "source_sha256": "faed432dd298d4b3f89a9c4b351e0ecd2c1b86b06ae0de236b3538552bb45147",
+  "source_span": [
+    2709,
+    2987
+  ],
+  "source_statement": "\\label{thm:hcmp} Under Assumption~\\ref{ass:mod}, Lemma~\\ref{lem:maninc} and Lemma~\\ref{lem:real}, there is $r \\in \\mathbb{Q}$ with $\\operatorname{Re}\\{\\delta\\}_f \\in r\\,\\Omega_E\\,\\mathbb{Z}$ for every $\\delta \\in \\Gamma_0(N)$.",
+  "vocabulary": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "sha256": "c7d42cf26b184453db543af854028114960b7772edb92458a80bea804947f51e",
+      "statement": "\\label{ass:mod} For every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \\in S_2(\\Gamma_0(N))$ with trivial character and $a_n(f) = a_n(E) \\in \\mathbb{Z}$, and $L(E,1) = \\{0,i\\infty\\}_f$ (OpenAI ModularityTheorem.assembled; PeriodLink.period_link_of_curve, ALC1z5).",
+      "term": "Modularity"
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "sha256": "c518a05d83ba88195f606bc4b74906722b99e53d09fe58866e4232c04e1f0e1a",
+      "statement": "\\label{def:lambdaf} $\\Lambda_f = \\{ 2\\pi i \\int_{\\alpha}^{\\gamma\\alpha} f(z)\\,dz : \\gamma \\in \\Gamma_0(N) \\}$.",
+      "term": "Period lattice of f"
+    },
+    {
+      "id": "n002-definition",
+      "kind": "definition",
+      "sha256": "776ac600474e8704a35db4180b0c2776c2476b7b45f80395a787789d8a399aaa",
+      "statement": "\\label{def:lambdae} $\\Lambda_E = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ for a Neron differential, with $\\omega_1 > 0$ the least positive real period and $\\operatorname{Im}\\omega_2 \\neq 0$, and $\\Omega_E = \\omega_1 \\cdot \\#E(\\mathbb{R})^{0}$-components.",
+      "term": "Period lattice of E"
+    }
+  ]
+}

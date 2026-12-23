@@ -1,0 +1,37 @@
+{
+  "deterministic_products": {
+    "source_graph": {
+      "receipt": "tools/source_graph.json"
+    }
+  },
+  "deterministic_tools_run": 3,
+  "frozen": {
+    "graph": {
+      "bytes": 7693,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\lattice-graph.json",
+      "sha256": "50fc1dd12adf4246017b6a0f84396dce468f11916299fe3c69106c397cb07a83"
+    },
+    "source": {
+      "bytes": 3252,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\lattice-comparison-source.tex",
+      "sha256": "f2162e04524952806719d4196f513f229475fbf33064649b3a19e3980d8e97b6"
+    }
+  },
+  "model_job": {
+    "allowed": [
+      "invent a faithful Lean statement",
+      "invent a missing lemma",
+      "write proof residue stock automation could not close",
+      "judge semantic faithfulness where deterministic comparisons stop"
+    ],
+    "forbidden": [
+      "change frozen source",
+      "silently weaken a claim",
+      "claim kernel authority",
+      "repeat a passing deterministic check"
+    ],
+    "instruction": "Work only on residual_obligations; do not redo discharged deterministic work."
+  },
+  "residual_obligations": [],
+  "schema": "oracle.frontier-formalizer.residual-model-capsule.v1"
+}

@@ -1,0 +1,250 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py",
+    "--search",
+    "\\label{ass:mod} $E$ and every quadratic twist $E^D$ are modular (OpenAI, ModularityTheorem.assembled). \\label{def:prod} For a fundamental discriminant $D$ prime to $N$, $L(E/K,s) = L(E,s)\\,L(E^D,s)$ with $K = \\mathbb{Q}(\\sqrt D)$. \\label{lem:trail} If $L(E,s)$ has order $r$ at $s=1$ and $L(E^D,1)\\neq0$, the trailing coefficient of $L(E/K,s)$ at $s=1$ is $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1)$, and it is nonzero (campaign pieces r46, r47). \\label{lem:twistmd} $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ when $L(E^D,1)\\neq0$ (Manin--Drinfeld for $E^D$, Assumption~\\ref{ass:mod}). \\label{prop:tht} For $E$ of rank $r \\ge 2$ there is $D$ as in Definition~\\ref{def:prod} with $L(E^D,1)\\neq0$ and $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = c\\cdot\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_{E^D}$ with $c\\in\\mathbb{Q}^\\times$. \\label{thm:main} For $E$ of rank $r\\ge2$ there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and $n_2\\,L(E^D,1) = m_2\\,\\Omega_D$. Proposition~\\ref{prop:tht} with Lemma~\\ref{lem:trail} gives the first relation; Lemma~\\ref{lem:twistmd} gives the second.",
+    "--limit",
+    "12",
+    "--json"
+  ],
+  "output_tail": "  \"axiomStatus\": \"unchecked\"\n },\n {\n  \"score\": 0.0034,\n  \"queryCoverage\": 0.012,\n  \"name\": \"ContainerB.link_reduction\",\n  \"kind\": \"lemma\",\n  \"file\": \"oracle/evidence/formalizer-sources/container-lemma-B-proof-partial.lean\",\n  \"line\": 251,\n  \"statement\": \"IsAtMostLGraph (Hp.image (fun e => e \\\\ F)) l ∧ IsProbMeasure (linkMeasure nu Hp F) ∧ SupportedOn (linkMeasure nu Hp F) (Hp.image (fun e => e \\\\ F)) ∧ UniformlySpread (linkMeasure nu Hp F) p (2 * K / alpha) ∧ (∀ I : Finset V, F ⊆ I → IsIndep Hp I → IsIndep (Hp.image (fun e => e \\\\ F)) I)\",\n  \"normalised\": \"(?v0 : Type) (Fintype ?v0) (DecidableEq ?v0) (?v1 : ℕ) (?v2 : ?v19 (?v19 ?v0)) (?v3 : ?v19 ?v0 → ℝ) (?v4 : ?v19 ?v0) (?v5 ?v6 ?v7 : ℝ) (?v8 : 0 < ?v5) (?v9 : 0 < ?v6) (?v10 : 0 < ?v7) (?v11 : ∀ ?v16, 0 ≤ ?v3 ?v16) (?v12 : IsAtMostLGraph ?v2 (?v1 + 1)) (?v13 : ∀ ?v17 ∈ ?v2, (?v17 ∩ ?v4).Nonempty) (?v14 : ?v7 * ?v5 ≤ ∑ ?v17 ∈ ?v2, ?v3 ?v17) (?v15 : ∀ ?v18 : ?v19 ?v0, ?v18.Nonempty → Disjoint ?v18 ?v4 → ?v18.card ≤ ?v1 → (∑ ?v17 ∈ upSet ?v0 ?v18 ∩ ?v2, ?v3 ?v17) ≤ 2 * ?v6 * ?v5 ^ ?v18.card / (Fintype.card ?v0 : ℝ)) : IsAtMostLGraph (?v2.image (fun ?v17 => ?v17 \\\\ ?v4)) ?v1 ∧ IsProbMeasure (linkMeasure ?v3 ?v2 ?v4) ∧ SupportedOn (linkMeasure ?v3 ?v2 ?v4) (?v2.image (fun ?v17 => ?v17 \\\\ ?v4)) ∧ UniformlySpread (linkMeasure ?v3 ?v2 ?v4) ?v5 (2 * ?v6 / ?v7) ∧ (∀ ?v20 : ?v19 ?v0, ?v4 ⊆ ?v20 → IsIndep ?v2 ?v20 → IsIndep (?v2.image (fun ?v17 => ?v17 \\\\ ?v4)) ?v20)\",\n  \"importsNeeded\": [\n   \"Mathlib\"\n  ],\n  \"axioms\": null,\n  \"axiomStatus\": \"unchecked\"\n }\n]",
+  "parsed": [
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/container-lemma-B-proof-partial.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "lemma",
+      "line": 421,
+      "name": "ContainerB.ceSum",
+      "normalised": "(?v0 : Finset (Finset (Fin 4))) : ∑ S ∈ ?v0, ceNu S = (if ceA ∈ ?v0 then (1/2:ℝ) else 0) + (if ceB ∈ ?v0 then (1/2:ℝ) else 0)",
+      "queryCoverage": 0.0161,
+      "score": 0.0063,
+      "statement": "∑ S ∈ T, ceNu S = (if ceA ∈ T then (1/2:ℝ) else 0) + (if ceB ∈ T then (1/2:ℝ) else 0)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-77.lean",
+      "importsNeeded": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Sym.Sym2",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.LiminfLimsup"
+      ],
+      "kind": "theorem",
+      "line": 188,
+      "name": "Erdos77.R_one",
+      "normalised": ": R 1 = 1",
+      "queryCoverage": 0.0082,
+      "score": 0.0056,
+      "statement": "R 1 = 1"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-165.lean",
+      "importsNeeded": [
+        "Mathlib.Combinatorics.SimpleGraph.Clique",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "kind": "theorem",
+      "line": 156,
+      "name": "Erdos165.R_three_one",
+      "normalised": ": R 3 1 = 1",
+      "queryCoverage": 0.0082,
+      "score": 0.0052,
+      "statement": "R 3 1 = 1"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-449.lean",
+      "importsNeeded": [
+        "Mathlib.NumberTheory.Divisors",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Algebra.Order.Field.Basic"
+      ],
+      "kind": "theorem",
+      "line": 147,
+      "name": "Erdos449.r_one",
+      "normalised": ": r 1 = 0",
+      "queryCoverage": 0.0072,
+      "score": 0.0049,
+      "statement": "r 1 = 0"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-449.lean",
+      "importsNeeded": [
+        "Mathlib.NumberTheory.Divisors",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Algebra.Order.Field.Basic"
+      ],
+      "kind": "theorem",
+      "line": 139,
+      "name": "Erdos449.tau_one",
+      "normalised": ": tau 1 = 1",
+      "queryCoverage": 0.0061,
+      "score": 0.0043,
+      "statement": "tau 1 = 1"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-444.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "theorem",
+      "line": 107,
+      "name": "Erdos444.S_one",
+      "normalised": "(?v0 : Set ℕ) : S ?v0 1 = 0",
+      "queryCoverage": 0.0074,
+      "score": 0.0043,
+      "statement": "S A 1 = 0"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/container-lemma-B-proof-partial.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "lemma",
+      "line": 429,
+      "name": "ContainerB.ce_massUp",
+      "normalised": "(?v0 : Finset (Fin 4)) : massUp ceNu ?v0 = (if ?v0 ⊆ ceA then (1/2:ℝ) else 0) + (if ?v0 ⊆ ceB then (1/2:ℝ) else 0)",
+      "queryCoverage": 0.0105,
+      "score": 0.0042,
+      "statement": "massUp ceNu X = (if X ⊆ ceA then (1/2:ℝ) else 0) + (if X ⊆ ceB then (1/2:ℝ) else 0)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-1191.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt"
+      ],
+      "kind": "theorem",
+      "line": 267,
+      "name": "Erdos1191.question1_iff_isNullWeight",
+      "normalised": ": Question1 ↔ IsNullWeightForAllSidon (fun ?v0 => Real.log ?v0 ^ (1 / 2 : ℝ))",
+      "queryCoverage": 0.0101,
+      "score": 0.0042,
+      "statement": "Question1 ↔ IsNullWeightForAllSidon (fun x => Real.log x ^ (1 / 2 : ℝ))"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-449.lean",
+      "importsNeeded": [
+        "Mathlib.NumberTheory.Divisors",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Algebra.Order.Field.Basic"
+      ],
+      "kind": "theorem",
+      "line": 157,
+      "name": "Erdos449.r_six",
+      "normalised": ": r 6 = 1",
+      "queryCoverage": 0.0059,
+      "score": 0.0041,
+      "statement": "r 6 = 1"
+    },
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-466.lean",
+      "importsNeeded": [
+        "Mathlib.Algebra.Order.Round",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "kind": "theorem",
+      "line": 172,
+      "name": "Erdos466.sarkozy_lower_bound",
+      "normalised": ": ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ᶠ ?v0 : ℝ in ?v1, ?v0 ^ ((1 : ℝ) / 2 - δ ^ ((1 : ℝ) / 7)) < (N ?v0 δ : ℝ)",
+      "queryCoverage": 0.0106,
+      "score": 0.0041,
+      "statement": "∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ᶠ X : ℝ in atTop, X ^ ((1 : ℝ) / 2 - δ ^ ((1 : ℝ) / 7)) < (N X δ : ℝ)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-687.lean",
+      "importsNeeded": [
+        "Mathlib.NumberTheory.PrimeCounting",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+      ],
+      "kind": "theorem",
+      "line": 234,
+      "name": "Erdos687.Y_two",
+      "normalised": ": Y 2 = 1",
+      "queryCoverage": 0.0053,
+      "score": 0.0035,
+      "statement": "Y 2 = 1"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/container-lemma-B-proof-partial.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "lemma",
+      "line": 251,
+      "name": "ContainerB.link_reduction",
+      "normalised": "(?v0 : Type) (Fintype ?v0) (DecidableEq ?v0) (?v1 : ℕ) (?v2 : ?v19 (?v19 ?v0)) (?v3 : ?v19 ?v0 → ℝ) (?v4 : ?v19 ?v0) (?v5 ?v6 ?v7 : ℝ) (?v8 : 0 < ?v5) (?v9 : 0 < ?v6) (?v10 : 0 < ?v7) (?v11 : ∀ ?v16, 0 ≤ ?v3 ?v16) (?v12 : IsAtMostLGraph ?v2 (?v1 + 1)) (?v13 : ∀ ?v17 ∈ ?v2, (?v17 ∩ ?v4).Nonempty) (?v14 : ?v7 * ?v5 ≤ ∑ ?v17 ∈ ?v2, ?v3 ?v17) (?v15 : ∀ ?v18 : ?v19 ?v0, ?v18.Nonempty → Disjoint ?v18 ?v4 → ?v18.card ≤ ?v1 → (∑ ?v17 ∈ upSet ?v0 ?v18 ∩ ?v2, ?v3 ?v17) ≤ 2 * ?v6 * ?v5 ^ ?v18.card / (Fintype.card ?v0 : ℝ)) : IsAtMostLGraph (?v2.image (fun ?v17 => ?v17 \\ ?v4)) ?v1 ∧ IsProbMeasure (linkMeasure ?v3 ?v2 ?v4) ∧ SupportedOn (linkMeasure ?v3 ?v2 ?v4) (?v2.image (fun ?v17 => ?v17 \\ ?v4)) ∧ UniformlySpread (linkMeasure ?v3 ?v2 ?v4) ?v5 (2 * ?v6 / ?v7) ∧ (∀ ?v20 : ?v19 ?v0, ?v4 ⊆ ?v20 → IsIndep ?v2 ?v20 → IsIndep (?v2.image (fun ?v17 => ?v17 \\ ?v4)) ?v20)",
+      "queryCoverage": 0.012,
+      "score": 0.0034,
+      "statement": "IsAtMostLGraph (Hp.image (fun e => e \\ F)) l ∧ IsProbMeasure (linkMeasure nu Hp F) ∧ SupportedOn (linkMeasure nu Hp F) (Hp.image (fun e => e \\ F)) ∧ UniformlySpread (linkMeasure nu Hp F) p (2 * K / alpha) ∧ (∀ I : Finset V, F ⊆ I → IsIndep Hp I → IsIndep (Hp.image (fun e => e \\ F)) I)"
+    }
+  ],
+  "purpose": "retrieve verified lemma candidates",
+  "returncode": 0,
+  "role": "harvest and rank reusable verified lemmas",
+  "seconds": 0.217,
+  "stage": "retrieve",
+  "status": "PASS",
+  "tool": "lemma_library.py"
+}

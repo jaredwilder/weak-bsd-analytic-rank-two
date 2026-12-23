@@ -1,0 +1,142 @@
+{
+  "campaign_id": "formalize-18ea36b59d4d",
+  "created_at": "2026-12-23T00:33:58Z",
+  "discovery": {
+    "candidates": [],
+    "frozen_answer": null,
+    "status": "NOT_REQUIRED"
+  },
+  "final_receipt": null,
+  "kbk_promotions": [],
+  "nodes": {
+    "n002-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n002-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1235,
+          "graph_node": "n002-lemma",
+          "kind": "source-node",
+          "sha256": "dc4d668f098468860a9aedc2f1bec4b7655cbb9ea6b50b32e9c6ce9f15e17f85",
+          "start": 983
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:same} $F(z) = f(z)$ for every $z$ in the upper half-plane: both are $q$-series $\\sum_{n\\ge1} a_n(E) q^n$ with the same coefficients (Assumption~\\ref{ass:two}), and a $q$-series determines its function.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n003-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n003-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1404,
+          "graph_node": "n003-lemma",
+          "kind": "source-node",
+          "sha256": "9babcd18fe5c609d01807f334a523868e26d39124f4ad142118a6a3e477d7ae4",
+          "start": 1237
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:subst} $\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx = 2\\pi\\int_0^\\infty F(iy)\\,dy$, by $y = x/\\sqrt N$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n004-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n004-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1672,
+          "graph_node": "n004-lemma",
+          "kind": "source-node",
+          "sha256": "e4d8e756b9bb5805399b96db7aef2f2fc38e9b1ea44dd963278057fcbe71ab3e",
+          "start": 1406
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:eichler} $2\\pi\\int_0^\\infty f(iy)\\,dy = \\mathrm{symbol}_S f$, a real number (Definition~\\ref{def:period}; the primitive vanishes at $i\\infty$ and its value at the cusp $0$ is $-\\mathrm{symbol}_S f$).",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n005-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [
+        "n002-lemma",
+        "n003-lemma",
+        "n004-lemma"
+      ],
+      "id": "n005-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1855,
+          "graph_node": "n005-theorem",
+          "kind": "source-node",
+          "sha256": "b1a83ec16d2243c1b5deddf4ff785d2f117a8ce53b99ec94b109ee62f247661a",
+          "start": 1674
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{thm:compare} $\\mathrm{Re}\\left(\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx\\right) = \\mathrm{Re}(\\mathrm{symbol}_S f)$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    }
+  },
+  "problem": {
+    "authority_target": "FULL_FORMALIZATION",
+    "hard_mode": false,
+    "research_policy": {
+      "clean_room": false,
+      "knowledge_cutoff": null,
+      "rule": "Task-specific prior solutions may be consulted if provenance is recorded"
+    },
+    "sources": [],
+    "statement": "Faithfully formalize 4 target(s) from period-comparison-source.tex",
+    "statement_sha256": "6cb8d90d735a6f6fe4a4442daa16e8d8993611bae4181840e4b17a60f435a9eb"
+  },
+  "root_node": null,
+  "schema": "oracle.frontier-formalizer.v1",
+  "semantic_court": {
+    "accepted_at": null,
+    "accepted_candidate": null,
+    "candidates": {},
+    "min_reviews": 2
+  },
+  "updated_at": "2026-12-23T00:33:58Z"
+}

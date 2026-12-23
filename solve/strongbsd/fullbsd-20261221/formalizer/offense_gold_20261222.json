@@ -1,0 +1,12 @@
+{
+ "_about": "Closers that actually won each capsule in the 12-22 kernel proofs (ALC1w, ALC1z3-z5), read off the Lean blocks; used only to score offense_ground.py, never to build its index.",
+ "lem:same": ["Newform.hasSum", "HasSum.unique", "EC.LFunction_eq", "Atlas.coeff_rec", "eq_euler_iff", "EC.localPolynomial_eq"],
+ "lem:subst": ["integral_comp_mul_left_Ioi", "integrableOn_Ioi_comp_mul_left_iff"],
+ "lem:eichler": ["integral_Ioi_of_hasDerivAt_of_tendsto", "EichlerTheory.deriv", "EichlerTheory.infinity", "CuspFormClass.exp_decay_atImInfty'", "integrable_of_isBigO_exp_neg", "tendsto_setIntegral_of_monotone", "mellinConvergent_of_isBigO_rpow", "WeakFEPair.hf_zero", "Cadence.ray_invert", "Cadence.rapid", "Newform.vertical", "HasDerivAt.comp_ofReal"],
+ "thm:compare": ["Cadence.fe", "Cadence.plain_diff", "Cadence.plain_eq", "Atlas.euler", "AnalyticOnNhd.eq_of_eventuallyEq", "HasProd.unique", "LT.modularity", "StrongAt.cusp", "mellin"],
+ "lem:mellin": ["Cadence.fe", "Cadence.plain_diff", "Cadence.plain_eq", "Atlas.euler", "LT.modularity", "integral_Ioi_of_hasDerivAt_of_tendsto", "EichlerTheory.deriv", "Newform.vertical", "mellinConvergent_of_isBigO_rpow", "integral_comp_mul_left_Ioi"],
+ "lem:hecke": ["Global.mul_period", "Newform.J_symbol", "Newform.cusp_limit", "Newform.eichler"],
+ "lem:eigen": ["Newform.hecke", "Hecke"],
+ "prop:hasse": ["Curve.hasse"],
+ "lem:integral": ["Global.mul_period", "Newform.J_symbol"]
+}

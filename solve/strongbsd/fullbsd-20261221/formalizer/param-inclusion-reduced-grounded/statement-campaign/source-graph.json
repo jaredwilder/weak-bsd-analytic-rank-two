@@ -1,0 +1,226 @@
+{
+  "edges": [
+    {
+      "from": "n003-theorem",
+      "to": "n000-assumption",
+      "token": "ass:mod",
+      "via": "label"
+    },
+    {
+      "from": "n005-lemma",
+      "to": "n003-theorem",
+      "token": "thm:es",
+      "via": "label"
+    },
+    {
+      "from": "n005-lemma",
+      "to": "n004-theorem",
+      "token": "thm:faltings",
+      "via": "label"
+    },
+    {
+      "from": "n008-theorem",
+      "to": "n000-assumption",
+      "token": "ass:mod",
+      "via": "label"
+    },
+    {
+      "from": "n008-theorem",
+      "to": "n005-lemma",
+      "token": "lem:maninc",
+      "via": "label"
+    },
+    {
+      "from": "n008-theorem",
+      "to": "n007-lemma",
+      "token": "lem:real",
+      "via": "label"
+    },
+    {
+      "from": "n009-proof",
+      "to": "n005-lemma",
+      "token": "lem:maninc",
+      "via": "label"
+    },
+    {
+      "from": "n009-proof",
+      "to": "n007-lemma",
+      "token": "lem:real",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n005-lemma",
+      "token": "proof follows statement",
+      "via": "adjacency"
+    },
+    {
+      "from": "n009-proof",
+      "to": "n008-theorem",
+      "token": "proof follows statement",
+      "via": "adjacency"
+    }
+  ],
+  "environments": {},
+  "nodes": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "label": "ass:mod",
+      "name": "Modularity",
+      "number": null,
+      "provenance": {
+        "bytes": 345,
+        "end": 1062,
+        "sha256": "c7d42cf26b184453db543af854028114960b7772edb92458a80bea804947f51e",
+        "start": 717
+      },
+      "statement": "\\label{ass:mod} For every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \\in S_2(\\Gamma_0(N))$ with trivial character and $a_n(f) = a_n(E) \\in \\mathbb{Z}$, and $L(E,1) = \\{0,i\\infty\\}_f$ (OpenAI ModularityTheorem.assembled; PeriodLink.period_link_of_curve, ALC1z5)."
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "label": "def:lambdaf",
+      "name": "Period lattice of f",
+      "number": null,
+      "provenance": {
+        "bytes": 166,
+        "end": 1230,
+        "sha256": "c518a05d83ba88195f606bc4b74906722b99e53d09fe58866e4232c04e1f0e1a",
+        "start": 1064
+      },
+      "statement": "\\label{def:lambdaf} $\\Lambda_f = \\{ 2\\pi i \\int_{\\alpha}^{\\gamma\\alpha} f(z)\\,dz : \\gamma \\in \\Gamma_0(N) \\}$."
+    },
+    {
+      "id": "n002-definition",
+      "kind": "definition",
+      "label": "def:lambdae",
+      "name": "Period lattice of E",
+      "number": null,
+      "provenance": {
+        "bytes": 310,
+        "end": 1542,
+        "sha256": "776ac600474e8704a35db4180b0c2776c2476b7b45f80395a787789d8a399aaa",
+        "start": 1232
+      },
+      "statement": "\\label{def:lambdae} $\\Lambda_E = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ for a Neron differential, with $\\omega_1 > 0$ the least positive real period and $\\operatorname{Im}\\omega_2 \\neq 0$, and $\\Omega_E = \\omega_1 \\cdot \\#E(\\mathbb{R})^{0}$-components."
+    },
+    {
+      "id": "n003-theorem",
+      "kind": "theorem",
+      "label": "thm:es",
+      "name": "Eichler--Shimura",
+      "number": null,
+      "provenance": {
+        "bytes": 228,
+        "end": 1772,
+        "sha256": "3fedfbf60c3bf691633ceab2eeee88bf5f48ec42c6ba3a56ded36e6170f2bc8f",
+        "start": 1544
+      },
+      "statement": "\\label{thm:es} Under Assumption~\\ref{ass:mod}, $\\Lambda_f$ is a lattice and $\\mathbb{C}/\\Lambda_f = E_f(\\mathbb{C})$ for an elliptic curve $E_f/\\mathbb{Q}$ with $L(E_f,s) = L(f,s)$."
+    },
+    {
+      "id": "n004-theorem",
+      "kind": "theorem",
+      "label": "thm:faltings",
+      "name": "Isogeny theorem",
+      "number": null,
+      "provenance": {
+        "bytes": 164,
+        "end": 1938,
+        "sha256": "b391a15ebb7a638aa07e7f0f815eb6303770b3ab3f515e0880a27b221d6f723b",
+        "start": 1774
+      },
+      "statement": "\\label{thm:faltings} Two elliptic curves over $\\mathbb{Q}$ with the same $L$-function are isogenous over $\\mathbb{Q}$."
+    },
+    {
+      "id": "n005-lemma",
+      "kind": "lemma",
+      "label": "lem:maninc",
+      "name": "Manin constant",
+      "number": null,
+      "provenance": {
+        "bytes": 186,
+        "end": 2126,
+        "sha256": "8bda8e2b5e8d986092d3e0c8de681f49597d2830cf65c7a23cd84b8fbd27dcc4",
+        "start": 1940
+      },
+      "statement": "\\label{lem:maninc} Under Theorems~\\ref{thm:es} and~\\ref{thm:faltings} there is $c \\in \\mathbb{Q}^\\times$ with $c\\,\\Lambda_f \\subseteq \\Lambda_E$."
+    },
+    {
+      "id": "n006-proof",
+      "kind": "proof",
+      "label": null,
+      "name": null,
+      "number": null,
+      "provenance": {
+        "bytes": 245,
+        "end": 2373,
+        "sha256": "44a2d94f23da51325b954424196b532352520dc7aa722c3ec0747bec949d5281",
+        "start": 2128
+      },
+      "statement": "An isogeny $\\psi : E_f \\to E$ over $\\mathbb{Q}$ pulls the Neron differential back to a rational multiple of $2\\pi i f(z)\\,dz$, by multiplicity one and the rationality of both $q$-expansions; integrate over closed paths."
+    },
+    {
+      "id": "n007-lemma",
+      "kind": "lemma",
+      "label": "lem:real",
+      "name": "Real parts of a real lattice",
+      "number": null,
+      "provenance": {
+        "bytes": 332,
+        "end": 2707,
+        "sha256": "ce90473e0c6fe040093edd3b930a338182c460dafaa876af33f32b569baed2eb",
+        "start": 2375
+      },
+      "statement": "\\label{lem:real} If $\\Lambda = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ with $\\omega_1 \\in \\mathbb{R}$, $\\operatorname{Im}\\omega_2 \\neq 0$, and $\\overline{\\omega_2} \\in \\Lambda$, then $\\operatorname{Re}\\lambda \\in \\tfrac{\\omega_1}{2}\\mathbb{Z}$ for every $\\lambda \\in \\Lambda$."
+    },
+    {
+      "id": "n008-theorem",
+      "kind": "theorem",
+      "label": "thm:hcmp",
+      "name": "The hole's comparison",
+      "number": null,
+      "provenance": {
+        "bytes": 278,
+        "end": 2987,
+        "sha256": "faed432dd298d4b3f89a9c4b351e0ecd2c1b86b06ae0de236b3538552bb45147",
+        "start": 2709
+      },
+      "statement": "\\label{thm:hcmp} Under Assumption~\\ref{ass:mod}, Lemma~\\ref{lem:maninc} and Lemma~\\ref{lem:real}, there is $r \\in \\mathbb{Q}$ with $\\operatorname{Re}\\{\\delta\\}_f \\in r\\,\\Omega_E\\,\\mathbb{Z}$ for every $\\delta \\in \\Gamma_0(N)$."
+    },
+    {
+      "id": "n009-proof",
+      "kind": "proof",
+      "label": null,
+      "name": null,
+      "number": null,
+      "provenance": {
+        "bytes": 230,
+        "end": 3219,
+        "sha256": "b1304d4d32bbbabe6bb81564c6df67161665c4bcb99849c9b5e144793af3297c",
+        "start": 2989
+      },
+      "statement": "$c\\{\\delta\\}_f \\in \\Lambda_E$ by Lemma~\\ref{lem:maninc}; its real part lies in $\\tfrac{\\omega_1}{2}\\mathbb{Z}$ by Lemma~\\ref{lem:real}; divide by $c$ and write $\\omega_1 = \\Omega_E / \\#\\text{components}$."
+    }
+  ],
+  "schema": "oracle.frontier-formalizer.source-graph.v1",
+  "source": {
+    "bytes": 3236,
+    "name": "param-inclusion-source.tex",
+    "sha256": "8681b9d5284a064341fd7a1ff35313c249b901e2dc530361a5472b73c7d866fa"
+  },
+  "summary": {
+    "by_kind": {
+      "assumption": 1,
+      "definition": 2,
+      "lemma": 2,
+      "proof": 2,
+      "theorem": 3
+    },
+    "edges": 10,
+    "nodes": 10,
+    "targets": 5,
+    "unresolved_refs": []
+  }
+}

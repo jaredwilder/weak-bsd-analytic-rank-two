@@ -1,0 +1,23 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\control_generator.py",
+    "--file",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC25a_fullBSD_Q.lean",
+    "--budget",
+    "240.0",
+    "--per-compile",
+    "240.0",
+    "--json",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\alc25-rankge2-reduced\\tools\\control_generator-native.json"
+  ],
+  "output_tail": "COMPILE BUDGET: 240s total, 240s per compile\n-- probing the shared Lean backend --\n  ALC25a_fullBSD_Q.lean: 45 defs, 27 candidates\n    27 proposed / 0 elaborate / 0 PROVED\n\nALC25a_fullBSD_Q.lean 0 controls PROVED unaided\ncompiles: 1   wall 60s\nwrote oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\alc25-rankge2-reduced\\tools\\control_generator-native.json",
+  "parsed": null,
+  "purpose": "generate kernel-surviving controls",
+  "returncode": 0,
+  "role": "generate kernel-proved anti-vacuity controls",
+  "seconds": 142.454,
+  "stage": "attack",
+  "status": "PASS",
+  "tool": "control_generator.py"
+}

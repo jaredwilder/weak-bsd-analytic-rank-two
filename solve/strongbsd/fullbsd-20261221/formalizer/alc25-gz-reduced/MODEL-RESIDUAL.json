@@ -1,0 +1,291 @@
+{
+  "deterministic_products": {
+    "finite_refuter_not_applicable": [
+      "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.BoundedDen.assembled",
+      "OAI.NumberTheory.Transcendence.Effective.EffQE.assembled",
+      "OAI.NumberTheory.Transcendence.Geo.SA.QE.assembled",
+      "OAI.NumberTheory.Transcendence.Geo.SATopology.assembled",
+      "OAI.NumberTheory.Transcendence.Betti.AnRegular.assembled",
+      "OAI.NumberTheory.Transcendence.Cell.HBFinite.assembled",
+      "OAI.NumberTheory.Transcendence.Resolution.assembled",
+      "OAI.NumberTheory.Transcendence.TopSite.LocalSlice.assembled."
+    ],
+    "lemma_candidates": {
+      "receipt": "tools/lemma_candidates.json"
+    },
+    "source_graph": {
+      "edges": [
+        {
+          "from": "n002-proposition",
+          "to": "n001-definition",
+          "token": "def:twist",
+          "via": "label"
+        },
+        {
+          "from": "n003-lemma",
+          "to": "n002-proposition",
+          "token": "prop:bfh",
+          "via": "label"
+        },
+        {
+          "from": "n003-lemma",
+          "to": "n000-assumption",
+          "token": "ass:mod",
+          "via": "label"
+        },
+        {
+          "from": "n004-lemma",
+          "to": "n002-proposition",
+          "token": "prop:bfh",
+          "via": "label"
+        },
+        {
+          "from": "n004-lemma",
+          "to": "n001-definition",
+          "token": "def:twist",
+          "via": "label"
+        },
+        {
+          "from": "n007-proof",
+          "to": "n002-proposition",
+          "token": "prop:bfh",
+          "via": "label"
+        },
+        {
+          "from": "n007-proof",
+          "to": "n001-definition",
+          "token": "def:twist",
+          "via": "label"
+        },
+        {
+          "from": "n007-proof",
+          "to": "n004-lemma",
+          "token": "lem:gz",
+          "via": "label"
+        },
+        {
+          "from": "n007-proof",
+          "to": "n005-lemma",
+          "token": "lem:koly",
+          "via": "label"
+        },
+        {
+          "from": "n007-proof",
+          "to": "n003-lemma",
+          "token": "lem:twistmd",
+          "via": "label"
+        },
+        {
+          "from": "n007-proof",
+          "to": "n006-theorem",
+          "token": "proof follows statement",
+          "via": "adjacency"
+        }
+      ],
+      "environments": {},
+      "nodes": [
+        {
+          "id": "n000-assumption",
+          "kind": "assumption",
+          "label": "ass:mod",
+          "name": "Modularity",
+          "number": null,
+          "provenance": {
+            "bytes": 183,
+            "end": 705,
+            "sha256": "cc3e109c930576682d4320bb4bcfab7227f9c1f916d97596afd892e141b9af1e",
+            "start": 522
+          },
+          "statement": "\\label{ass:mod} Every elliptic curve over $\\mathbb{Q}$ and every quadratic twist of it is modular (OpenAI, ModularityTheorem.assembled)."
+        },
+        {
+          "id": "n001-definition",
+          "kind": "definition",
+          "label": "def:twist",
+          "name": "Twist and its field",
+          "number": null,
+          "provenance": {
+            "bytes": 228,
+            "end": 935,
+            "sha256": "2089ea0dda96b947cb99e562dac3e756b56a4caa041ae342727d4c1370daf583",
+            "start": 707
+          },
+          "statement": "\\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$."
+        },
+        {
+          "id": "n002-proposition",
+          "kind": "proposition",
+          "label": "prop:bfh",
+          "name": "Nonvanishing twist",
+          "number": null,
+          "provenance": {
+            "bytes": 248,
+            "end": 1185,
+            "sha256": "c72b1c90c1a9276ef359c5172bd2f3be3d2480cc2e2336d701bb06970de58f58",
+            "start": 937
+          },
+          "statement": "\\label{prop:bfh} If $E$ has analytic rank $1$, there is $D$ as in Definition~\\ref{def:twist} satisfying the Heegner hypothesis with $L(E^D,1)\\neq0$ (Bump--Friedberg--Hoffstein; Murty--Murty)."
+        },
+        {
+          "id": "n003-lemma",
+          "kind": "lemma",
+          "label": "lem:twistmd",
+          "name": "Twist rationality",
+          "number": null,
+          "provenance": {
+            "bytes": 208,
+            "end": 1395,
+            "sha256": "b024580ec9c106c92644c2e37c1b3185355e85736b4c7d7e091944492935c54e",
+            "start": 1187
+          },
+          "statement": "\\label{lem:twistmd} For $D$ from Proposition~\\ref{prop:bfh}, $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ (Manin--Drinfeld for $E^D$ under Assumption~\\ref{ass:mod})."
+        },
+        {
+          "id": "n004-lemma",
+          "kind": "lemma",
+          "label": "lem:gz",
+          "name": "Gross--Zagier",
+          "number": null,
+          "provenance": {
+            "bytes": 239,
+            "end": 1636,
+            "sha256": "f53629d6c0c6ee2b6f0447bdacbdd9c03e6beb545c7b366da2aa0f4e9a50d458",
+            "start": 1397
+          },
+          "statement": "\\label{lem:gz} For $D$ from Proposition~\\ref{prop:bfh}, $L'(E/K,1) = c\\cdot \\Omega_E\\,\\Omega_{E^D}\\,\\hat h(P_K)$ with $c\\in\\mathbb{Q}^\\times$ and $P_K$ the Heegner point (Definition~\\ref{def:twist})."
+        },
+        {
+          "id": "n005-lemma",
+          "kind": "lemma",
+          "label": "lem:koly",
+          "name": "Kolyvagin",
+          "number": null,
+          "provenance": {
+            "bytes": 181,
+            "end": 1819,
+            "sha256": "45af4dee6022d23c84ba72b2ea519bdb5901816efd9c7d075e56d4523e5ce149",
+            "start": 1638
+          },
+          "statement": "\\label{lem:koly} If $\\hat h(P_K)\\neq0$ then $E(\\mathbb{Q})$ has rank $1$ and $\\hat h(P_K) = s\\cdot \\mathrm{Reg}(E)$ with $s\\in\\mathbb{Q}^\\times$."
+        },
+        {
+          "id": "n006-theorem",
+          "kind": "theorem",
+          "label": "thm:main",
+          "name": "Rank-1 twist pair",
+          "number": null,
+          "provenance": {
+            "bytes": 268,
+            "end": 2089,
+            "sha256": "487e8c58c7f5b9e2625bcb07da0b54053a226408953fab569b09e39fe6226701",
+            "start": 1821
+          },
+          "statement": "\\label{thm:main} If $E$ has analytic rank $1$, there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,L'(E,1)\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and $n_2\\,L(E^D,1) = m_2\\,\\Omega_D$."
+        },
+        {
+          "id": "n007-proof",
+          "kind": "proof",
+          "label": null,
+          "name": null,
+          "number": null,
+          "provenance": {
+            "bytes": 264,
+            "end": 2354,
+            "sha256": "59bd8923f37ddc69f722a505254730804845b51311a35df56f90b02773bd6de4",
+            "start": 2090
+          },
+          "statement": "Proposition~\\ref{prop:bfh} gives $D$; $L'(E/K,1) = L'(E,1)L(E^D,1)$ by Definition~\\ref{def:twist}; Lemma~\\ref{lem:gz} and Lemma~\\ref{lem:koly} give the first relation with $\\Omega_D=\\Omega_{E^D}$; Lemma~\\ref{lem:twistmd} gives the second."
+        }
+      ],
+      "schema": "oracle.frontier-formalizer.source-graph.v1",
+      "source": {
+        "bytes": 2370,
+        "name": "gross-zagier-twist-source.tex",
+        "sha256": "38527f6ca5f86a3199def1132595fbf487ae472d403b860be898ceb62391b8b3"
+      },
+      "summary": {
+        "by_kind": {
+          "assumption": 1,
+          "definition": 1,
+          "lemma": 3,
+          "proof": 1,
+          "proposition": 1,
+          "theorem": 1
+        },
+        "edges": 11,
+        "nodes": 8,
+        "targets": 5,
+        "unresolved_refs": []
+      }
+    }
+  },
+  "deterministic_tools_run": 18,
+  "frozen": {
+    "artifact": {
+      "bytes": 354589,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\ALC25a_fullBSD_Q.lean",
+      "sha256": "2c9348c041a35d77f438f97fc4fd004d1f5ded7da0de1e9a4f5bce85c628e092"
+    },
+    "graph": {
+      "bytes": 6383,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\gz-source-graph.json",
+      "sha256": "08dac5cbd6bc32f3d3c378e12928b789b5980709604bc02bca98d254a3d81ebb"
+    },
+    "source": {
+      "bytes": 2370,
+      "path": "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\gross-zagier-twist-source.tex",
+      "sha256": "38527f6ca5f86a3199def1132595fbf487ae472d403b860be898ceb62391b8b3"
+    }
+  },
+  "model_job": {
+    "allowed": [
+      "invent a faithful Lean statement",
+      "invent a missing lemma",
+      "write proof residue stock automation could not close",
+      "judge semantic faithfulness where deterministic comparisons stop"
+    ],
+    "forbidden": [
+      "change frozen source",
+      "silently weaken a claim",
+      "claim kernel authority",
+      "repeat a passing deterministic check"
+    ],
+    "instruction": "Work only on residual_obligations; do not redo discharged deterministic work."
+  },
+  "residual_obligations": [
+    {
+      "data": null,
+      "kind": "ARTIFACT_FINDING",
+      "produced_by": "house_style.py",
+      "summary": "FAIL  ALC25a_fullBSD_Q.lean              claims=317 proved=318 cats=-\n        [material] CATEGORY_TAG\n\n0/1 pass"
+    },
+    {
+      "data": null,
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "degenerate_probe.py",
+      "summary": "[degenerate_probe] ALC25a_fullBSD_Q.lean: 100 probes in 2 families -> 2 compiles\n   EVAL           4 probes    0.2s  closed=0  UNKNOWN=4\n   BOUND_REFUTE  96 probes    0.2s  closed=0  UNKNOWN=96\nBLOCKED: no Lean backend could compile this file. Environment fact, not a verdict."
+    },
+    {
+      "data": null,
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "triviality_probe.py",
+      "summary": "[triviality_probe] ALC25a_fullBSD_Q.lean: 42 probes (6 statements x 7 tactics) -> 6 isolated compiles\nBLOCKED: no Lean backend could compile this file. Environment fact, not a verdict."
+    },
+    {
+      "data": null,
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "hypothesis_minimize.py",
+      "summary": "BLOCKED: no Lean backend could compile this file. Environment fact, not a verdict."
+    },
+    {
+      "data": {
+        "bytes_not_sent_to_model": 89555,
+        "full_receipt": "tools/sorry_dependency.json"
+      },
+      "kind": "DETERMINISTIC_RESIDUE",
+      "produced_by": "sorry_dependency.py",
+      "summary": "     ALC25a_fullBSD_Q.lean:5522  FullBSDQ.Formalizer.ManinDrinfeld.lattice\n     ALC25a_fullBSD_Q.lean:5527  FullBSDQ.Formalizer.ManinDrinfeld.PeriodIntegral\n     ALC25a_fullBSD_Q.lean:5534  FullBSDQ.Formalizer.ManinDrinfeld.Integrality\n     ALC25a_fullBSD_Q.lean:5541  FullBSDQ.Formalizer.ManinDrinfeld.LatticeComparison\n     ALC25a_fullBSD_Q.lean:5547  FullBSDQ.Formalizer.ManinDrinfeld.Main\n     ALC25a_fullBSD_Q.lean:5553  FullBSDQ.Formalizer.ManinDrinfeld.hole_of_main\n     ALC25a_fullBSD_Q.lean:5580  FullBSDQ.Formalizer.Core.bsdRat\n     ALC25a_fullBSD_Q.lean:5586  FullBSDQ.Formalizer.Core.PadicPart\n     ALC25a_fullBSD_Q.lean:5594  FullBSDQ.Formalizer.Core.Rank0Padic\n     ALC25a_fullBSD_Q.lean:5595  FullBSDQ.Formalizer.Core.Rank1Padic\n     ALC25a_fullBSD_Q.lean:5596  FullBSDQ.Formalizer.Core.RankGe2Padic\n     ALC25a_fullBSD_Q.lean:5599  FullBSDQ.Formalizer.Core.padic_hole\n     ALC25a_fullBSD_Q.lean:5609  FullBSDQ.Formalizer.Core.TwistPair\n     ALC25a_fullBSD_Q.lean:5623  FullBSDQ.Formalizer.Core.Rank1TwistPair\n     ALC25a_fullBSD_Q.lean:5624  FullBSDQ.Formalizer.Core.RankGe2TwistPair\n     ALC25a_fullBSD_Q.lean:5627  FullBSDQ.Formalizer.Core.twist_hole\n     ALC25a_fullBSD_Q.lean:5638  FullBSDQ.Formalizer.Core.SixStatements\nwrote oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\alc25-gz-reduced\\tools\\sorry_dependency-native.json"
+    }
+  ],
+  "schema": "oracle.frontier-formalizer.residual-model-capsule.v1"
+}

@@ -1,0 +1,9 @@
+PAREN GATE OK ALC1x_fullBSD_Q.lean
+HOLE LINT OK ALC1x_fullBSD_Q.lean
+== ALC1x_fullBSD_Q errors=3 EXIT 1 holes: case Q2a_hp_symbol_then_manin case Q2a_rank0_padic_every_p case Q2a_rank1_padic_every_p case Q2a_rank1_twist_pair case Q2a_rank_ge2_padic_every_p case Q2a_rank_ge2_twist_pair case h1 
+ALC1x_fullBSD_Q.lean:5369:506: error: unsolved goals
+logs/ALC1x_fullBSD_Q.log: 3 errors, 6 named holes
+  ERROR ALC1x_fullBSD_Q.lean:6067:2: linarith failed to find a contradiction
+    case h1
+    f : Newform
+  holes: Q2a_hp_symbol_then_manin Q2a_rank0_padic_every_p Q2a_rank1_padic_every_p Q2a_rank1_twist_pair Q2a_rank_ge2_padic_every_p Q2a_rank_ge2_twist_pair

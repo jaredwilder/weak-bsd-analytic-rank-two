@@ -1,0 +1,53 @@
+{
+  "declared_dependencies": [
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "sha256": "e7798bdf7fe9f8d7c8774690e48187fc6d7157e2a6b364bbc76c42abc3285fab",
+      "statement": "\\label{def:period} $\\mathrm{symbol}_S f = F_f(S\\cdot i) - (F_f|S)(i)$, where $F_f$ is the Eichler primitive of $f$, with $F_f' = 2\\pi i f$ and $F_f \\to 0$ at $i\\infty$."
+    }
+  ],
+  "kind": "lemma",
+  "mathlib_grounding": [],
+  "node_id": "n004-lemma",
+  "output_contract": {
+    "declare": [
+      "assumptions_used",
+      "definitions_used",
+      "new_definitions_required",
+      "quantifier_scope",
+      "explanation"
+    ],
+    "must": [
+      "Bind every variable the source binds, with the same quantifier order.",
+      "Carry every hypothesis the source states, including standing assumptions.",
+      "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+      "Do not strengthen, weaken, or specialise the statement.",
+      "Return the proposition only. No proof, no tactic block."
+    ],
+    "want": "ONE Lean 4 proposition that means exactly this source statement"
+  },
+  "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+  "source_sha256": "e4d8e756b9bb5805399b96db7aef2f2fc38e9b1ea44dd963278057fcbe71ab3e",
+  "source_span": [
+    1406,
+    1672
+  ],
+  "source_statement": "\\label{lem:eichler} $2\\pi\\int_0^\\infty f(iy)\\,dy = \\mathrm{symbol}_S f$, a real number (Definition~\\ref{def:period}; the primitive vanishes at $i\\infty$ and its value at the cusp $0$ is $-\\mathrm{symbol}_S f$).",
+  "vocabulary": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "sha256": "0d0e384e4efd94e4d967e136a646bb1b30eef8d3f88fb8ce05f1ac3f0a0ccc27",
+      "statement": "\\label{ass:two} For $E/\\mathbb{Q}$ elliptic, OpenAI's RankCircuits.LT.modularity gives a level $N$ and a weight-$2$ cusp form $F$ on $\\Gamma_0(N)$ whose Atlas coefficients are the coefficients $a_n(E)$ of $L(E,s)$; OpenAI's ModularityTheorem.assembled gives a newform $f$ with $f.a\\,n = a_n(E)$ for every $n$.",
+      "term": "Two modularity outputs"
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "sha256": "e7798bdf7fe9f8d7c8774690e48187fc6d7157e2a6b364bbc76c42abc3285fab",
+      "statement": "\\label{def:period} $\\mathrm{symbol}_S f = F_f(S\\cdot i) - (F_f|S)(i)$, where $F_f$ is the Eichler primitive of $f$, with $F_f' = 2\\pi i f$ and $F_f \\to 0$ at $i\\infty$.",
+      "term": "Eichler period"
+    }
+  ]
+}
