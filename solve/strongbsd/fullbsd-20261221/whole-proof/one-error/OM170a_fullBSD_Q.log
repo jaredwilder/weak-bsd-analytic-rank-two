@@ -1,0 +1,2820 @@
+warning: belyi: repository '/root/oai/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/root/oai/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/root/oai/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/root/oai/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/root/oai/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/root/oai/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/root/oai/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/root/oai/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/root/oai/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/root/oai/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/root/oai/lean/.lake/packages/iut' has local changes
+warning: TauCeti: repository '/root/oai/lean/.lake/packages/TauCeti' has local changes
+OM170a_fullBSD_Q.lean:148:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:149:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:237:70: warning: `if_false` has been deprecated: Use `ite_false` instead
+OM170a_fullBSD_Q.lean:257:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:222:10: warning: This simp argument is unused:
+  hX2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:222:15: warning: This simp argument is unused:
+  hX2'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:299:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:300:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:301:13: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:299:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM170a_fullBSD_Q.lean:300:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM170a_fullBSD_Q.lean:299:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:300:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:301:13: warning: Unused tactic linter: `first
+| linarith
+| omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:347:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:382:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:428:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:425:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:446:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM170a_fullBSD_Q.lean:470:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:512:24: warning: This simp argument is unused:
+  n1.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:512:33: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:513:66: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n2, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:513:70: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:513:83: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:519:32: warning: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:519:52: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:571:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.FullBSDTower.naiveHeight_eq_mw`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:574:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.FullBSDTower.naiveHeight_zero`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:592:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.FullBSDTower.tate_step`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:693:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.FullBSDTower.neronTate_comm`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:765:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:798:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:799:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:798:15: warning: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [naiveHeight_eq_mw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:851:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.FullBSDTower.naiveHeight_nonneg`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:990:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:1043:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1044:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1043:6: warning: Unused tactic linter: `simp [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1044:6: warning: Unused tactic linter: `norm_num [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1056:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:1147:19: warning: This simp argument is unused:
+  Real.zero_rpow (by norm_num : (-(1 / 2) : ℝ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:1195:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:1310:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:1334:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:1338:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:1342:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:1476:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM170a_fullBSD_Q.lean:1481:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM170a_fullBSD_Q.lean:1528:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+OM170a_fullBSD_Q.lean:1581:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1581:46: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1593:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM170a_fullBSD_Q.lean:1601:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1601:45: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1618:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1619:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1620:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1625:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1626:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1627:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1618:8: warning: Unused tactic linter: `linear_combination -e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1619:8: warning: Unused tactic linter: `linear_combination e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1620:8: warning: Unused tactic linter: `linear_combination -e0 - W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1625:8: warning: Unused tactic linter: `linear_combination -e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1626:8: warning: Unused tactic linter: `linear_combination e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1627:8: warning: Unused tactic linter: `linear_combination -e2 - W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1687:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:1775:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1776:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1798:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1811:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1843:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1843:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1844:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1844:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1867:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1868:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1869:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:1738:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM170a_fullBSD_Q.lean:1775:8: warning: Unused tactic linter: `exact (mul_eq_zero.mp this).resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1776:8: warning: Unused tactic linter: `exact this.resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1798:12: warning: Unused tactic linter: `exact (mul_eq_zero.mp hvℓ).resolve_left h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1811:10: warning: Unused tactic linter: `first
+| done
+| ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1843:36: warning: Unused tactic linter: `exact absurd h1 h1'` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1843:58: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1844:43: warning: Unused tactic linter: `exact absurd ‹ℓ' 1 = 0› h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1844:72: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1867:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1868:12: warning: Unused tactic linter: `linear_combination (-(p' 0 ^ 2) * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:1869:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2 * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private.OM170a_fullBSD_Q.0.Q4aProof.nonsingular_of_line_on_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OM170a_fullBSD_Q.lean:1903:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+OM170a_fullBSD_Q.lean:1904:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:1913:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+OM170a_fullBSD_Q.lean:1914:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:1951:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:1991:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:1997:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:2003:45: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:2027:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:2037:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2039:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2037:6: warning: Unused tactic linter: `(simp only [wPoly, wGrad, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons];
+  rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2039:6: warning: Unused tactic linter: `simp [wPoly, wGrad]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2071:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2071:6: warning: Unused tactic linter: `(simp [dot3, cross3, negVec, WeierstrassCurve.Projective.addXYZ,
+    WeierstrassCurve.Projective.addY, WeierstrassCurve.Projective.negY, WeierstrassCurve.Projective.addX,
+    WeierstrassCurve.Projective.negAddY, WeierstrassCurve.Projective.addZ];
+  ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2113:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2113:36: warning: Unused tactic linter: `(simp [dot3, negVec]; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2140:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:2247:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2247:61: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2247:41: warning: Unused tactic linter: `simp [h0, h1, h2]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2247:61: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2307:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:2341:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2341:10: warning: Unused tactic linter: `linear_combination y 1 * h0 - y 0 * h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2479:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2480:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:2479:8: warning: Unused tactic linter: `(erw [WeierstrassCurve.map_Δ]; exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2480:8: warning: Unused tactic linter: `(simp only [WeierstrassCurve.Projective.map, WeierstrassCurve.map_Δ];
+  exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:2492:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2512:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.piPow_eq_range`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:2517:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:2515:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.piPow_mem_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:2530:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2549:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.isOpen_coset_piPow`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:2594:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2595:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2614:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.continuous_div_piPow`:
+  [IsDiscreteValuationRing R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:2642:48: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:2654:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:2664:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:2687:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:2690:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM170a_fullBSD_Q.lean:2636:19: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM170a_fullBSD_Q.lean:2743:53: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:2753:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:2766:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:2708:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.exists_primitive_rep`:
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:2834:0: warning: Definition `_private.OM170a_fullBSD_Q.0.Q4aProof.projTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+OM170a_fullBSD_Q.lean:2838:0: warning: Definition `_private.OM170a_fullBSD_Q.0.Q4aProof.intTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+OM170a_fullBSD_Q.lean:2865:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.toPtR_eq_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:2931:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2934:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2942:75: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:2968:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2969:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2977:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:2978:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3016:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3088:40: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM170a_fullBSD_Q.lean:3104:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3116:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM170a_fullBSD_Q.lean:3107:110: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:3114:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:3107:110: warning: Unused tactic linter: `exact hq` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:3114:16: warning: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:3147:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3148:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3135:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.continuous_shiftPts`:
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:3158:28: warning: This simp argument is unused:
+  f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shiftVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:3181:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3183:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM170a_fullBSD_Q.lean:3185:33: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM170a_fullBSD_Q.lean:3174:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.continuousAt_toPtK_of_formula`:
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:3202:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3203:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3212:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:3217:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:3244:0: warning: automatically included section variable(s) unused in theorem `_private.OM170a_fullBSD_Q.0.Q4aProof.toPtK_surjective`:
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM170a_fullBSD_Q.lean:3256:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3275:44: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:3286:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM170a_fullBSD_Q.lean:3314:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3342:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3353:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:3364:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3363:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3393:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3401:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:3495:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3498:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3522:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3541:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3543:22: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3584:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:3594:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:3606:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM170a_fullBSD_Q.lean:3687:12: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:3717:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3726:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3735:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3746:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3817:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:3843:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:3869:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:3869:17: warning: Unused tactic linter: `rw [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:4046:23: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:4046:23: warning: Unused tactic linter: `(change _ - _ • (0 : ℂ) = _; rw [smul_zero, sub_zero])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:4061:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4272:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:4272:6: warning: Unused tactic linter: `exact
+  IsUnit.of_mul_eq_one ((γ 0 0 : ℤ) : ZMod f.level) (by rw [mul_comm]; exact this)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:4286:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4288:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4290:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4317:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4344:42: warning: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [γ', Complex.conj_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:4344:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private.OM170a_fullBSD_Q.0.FullBSDQ.FullBSDQ.S5Period.re_ratio_rat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OM170a_fullBSD_Q.lean:4441:1973: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4441:9720: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4441:10358: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:4441:18384: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:4441:21007: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4441:22911: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4441:28527: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:4441:16100: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:4441:16109: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:4441:16137: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM170a_fullBSD_Q.lean:4441:16039: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM170a_fullBSD_Q.lean:4441:16100: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:4441:16109: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:4441:16137: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM170a_fullBSD_Q.lean:4448:53: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:4866:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4865:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4978:140: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4978:250: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:4978:434: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5024:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5026:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5028:12: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5069:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:5142:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:5178:853: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:2093: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:5178:4074: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:11821: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:12459: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:5178:20485: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:23108: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:25012: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:30628: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:36156: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:36294: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:36445: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:46091: error: unsolved goals
+case Q5_loop_real_period_rational
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝² : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ✝ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0' : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+hr0 : Module.finrank ℤ E.Point = 0
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hΩ :
+  2 *
+      ∫ (x : ℝ),
+        (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x ≠
+    0
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+h2p : ↑2 + 1 - ↑((LFunction E) 2) ≠ 0
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM : ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f.level
+hrelM :
+  ∀ (f_1 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f_1.level ∣ f.level →
+      (f_1.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f_1.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f_1.form
+hMD :
+  (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hne : f.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))
+hQ : ∀ (n : ℕ), ∃ q, f.a n = ↑q
+hL1 :
+  (L 1).re = ((∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))).re
+q : ℚ
+hq : f.a pM = ↑q
+this✝¹ : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.QGalois
+this✝ : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory
+this : OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory
+hbar : f.bar = f
+X : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hX1 : X ∈ CongruenceSubgroup.Gamma1 f.level
+hlinkX : (f.period X).re = 2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+⊢ ∃ qa1,
+    ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol X) ⇑f.form).re =
+      ↑qa1 *
+        (2 *
+          ∫ (x : ℝ),
+            (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+OM170a_fullBSD_Q.lean:5178:53426: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:5178:55407: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:63154: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:63792: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:5178:71818: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:74441: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:76345: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:81961: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:87489: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:87627: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:87778: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:97228: error: unsolved goals
+case Q5_loop_real_period_rational_2
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝² : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ✝ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0' : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+hr0 : Module.finrank ℤ E.Point = 0
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hΩ :
+  2 *
+      ∫ (x : ℝ),
+        (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x ≠
+    0
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+h2p : ↑2 + 1 - ↑((LFunction E) 2) ≠ 0
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM : ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f.level
+hrelM :
+  ∀ (f_1 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f_1.level ∣ f.level →
+      (f_1.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f_1.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f_1.form
+hMD :
+  (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hne : f.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))
+hQ : ∀ (n : ℕ), ∃ q, f.a n = ↑q
+hL1 :
+  (L 1).re = ((∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))).re
+q : ℚ
+hq : f.a pM = ↑q
+hlist :
+  ∀ (l : List (Matrix.SpecialLinearGroup (Fin 2) ℤ)),
+    (∀ g ∈ l, g ∈ CongruenceSubgroup.Gamma1 f.level) →
+      (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol l.prod) ⇑f.form =
+        (List.map (fun g => (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol g) ⇑f.form) l).sum
+hΔ : (List.map δM Finset.univ.toList).prod ∈ CongruenceSubgroup.Gamma1 f.level
+this✝¹ : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.QGalois
+this✝ : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory
+this : OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory
+hbar : f.bar = f
+hconjE : ∀ (z : ℂ), (starRingEnd ℂ) (f.eichler z) = f.bar.eichler (-(starRingEnd ℂ) z)
+hperconj :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.eichler (-(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I)) -
+      f.eichler ↑UpperHalfPlane.I
+hrefl :
+  -(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I) =
+    ↑((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) •
+        UpperHalfPlane.I)
+hconjP :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.period
+      (have this :=
+        ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+            -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+          ⋯⟩;
+      this)
+hε :
+  (have this :=
+      ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+          -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+        ⋯⟩;
+    this) ∈
+    CongruenceSubgroup.Gamma1 f.level
+hsum :
+  f.period (List.map δM Finset.univ.toList).prod +
+      f.period
+        (have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) =
+    f.period
+      ((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) *
+        (List.map δM Finset.univ.toList).prod)
+hlink :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).re =
+    2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+him :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).im =
+    0
+X : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hX1 : X ∈ CongruenceSubgroup.Gamma1 f.level
+hlinkX : (f.period X).re = 2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+⊢ ∃ qa1,
+    ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol X) ⇑f.form).re =
+      ↑qa1 *
+        (2 *
+          ∫ (x : ℝ),
+            (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+OM170a_fullBSD_Q.lean:5178:104499: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:5178:106480: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:114227: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:114865: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:5178:122891: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:125514: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:127418: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:133034: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:138562: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:138700: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:138851: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:148301: error: unsolved goals
+case Q5_loop_real_period_rational_3
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝² : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ✝ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0' : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+hr0 : Module.finrank ℤ E.Point = 0
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hΩ :
+  2 *
+      ∫ (x : ℝ),
+        (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x ≠
+    0
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+h2p : ↑2 + 1 - ↑((LFunction E) 2) ≠ 0
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM : ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f.level
+hrelM :
+  ∀ (f_1 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f_1.level ∣ f.level →
+      (f_1.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f_1.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f_1.form
+hMD :
+  (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hne : f.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))
+hQ : ∀ (n : ℕ), ∃ q, f.a n = ↑q
+hL1 :
+  (L 1).re = ((∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))).re
+q : ℚ
+hq : f.a pM = ↑q
+hlist :
+  ∀ (l : List (Matrix.SpecialLinearGroup (Fin 2) ℤ)),
+    (∀ g ∈ l, g ∈ CongruenceSubgroup.Gamma1 f.level) →
+      (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol l.prod) ⇑f.form =
+        (List.map (fun g => (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol g) ⇑f.form) l).sum
+hΔ : (List.map δM Finset.univ.toList).prod ∈ CongruenceSubgroup.Gamma1 f.level
+this✝¹ : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.QGalois
+this✝ : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory
+this : OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory
+hbar : f.bar = f
+hconjE : ∀ (z : ℂ), (starRingEnd ℂ) (f.eichler z) = f.bar.eichler (-(starRingEnd ℂ) z)
+hperconj :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.eichler (-(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I)) -
+      f.eichler ↑UpperHalfPlane.I
+hrefl :
+  -(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I) =
+    ↑((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) •
+        UpperHalfPlane.I)
+hconjP :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.period
+      (have this :=
+        ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+            -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+          ⋯⟩;
+      this)
+hε :
+  (have this :=
+      ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+          -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+        ⋯⟩;
+    this) ∈
+    CongruenceSubgroup.Gamma1 f.level
+hsum :
+  f.period (List.map δM Finset.univ.toList).prod +
+      f.period
+        (have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) =
+    f.period
+      ((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) *
+        (List.map δM Finset.univ.toList).prod)
+hlink :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).re =
+    2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+him :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).im =
+    0
+X : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hX1 : X ∈ CongruenceSubgroup.Gamma1 f.level
+hlinkX : (f.period X).re = 2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+⊢ ∃ qa1,
+    ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol X) ⇑f.form).re =
+      ↑qa1 *
+        (2 *
+          ∫ (x : ℝ),
+            (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+OM170a_fullBSD_Q.lean:5178:156196: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:156952: error: unsolved goals
+case Q2a_tM_unit_good_primes
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0' : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+hr0 : Module.finrank ℤ E.Point = 0
+tM : ℚ
+htM : (L 1).re = ↑tM * period E
+hqpos : 0 < q
+p : ℕ
+hp : Nat.Prime p
+this : Fact (Nat.Prime p)
+hsha : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hnum : ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct ≠ 0
+htam : ↑(toProjective E).tamagawaProduct ≠ 0
+hden : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2 ≠ 0
+hpd : ¬p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+h1 : ¬p ∣ Nat.card ↥E.tateShafarevich
+h2 : ¬p ∣ (toProjective E).tamagawaProduct
+h3 : ¬p ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+⊢ padicValRat p tM = 0
+OM170a_fullBSD_Q.lean:5178:156193: error: unsolved goals
+case Q2a_tM_bad_primes
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0' : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+hr0 : Module.finrank ℤ E.Point = 0
+tM : ℚ
+htM : (L 1).re = ↑tM * period E
+hqpos : 0 < q
+p : ℕ
+hp : Nat.Prime p
+this : Fact (Nat.Prime p)
+hsha : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hnum : ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct ≠ 0
+htam : ↑(toProjective E).tamagawaProduct ≠ 0
+hden : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2 ≠ 0
+hpd : p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+⊢ padicValRat p tM =
+    padicValRat p ↑(Nat.card ↥E.tateShafarevich) + padicValRat p ↑(toProjective E).tamagawaProduct -
+      ↑2 * padicValRat p ↑(Nat.card ↥(AddCommGroup.torsion E.Point))
+OM170a_fullBSD_Q.lean:5178:158142: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:159079: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:160267: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:5178:162248: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:169995: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:170633: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:5178:178659: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:181282: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:183186: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:188802: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:194330: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:194468: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:194619: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:204069: error: unsolved goals
+case Q5_loop_real_period_rational_4
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝² : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ✝ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hHoist1 :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑q✝ * period E * Affine.Point.regulator E
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hΩ :
+  2 *
+      ∫ (x : ℝ),
+        (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x ≠
+    0
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+h2p : ↑2 + 1 - ↑((LFunction E) 2) ≠ 0
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM : ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f.level
+hrelM :
+  ∀ (f_1 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f_1.level ∣ f.level →
+      (f_1.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f_1.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f_1.form
+hMD :
+  (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hne : f.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))
+hQ : ∀ (n : ℕ), ∃ q, f.a n = ↑q
+hL1 :
+  (L 1).re = ((∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))).re
+q : ℚ
+hq : f.a pM = ↑q
+hlist :
+  ∀ (l : List (Matrix.SpecialLinearGroup (Fin 2) ℤ)),
+    (∀ g ∈ l, g ∈ CongruenceSubgroup.Gamma1 f.level) →
+      (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol l.prod) ⇑f.form =
+        (List.map (fun g => (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol g) ⇑f.form) l).sum
+hΔ : (List.map δM Finset.univ.toList).prod ∈ CongruenceSubgroup.Gamma1 f.level
+this✝¹ : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.QGalois
+this✝ : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory
+this : OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory
+hbar : f.bar = f
+hconjE : ∀ (z : ℂ), (starRingEnd ℂ) (f.eichler z) = f.bar.eichler (-(starRingEnd ℂ) z)
+hperconj :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.eichler (-(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I)) -
+      f.eichler ↑UpperHalfPlane.I
+hrefl :
+  -(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I) =
+    ↑((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) •
+        UpperHalfPlane.I)
+hconjP :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.period
+      (have this :=
+        ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+            -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+          ⋯⟩;
+      this)
+hε :
+  (have this :=
+      ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+          -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+        ⋯⟩;
+    this) ∈
+    CongruenceSubgroup.Gamma1 f.level
+hsum :
+  f.period (List.map δM Finset.univ.toList).prod +
+      f.period
+        (have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) =
+    f.period
+      ((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) *
+        (List.map δM Finset.univ.toList).prod)
+hlink :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).re =
+    2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+him :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).im =
+    0
+X : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hX1 : X ∈ CongruenceSubgroup.Gamma1 f.level
+hlinkX : (f.period X).re = 2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+⊢ ∃ qa1,
+    ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol X) ⇑f.form).re =
+      ↑qa1 *
+        (2 *
+          ∫ (x : ℝ),
+            (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+OM170a_fullBSD_Q.lean:5178:211405: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:5178:213386: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:221133: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:221771: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:5178:229797: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:232420: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:234324: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:239940: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:245468: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:245606: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:245757: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:255207: error: unsolved goals
+case Q5_loop_real_period_rational_5
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝² : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ✝ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hHoist1 :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑q✝ * period E * Affine.Point.regulator E
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hΩ :
+  2 *
+      ∫ (x : ℝ),
+        (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x ≠
+    0
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+h2p : ↑2 + 1 - ↑((LFunction E) 2) ≠ 0
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM : ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f.level
+hrelM :
+  ∀ (f_1 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f_1.level ∣ f.level →
+      (f_1.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f_1.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f_1.form
+hMD :
+  (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hne : f.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))
+hQ : ∀ (n : ℕ), ∃ q, f.a n = ↑q
+hL1 :
+  (L 1).re = ((∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))).re
+q : ℚ
+hq : f.a pM = ↑q
+hlist :
+  ∀ (l : List (Matrix.SpecialLinearGroup (Fin 2) ℤ)),
+    (∀ g ∈ l, g ∈ CongruenceSubgroup.Gamma1 f.level) →
+      (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol l.prod) ⇑f.form =
+        (List.map (fun g => (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol g) ⇑f.form) l).sum
+hΔ : (List.map δM Finset.univ.toList).prod ∈ CongruenceSubgroup.Gamma1 f.level
+this✝¹ : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.QGalois
+this✝ : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory
+this : OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory
+hbar : f.bar = f
+hconjE : ∀ (z : ℂ), (starRingEnd ℂ) (f.eichler z) = f.bar.eichler (-(starRingEnd ℂ) z)
+hperconj :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.eichler (-(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I)) -
+      f.eichler ↑UpperHalfPlane.I
+hrefl :
+  -(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I) =
+    ↑((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) •
+        UpperHalfPlane.I)
+hconjP :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.period
+      (have this :=
+        ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+            -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+          ⋯⟩;
+      this)
+hε :
+  (have this :=
+      ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+          -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+        ⋯⟩;
+    this) ∈
+    CongruenceSubgroup.Gamma1 f.level
+hsum :
+  f.period (List.map δM Finset.univ.toList).prod +
+      f.period
+        (have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) =
+    f.period
+      ((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) *
+        (List.map δM Finset.univ.toList).prod)
+hlink :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).re =
+    2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+him :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).im =
+    0
+X : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hX1 : X ∈ CongruenceSubgroup.Gamma1 f.level
+hlinkX : (f.period X).re = 2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+⊢ ∃ qa1,
+    ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol X) ⇑f.form).re =
+      ↑qa1 *
+        (2 *
+          ∫ (x : ℝ),
+            (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+OM170a_fullBSD_Q.lean:5178:262478: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM170a_fullBSD_Q.lean:5178:264459: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:272206: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:272844: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:5178:280870: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:283493: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:285397: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:291013: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM170a_fullBSD_Q.lean:5178:296541: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:296679: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:296830: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5178:306280: error: unsolved goals
+case Q5_loop_real_period_rational_6
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this✝² : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ✝ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q✝ : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q✝
+hqdef :
+  q✝ =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hHoist1 :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑q✝ * period E * Affine.Point.regulator E
+hr0 : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg : Affine.Point.regulator E = 1
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hΩ :
+  2 *
+      ∫ (x : ℝ),
+        (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x ≠
+    0
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+h2p : ↑2 + 1 - ↑((LFunction E) 2) ≠ 0
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM : ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f.level
+hrelM :
+  ∀ (f_1 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f_1.level ∣ f.level →
+      (f_1.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f_1.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f_1.form
+hMD :
+  (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hne : f.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))
+hQ : ∀ (n : ℕ), ∃ q, f.a n = ↑q
+hL1 :
+  (L 1).re = ((∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form) / (f.a pM - (↑pM + 1))).re
+q : ℚ
+hq : f.a pM = ↑q
+hlist :
+  ∀ (l : List (Matrix.SpecialLinearGroup (Fin 2) ℤ)),
+    (∀ g ∈ l, g ∈ CongruenceSubgroup.Gamma1 f.level) →
+      (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol l.prod) ⇑f.form =
+        (List.map (fun g => (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol g) ⇑f.form) l).sum
+hΔ : (List.map δM Finset.univ.toList).prod ∈ CongruenceSubgroup.Gamma1 f.level
+this✝¹ : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.QGalois
+this✝ : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory
+this : OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory
+hbar : f.bar = f
+hconjE : ∀ (z : ℂ), (starRingEnd ℂ) (f.eichler z) = f.bar.eichler (-(starRingEnd ℂ) z)
+hperconj :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.eichler (-(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I)) -
+      f.eichler ↑UpperHalfPlane.I
+hrefl :
+  -(starRingEnd ℂ) ↑((List.map δM Finset.univ.toList).prod • UpperHalfPlane.I) =
+    ↑((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) •
+        UpperHalfPlane.I)
+hconjP :
+  (starRingEnd ℂ) (f.period (List.map δM Finset.univ.toList).prod) =
+    f.period
+      (have this :=
+        ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+            -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+          ⋯⟩;
+      this)
+hε :
+  (have this :=
+      ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+          -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+        ⋯⟩;
+    this) ∈
+    CongruenceSubgroup.Gamma1 f.level
+hsum :
+  f.period (List.map δM Finset.univ.toList).prod +
+      f.period
+        (have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) =
+    f.period
+      ((have this :=
+          ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+              -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+            ⋯⟩;
+        this) *
+        (List.map δM Finset.univ.toList).prod)
+hlink :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).re =
+    2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+him :
+  (f.period
+        ((have this :=
+            ⟨!![↑(List.map δM Finset.univ.toList).prod 0 0, -↑(List.map δM Finset.univ.toList).prod 0 1;
+                -↑(List.map δM Finset.univ.toList).prod 1 0, ↑(List.map δM Finset.univ.toList).prod 1 1],
+              ⋯⟩;
+          this) *
+          (List.map δM Finset.univ.toList).prod)).im =
+    0
+X : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hX1 : X ∈ CongruenceSubgroup.Gamma1 f.level
+hlinkX : (f.period X).re = 2 * ((L 1).re * (f.a pM - (↑pM + 1)).re)
+⊢ ∃ qa1,
+    ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol X) ⇑f.form).re =
+      ↑qa1 *
+        (2 *
+          ∫ (x : ℝ),
+            (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+OM170a_fullBSD_Q.lean:5178:68: error: unsolved goals
+case Q2a_bsd_posrank_value
+E : Affine ℚ
+inst✝ : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRpos : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+hreal : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hbig : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcontR : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hposR : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc_nonneg : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hc_ne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hc_im : (meromorphicTrailingCoeffAt L 1).im = 0
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hcpos : 0 < (meromorphicTrailingCoeffAt L 1).re
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRdef : R = q
+hqdef :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr0' : ¬Module.finrank ℤ E.Point = 0
+⊢ (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑q * period E * Affine.Point.regulator E
+OM170a_fullBSD_Q.lean:5190:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM170a_fullBSD_Q.lean:5199:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5208:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5217:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5229:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM170a_fullBSD_Q.lean:5002:16: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.conj_conj, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5002:35: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:37536: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:38344: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:88869: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:89677: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:139942: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:140750: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:195710: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:196518: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:246848: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:247656: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:297921: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:298729: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:314638: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:314700: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:314803: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:314915: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5178:315077: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5186:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im,
+    mul_zero, sub_zero] at hre
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5237:37: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, Complex.ofReal_one, Nat.cast_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5237:66: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM170a_fullBSD_Q.lean:5237:80: warning: This simp argument is unused:
+  inv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'_private.OM170a_fullBSD_Q.0.Q4aProof.add_eq_smul_of_not_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.OM170a_fullBSD_Q.0.Q4aProof.exists_isUnit_of_nonsingular_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.OM170a_fullBSD_Q.0.FullBSDQ.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+WALL 237 s
+EXIT 1

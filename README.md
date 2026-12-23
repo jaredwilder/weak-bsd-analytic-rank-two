@@ -26,6 +26,12 @@ That is [`COND55a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/
 | rank $\ge2$: the BSD ratio is rational | no proof in any source checked |
 | the $p$-part, for every prime | proved for many primes |
 
+In [`COND60a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND60a_fullBSD_Q.lean), which is CLEAN with the same four hypotheses, the theorem's assembly is two kernel-stated lemmas, carved by the Frontier Formalizer:
+- `carve_1`: the rank-0 formula;
+- `carve_2`: the formula at every rank $\ge1$.
+
+`fullBSD_Q` itself just chooses between them by rank.
+
 The version below rests on more basic inputs, and its kernel-checked derivation gives the rank-0 rationality from the period statement.
 
 The proof is [`COND53a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND53a_fullBSD_Q.lean), with its kernel log beside it. The kernel reports 0 errors and exactly four `sorry` warnings, one at each hypothesis, and `#print axioms FullBSDQ.fullBSD_Q` gives `[propext, sorryAx, Classical.choice, Quot.sound]`.
