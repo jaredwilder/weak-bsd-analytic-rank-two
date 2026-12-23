@@ -26,6 +26,9 @@ if [ "${OM_SKIP_GATE:-0}" != 1 ]; then
     # 12-22 /kbk process r1: 6 of 48 OM fires died on a hole applied as a function ("Function expected at ?h") and
     # 25 of 48 went into the trace-match lineage nothing consumes; graph/hole_lint.py (selftest 7/7) refuses both.
     if ! PYTHONUTF8=1 python graph/hole_lint.py "$f"; then echo "OM GATE REFUSED $f: hole lint"; continue; fi
+    # 12-23 /kbk process step 25: OM141c lost an idea to `have hP := by assumption; rw ...` (the by swallowed the rw).
+    # Warn (not refuse) on every swallowing `have ... := by` so the shot is repaired before its 130 s fire.
+    PYTHONUTF8=1 python graph/swallow_lint.py "$f" | sed 's/^/OM GATE WARN /' || true
     keep+=("$f")
   done
   [ ${#keep[@]} -eq 0 ] && { echo "OM GATE REFUSED: every file refused, nothing fired"; exit 3; }
