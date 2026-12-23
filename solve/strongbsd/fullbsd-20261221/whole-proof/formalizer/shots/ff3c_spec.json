@@ -1,0 +1,11 @@
+{
+ "replace": [
+  {
+   "old": " ?Q2a_ff_md_prime ",
+   "new": " (FullBSDQ.Formalizer.LatticeReal.md_prime_of_hasse f (E : WeierstrassCurve ℚ) hfa ?Q2a_ff_hasse_curve) ",
+   "count": 3
+  }
+ ],
+ "lemmas": "/-- The good prime of Manin's step (FF3c, 12-23): a prime `p > N` does not divide `N`, and `A = a_p(E)` by the\nmodularity coefficients; what is left is Hasse for `E` at the primes not dividing the level. -/\ntheorem md_prime_of_hasse (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (E : WeierstrassCurve ℚ)\n    (hfa : ∀ n, f.a n = E.LFunction n)\n    (h : ∀ p : ℕ, p.Prime → ¬ p ∣ f.level → 0 < (p : ℤ) + 1 - E.LFunction p) :\n    ∃ (p : ℕ) (A : ℤ), p.Prime ∧ ¬ p ∣ f.level ∧ f.a p = A ∧ 0 < (p : ℤ) + 1 - A := by\n  obtain ⟨p, hp1, hp⟩ := Nat.exists_infinite_primes (f.level + 1)\n  have hnd : ¬ p ∣ f.level := fun hd => by\n    have := Nat.le_of_dvd f.positive hd\n    omega\n  exact ⟨p, E.LFunction p, hp, hnd, hfa p, h p hp hnd⟩",
+ "note": "FF3c (kbk process r3): Q2a_ff_md_prime closed down to Hasse for E at p not dividing N (md_prime_of_hasse: p > N prime, A = a_p(E))"
+}

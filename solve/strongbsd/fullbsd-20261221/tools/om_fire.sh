@@ -59,3 +59,8 @@ for f in "$@"; do
   # holes against OM_BASE (a base log) when set; replaces the grep pipeline typed after ~40 fires (99 *_err.txt files)
   PYTHONUTF8=1 python graph/hole_diff.py logs/$s.log ${OM_BASE:+$OM_BASE} 2>/dev/null
 done
+# 12-23 /kbk process r1 (/solve 4 step 3): the hook judges the KERNEL line against the LAST file fired in the LAST
+# call; a hand-picked line from an earlier fire was refused (step 2 miss 1). Print the ready line for the last file.
+last=$(basename "${@: -1}"); last=${last%.lean}
+kl=$(grep -a -m1 -E ': error(\([^)]*\))?:' logs/$last.log | cut -c1-200)
+echo "KERNEL: ${kl:-CLEAN ($last)}" | tee logs/LAST_KERNEL.txt

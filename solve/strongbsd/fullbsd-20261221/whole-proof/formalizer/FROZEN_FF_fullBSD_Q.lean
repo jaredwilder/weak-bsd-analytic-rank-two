@@ -4,14 +4,13 @@ import OAI.NumberTheory.ShaFiniteness.Comparator
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 
 /-!
-# FROZEN 2026-12-22 (/solve "EXCLUSIVCELY USE THE FRONTIER FORMALIZER FOR THE FULL PROOF"):
-strong Birch and Swinnerton-Dyer over ℚ, every elliptic curve
+# FROZEN 2026-12-23: strong Birch and Swinnerton-Dyer over ℚ, every elliptic curve - Frontier Formalizer run
 
-MACHINE-GAP: python -m oracle.sequitur attack --name strongbsd --statement "<Lean>" -> the /solve freeze must be a file
-holding the frozen theorem verbatim with the ~120 lines of FormalConjectures definitions it depends on; the attack door
-takes a one-line statement and cannot carry them. This file is that freeze, copied from Frozen_fullBSD_Q.lean.
-
-Statement character-identical to the 12-11 and 12-21 freezes (`Frozen_fullBSD_Q.lean`, hash 5253e404f8a29b90):
+/solve "EXCLUSIVELY USE THE FRONTIER FORMALIZER FOR THE FULL PROOF" (operator, 2026-12-23).
+The full problem: the strong Birch and Swinnerton-Dyer conjecture for EVERY elliptic curve over ℚ - an L-function with
+meromorphic continuation whose order at s = 1 equals the Mordell-Weil rank, Sha finite, and the leading coefficient
+equal to Ω · Reg · |Sha| · ∏ c_p / (√|disc ℚ| · |E(ℚ)_tors|²).
+Statement character-identical to the 12-11 / 12-21 freeze (hook sha bba90fc249f71e7c):
 `theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E`.
 
 Environment: openai/math `lean/` (Lean v4.34.1, Mathlib d13f23b7).
@@ -23,7 +22,6 @@ Environment: openai/math `lean/` (Lean v4.34.1, Mathlib d13f23b7).
   EllipticCurve/{MinimalDiscriminant,GlobalPeriod,Regulator,Tamagawa}.lean, FormalConjectures/
   Millennium/BSD.lean).
 * `Module.Finite ℤ E.Point`: TauCeti's Mordell–Weil theorem `Affine.fg_point_of_numberField`.
-Every shot of this run is a whole proof of this theorem built only from Frontier Formalizer capsules.
 -/
 
 noncomputable section

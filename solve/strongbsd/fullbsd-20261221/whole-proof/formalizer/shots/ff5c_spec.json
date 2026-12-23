@@ -1,0 +1,21 @@
+{
+ "replace": [
+  {
+   "old": "(fun p _ => congrArg (padicValRat p) ?Q2a_ff_rank0_value)",
+   "new": "(FullBSDQ.Formalizer.LatticeReal.padic_of_support t q ?Q2a_ff_rank0_support)",
+   "count": 1
+  },
+  {
+   "old": "(fun p _ => congrArg (padicValRat p) ?Q2a_ff_rank1_value)",
+   "new": "(FullBSDQ.Formalizer.LatticeReal.padic_of_support t q ?Q2a_ff_rank1_support)",
+   "count": 1
+  },
+  {
+   "old": "(fun p _ => congrArg (padicValRat p) ?Q2a_ff_rank_ge2_value)",
+   "new": "(FullBSDQ.Formalizer.LatticeReal.padic_of_support t q ?Q2a_ff_rank_ge2_support)",
+   "count": 1
+  }
+ ],
+ "lemmas": "/-- The p-adic statement off its support (FF5c, 12-23): at a prime dividing none of `t.num, t.den, q.num, q.den`\nboth valuations are `0`, so equal valuations at every prime need only the finitely many primes of the support. -/\ntheorem padic_of_support (t q : ℚ)\n    (h : ∀ p : ℕ, p.Prime → p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den → padicValRat p t = padicValRat p q) :\n    ∀ p : ℕ, p.Prime → padicValRat p t = padicValRat p q := by\n  intro p hp\n  by_cases hd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den\n  · exact h p hp hd\n  · haveI : Fact p.Prime := ⟨hp⟩\n    have h1 : ¬ p ∣ t.num.natAbs := fun h => hd (Dvd.dvd.mul_right (Dvd.dvd.mul_right (Dvd.dvd.mul_right h _) _) _)\n    have h2 : ¬ p ∣ t.den := fun h => hd (Dvd.dvd.mul_right (Dvd.dvd.mul_right (Dvd.dvd.mul_left h _) _) _)\n    have h3 : ¬ p ∣ q.num.natAbs := fun h => hd (Dvd.dvd.mul_right (Dvd.dvd.mul_left h _) _)\n    have h4 : ¬ p ∣ q.den := fun h => hd (Dvd.dvd.mul_left h _)\n    rw [padicValRat, padicValRat, padicValInt.eq_zero_of_not_dvd (by rwa [Int.ofNat_dvd_left]),\n      padicValNat.eq_zero_of_not_dvd h2, padicValInt.eq_zero_of_not_dvd (by rwa [Int.ofNat_dvd_left]),\n      padicValNat.eq_zero_of_not_dvd h4]",
+ "note": "FF5c (the shot at the value gap): every p-adic statement reduced to the finitely many primes dividing t.num t.den q.num q.den (padic_of_support)"
+}
