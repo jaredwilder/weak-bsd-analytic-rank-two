@@ -1,0 +1,170 @@
+{
+  "campaign_id": "formalize-8681b9d5284a",
+  "created_at": "2026-12-23T01:00:01Z",
+  "discovery": {
+    "candidates": [],
+    "frozen_answer": null,
+    "status": "NOT_REQUIRED"
+  },
+  "final_receipt": null,
+  "kbk_promotions": [],
+  "nodes": {
+    "n003-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T01:00:01Z",
+      "deps": [],
+      "id": "n003-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1772,
+          "graph_node": "n003-theorem",
+          "kind": "source-node",
+          "sha256": "3fedfbf60c3bf691633ceab2eeee88bf5f48ec42c6ba3a56ded36e6170f2bc8f",
+          "start": 1544
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{thm:es} Under Assumption~\\ref{ass:mod}, $\\Lambda_f$ is a lattice and $\\mathbb{C}/\\Lambda_f = E_f(\\mathbb{C})$ for an elliptic curve $E_f/\\mathbb{Q}$ with $L(E_f,s) = L(f,s)$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-23T01:00:01Z"
+    },
+    "n004-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T01:00:01Z",
+      "deps": [],
+      "id": "n004-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1938,
+          "graph_node": "n004-theorem",
+          "kind": "source-node",
+          "sha256": "b391a15ebb7a638aa07e7f0f815eb6303770b3ab3f515e0880a27b221d6f723b",
+          "start": 1774
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{thm:faltings} Two elliptic curves over $\\mathbb{Q}$ with the same $L$-function are isogenous over $\\mathbb{Q}$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-23T01:00:01Z"
+    },
+    "n005-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T01:00:01Z",
+      "deps": [
+        "n003-theorem",
+        "n004-theorem"
+      ],
+      "id": "n005-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2126,
+          "graph_node": "n005-lemma",
+          "kind": "source-node",
+          "sha256": "8bda8e2b5e8d986092d3e0c8de681f49597d2830cf65c7a23cd84b8fbd27dcc4",
+          "start": 1940
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{lem:maninc} Under Theorems~\\ref{thm:es} and~\\ref{thm:faltings} there is $c \\in \\mathbb{Q}^\\times$ with $c\\,\\Lambda_f \\subseteq \\Lambda_E$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T01:00:01Z"
+    },
+    "n007-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T01:00:01Z",
+      "deps": [],
+      "id": "n007-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2707,
+          "graph_node": "n007-lemma",
+          "kind": "source-node",
+          "sha256": "ce90473e0c6fe040093edd3b930a338182c460dafaa876af33f32b569baed2eb",
+          "start": 2375
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:real} If $\\Lambda = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ with $\\omega_1 \\in \\mathbb{R}$, $\\operatorname{Im}\\omega_2 \\neq 0$, and $\\overline{\\omega_2} \\in \\Lambda$, then $\\operatorname{Re}\\lambda \\in \\tfrac{\\omega_1}{2}\\mathbb{Z}$ for every $\\lambda \\in \\Lambda$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T01:00:01Z"
+    },
+    "n008-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T01:00:01Z",
+      "deps": [
+        "n005-lemma",
+        "n007-lemma"
+      ],
+      "id": "n008-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2987,
+          "graph_node": "n008-theorem",
+          "kind": "source-node",
+          "sha256": "faed432dd298d4b3f89a9c4b351e0ecd2c1b86b06ae0de236b3538552bb45147",
+          "start": 2709
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{thm:hcmp} Under Assumption~\\ref{ass:mod}, Lemma~\\ref{lem:maninc} and Lemma~\\ref{lem:real}, there is $r \\in \\mathbb{Q}$ with $\\operatorname{Re}\\{\\delta\\}_f \\in r\\,\\Omega_E\\,\\mathbb{Z}$ for every $\\delta \\in \\Gamma_0(N)$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-23T01:00:01Z"
+    }
+  },
+  "problem": {
+    "authority_target": "FULL_FORMALIZATION",
+    "hard_mode": false,
+    "research_policy": {
+      "clean_room": false,
+      "knowledge_cutoff": null,
+      "rule": "Task-specific prior solutions may be consulted if provenance is recorded"
+    },
+    "sources": [],
+    "statement": "Faithfully formalize 5 target(s) from param-inclusion-source.tex",
+    "statement_sha256": "2d81c3314cb1579406e5bf459065e3d235f6a1324956082eeddfd494a9fcb778"
+  },
+  "root_node": null,
+  "schema": "oracle.frontier-formalizer.v1",
+  "semantic_court": {
+    "accepted_at": null,
+    "accepted_candidate": null,
+    "candidates": {},
+    "min_reviews": 2
+  },
+  "updated_at": "2026-12-23T01:00:01Z"
+}

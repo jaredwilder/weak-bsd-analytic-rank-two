@@ -1,0 +1,258 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py",
+    "--search",
+    "\\label{ass:two} For $E/\\mathbb{Q}$ elliptic, OpenAI's RankCircuits.LT.modularity gives a level $N$ and a weight-$2$ cusp form $F$ on $\\Gamma_0(N)$ whose Atlas coefficients are the coefficients $a_n(E)$ of $L(E,s)$; OpenAI's ModularityTheorem.assembled gives a newform $f$ with $f.a\\,n = a_n(E)$ for every $n$. \\label{def:period} $\\mathrm{symbol}_S f = F_f(S\\cdot i) - (F_f|S)(i)$, where $F_f$ is the Eichler primitive of $f$, with $F_f' = 2\\pi i f$ and $F_f \\to 0$ at $i\\infty$. \\label{lem:same} $F(z) = f(z)$ for every $z$ in the upper half-plane: both are $q$-series $\\sum_{n\\ge1} a_n(E) q^n$ with the same coefficients (Assumption~\\ref{ass:two}), and a $q$-series determines its function. \\label{lem:subst} $\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx = 2\\pi\\int_0^\\infty F(iy)\\,dy$, by $y = x/\\sqrt N$. \\label{lem:eichler} $2\\pi\\int_0^\\infty f(iy)\\,dy = \\mathrm{symbol}_S f$, a real number (Definition~\\ref{def:period}; the primitive vanishes at $i\\infty$ and its value at the cusp $0$ is $-\\mathrm{symbol}_S f$). \\label{thm:compare} $\\mathrm{Re}\\left(\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx\\right) = \\mathrm{Re}(\\mathrm{symbol}_S f)$. By Lemma~\\ref{lem:subst} the left side i",
+    "--limit",
+    "12",
+    "--json"
+  ],
+  "output_tail": "  \"kind\": \"theorem\",\n  \"file\": \"oracle/evidence/formalizer-sources/erdos/erdos-604.lean\",\n  \"line\": 137,\n  \"statement\": \"maxPinnedDistances ({p, q} : Finset Plane) = 2\",\n  \"normalised\": \"(DecidableEq Plane) (?v0 ?v1 : Plane) (?v2 : ?v0 ≠ ?v1) : maxPinnedDistances ((?v0, ?v1) : Finset Plane) = 2\",\n  \"importsNeeded\": [\n   \"Mathlib.Analysis.InnerProductSpace.PiL2\",\n   \"Mathlib.Analysis.SpecialFunctions.Pow.Real\",\n   \"Mathlib.Analysis.SpecialFunctions.Log.Basic\",\n   \"Mathlib.Analysis.SpecialFunctions.Sqrt\",\n   \"Mathlib.Analysis.Complex.ExponentialBounds\",\n   \"Mathlib.Order.Filter.AtTopBot.Basic\",\n   \"Mathlib.Data.Set.Card\"\n  ],\n  \"axioms\": null,\n  \"axiomStatus\": \"unchecked\"\n }\n]",
+  "parsed": [
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-161.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "kind": "theorem",
+      "line": 482,
+      "name": "Erdos161.G_of_ne_zero",
+      "normalised": "(?v0 ?v1 : ℕ) (α : ℝ) (?v2 : α ≠ 0) : G ?v0 ?v1 α = F ?v0 ?v1 α",
+      "queryCoverage": 0.0076,
+      "score": 0.0038,
+      "statement": "G t n α = F t n α"
+    },
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-466.lean",
+      "importsNeeded": [
+        "Mathlib.Algebra.Order.Round",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "kind": "theorem",
+      "line": 172,
+      "name": "Erdos466.sarkozy_lower_bound",
+      "normalised": ": ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ᶠ ?v0 : ℝ in ?v1, ?v0 ^ ((1 : ℝ) / 2 - δ ^ ((1 : ℝ) / 7)) < (N ?v0 δ : ℝ)",
+      "queryCoverage": 0.0098,
+      "score": 0.0037,
+      "statement": "∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ᶠ X : ℝ in atTop, X ^ ((1 : ℝ) / 2 - δ ^ ((1 : ℝ) / 7)) < (N X δ : ℝ)"
+    },
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-444.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "theorem",
+      "line": 82,
+      "name": "Erdos444.erdos_444_limsup",
+      "normalised": "(?v0 : Set ℕ) (?v1 : ?v0.Infinite) (?v2 : ℕ) : limsup (fun ?v3 : ℕ => (((?v4 ?v0 ?v3 : ℝ) / (S ?v0 ?v3) ^ ?v2 : ℝ) : EReal)) atTop = ⊤",
+      "queryCoverage": 0.0084,
+      "score": 0.0035,
+      "statement": "limsup (fun x : ℕ => (((maxD A x : ℝ) / (S A x) ^ k : ℝ) : EReal)) atTop = ⊤"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-1191.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt"
+      ],
+      "kind": "theorem",
+      "line": 267,
+      "name": "Erdos1191.question1_iff_isNullWeight",
+      "normalised": ": Question1 ↔ IsNullWeightForAllSidon (fun ?v0 => Real.log ?v0 ^ (1 / 2 : ℝ))",
+      "queryCoverage": 0.0083,
+      "score": 0.0034,
+      "statement": "Question1 ↔ IsNullWeightForAllSidon (fun x => Real.log x ^ (1 / 2 : ℝ))"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-161.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "kind": "def",
+      "line": 616,
+      "name": "Erdos161.iterLog",
+      "normalised": ": ℕ → ℕ → ℕ | 0, n => n | (k + 1), n => Nat.log 2 (iterLog k n)",
+      "queryCoverage": 0.0073,
+      "score": 0.0032,
+      "statement": "ℕ → ℕ → ℕ | 0, n => n | (k + 1), n => Nat.log 2 (iterLog k n)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-161.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "kind": "theorem",
+      "line": 313,
+      "name": "Erdos161.F_zero",
+      "normalised": "(?v0 ?v1 : ℕ) : F ?v0 ?v1 0 = 0",
+      "queryCoverage": 0.0049,
+      "score": 0.0032,
+      "statement": "F t n 0 = 0"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-466.lean",
+      "importsNeeded": [
+        "Mathlib.Algebra.Order.Round",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "kind": "theorem",
+      "line": 281,
+      "name": "Erdos466.card_le_N_of_isAdmissible",
+      "normalised": "(X δ : ℝ) (hδ : 0 < δ) (?v0 : Finset Plane) (?v1 : IsAdmissible X δ ?v0) : ?v0.card ≤ N X δ",
+      "queryCoverage": 0.0074,
+      "score": 0.0031,
+      "statement": "S.card ≤ N X δ"
+    },
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-466.lean",
+      "importsNeeded": [
+        "Mathlib.Algebra.Order.Round",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "kind": "theorem",
+      "line": 156,
+      "name": "Erdos466.graham_lower_bound",
+      "normalised": ": ∀ᶠ ?v0 : ℝ in ?v1, Real.log ?v0 / 10 < (N ?v0 (1 / 10) : ℝ)",
+      "queryCoverage": 0.0066,
+      "score": 0.0031,
+      "statement": "∀ᶠ X : ℝ in atTop, Real.log X / 10 < (N X (1 / 10) : ℝ)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/container-lemma-B-proof-partial.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "lemma",
+      "line": 116,
+      "name": "ContainerB.sum_fibers",
+      "normalised": "(?v0 : Type) (Fintype ?v0) (DecidableEq ?v0) (?v1 : Finset ?v0 → ℝ) (?v2 : Finset (Finset ?v0)) (?v3 : Finset ?v0) (?v4 : Finset (Finset ?v0)) : ∑ Y ∈ ?v4, (∑ ?v5 ∈ ?v2.filter (fun ?v5 => ?v5 \\ ?v3 = Y), ?v1 ?v5) = ∑ ?v5 ∈ ?v2.filter (fun ?v5 => ?v5 \\ ?v3 ∈ ?v4), ?v1 ?v5",
+      "queryCoverage": 0.0077,
+      "score": 0.003,
+      "statement": "∑ Y ∈ S, (∑ e ∈ Hp.filter (fun e => e \\ F = Y), nu e) = ∑ e ∈ Hp.filter (fun e => e \\ F ∈ S), nu e"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-444.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "theorem",
+      "line": 107,
+      "name": "Erdos444.S_one",
+      "normalised": "(?v0 : Set ℕ) : S ?v0 1 = 0",
+      "queryCoverage": 0.0053,
+      "score": 0.003,
+      "statement": "S A 1 = 0"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-161.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "kind": "theorem",
+      "line": 537,
+      "name": "Erdos161.not_sameOrder_F_zero",
+      "normalised": "(?v0 : ℕ) (α : ℝ) (hα : 0 < α) : ¬ SameOrder (fun ?v1 => F ?v0 ?v1 0) (fun ?v1 => F ?v0 ?v1 α)",
+      "queryCoverage": 0.0069,
+      "score": 0.003,
+      "statement": "¬ SameOrder (fun n => F t n 0) (fun n => F t n α)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-604.lean",
+      "importsNeeded": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Data.Set.Card"
+      ],
+      "kind": "theorem",
+      "line": 137,
+      "name": "Erdos604.maxPinnedDistances_pair",
+      "normalised": "(DecidableEq Plane) (?v0 ?v1 : Plane) (?v2 : ?v0 ≠ ?v1) : maxPinnedDistances ((?v0, ?v1) : Finset Plane) = 2",
+      "queryCoverage": 0.0063,
+      "score": 0.003,
+      "statement": "maxPinnedDistances ({p, q} : Finset Plane) = 2"
+    }
+  ],
+  "purpose": "retrieve verified lemma candidates",
+  "returncode": 0,
+  "role": "harvest and rank reusable verified lemmas",
+  "seconds": 0.176,
+  "stage": "retrieve",
+  "status": "PASS",
+  "tool": "lemma_library.py"
+}

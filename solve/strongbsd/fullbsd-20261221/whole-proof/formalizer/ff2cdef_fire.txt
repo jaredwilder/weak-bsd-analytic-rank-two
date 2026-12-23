@@ -1,0 +1,28 @@
+== FF2c_fullBSD_Q errors=2 EXIT 1 holes: case Q2a_ff_maninc_param case Q2a_ff_rank1_rational case Q2a_rank0_padic_every_p case Q2a_rank1_padic_every_p case Q2a_rank_ge2_padic_every_p case Q2a_rank_ge2_twist_pair 
+FF2c_fullBSD_Q.lean:4734:506: error: unsolved goals
+logs/FF2c_fullBSD_Q.log: 2 errors, 6 named holes
+  only unsolved goals (first: FF2c_fullBSD_Q.lean:4734:506)
+  holes: Q2a_ff_maninc_param Q2a_ff_rank1_rational Q2a_rank0_padic_every_p Q2a_rank1_padic_every_p Q2a_rank_ge2_padic_every_p Q2a_rank_ge2_twist_pair
+== FF2d_fullBSD_Q errors=2 EXIT 1 holes: case Q2a_ff_maninc_param case Q2a_ff_rank_ge2_rational case Q2a_rank0_padic_every_p case Q2a_rank1_padic_every_p case Q2a_rank1_twist_pair case Q2a_rank_ge2_padic_every_p 
+FF2d_fullBSD_Q.lean:4734:506: error: unsolved goals
+logs/FF2d_fullBSD_Q.log: 2 errors, 6 named holes
+  only unsolved goals (first: FF2d_fullBSD_Q.lean:4734:506)
+  holes: Q2a_ff_maninc_param Q2a_ff_rank_ge2_rational Q2a_rank0_padic_every_p Q2a_rank1_padic_every_p Q2a_rank1_twist_pair Q2a_rank_ge2_padic_every_p
+== FF2e_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_ff_period_ne case Q2a_ff_rank1_rational case Q2a_ff_rank_ge2_rational case Q2a_ff_rect case Q2a_rank0_padic_every_p case Q2a_rank1_padic_every_p case Q2a_rank_ge2_padic_every_p 
+FF2e_fullBSD_Q.lean:4740:2122: error: don't know how to synthesize placeholder for argument `left`
+logs/FF2e_fullBSD_Q.log: 6 errors, 7 named holes
+  ERROR FF2e_fullBSD_Q.lean:4740:2122: don't know how to synthesize placeholder for argument `left`
+    context:
+    case Q2a_ff_period_ne
+  ERROR FF2e_fullBSD_Q.lean:4740:3422: synthetic hole has already been defined with an incompatible local context
+    FF2e_fullBSD_Q.lean:4740:4657: error: synthetic hole has already been defined with an incompatible local context
+    FF2e_fullBSD_Q.lean:4740:506: error: unsolved goals
+  ERROR FF2e_fullBSD_Q.lean:4740:4657: synthetic hole has already been defined with an incompatible local context
+    FF2e_fullBSD_Q.lean:4740:506: error: unsolved goals
+    case Q2a_rank0_padic_every_p
+  holes: Q2a_ff_period_ne Q2a_ff_rank1_rational Q2a_ff_rank_ge2_rational Q2a_ff_rect Q2a_rank0_padic_every_p Q2a_rank1_padic_every_p Q2a_rank_ge2_padic_every_p
+== FF2f_fullBSD_Q errors=2 EXIT 1 holes: case Q2a_ff_maninc_param case Q2a_ff_rank0_value case Q2a_ff_rank1_rational case Q2a_ff_rank1_value case Q2a_ff_rank_ge2_rational case Q2a_ff_rank_ge2_value 
+FF2f_fullBSD_Q.lean:4740:506: error: unsolved goals
+logs/FF2f_fullBSD_Q.log: 2 errors, 6 named holes
+  only unsolved goals (first: FF2f_fullBSD_Q.lean:4740:506)
+  holes: Q2a_ff_maninc_param Q2a_ff_rank0_value Q2a_ff_rank1_rational Q2a_ff_rank1_value Q2a_ff_rank_ge2_rational Q2a_ff_rank_ge2_value

@@ -1,0 +1,127 @@
+{
+ "declared_dependencies": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "cc3e109c930576682d4320bb4bcfab7227f9c1f916d97596afd892e141b9af1e",
+   "statement": "\\label{ass:mod} Every elliptic curve over $\\mathbb{Q}$ and every quadratic twist of it is modular (OpenAI, ModularityTheorem.assembled)."
+  },
+  {
+   "id": "n002-proposition",
+   "kind": "proposition",
+   "sha256": "c72b1c90c1a9276ef359c5172bd2f3be3d2480cc2e2336d701bb06970de58f58",
+   "statement": "\\label{prop:bfh} If $E$ has analytic rank $1$, there is $D$ as in Definition~\\ref{def:twist} satisfying the Heegner hypothesis with $L(E^D,1)\\neq0$ (Bump--Friedberg--Hoffstein; Murty--Murty)."
+  }
+ ],
+ "kind": "lemma",
+ "mathlib_grounding": [
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SESUpgrade.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SelmerBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Sieve.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SystemExists.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Wild.SliceBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.WildBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.Supersing.CurveFacts.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.CurvePackages.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.EllipticTrace.assembled",
+  "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Differential.0.OAI.NumberTheory.Transcendence.MixedTate.Elliptic.CurveModel.exists_global",
+  "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Differential.0.OAI.NumberTheory.Transcendence.MixedTate.Elliptic.CurveModel.exists_rep",
+  "OAI.NumberTheory.Transcendence.MixedTate.DAK.TwistCancel.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Extraction.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Integrality.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.EichlerTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRank.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RankCore.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.MZVOverOne.assembled",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.WeakMod.twist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.LevelOneTwist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.GoodEigen.twist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Recurs.twist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.LevelOneTwist.assemblyStep",
+  "OAI.NumberTheory.Transcendence.Curves.FreeCurve.assembled",
+  "OAI.NumberTheory.Transcendence.Curves.CurveComponents.assembled",
+  "OAI.NumberTheory.Transcendence.Curves.CurveCoord.assembled",
+  "OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled",
+  "OAI.NumberTheory.Transcendence.Curves.CurvePathGeneration.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.AdelicBoxTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.ListsCore.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodLists.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRealLaw.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiHeadline.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiPeriod.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiTranscendental.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealCore.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.ArcPrimitivesGenerate.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Boost.Results.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Bridge.KeyFromBridge.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Bridge.KeyFromSwap.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Bridge.SwapToBridge.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.FrameTransfer.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.GateKeyFromArm.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.GeometryResults.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IQReal.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IntegerEquivalence.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IntegerTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IntegralBoxTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.JetEstimate.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Loop.ArcLeGate.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.PolygonTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.ProjectiveTheorem.assembled"
+ ],
+ "node_id": "n003-lemma",
+ "output_contract": {
+  "declare": [
+   "assumptions_used",
+   "definitions_used",
+   "new_definitions_required",
+   "quantifier_scope",
+   "explanation"
+  ],
+  "must": [
+   "Bind every variable the source binds, with the same quantifier order.",
+   "Carry every hypothesis the source states, including standing assumptions.",
+   "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+   "Do not strengthen, weaken, or specialise the statement.",
+   "Return the proposition only. No proof, no tactic block."
+  ],
+  "want": "ONE Lean 4 proposition that means exactly this source statement"
+ },
+ "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+ "source_sha256": "b024580ec9c106c92644c2e37c1b3185355e85736b4c7d7e091944492935c54e",
+ "source_span": [
+  1187,
+  1395
+ ],
+ "source_statement": "\\label{lem:twistmd} For $D$ from Proposition~\\ref{prop:bfh}, $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ (Manin--Drinfeld for $E^D$ under Assumption~\\ref{ass:mod}).",
+ "vocabulary": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "cc3e109c930576682d4320bb4bcfab7227f9c1f916d97596afd892e141b9af1e",
+   "statement": "\\label{ass:mod} Every elliptic curve over $\\mathbb{Q}$ and every quadratic twist of it is modular (OpenAI, ModularityTheorem.assembled).",
+   "term": "Modularity"
+  },
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "2089ea0dda96b947cb99e562dac3e756b56a4caa041ae342727d4c1370daf583",
+   "statement": "\\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$.",
+   "term": "Twist and its field"
+  }
+ ],
+ "offense_ground": {
+  "cited": [
+   "ModularityTheorem.assembled"
+  ],
+  "neighbourhood": 2653,
+  "k": 60
+ }
+}

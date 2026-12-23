@@ -1,0 +1,53 @@
+{
+  "declared_dependencies": [],
+  "kind": "theorem",
+  "mathlib_grounding": [],
+  "node_id": "n004-theorem",
+  "output_contract": {
+    "declare": [
+      "assumptions_used",
+      "definitions_used",
+      "new_definitions_required",
+      "quantifier_scope",
+      "explanation"
+    ],
+    "must": [
+      "Bind every variable the source binds, with the same quantifier order.",
+      "Carry every hypothesis the source states, including standing assumptions.",
+      "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+      "Do not strengthen, weaken, or specialise the statement.",
+      "Return the proposition only. No proof, no tactic block."
+    ],
+    "want": "ONE Lean 4 proposition that means exactly this source statement"
+  },
+  "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+  "source_sha256": "b391a15ebb7a638aa07e7f0f815eb6303770b3ab3f515e0880a27b221d6f723b",
+  "source_span": [
+    1774,
+    1938
+  ],
+  "source_statement": "\\label{thm:faltings} Two elliptic curves over $\\mathbb{Q}$ with the same $L$-function are isogenous over $\\mathbb{Q}$.",
+  "vocabulary": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "sha256": "c7d42cf26b184453db543af854028114960b7772edb92458a80bea804947f51e",
+      "statement": "\\label{ass:mod} For every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \\in S_2(\\Gamma_0(N))$ with trivial character and $a_n(f) = a_n(E) \\in \\mathbb{Z}$, and $L(E,1) = \\{0,i\\infty\\}_f$ (OpenAI ModularityTheorem.assembled; PeriodLink.period_link_of_curve, ALC1z5).",
+      "term": "Modularity"
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "sha256": "c518a05d83ba88195f606bc4b74906722b99e53d09fe58866e4232c04e1f0e1a",
+      "statement": "\\label{def:lambdaf} $\\Lambda_f = \\{ 2\\pi i \\int_{\\alpha}^{\\gamma\\alpha} f(z)\\,dz : \\gamma \\in \\Gamma_0(N) \\}$.",
+      "term": "Period lattice of f"
+    },
+    {
+      "id": "n002-definition",
+      "kind": "definition",
+      "sha256": "776ac600474e8704a35db4180b0c2776c2476b7b45f80395a787789d8a399aaa",
+      "statement": "\\label{def:lambdae} $\\Lambda_E = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ for a Neron differential, with $\\omega_1 > 0$ the least positive real period and $\\operatorname{Im}\\omega_2 \\neq 0$, and $\\Omega_E = \\omega_1 \\cdot \\#E(\\mathbb{R})^{0}$-components.",
+      "term": "Period lattice of E"
+    }
+  ]
+}

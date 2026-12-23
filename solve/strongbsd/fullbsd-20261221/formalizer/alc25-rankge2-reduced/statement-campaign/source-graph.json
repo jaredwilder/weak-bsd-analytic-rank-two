@@ -1,0 +1,161 @@
+{
+  "edges": [
+    {
+      "from": "n003-lemma",
+      "to": "n000-assumption",
+      "token": "ass:mod",
+      "via": "label"
+    },
+    {
+      "from": "n004-proposition",
+      "to": "n001-definition",
+      "token": "def:prod",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n004-proposition",
+      "token": "prop:tht",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n002-lemma",
+      "token": "lem:trail",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n003-lemma",
+      "token": "lem:twistmd",
+      "via": "label"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n005-theorem",
+      "token": "proof follows statement",
+      "via": "adjacency"
+    }
+  ],
+  "environments": {},
+  "nodes": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "label": "ass:mod",
+      "name": "Modularity",
+      "number": null,
+      "provenance": {
+        "bytes": 149,
+        "end": 676,
+        "sha256": "72bcc31a07bd1a42aa79ad5658b134217a44043bf2195b2cd6adcd500710f5d0",
+        "start": 527
+      },
+      "statement": "\\label{ass:mod} $E$ and every quadratic twist $E^D$ are modular (OpenAI, ModularityTheorem.assembled)."
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "label": "def:prod",
+      "name": "Twisted product",
+      "number": null,
+      "provenance": {
+        "bytes": 179,
+        "end": 857,
+        "sha256": "17cc0a86bc6e30d3ca268a799a3fb82a6caf2cc32ad6f8e89ca9c326b8ddd96b",
+        "start": 678
+      },
+      "statement": "\\label{def:prod} For a fundamental discriminant $D$ prime to $N$, $L(E/K,s) = L(E,s)\\,L(E^D,s)$ with $K = \\mathbb{Q}(\\sqrt D)$."
+    },
+    {
+      "id": "n002-lemma",
+      "kind": "lemma",
+      "label": "lem:trail",
+      "name": "Trailing coefficient of the product",
+      "number": null,
+      "provenance": {
+        "bytes": 269,
+        "end": 1128,
+        "sha256": "f3b89afd6c8c8292b7afdf45a1702e09e886cd60ff0fc8c35dde09c2c570d014",
+        "start": 859
+      },
+      "statement": "\\label{lem:trail} If $L(E,s)$ has order $r$ at $s=1$ and $L(E^D,1)\\neq0$, the trailing coefficient of $L(E/K,s)$ at $s=1$ is $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1)$, and it is nonzero (campaign pieces r46, r47)."
+    },
+    {
+      "id": "n003-lemma",
+      "kind": "lemma",
+      "label": "lem:twistmd",
+      "name": "Twist rationality",
+      "number": null,
+      "provenance": {
+        "bytes": 183,
+        "end": 1313,
+        "sha256": "1a0c85914a36754e2427da37f22a2dcb66459f1bbb7f51885f6b852371ac0e6f",
+        "start": 1130
+      },
+      "statement": "\\label{lem:twistmd} $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ when $L(E^D,1)\\neq0$ (Manin--Drinfeld for $E^D$, Assumption~\\ref{ass:mod})."
+    },
+    {
+      "id": "n004-proposition",
+      "kind": "proposition",
+      "label": "prop:tht",
+      "name": "Twisted height identity",
+      "number": null,
+      "provenance": {
+        "bytes": 288,
+        "end": 1603,
+        "sha256": "aed2026630a3ef6abbbf77e9ae9fefab884673339590320871c6ae38fab5eb2f",
+        "start": 1315
+      },
+      "statement": "\\label{prop:tht} For $E$ of rank $r \\ge 2$ there is $D$ as in Definition~\\ref{def:prod} with $L(E^D,1)\\neq0$ and $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = c\\cdot\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_{E^D}$ with $c\\in\\mathbb{Q}^\\times$."
+    },
+    {
+      "id": "n005-theorem",
+      "kind": "theorem",
+      "label": "thm:main",
+      "name": "Rank $\\ge 2$ twist pair",
+      "number": null,
+      "provenance": {
+        "bytes": 284,
+        "end": 1889,
+        "sha256": "0abc40d39ccbe3c2fa1e454bddf28a1be086806cb3ca3c754927cb65aa8b4542",
+        "start": 1605
+      },
+      "statement": "\\label{thm:main} For $E$ of rank $r\\ge2$ there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and $n_2\\,L(E^D,1) = m_2\\,\\Omega_D$."
+    },
+    {
+      "id": "n006-proof",
+      "kind": "proof",
+      "label": null,
+      "name": null,
+      "number": null,
+      "provenance": {
+        "bytes": 147,
+        "end": 2037,
+        "sha256": "7cf54114f32a94787ceb80ff6aee078fdcd2f5fdd0486c0fff49b1c050d4717d",
+        "start": 1890
+      },
+      "statement": "Proposition~\\ref{prop:tht} with Lemma~\\ref{lem:trail} gives the first relation; Lemma~\\ref{lem:twistmd} gives the second."
+    }
+  ],
+  "schema": "oracle.frontier-formalizer.source-graph.v1",
+  "source": {
+    "bytes": 2053,
+    "name": "rank-ge2-twist-source.tex",
+    "sha256": "8e19e3b0908217048ddf3d18bea6099a7d74591e8648e7f394c7dda38fc140e3"
+  },
+  "summary": {
+    "by_kind": {
+      "assumption": 1,
+      "definition": 1,
+      "lemma": 2,
+      "proof": 1,
+      "proposition": 1,
+      "theorem": 1
+    },
+    "edges": 6,
+    "nodes": 7,
+    "targets": 4,
+    "unresolved_refs": []
+  }
+}

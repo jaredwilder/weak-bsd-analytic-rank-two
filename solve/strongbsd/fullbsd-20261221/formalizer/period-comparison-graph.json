@@ -1,0 +1,160 @@
+{
+  "schema": "oracle.frontier-formalizer.source-graph.v1",
+  "source": {
+    "name": "period-comparison-source.tex",
+    "sha256": "18ea36b59d4df43a05c04e3b4b47d8f760032ebca3e688cb6f8172605a89f3b2",
+    "bytes": 2130
+  },
+  "nodes": [
+    {
+      "kind": "assumption",
+      "number": null,
+      "name": "Two modularity outputs",
+      "statement": "\\label{ass:two} For $E/\\mathbb{Q}$ elliptic, OpenAI's RankCircuits.LT.modularity gives a level $N$ and a weight-$2$ cusp form $F$ on $\\Gamma_0(N)$ whose Atlas coefficients are the coefficients $a_n(E)$ of $L(E,s)$; OpenAI's ModularityTheorem.assembled gives a newform $f$ with $f.a\\,n = a_n(E)$ for every $n$.",
+      "label": "ass:two",
+      "provenance": {
+        "start": 392,
+        "end": 760,
+        "sha256": "0d0e384e4efd94e4d967e136a646bb1b30eef8d3f88fb8ce05f1ac3f0a0ccc27",
+        "bytes": 368
+      },
+      "id": "n000-assumption"
+    },
+    {
+      "kind": "definition",
+      "number": null,
+      "name": "Eichler period",
+      "statement": "\\label{def:period} $\\mathrm{symbol}_S f = F_f(S\\cdot i) - (F_f|S)(i)$, where $F_f$ is the Eichler primitive of $f$, with $F_f' = 2\\pi i f$ and $F_f \\to 0$ at $i\\infty$.",
+      "label": "def:period",
+      "provenance": {
+        "start": 762,
+        "end": 981,
+        "sha256": "e7798bdf7fe9f8d7c8774690e48187fc6d7157e2a6b364bbc76c42abc3285fab",
+        "bytes": 219
+      },
+      "id": "n001-definition"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Same function",
+      "statement": "\\label{lem:same} $F(z) = f(z)$ for every $z$ in the upper half-plane: both are $q$-series $\\sum_{n\\ge1} a_n(E) q^n$ with the same coefficients (Assumption~\\ref{ass:two}), and a $q$-series determines its function.",
+      "label": "lem:same",
+      "provenance": {
+        "start": 983,
+        "end": 1235,
+        "sha256": "dc4d668f098468860a9aedc2f1bec4b7655cbb9ea6b50b32e9c6ce9f15e17f85",
+        "bytes": 252
+      },
+      "id": "n002-lemma"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Change of variable",
+      "statement": "\\label{lem:subst} $\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx = 2\\pi\\int_0^\\infty F(iy)\\,dy$, by $y = x/\\sqrt N$.",
+      "label": "lem:subst",
+      "provenance": {
+        "start": 1237,
+        "end": 1404,
+        "sha256": "9babcd18fe5c609d01807f334a523868e26d39124f4ad142118a6a3e477d7ae4",
+        "bytes": 167
+      },
+      "id": "n003-lemma"
+    },
+    {
+      "kind": "lemma",
+      "number": null,
+      "name": "Eichler period as an integral",
+      "statement": "\\label{lem:eichler} $2\\pi\\int_0^\\infty f(iy)\\,dy = \\mathrm{symbol}_S f$, a real number (Definition~\\ref{def:period}; the primitive vanishes at $i\\infty$ and its value at the cusp $0$ is $-\\mathrm{symbol}_S f$).",
+      "label": "lem:eichler",
+      "provenance": {
+        "start": 1406,
+        "end": 1672,
+        "sha256": "e4d8e756b9bb5805399b96db7aef2f2fc38e9b1ea44dd963278057fcbe71ab3e",
+        "bytes": 266
+      },
+      "id": "n004-lemma"
+    },
+    {
+      "kind": "theorem",
+      "number": null,
+      "name": "Period comparison",
+      "statement": "\\label{thm:compare} $\\mathrm{Re}\\left(\\frac{2\\pi}{\\sqrt N}\\int_0^\\infty F(ix/\\sqrt N)\\,dx\\right) = \\mathrm{Re}(\\mathrm{symbol}_S f)$.",
+      "label": "thm:compare",
+      "provenance": {
+        "start": 1674,
+        "end": 1855,
+        "sha256": "b1a83ec16d2243c1b5deddf4ff785d2f117a8ce53b99ec94b109ee62f247661a",
+        "bytes": 181
+      },
+      "id": "n005-theorem"
+    },
+    {
+      "kind": "proof",
+      "number": null,
+      "name": null,
+      "statement": "By Lemma~\\ref{lem:subst} the left side is $\\mathrm{Re}(2\\pi\\int_0^\\infty F(iy)\\,dy)$; by Lemma~\\ref{lem:same} this is $\\mathrm{Re}(2\\pi\\int_0^\\infty f(iy)\\,dy)$; by Lemma~\\ref{lem:eichler} it is $\\mathrm{Re}(\\mathrm{symbol}_S f)$.",
+      "label": null,
+      "provenance": {
+        "start": 1857,
+        "end": 2113,
+        "sha256": "ce39c7d833d3debec090047b0bde6c7cc56eebcda5ecd117a505685ac74f38fa",
+        "bytes": 256
+      },
+      "id": "n006-proof"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n002-lemma",
+      "to": "n000-assumption",
+      "via": "label",
+      "token": "ass:two"
+    },
+    {
+      "from": "n004-lemma",
+      "to": "n001-definition",
+      "via": "label",
+      "token": "def:period"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n003-lemma",
+      "via": "label",
+      "token": "lem:subst"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n002-lemma",
+      "via": "label",
+      "token": "lem:same"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n004-lemma",
+      "via": "label",
+      "token": "lem:eichler"
+    },
+    {
+      "from": "n006-proof",
+      "to": "n005-theorem",
+      "via": "adjacency",
+      "token": "proof follows statement"
+    }
+  ],
+  "environments": {},
+  "summary": {
+    "nodes": 7,
+    "edges": 6,
+    "by_kind": {
+      "assumption": 1,
+      "definition": 1,
+      "lemma": 3,
+      "theorem": 1,
+      "proof": 1
+    },
+    "targets": 4,
+    "unresolved_refs": []
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "campaign_id": "formalize-f2162e045249",
+  "created_at": "2026-12-23T00:34:02Z",
+  "discovery": {
+    "candidates": [],
+    "frozen_answer": null,
+    "status": "NOT_REQUIRED"
+  },
+  "final_receipt": null,
+  "kbk_promotions": [],
+  "nodes": {
+    "n003-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:34:03Z",
+      "deps": [],
+      "id": "n003-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1787,
+          "graph_node": "n003-theorem",
+          "kind": "source-node",
+          "sha256": "ab467e091345bbcbf05f7e4c11afb4f900dacb3c5709df622ac9d4f253844e33",
+          "start": 1459
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{thm:param} Under Assumption~\\ref{ass:mod} there is a nonconstant morphism $\\varphi : X_0(N) \\to E$ defined over $\\mathbb{Q}$ with $\\varphi(\\infty) = O$, and a rational number $c_E \\neq 0$ (the Manin constant) such that $\\varphi^{*}\\omega = c_E \\cdot 2\\pi i f(z)\\,dz$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-23T00:34:03Z"
+    },
+    "n004-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:34:03Z",
+      "deps": [
+        "n003-theorem"
+      ],
+      "id": "n004-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2084,
+          "graph_node": "n004-lemma",
+          "kind": "source-node",
+          "sha256": "bed75e3995f6253d70370797f7390b99bcb7b2ce74bd5c4a91c544498d4db7f5",
+          "start": 1789
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{lem:pullback} Under Theorem~\\ref{thm:param}, integrating $\\varphi^{*}\\omega$ over the image in $X_0(N)$ of the path from $\\alpha$ to $\\gamma\\alpha$ gives $\\varphi_{*}$ of a closed cycle on $E$; hence $c_E \\cdot \\Lambda_f \\subseteq \\Lambda_E$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:34:03Z"
+    },
+    "n006-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:34:03Z",
+      "deps": [
+        "n003-theorem"
+      ],
+      "id": "n006-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2645,
+          "graph_node": "n006-lemma",
+          "kind": "source-node",
+          "sha256": "b4ad4ef26aa004b306989699e0d7470f340fc092fc4ffcb72d4da26a648eb33e",
+          "start": 2294
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{lem:index} Under Theorem~\\ref{thm:param}, $\\varphi_{*} : H_1(X_0(N),\\mathbb{Z}) \\to H_1(E,\\mathbb{Z})$ is surjective after replacing $E$ by the optimal curve of its isogeny class, so $c_E \\cdot \\Lambda_f$ has finite index in $\\Lambda_E$, with index dividing the degree of the isogeny to the optimal curve.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:34:03Z"
+    },
+    "n007-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:34:03Z",
+      "deps": [
+        "n004-lemma",
+        "n006-lemma"
+      ],
+      "id": "n007-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2835,
+          "graph_node": "n007-theorem",
+          "kind": "source-node",
+          "sha256": "abafa9915546c8275a73726759b329c5d8c885b6e25052f3d3429e472c66c830",
+          "start": 2647
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{thm:compare} Under Assumption~\\ref{ass:mod}, there is a nonzero rational $r$ with $\\mathrm{Re}\\,\\{0,i\\infty\\}_f = r \\cdot \\Omega_E$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-23T00:34:03Z"
+    }
+  },
+  "problem": {
+    "authority_target": "FULL_FORMALIZATION",
+    "hard_mode": false,
+    "research_policy": {
+      "clean_room": false,
+      "knowledge_cutoff": null,
+      "rule": "Task-specific prior solutions may be consulted if provenance is recorded"
+    },
+    "sources": [],
+    "statement": "Faithfully formalize 4 target(s) from lattice-comparison-source.tex",
+    "statement_sha256": "1748dbfb95379262c222f02f85de6d43f93cb183c3daf88c883a03d0db3c83fe"
+  },
+  "root_node": null,
+  "schema": "oracle.frontier-formalizer.v1",
+  "semantic_court": {
+    "accepted_at": null,
+    "accepted_candidate": null,
+    "candidates": {},
+    "min_reviews": 2
+  },
+  "updated_at": "2026-12-23T00:34:03Z"
+}

@@ -1,0 +1,114 @@
+{
+ "declared_dependencies": [],
+ "kind": "lemma",
+ "mathlib_grounding": [
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.LevelOneTwist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.GoodEigen.twist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Recurs.twist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.LevelOneTwist.assemblyStep",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled",
+  "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Differential.0.OAI.NumberTheory.Transcendence.MixedTate.Elliptic.CurveModel.exists_global",
+  "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Differential.0.OAI.NumberTheory.Transcendence.MixedTate.Elliptic.CurveModel.exists_rep",
+  "OAI.NumberTheory.Transcendence.MixedTate.DAK.TwistCancel.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Extraction.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Integrality.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.EichlerTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory.assembled",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.WeakMod.twist",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.prime_coeff",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.PrimeHeckeTheory",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.heckeCoeff_prime",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.prime_coeff",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.op_prime",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.conjugate_prime",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.pairing_prime",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.prime_ne",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.PrimeHeckeTheory.assemblyStep",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.char_ext_prime",
+  "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Exclusion.0.OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.detection_prime",
+  "_private.OAI.NumberTheory.Transcendence.MixedTate.Modular.Exclusion.0.OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.find_prime",
+  "_private.OAI.NumberTheory.Transcendence.Modularity.GalEC.Integral.0.OAI.NumberTheory.Transcendence.Modularity.EC.quadratic",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.op_mod_one",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SESUpgrade.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SelmerBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Sieve.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SystemExists.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Wild.SliceBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.WildBound.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasCharacter",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasCharacter.unique",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.hasSum",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.add",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.coeff_eq",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.coeff_zero",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.congr",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.dilate_series",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.ext",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.from_scaled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.invariant_iff",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.select",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.select_ne_zero",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.select_shift",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.select_zero",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.shift",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.slash_Vmat",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.smul",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.sub",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.sum",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.sum_B",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.thin_iff",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.HasQ.translate"
+ ],
+ "node_id": "n005-lemma",
+ "output_contract": {
+  "declare": [
+   "assumptions_used",
+   "definitions_used",
+   "new_definitions_required",
+   "quantifier_scope",
+   "explanation"
+  ],
+  "must": [
+   "Bind every variable the source binds, with the same quantifier order.",
+   "Carry every hypothesis the source states, including standing assumptions.",
+   "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+   "Do not strengthen, weaken, or specialise the statement.",
+   "Return the proposition only. No proof, no tactic block."
+  ],
+  "want": "ONE Lean 4 proposition that means exactly this source statement"
+ },
+ "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+ "source_sha256": "45af4dee6022d23c84ba72b2ea519bdb5901816efd9c7d075e56d4523e5ce149",
+ "source_span": [
+  1638,
+  1819
+ ],
+ "source_statement": "\\label{lem:koly} If $\\hat h(P_K)\\neq0$ then $E(\\mathbb{Q})$ has rank $1$ and $\\hat h(P_K) = s\\cdot \\mathrm{Reg}(E)$ with $s\\in\\mathbb{Q}^\\times$.",
+ "vocabulary": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "cc3e109c930576682d4320bb4bcfab7227f9c1f916d97596afd892e141b9af1e",
+   "statement": "\\label{ass:mod} Every elliptic curve over $\\mathbb{Q}$ and every quadratic twist of it is modular (OpenAI, ModularityTheorem.assembled).",
+   "term": "Modularity"
+  },
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "2089ea0dda96b947cb99e562dac3e756b56a4caa041ae342727d4c1370daf583",
+   "statement": "\\label{def:twist} For a fundamental discriminant $D<0$ prime to the conductor $N$, $E^D$ is the quadratic twist, $K=\\mathbb{Q}(\\sqrt D)$, and $L(E/K,s) = L(E,s)\\,L(E^D,s)$.",
+   "term": "Twist and its field"
+  }
+ ],
+ "offense_ground": {
+  "cited": [
+   "ModularityTheorem.assembled"
+  ],
+  "neighbourhood": 2653,
+  "k": 60
+ }
+}

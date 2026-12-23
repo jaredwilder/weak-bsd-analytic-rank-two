@@ -1,0 +1,123 @@
+{
+ "declared_dependencies": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "0d0e384e4efd94e4d967e136a646bb1b30eef8d3f88fb8ce05f1ac3f0a0ccc27",
+   "statement": "\\label{ass:two} For $E/\\mathbb{Q}$ elliptic, OpenAI's RankCircuits.LT.modularity gives a level $N$ and a weight-$2$ cusp form $F$ on $\\Gamma_0(N)$ whose Atlas coefficients are the coefficients $a_n(E)$ of $L(E,s)$; OpenAI's ModularityTheorem.assembled gives a newform $f$ with $f.a\\,n = a_n(E)$ for every $n$."
+  }
+ ],
+ "kind": "lemma",
+ "mathlib_grounding": [
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler_summable",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Tone.coe_cuspForm",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Tone.cuspForm",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.tune_summable",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.Eichler.Complete.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Pat.EichlerInjection.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Pat.SymbolLifting.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler_eq",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.Gives.unique",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.LevelWeilTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.HLevel.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler_add_int",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler_disk",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.tune",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.tune_product",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.tune_zero",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.Gives.a_eq",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.Gives.pair_eq",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.J_symbol",
+  "OAI.NumberTheory.Transcendence.Modularity.Coeff.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.DelTwo.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.hasSum",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.hasSum",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period_eq",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.NormalPowerSeries.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.cusp_limit",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.EichlerTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.Gives",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.eventually_gives",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.GoodProof.gives",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.atLevel",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.coe_atLevel",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.instNeZeroNatLevel",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.linearIndependent_atLevel",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.bar_level",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.instNeZeroNatLevel",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.eigen_line_of_level",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.level_ge_five",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.period",
+  "OAI.NumberTheory.Transcendence.EtHasLineSymbol.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.EllipticTrace.assembled",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_mul",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_one",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_pp",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_prime",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_rec",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_zero",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_bound",
+  "OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.coeff_growth",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.prime_coeff",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Newform.prime_coeff",
+  "OAI.NumberTheory.Transcendence.Deep.PM.Primitive.assembled",
+  "OAI.NumberTheory.Transcendence.Deep.PrimitiveComparison.assembled",
+  "OAI.NumberTheory.RankCircuits.XL.North.cycl₁_tau_level_two",
+  "OAI.NumberTheory.Transcendence.MixedTate.PathSpan.AtlasExistence.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled"
+ ],
+ "node_id": "n002-lemma",
+ "output_contract": {
+  "declare": [
+   "assumptions_used",
+   "definitions_used",
+   "new_definitions_required",
+   "quantifier_scope",
+   "explanation"
+  ],
+  "must": [
+   "Bind every variable the source binds, with the same quantifier order.",
+   "Carry every hypothesis the source states, including standing assumptions.",
+   "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+   "Do not strengthen, weaken, or specialise the statement.",
+   "Return the proposition only. No proof, no tactic block."
+  ],
+  "want": "ONE Lean 4 proposition that means exactly this source statement"
+ },
+ "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+ "source_sha256": "dc4d668f098468860a9aedc2f1bec4b7655cbb9ea6b50b32e9c6ce9f15e17f85",
+ "source_span": [
+  983,
+  1235
+ ],
+ "source_statement": "\\label{lem:same} $F(z) = f(z)$ for every $z$ in the upper half-plane: both are $q$-series $\\sum_{n\\ge1} a_n(E) q^n$ with the same coefficients (Assumption~\\ref{ass:two}), and a $q$-series determines its function.",
+ "vocabulary": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "0d0e384e4efd94e4d967e136a646bb1b30eef8d3f88fb8ce05f1ac3f0a0ccc27",
+   "statement": "\\label{ass:two} For $E/\\mathbb{Q}$ elliptic, OpenAI's RankCircuits.LT.modularity gives a level $N$ and a weight-$2$ cusp form $F$ on $\\Gamma_0(N)$ whose Atlas coefficients are the coefficients $a_n(E)$ of $L(E,s)$; OpenAI's ModularityTheorem.assembled gives a newform $f$ with $f.a\\,n = a_n(E)$ for every $n$.",
+   "term": "Two modularity outputs"
+  },
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "e7798bdf7fe9f8d7c8774690e48187fc6d7157e2a6b364bbc76c42abc3285fab",
+   "statement": "\\label{def:period} $\\mathrm{symbol}_S f = F_f(S\\cdot i) - (F_f|S)(i)$, where $F_f$ is the Eichler primitive of $f$, with $F_f' = 2\\pi i f$ and $F_f \\to 0$ at $i\\infty$.",
+   "term": "Eichler period"
+  }
+ ],
+ "offense_ground": {
+  "cited": [
+   "ModularityTheorem.assembled",
+   "RankCircuits.LT.modularity",
+   "f.a"
+  ],
+  "neighbourhood": 2655,
+  "k": 60
+ }
+}

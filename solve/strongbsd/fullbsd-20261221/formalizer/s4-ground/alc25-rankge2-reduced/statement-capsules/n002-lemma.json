@@ -1,0 +1,114 @@
+{
+ "declared_dependencies": [],
+ "kind": "lemma",
+ "mathlib_grounding": [
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Extraction.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Integrality.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.EichlerTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SESUpgrade.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SelmerBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Sieve.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SystemExists.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Wild.SliceBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.WildBound.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.DAK.TwistCancel.assembled",
+  "OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQual.assembled",
+  "OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQuant.assembled",
+  "OAI.NumberTheory.Transcendence.Compiler.HasRecipes.assembled",
+  "OAI.NumberTheory.Transcendence.EtHasLineGenerator.assembled",
+  "OAI.NumberTheory.Transcendence.EtHasLineSymbol.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.DAK.HasSystems.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasExactKModel.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasRingKModel.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Bridge.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CM.Seed.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.CICriterion.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.CoproductTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.NormalPowerSeries.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.CNL.VolumeLoss.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Classicality.Criterion.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Classicality.Detection.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Classicality.Extraction.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Classicality.Recognize.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Coeff.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Definite.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.DelExtract.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.DelPar.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.DelTwo.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Descent.Criterion.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Dq.NrdSurjective.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.FiniteInput.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.GoodTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.KernelTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.LevelWeilTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.LiftTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.PairTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ShortHom.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.WeakTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.WeilTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.Classify.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.EllipticTrace.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.Hecke.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.IwahoriInputs.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.Levels.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.Principal.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.Readout.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.Spherical.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.GLq.Types.assembled"
+ ],
+ "node_id": "n002-lemma",
+ "output_contract": {
+  "declare": [
+   "assumptions_used",
+   "definitions_used",
+   "new_definitions_required",
+   "quantifier_scope",
+   "explanation"
+  ],
+  "must": [
+   "Bind every variable the source binds, with the same quantifier order.",
+   "Carry every hypothesis the source states, including standing assumptions.",
+   "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+   "Do not strengthen, weaken, or specialise the statement.",
+   "Return the proposition only. No proof, no tactic block."
+  ],
+  "want": "ONE Lean 4 proposition that means exactly this source statement"
+ },
+ "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+ "source_sha256": "f3b89afd6c8c8292b7afdf45a1702e09e886cd60ff0fc8c35dde09c2c570d014",
+ "source_span": [
+  859,
+  1128
+ ],
+ "source_statement": "\\label{lem:trail} If $L(E,s)$ has order $r$ at $s=1$ and $L(E^D,1)\\neq0$, the trailing coefficient of $L(E/K,s)$ at $s=1$ is $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1)$, and it is nonzero (campaign pieces r46, r47).",
+ "vocabulary": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "72bcc31a07bd1a42aa79ad5658b134217a44043bf2195b2cd6adcd500710f5d0",
+   "statement": "\\label{ass:mod} $E$ and every quadratic twist $E^D$ are modular (OpenAI, ModularityTheorem.assembled).",
+   "term": "Modularity"
+  },
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "17cc0a86bc6e30d3ca268a799a3fb82a6caf2cc32ad6f8e89ca9c326b8ddd96b",
+   "statement": "\\label{def:prod} For a fundamental discriminant $D$ prime to $N$, $L(E/K,s) = L(E,s)\\,L(E^D,s)$ with $K = \\mathbb{Q}(\\sqrt D)$.",
+   "term": "Twisted product"
+  }
+ ],
+ "offense_ground": {
+  "cited": [
+   "ModularityTheorem.assembled"
+  ],
+  "neighbourhood": 513,
+  "k": 60
+ }
+}

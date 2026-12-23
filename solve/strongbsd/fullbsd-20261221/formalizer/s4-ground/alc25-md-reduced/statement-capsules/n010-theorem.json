@@ -1,0 +1,134 @@
+{
+ "declared_dependencies": [
+  {
+   "id": "n008-lemma",
+   "kind": "lemma",
+   "sha256": "2b7b5279c0a1242ba9a69ea541ac736405744c93112d9233088f7e8c3ad6be15",
+   "statement": "\\label{lem:integral} By Lemma~\\ref{lem:hecke}, Lemma~\\ref{lem:eigen} and Proposition~\\ref{prop:hasse}, with $n = p + 1 - a_p > 0$, $n \\cdot L(E,1) \\in \\Lambda_f \\cap \\mathbb{R}$ (Lemma~\\ref{lem:mellin}, Definition~\\ref{def:lattice})."
+  },
+  {
+   "id": "n009-lemma",
+   "kind": "lemma",
+   "sha256": "1517cfde33b4a74234ad55c1f7e5ee44a57e8aaef9b9201aea1e744fbbc62a6d",
+   "statement": "\\label{lem:compare} $\\Lambda_f \\cap \\mathbb{R} = r \\cdot \\Omega_E \\cdot \\mathbb{Z}$ for some $r \\in \\mathbb{Q}^\\times$: the modular parametrization $X_0(N) \\to E'$ to the optimal curve and the isogeny $E' \\to E$ identify $\\Lambda_f$ with a sublattice of finite index in the period lattice of $E$, and the Manin constant is a nonzero integer."
+  }
+ ],
+ "kind": "theorem",
+ "mathlib_grounding": [
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodLists.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRank.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PeriodRealLaw.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiPeriod.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IntegralBoxTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IntegerEquivalence.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IntegerTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.RPInteger.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.EichlerTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Pat.SymbolLifting.assembled",
+  "OAI.NumberTheory.Transcendence.Arith.CFT.HasseNorm.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Pat.Weight.Lattice.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.CurvePackages.assembled",
+  "OAI.NumberTheory.Transcendence.EtHasLineSymbol.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Interpolate.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.LocalEP.Theory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SESUpgrade.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SelmerBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Sieve.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.SystemExists.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Wild.SliceBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.WildBound.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.IntegralJ.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.AdelicBoxTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.ListsCore.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiHeadline.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiTranscendental.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RankCore.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealCore.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.ArcPrimitivesGenerate.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Boost.Results.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Bridge.KeyFromBridge.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Bridge.KeyFromSwap.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Bridge.SwapToBridge.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.FrameTransfer.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.GateKeyFromArm.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.GeometryResults.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.IQReal.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.JetEstimate.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Loop.ArcLeGate.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.PolygonTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.ProjectiveTheorem.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Reduction.assembled",
+  "OAI.NumberTheory.Transcendence.CurvePeriods.Seed.Results.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.OneMotivicCurvePeriods.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.TateCurveTheory.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.Supersing.CurveFacts.assembled",
+  "OAI.NumberTheory.Transcendence.Cell.Frames.PeriodBC.assembled",
+  "OAI.NumberTheory.Transcendence.Deep.Period.RightOK.assembled",
+  "OAI.NumberTheory.Transcendence.Deep.Period.TateCalculation.assembled",
+  "OAI.NumberTheory.Transcendence.GmPeriodDlog.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.PeriodDirichlet.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.PeriodMZV.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.LLC.Uniformization.Eichler.Complete.assembled",
+  "OAI.NumberTheory.Transcendence.Modularity.Pat.EichlerInjection.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Extraction.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Integrality.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.GaloisTheory.assembled",
+  "OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory.assembled"
+ ],
+ "node_id": "n010-theorem",
+ "output_contract": {
+  "declare": [
+   "assumptions_used",
+   "definitions_used",
+   "new_definitions_required",
+   "quantifier_scope",
+   "explanation"
+  ],
+  "must": [
+   "Bind every variable the source binds, with the same quantifier order.",
+   "Carry every hypothesis the source states, including standing assumptions.",
+   "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+   "Do not strengthen, weaken, or specialise the statement.",
+   "Return the proposition only. No proof, no tactic block."
+  ],
+  "want": "ONE Lean 4 proposition that means exactly this source statement"
+ },
+ "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+ "source_sha256": "3b961507e9efcd49fffda5c76e8a6de85b0b4415962d0b0ed189a75b0d250a62",
+ "source_span": [
+  2744,
+  3038
+ ],
+ "source_statement": "\\label{thm:main} For every elliptic curve $E/\\mathbb{Q}$, $L(E,1)/\\Omega_E \\in \\mathbb{Q}$. Precisely, there are $\\Omega_f \\in \\mathbb{R}$ and $r_1, r_2 \\in \\mathbb{Q}$ with $L(E,1) = r_1 \\Omega_f$ and $\\Omega_f = r_2 \\Omega_E$.",
+ "vocabulary": [
+  {
+   "id": "n000-assumption",
+   "kind": "assumption",
+   "sha256": "8bf71460d43a4f255fc4a2a6229ffec97f72cc644e489093aebe00787ecd1ad6",
+   "statement": "\\label{ass:mod} For every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \\in S_2(\\Gamma_0(N))$ with trivial character and $a_n(f) = a_n(E)$ for every $n \\ge 1$. (OpenAI, ModularityTheorem.assembled.)",
+   "term": "Modularity"
+  },
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "7f7a88b39da4a9584cd51c8423ca7fe8414bbbfbda9b3b1dfc7aaebf05d59ea9",
+   "statement": "\\label{def:symbol} For cusps $\\alpha, \\beta \\in \\mathbb{P}^1(\\mathbb{Q})$ put $\\{\\alpha,\\beta\\}_f = 2\\pi i \\int_\\alpha^\\beta f(z)\\,dz$.",
+   "term": "Modular symbol"
+  },
+  {
+   "id": "n002-definition",
+   "kind": "definition",
+   "sha256": "1f6425b80956de5746a39046e0d1d70f6ebe6f1cbb538057e21b2ea10ae1323d",
+   "statement": "\\label{def:lattice} $\\Lambda_f = \\{ \\{\\alpha, \\gamma\\alpha\\}_f : \\gamma \\in \\Gamma_0(N) \\}$, the periods of $f$ over closed paths on $X_0(N)$.",
+   "term": "Period lattice of f"
+  }
+ ],
+ "offense_ground": {
+  "cited": [
+   "ModularityTheorem.assembled"
+  ],
+  "neighbourhood": 513,
+  "k": 60
+ }
+}

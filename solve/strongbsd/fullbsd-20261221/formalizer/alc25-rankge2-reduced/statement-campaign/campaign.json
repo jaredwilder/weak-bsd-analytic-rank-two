@@ -1,0 +1,142 @@
+{
+  "campaign_id": "formalize-8e19e3b09082",
+  "created_at": "2026-12-23T00:33:58Z",
+  "discovery": {
+    "candidates": [],
+    "frozen_answer": null,
+    "status": "NOT_REQUIRED"
+  },
+  "final_receipt": null,
+  "kbk_promotions": [],
+  "nodes": {
+    "n002-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n002-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1128,
+          "graph_node": "n002-lemma",
+          "kind": "source-node",
+          "sha256": "f3b89afd6c8c8292b7afdf45a1702e09e886cd60ff0fc8c35dde09c2c570d014",
+          "start": 859
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:trail} If $L(E,s)$ has order $r$ at $s=1$ and $L(E^D,1)\\neq0$, the trailing coefficient of $L(E/K,s)$ at $s=1$ is $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1)$, and it is nonzero (campaign pieces r46, r47).",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n003-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n003-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1313,
+          "graph_node": "n003-lemma",
+          "kind": "source-node",
+          "sha256": "1a0c85914a36754e2427da37f22a2dcb66459f1bbb7f51885f6b852371ac0e6f",
+          "start": 1130
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:twistmd} $L(E^D,1)/\\Omega_{E^D}\\in\\mathbb{Q}^\\times$ when $L(E^D,1)\\neq0$ (Manin--Drinfeld for $E^D$, Assumption~\\ref{ass:mod}).",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n004-proposition": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n004-proposition",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1603,
+          "graph_node": "n004-proposition",
+          "kind": "source-node",
+          "sha256": "aed2026630a3ef6abbbf77e9ae9fefab884673339590320871c6ae38fab5eb2f",
+          "start": 1315
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{prop:tht} For $E$ of rank $r \\ge 2$ there is $D$ as in Definition~\\ref{def:prod} with $L(E^D,1)\\neq0$ and $\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = c\\cdot\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_{E^D}$ with $c\\in\\mathbb{Q}^\\times$.",
+      "tags": [
+        "proposition"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n005-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [
+        "n002-lemma",
+        "n003-lemma",
+        "n004-proposition"
+      ],
+      "id": "n005-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1889,
+          "graph_node": "n005-theorem",
+          "kind": "source-node",
+          "sha256": "0abc40d39ccbe3c2fa1e454bddf28a1be086806cb3ca3c754927cb65aa8b4542",
+          "start": 1605
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{thm:main} For $E$ of rank $r\\ge2$ there are $D$, integers $n_1,n_2,m_2>0$, $m_1$ and $\\Omega_D>0$ with $n_1\\,\\frac{L^{(r)}(E,1)}{r!}\\,L(E^D,1) = m_1\\,\\Omega_E\\,\\mathrm{Reg}(E)\\,\\Omega_D$ and $n_2\\,L(E^D,1) = m_2\\,\\Omega_D$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    }
+  },
+  "problem": {
+    "authority_target": "FULL_FORMALIZATION",
+    "hard_mode": false,
+    "research_policy": {
+      "clean_room": false,
+      "knowledge_cutoff": null,
+      "rule": "Task-specific prior solutions may be consulted if provenance is recorded"
+    },
+    "sources": [],
+    "statement": "Faithfully formalize 4 target(s) from rank-ge2-twist-source.tex",
+    "statement_sha256": "3587c5b5fe136da076227380adc4e271dcf38b8ee683080fa10d916e0558e213"
+  },
+  "root_node": null,
+  "schema": "oracle.frontier-formalizer.v1",
+  "semantic_court": {
+    "accepted_at": null,
+    "accepted_candidate": null,
+    "candidates": {},
+    "min_reviews": 2
+  },
+  "updated_at": "2026-12-23T00:33:58Z"
+}

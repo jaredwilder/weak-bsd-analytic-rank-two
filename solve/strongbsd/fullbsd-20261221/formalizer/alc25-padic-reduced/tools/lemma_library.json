@@ -1,0 +1,251 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\lemma_library.py",
+    "--search",
+    "\\label{def:q} For $E/\\mathbb{Q}$ with finite Sha, $q(E) = |\\text{Ш}(E)| \\prod_\\ell c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2 \\in \\mathbb{Q}_{>0}$. \\label{def:t} For $E/\\mathbb{Q}$ of rank $r$ with $L^{(r)}(E,1)/r! = t\\,\\Omega_E\\,\\mathrm{Reg}(E)$ and $t\\in\\mathbb{Q}$, call $t$ the leading rational. \\label{lem:val} Two positive rationals with equal $p$-adic valuation at every prime $p$ are equal; so $t = q(E)$ (Definition~\\ref{def:q}, Definition~\\ref{def:t}) is equivalent to $v_p(t) = v_p(q(E))$ for every prime $p$. \\label{prop:mc} For good ordinary $p$, the Iwasawa main conjecture for $E$ (Kato's divisibility with Skinner--Urban's converse) identifies $v_p$ of the $p$-adic leading term with $v_p(|\\text{Ш}(E)[p^\\infty]|\\prod c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2)$. \\label{lem:cmp} At rank $0$ the $p$-adic and archimedean leading terms agree up to the Euler factor $(1-1/\\alpha_p)^2$, so $v_p(t) = v_p$ of the $p$-adic leading term (Definition~\\ref{def:t}); at rank $1$ the same holds by Perrin-Riou's $p$-adic Gross--Zagier formula and the nonvanishing of the $p$-adic height of the Heegner point. \\label{thm:main} For every $E/\\mathbb{Q}$ of rank $r$ with leading rational $t$ (Defin",
+    "--limit",
+    "12",
+    "--json"
+  ],
+  "output_tail": "  \"queryCoverage\": 0.0087,\n  \"name\": \"Erdos466.sarkozy_lower_bound\",\n  \"kind\": \"theorem\",\n  \"file\": \"oracle/evidence/formalizer-sources/erdos/erdos-466.lean\",\n  \"line\": 172,\n  \"statement\": \"∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ᶠ X : ℝ in atTop, X ^ ((1 : ℝ) / 2 - δ ^ ((1 : ℝ) / 7)) < (N X δ : ℝ)\",\n  \"normalised\": \": ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ᶠ ?v0 : ℝ in ?v1, ?v0 ^ ((1 : ℝ) / 2 - δ ^ ((1 : ℝ) / 7)) < (N ?v0 δ : ℝ)\",\n  \"importsNeeded\": [\n   \"Mathlib.Algebra.Order.Round\",\n   \"Mathlib.Analysis.InnerProductSpace.PiL2\",\n   \"Mathlib.Analysis.SpecialFunctions.Pow.Real\",\n   \"Mathlib.Data.Nat.Lattice\",\n   \"Mathlib.Order.Filter.AtTopBot.Basic\"\n  ],\n  \"axioms\": null,\n  \"axiomStatus\": \"unchecked-with-sorry-token\"\n }\n]",
+  "parsed": [
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-712.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "kind": "theorem",
+      "line": 313,
+      "name": "Erdos712.turan_density_two",
+      "normalised": "(?v0 : ℕ) (?v1 : 2 < ?v0) : QuestionAt 2 ?v0 ((1 : ℝ) / 2 * (1 - 1 / ((?v0 : ℝ) - 1)))",
+      "queryCoverage": 0.012,
+      "score": 0.0055,
+      "statement": "QuestionAt 2 k ((1 : ℝ) / 2 * (1 - 1 / ((k : ℝ) - 1)))"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/container-lemma-B-proof-partial.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "lemma",
+      "line": 141,
+      "name": "ContainerB.case_two_container",
+      "normalised": "(?v0 : Type) (Fintype ?v0) (DecidableEq ?v0) (?v1 : Finset ?v0 → ℝ) (?v2 : Finset (Finset ?v0)) (?v3 : Finset ?v0) (?v4 ?v5 : ℝ) (?v6 : 0 < ?v4) (?v7 : ∀ ?v14, 0 ≤ ?v1 ?v14) (?v8 : ∀ ?v15 ∈ ?v2, ?v15.Nonempty) (?v9 : ∀ ?v16 : ?v0, (∑ ?v15 ∈ upSet ?v0 (?v16) ∩ ?v2, ?v1 ?v15) ≤ ?v4 / (Fintype.card ?v0 : ℝ)) (?v10 : ∀ ?v17 ∈ ?v3, (∑ ?v15 ∈ upSet ?v0 (?v17) ∩ ?v2, ?v1 ?v15) ≤ ?v5 / (Fintype.card ?v0 : ℝ)) (?v11 : 1 / 2 < ∑ ?v15 ∈ ?v2, ?v1 ?v15) (?v12 : 0 < ?v5) (?v13 : ?v5 ≤ 1 / 4) : (?v3.card : ℝ) ≤ (1 - 1 / (4 * ?v4)) * (Fintype.card ?v0 : ℝ)",
+      "queryCoverage": 0.0153,
+      "score": 0.0051,
+      "statement": "(C.card : ℝ) ≤ (1 - 1 / (4 * K)) * (Fintype.card V : ℝ)"
+    },
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-77.lean",
+      "importsNeeded": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Sym.Sym2",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.LiminfLimsup"
+      ],
+      "kind": "theorem",
+      "line": 247,
+      "name": "Erdos77.campos_griffiths_morris_sahasrabudhe_bound",
+      "normalised": ": limsup growth atTop ≤ 4 - 1 / 128",
+      "queryCoverage": 0.008,
+      "score": 0.0041,
+      "statement": "limsup growth atTop ≤ 4 - 1 / 128"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/container-lemma-B-proof-partial.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "lemma",
+      "line": 251,
+      "name": "ContainerB.link_reduction",
+      "normalised": "(?v0 : Type) (Fintype ?v0) (DecidableEq ?v0) (?v1 : ℕ) (?v2 : ?v19 (?v19 ?v0)) (?v3 : ?v19 ?v0 → ℝ) (?v4 : ?v19 ?v0) (?v5 ?v6 ?v7 : ℝ) (?v8 : 0 < ?v5) (?v9 : 0 < ?v6) (?v10 : 0 < ?v7) (?v11 : ∀ ?v16, 0 ≤ ?v3 ?v16) (?v12 : IsAtMostLGraph ?v2 (?v1 + 1)) (?v13 : ∀ ?v17 ∈ ?v2, (?v17 ∩ ?v4).Nonempty) (?v14 : ?v7 * ?v5 ≤ ∑ ?v17 ∈ ?v2, ?v3 ?v17) (?v15 : ∀ ?v18 : ?v19 ?v0, ?v18.Nonempty → Disjoint ?v18 ?v4 → ?v18.card ≤ ?v1 → (∑ ?v17 ∈ upSet ?v0 ?v18 ∩ ?v2, ?v3 ?v17) ≤ 2 * ?v6 * ?v5 ^ ?v18.card / (Fintype.card ?v0 : ℝ)) : IsAtMostLGraph (?v2.image (fun ?v17 => ?v17 \\ ?v4)) ?v1 ∧ IsProbMeasure (linkMeasure ?v3 ?v2 ?v4) ∧ SupportedOn (linkMeasure ?v3 ?v2 ?v4) (?v2.image (fun ?v17 => ?v17 \\ ?v4)) ∧ UniformlySpread (linkMeasure ?v3 ?v2 ?v4) ?v5 (2 * ?v6 / ?v7) ∧ (∀ ?v20 : ?v19 ?v0, ?v4 ⊆ ?v20 → IsIndep ?v2 ?v20 → IsIndep (?v2.image (fun ?v17 => ?v17 \\ ?v4)) ?v20)",
+      "queryCoverage": 0.0142,
+      "score": 0.004,
+      "statement": "IsAtMostLGraph (Hp.image (fun e => e \\ F)) l ∧ IsProbMeasure (linkMeasure nu Hp F) ∧ SupportedOn (linkMeasure nu Hp F) (Hp.image (fun e => e \\ F)) ∧ UniformlySpread (linkMeasure nu Hp F) p (2 * K / alpha) ∧ (∀ I : Finset V, F ⊆ I → IsIndep Hp I → IsIndep (Hp.image (fun e => e \\ F)) I)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-161.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "kind": "theorem",
+      "line": 694,
+      "name": "Erdos161.t_three_single_growth_class",
+      "normalised": "(α β : ℝ) (hα : 0 < α) (hα2 : α < 1 / 2) (hβ : 0 < β) (hβ2 : β < 1 / 2) : SameGrowth 3 α β",
+      "queryCoverage": 0.0096,
+      "score": 0.0039,
+      "statement": "SameGrowth 3 α β"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-1191.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt"
+      ],
+      "kind": "theorem",
+      "line": 267,
+      "name": "Erdos1191.question1_iff_isNullWeight",
+      "normalised": ": Question1 ↔ IsNullWeightForAllSidon (fun ?v0 => Real.log ?v0 ^ (1 / 2 : ℝ))",
+      "queryCoverage": 0.0095,
+      "score": 0.0039,
+      "statement": "Question1 ↔ IsNullWeightForAllSidon (fun x => Real.log x ^ (1 / 2 : ℝ))"
+    },
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-165.lean",
+      "importsNeeded": [
+        "Mathlib.Combinatorics.SimpleGraph.Clique",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "kind": "theorem",
+      "line": 260,
+      "name": "Erdos165.question_constant_mem_Icc",
+      "normalised": ": Question → ∃ ?v2 : ℝ, (1 : ℝ) / 2 ≤ ?v2 ∧ ?v2 ≤ 1 ∧ Tendsto (fun ?v0 : ℕ => (?v1 3 ?v0 : ℝ) * Real.log ?v0 / (?v0 : ℝ) ^ 2) atTop (𝓝 ?v2)",
+      "queryCoverage": 0.0101,
+      "score": 0.0037,
+      "statement": "Question → ∃ c : ℝ, (1 : ℝ) / 2 ≤ c ∧ c ≤ 1 ∧ Tendsto (fun k : ℕ => (R 3 k : ℝ) * Real.log k / (k : ℝ) ^ 2) atTop (𝓝 c)"
+    },
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-92.lean",
+      "importsNeeded": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Set.Card"
+      ],
+      "kind": "theorem",
+      "line": 157,
+      "name": "Erdos92.erdos_92_pach_sharir_upper",
+      "normalised": ": ∃ ?v2 : ℝ, 0 < ?v2 ∧ ∀ᶠ ?v1 : ℕ in ?v3, (?v0 ?v1 : ℝ) ≤ ?v2 * (?v1 : ℝ) ^ ((2 : ℝ) / 5)",
+      "queryCoverage": 0.0085,
+      "score": 0.0037,
+      "statement": "∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop, (f n : ℝ) ≤ C * (n : ℝ) ^ ((2 : ℝ) / 5)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/container-lemma-B-proof-partial.lean",
+      "importsNeeded": [
+        "Mathlib"
+      ],
+      "kind": "lemma",
+      "line": 429,
+      "name": "ContainerB.ce_massUp",
+      "normalised": "(?v0 : Finset (Fin 4)) : massUp ceNu ?v0 = (if ?v0 ⊆ ceA then (1/2:ℝ) else 0) + (if ?v0 ⊆ ceB then (1/2:ℝ) else 0)",
+      "queryCoverage": 0.009,
+      "score": 0.0036,
+      "statement": "massUp ceNu X = (if X ⊆ ceA then (1/2:ℝ) else 0) + (if X ⊆ ceB then (1/2:ℝ) else 0)"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-146.lean",
+      "importsNeeded": [
+        "Mathlib.Combinatorics.SimpleGraph.Extremal.Basic",
+        "Mathlib.Combinatorics.SimpleGraph.Bipartite",
+        "Mathlib.Combinatorics.SimpleGraph.Finite",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "kind": "theorem",
+      "line": 304,
+      "name": "Erdos146.conjecture_implies_r_two",
+      "normalised": ": Conjecture.(u) → Conjecture_r_two.(u)",
+      "queryCoverage": 0.0055,
+      "score": 0.0033,
+      "statement": "Conjecture.{u} → Conjecture_r_two.{u}"
+    },
+    {
+      "axiomStatus": "unchecked",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-161.lean",
+      "importsNeeded": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "kind": "theorem",
+      "line": 710,
+      "name": "Erdos161.t_three_no_jump_pos",
+      "normalised": "(α₀ : ℝ) (?v0 : 0 < α₀) (?v1 : α₀ < 1 / 2) : ¬ JumpAt 3 α₀",
+      "queryCoverage": 0.0073,
+      "score": 0.0033,
+      "statement": "¬ JumpAt 3 α₀"
+    },
+    {
+      "axiomStatus": "unchecked-with-sorry-token",
+      "axioms": null,
+      "file": "oracle/evidence/formalizer-sources/erdos/erdos-466.lean",
+      "importsNeeded": [
+        "Mathlib.Algebra.Order.Round",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Nat.Lattice",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "kind": "theorem",
+      "line": 172,
+      "name": "Erdos466.sarkozy_lower_bound",
+      "normalised": ": ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ᶠ ?v0 : ℝ in ?v1, ?v0 ^ ((1 : ℝ) / 2 - δ ^ ((1 : ℝ) / 7)) < (N ?v0 δ : ℝ)",
+      "queryCoverage": 0.0087,
+      "score": 0.0033,
+      "statement": "∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ᶠ X : ℝ in atTop, X ^ ((1 : ℝ) / 2 - δ ^ ((1 : ℝ) / 7)) < (N X δ : ℝ)"
+    }
+  ],
+  "purpose": "retrieve verified lemma candidates",
+  "returncode": 0,
+  "role": "harvest and rank reusable verified lemmas",
+  "seconds": 0.196,
+  "stage": "retrieve",
+  "status": "PASS",
+  "tool": "lemma_library.py"
+}

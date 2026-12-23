@@ -1,0 +1,224 @@
+{
+  "edges": [
+    {
+      "from": "n003-theorem",
+      "to": "n000-assumption",
+      "token": "ass:mod",
+      "via": "label"
+    },
+    {
+      "from": "n004-lemma",
+      "to": "n003-theorem",
+      "token": "thm:param",
+      "via": "label"
+    },
+    {
+      "from": "n005-proof",
+      "to": "n001-definition",
+      "token": "def:lambdaf",
+      "via": "label"
+    },
+    {
+      "from": "n005-proof",
+      "to": "n003-theorem",
+      "token": "thm:param",
+      "via": "label"
+    },
+    {
+      "from": "n006-lemma",
+      "to": "n003-theorem",
+      "token": "thm:param",
+      "via": "label"
+    },
+    {
+      "from": "n007-theorem",
+      "to": "n000-assumption",
+      "token": "ass:mod",
+      "via": "label"
+    },
+    {
+      "from": "n008-proof",
+      "to": "n001-definition",
+      "token": "def:lambdaf",
+      "via": "label"
+    },
+    {
+      "from": "n008-proof",
+      "to": "n004-lemma",
+      "token": "lem:pullback",
+      "via": "label"
+    },
+    {
+      "from": "n008-proof",
+      "to": "n002-definition",
+      "token": "def:lambdae",
+      "via": "label"
+    },
+    {
+      "from": "n008-proof",
+      "to": "n006-lemma",
+      "token": "lem:index",
+      "via": "label"
+    },
+    {
+      "from": "n005-proof",
+      "to": "n004-lemma",
+      "token": "proof follows statement",
+      "via": "adjacency"
+    },
+    {
+      "from": "n008-proof",
+      "to": "n007-theorem",
+      "token": "proof follows statement",
+      "via": "adjacency"
+    }
+  ],
+  "environments": {},
+  "nodes": [
+    {
+      "id": "n000-assumption",
+      "kind": "assumption",
+      "label": "ass:mod",
+      "name": "Modularity",
+      "number": null,
+      "provenance": {
+        "bytes": 365,
+        "end": 955,
+        "sha256": "456c3924f2ea9b916337e2fbf0b5d293bf42dee80ddfdc4f2dc4f22a2ae78b71",
+        "start": 590
+      },
+      "statement": "\\label{ass:mod} For every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ there is a weight-two newform $f \\in S_2(\\Gamma_0(N))$ with trivial character and $a_n(f) = a_n(E)$ for every $n \\ge 1$, and $L(E,s) = L(f,s)$. (OpenAI, ModularityTheorem.assembled; kernel-checked period link L(E,1) = $\\{0,i\\infty\\}_f$, ALC1z5.)"
+    },
+    {
+      "id": "n001-definition",
+      "kind": "definition",
+      "label": "def:lambdaf",
+      "name": "Period lattice of f",
+      "number": null,
+      "provenance": {
+        "bytes": 193,
+        "end": 1150,
+        "sha256": "c5aad4cf672cd04c4d9633674dc340080830feecde9af51646aa69ee3cda0b20",
+        "start": 957
+      },
+      "statement": "\\label{def:lambdaf} $\\Lambda_f = \\{ 2\\pi i \\int_{\\alpha}^{\\gamma\\alpha} f(z)\\,dz : \\gamma \\in \\Gamma_0(N) \\}$, a lattice in $\\mathbb{C}$."
+    },
+    {
+      "id": "n002-definition",
+      "kind": "definition",
+      "label": "def:lambdae",
+      "name": "Period lattice of E",
+      "number": null,
+      "provenance": {
+        "bytes": 305,
+        "end": 1457,
+        "sha256": "5096fb0fe67fd53c51bf6a69788fba4ca2c4a817569a0c8c822742cf4bac6762",
+        "start": 1152
+      },
+      "statement": "\\label{def:lambdae} $\\Lambda_E = \\{ \\int_c \\omega : c \\in H_1(E(\\mathbb{C}),\\mathbb{Z}) \\}$ for a Neron differential $\\omega$ of $E$, and $\\Omega_E$ the real period: the least positive real element of $\\Lambda_E$ times the number of real components."
+    },
+    {
+      "id": "n003-theorem",
+      "kind": "theorem",
+      "label": "thm:param",
+      "name": "Modular parametrization",
+      "number": null,
+      "provenance": {
+        "bytes": 328,
+        "end": 1787,
+        "sha256": "ab467e091345bbcbf05f7e4c11afb4f900dacb3c5709df622ac9d4f253844e33",
+        "start": 1459
+      },
+      "statement": "\\label{thm:param} Under Assumption~\\ref{ass:mod} there is a nonconstant morphism $\\varphi : X_0(N) \\to E$ defined over $\\mathbb{Q}$ with $\\varphi(\\infty) = O$, and a rational number $c_E \\neq 0$ (the Manin constant) such that $\\varphi^{*}\\omega = c_E \\cdot 2\\pi i f(z)\\,dz$."
+    },
+    {
+      "id": "n004-lemma",
+      "kind": "lemma",
+      "label": "lem:pullback",
+      "name": "Pullback of periods",
+      "number": null,
+      "provenance": {
+        "bytes": 295,
+        "end": 2084,
+        "sha256": "bed75e3995f6253d70370797f7390b99bcb7b2ce74bd5c4a91c544498d4db7f5",
+        "start": 1789
+      },
+      "statement": "\\label{lem:pullback} Under Theorem~\\ref{thm:param}, integrating $\\varphi^{*}\\omega$ over the image in $X_0(N)$ of the path from $\\alpha$ to $\\gamma\\alpha$ gives $\\varphi_{*}$ of a closed cycle on $E$; hence $c_E \\cdot \\Lambda_f \\subseteq \\Lambda_E$."
+    },
+    {
+      "id": "n005-proof",
+      "kind": "proof",
+      "label": null,
+      "name": null,
+      "number": null,
+      "provenance": {
+        "bytes": 207,
+        "end": 2292,
+        "sha256": "5ef8c99db4822753fa6854e02735061e6dac2e647ba535fd115ae73f6752da1d",
+        "start": 2085
+      },
+      "statement": "The path from $\\alpha$ to $\\gamma\\alpha$ is closed on $X_0(N)$ for $\\gamma \\in \\Gamma_0(N)$ (Definition~\\ref{def:lambdaf}); apply the change of variables of Theorem~\\ref{thm:param}."
+    },
+    {
+      "id": "n006-lemma",
+      "kind": "lemma",
+      "label": "lem:index",
+      "name": "Finite index",
+      "number": null,
+      "provenance": {
+        "bytes": 351,
+        "end": 2645,
+        "sha256": "b4ad4ef26aa004b306989699e0d7470f340fc092fc4ffcb72d4da26a648eb33e",
+        "start": 2294
+      },
+      "statement": "\\label{lem:index} Under Theorem~\\ref{thm:param}, $\\varphi_{*} : H_1(X_0(N),\\mathbb{Z}) \\to H_1(E,\\mathbb{Z})$ is surjective after replacing $E$ by the optimal curve of its isogeny class, so $c_E \\cdot \\Lambda_f$ has finite index in $\\Lambda_E$, with index dividing the degree of the isogeny to the optimal curve."
+    },
+    {
+      "id": "n007-theorem",
+      "kind": "theorem",
+      "label": "thm:compare",
+      "name": "Lattice comparison",
+      "number": null,
+      "provenance": {
+        "bytes": 188,
+        "end": 2835,
+        "sha256": "abafa9915546c8275a73726759b329c5d8c885b6e25052f3d3429e472c66c830",
+        "start": 2647
+      },
+      "statement": "\\label{thm:compare} Under Assumption~\\ref{ass:mod}, there is a nonzero rational $r$ with $\\mathrm{Re}\\,\\{0,i\\infty\\}_f = r \\cdot \\Omega_E$."
+    },
+    {
+      "id": "n008-proof",
+      "kind": "proof",
+      "label": null,
+      "name": null,
+      "number": null,
+      "provenance": {
+        "bytes": 400,
+        "end": 3236,
+        "sha256": "709c3f701996b2b9f064bde9be00e8b7876d0f728fbc0aa741c4aaced7bc7adb",
+        "start": 2836
+      },
+      "statement": "$\\{0,i\\infty\\}_f$ is real (the $a_n$ are real) and lies in $\\Lambda_f$ (Definition~\\ref{def:lambdaf} with the cusps $0$ and $\\infty$ joined by $S$); Lemma~\\ref{lem:pullback} puts $c_E\\{0,i\\infty\\}_f$ in $\\Lambda_E \\cap \\mathbb{R}$, which is $\\mathbb{Z}\\cdot\\Omega_E$ up to the factor 2 of Definition~\\ref{def:lambdae}; Lemma~\\ref{lem:index} and $c_E \\neq 0$ give $r \\neq 0$."
+    }
+  ],
+  "schema": "oracle.frontier-formalizer.source-graph.v1",
+  "source": {
+    "bytes": 3252,
+    "name": "lattice-comparison-source.tex",
+    "sha256": "f2162e04524952806719d4196f513f229475fbf33064649b3a19e3980d8e97b6"
+  },
+  "summary": {
+    "by_kind": {
+      "assumption": 1,
+      "definition": 2,
+      "lemma": 2,
+      "proof": 2,
+      "theorem": 2
+    },
+    "edges": 12,
+    "nodes": 9,
+    "targets": 4,
+    "unresolved_refs": []
+  }
+}

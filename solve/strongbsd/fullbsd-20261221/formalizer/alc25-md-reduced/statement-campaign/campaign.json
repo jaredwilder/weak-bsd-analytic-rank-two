@@ -1,0 +1,224 @@
+{
+  "campaign_id": "formalize-e1f010527de1",
+  "created_at": "2026-12-23T00:33:58Z",
+  "discovery": {
+    "candidates": [],
+    "frozen_answer": null,
+    "status": "NOT_REQUIRED"
+  },
+  "final_receipt": null,
+  "kbk_promotions": [],
+  "nodes": {
+    "n003-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n003-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1348,
+          "graph_node": "n003-lemma",
+          "kind": "source-node",
+          "sha256": "b2257b0b53dd963fa67a0c23bd29406de38c8405053c46e824c40741f5b9bc9f",
+          "start": 1186
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:mellin} Under Assumption~\\ref{ass:mod}, $L(E,1) = L(f,1) = -\\{0, i\\infty\\}_f = 2\\pi \\int_0^\\infty f(iy)\\,dy$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n005-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n005-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1780,
+          "graph_node": "n005-lemma",
+          "kind": "source-node",
+          "sha256": "97330b31b22cc31d43bb8c0100706178d06189c36a392aea64fca4e8c3f9e919",
+          "start": 1482
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:hecke} For a prime $p \\nmid N$, $(T_p - (p+1))\\{0, i\\infty\\} = \\sum_{k=0}^{p-1} \\{ k/p, 0 \\} + \\{0, i\\infty\\} - \\{p\\cdot 0, p\\cdot i\\infty\\}$, and every summand on the right is of the form $\\{\\alpha, \\gamma\\alpha\\}$ with $\\gamma \\in \\Gamma_0(N)$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n006-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n006-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 1943,
+          "graph_node": "n006-lemma",
+          "kind": "source-node",
+          "sha256": "e71fd5f6d53cb16ff09e588127cbf8767338c4ab7241928205769ae2fdb94000",
+          "start": 1782
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:eigen} $T_p f = a_p(f) f$, so $(T_p - (p+1))$ acts on $\\{0,i\\infty\\}_f$ as multiplication by $a_p - p - 1$.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n007-proposition": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n007-proposition",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2081,
+          "graph_node": "n007-proposition",
+          "kind": "source-node",
+          "sha256": "65804516ca0f624f126196a5ac356d9e8d4be97c55f1c1fd6b28c074838a8349",
+          "start": 1945
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{prop:hasse} For a prime $p$ of good reduction, $p + 1 - a_p = \\#E(\\mathbb{F}_p) > 0$.",
+      "tags": [
+        "proposition"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n008-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [
+        "n003-lemma",
+        "n005-lemma",
+        "n006-lemma",
+        "n007-proposition"
+      ],
+      "id": "n008-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2354,
+          "graph_node": "n008-lemma",
+          "kind": "source-node",
+          "sha256": "2b7b5279c0a1242ba9a69ea541ac736405744c93112d9233088f7e8c3ad6be15",
+          "start": 2083
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{lem:integral} By Lemma~\\ref{lem:hecke}, Lemma~\\ref{lem:eigen} and Proposition~\\ref{prop:hasse}, with $n = p + 1 - a_p > 0$, $n \\cdot L(E,1) \\in \\Lambda_f \\cap \\mathbb{R}$ (Lemma~\\ref{lem:mellin}, Definition~\\ref{def:lattice}).",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n009-lemma": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [],
+      "id": "n009-lemma",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 2742,
+          "graph_node": "n009-lemma",
+          "kind": "source-node",
+          "sha256": "1517cfde33b4a74234ad55c1f7e5ee44a57e8aaef9b9201aea1e744fbbc62a6d",
+          "start": 2356
+        }
+      ],
+      "state": "READY",
+      "statement": "\\label{lem:compare} $\\Lambda_f \\cap \\mathbb{R} = r \\cdot \\Omega_E \\cdot \\mathbb{Z}$ for some $r \\in \\mathbb{Q}^\\times$: the modular parametrization $X_0(N) \\to E'$ to the optimal curve and the isogeny $E' \\to E$ identify $\\Lambda_f$ with a sublattice of finite index in the period lattice of $E$, and the Manin constant is a nonzero integer.",
+      "tags": [
+        "lemma"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    },
+    "n010-theorem": {
+      "attempts": [],
+      "authority_target": "FULL_FORMALIZATION",
+      "blocker": null,
+      "created_at": "2026-12-23T00:33:58Z",
+      "deps": [
+        "n008-lemma",
+        "n009-lemma"
+      ],
+      "id": "n010-theorem",
+      "kernel_receipt": null,
+      "kind": "THEOREM",
+      "route": "FORMAL_WORKER",
+      "source_refs": [
+        {
+          "end": 3038,
+          "graph_node": "n010-theorem",
+          "kind": "source-node",
+          "sha256": "3b961507e9efcd49fffda5c76e8a6de85b0b4415962d0b0ed189a75b0d250a62",
+          "start": 2744
+        }
+      ],
+      "state": "OPEN",
+      "statement": "\\label{thm:main} For every elliptic curve $E/\\mathbb{Q}$, $L(E,1)/\\Omega_E \\in \\mathbb{Q}$. Precisely, there are $\\Omega_f \\in \\mathbb{R}$ and $r_1, r_2 \\in \\mathbb{Q}$ with $L(E,1) = r_1 \\Omega_f$ and $\\Omega_f = r_2 \\Omega_E$.",
+      "tags": [
+        "theorem"
+      ],
+      "updated_at": "2026-12-23T00:33:58Z"
+    }
+  },
+  "problem": {
+    "authority_target": "FULL_FORMALIZATION",
+    "hard_mode": false,
+    "research_policy": {
+      "clean_room": false,
+      "knowledge_cutoff": null,
+      "rule": "Task-specific prior solutions may be consulted if provenance is recorded"
+    },
+    "sources": [],
+    "statement": "Faithfully formalize 7 target(s) from manin-drinfeld-source.tex",
+    "statement_sha256": "e509fa0d2d7fee5b8e487a1cccad35b434dfbcbb306cbefda053126df12858d1"
+  },
+  "root_node": null,
+  "schema": "oracle.frontier-formalizer.v1",
+  "semantic_court": {
+    "accepted_at": null,
+    "accepted_candidate": null,
+    "candidates": {},
+    "min_reviews": 2
+  },
+  "updated_at": "2026-12-23T00:33:58Z"
+}

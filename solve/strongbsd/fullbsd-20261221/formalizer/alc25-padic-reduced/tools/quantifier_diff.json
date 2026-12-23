@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\jared\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\quantifier_diff.py",
+    "--source",
+    "oracle\\evidence\\solve-strongbsd-20261221\\formalizer\\padic-identity-source.tex",
+    "--artifact",
+    "oracle\\evidence\\solve-strongbsd-20261221\\ALC25a_fullBSD_Q.lean",
+    "--json",
+    "--quiet"
+  ],
+  "output_tail": "  \"lean\": {\n   \"quantifiers\": \"AAAAAAAAAAAAAAAAAAAAEAAAEEAAAAAAAAAEAAAAAAAAAAAEAAAEAAAEAAAAAAEAEAAAEAAAAAAAAAAAAAEAAAAAAAAAAEEAAAAAAAAEAAAAEAAAAAAAAAAEAAEAAAAAAAAAAEAAAEEAAAAAAAAAAAAAAAAAAAAEAAAEAAAEAEAAAAAAAAAAEEAAAEAAEEAEAAAAAAAAAEEAAEAAAEAEAAEAAAEEAEAAAAAEAAAAEAAAAAEAEAEAAAAAAAAAEAAAEAEEAAAAAAEAEEAAEAEAEEAEAAEAAAAAAEAAEEAEAAAAEAAAAAAAAAAAEAEEAAAAAEAAEAAEAEAEAAAAEAAEAAEAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAEAAAEAAAEEAAAEEAAEEEAEEEEEEEEEEEEEEAAAAAAAEAAAAAAEAAEAEAEEAEEEAAAAAAAAAEAEAE\",\n   \"alternation\": \"AEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAE\",\n   \"iff\": true,\n   \"strict\": 352,\n   \"nonstrict\": 163\n  },\n  \"alternation\": \"CONTAINED\",\n  \"iff\": \"ADDED\",\n  \"strictness\": \"PARTIAL\",\n  \"findings\": [],\n  \"declined\": [],\n  \"clean\": true,\n  \"artifact\": \"ALC25a_fullBSD_Q.lean\"\n }\n]\n\n1/1 artifacts clean   alternation {'CONTAINED': 1}",
+  "parsed": null,
+  "purpose": "remove binder-shape comparison from model review",
+  "returncode": 0,
+  "role": "compare source and Lean binder structure",
+  "seconds": 0.31,
+  "stage": "source",
+  "status": "PASS",
+  "tool": "quantifier_diff.py"
+}

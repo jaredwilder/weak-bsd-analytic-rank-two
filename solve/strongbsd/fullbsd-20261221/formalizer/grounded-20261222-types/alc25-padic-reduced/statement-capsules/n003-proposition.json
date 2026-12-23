@@ -1,0 +1,112 @@
+{
+ "declared_dependencies": [],
+ "kind": "proposition",
+ "mathlib_grounding": [
+  "OAI.NumberTheory.Transcendence.Theta.tors_def",
+  "Tactic.ComputeAsymptotics.MultiseriesExpansion.leadingExp_def",
+  "OAI.NumberTheory.Transcendence.Modularity.Switch.CardTors.finite",
+  "OAI.NumberTheory.ShaFiniteness.algebraic_of_tors",
+  "OAI.NumberTheory.ShaFiniteness.height_add_tors",
+  "OAI.NumberTheory.ShaFiniteness.height_tors",
+  "OAI.NumberTheory.ShaFiniteness.exists_tors_avoiding",
+  "OAI.NumberTheory.EllipticRank.SAM.Convolution.Good.leading",
+  "OAI.NumberTheory.Transcendence.Modularity.Def.Selmer.Ready.finite_reg",
+  "String.removeNumLeadingSpaces",
+  "OAI.NumberTheory.RankCircuits.EC.bar_tors",
+  "OAI.NumberTheory.RankCircuits.EC.phase_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Quadratic.add_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Quadratic.tors",
+  "OAI.NumberTheory.RankCircuits.EC.Job.b_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Model.rho_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Geo.logN_add_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Geo.logN_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Geo.polarN_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Geo.weight_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Base.height_add_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Base.height_tors",
+  "OAI.NumberTheory.RankCircuits.EC.Geo.tors_sep",
+  "OAI.NumberTheory.RankCircuits.EC.Job.notch_tors",
+  "OAI.NumberTheory.RankCircuits.XL.Fiber.dye_tors",
+  "_private.OAI.NumberTheory.Transcendence.Deep.Leading.Scalar.0.OAI.NumberTheory.Transcendence.Deep.Leading.«_aux_OAI_NumberTheory_Transcendence_Deep_Leading_Scalar___macroRules__private_OAI_NumberTheory_Transcendence_Deep_Leading_Scalar_0_OAI_NumberTheory_Transcendence_Deep_Leading_term𝟏_1»",
+  "_private.OAI.NumberTheory.Transcendence.Deep.Leading.Strengthening.0.OAI.NumberTheory.Transcendence.Deep.Leading.«_aux_OAI_NumberTheory_Transcendence_Deep_Leading_Strengthening___macroRules__private_OAI_NumberTheory_Transcendence_Deep_Leading_Strengthening_0_OAI_NumberTheory_Transcendence_Deep_Leading_term𝟏_1»",
+  "Lean.Elab.Term.elabLeadingParserMacro",
+  "MonomialOrder.degree_leadingTerm",
+  "MonomialOrder.degree_leadingTerm_mul",
+  "MonomialOrder.degree_mul_leadingTerm",
+  "MonomialOrder.degree_ne_zero_of_sub_leadingTerm_ne_zero",
+  "MonomialOrder.degree_sub_leadingTerm_le",
+  "MonomialOrder.degree_sub_leadingTerm_lt_degree",
+  "MonomialOrder.degree_sub_leadingTerm_lt_iff",
+  "MonomialOrder.image_leadingTerm_insert_zero",
+  "MonomialOrder.image_leadingTerm_sdiff_singleton_zero",
+  "MonomialOrder.leadingCoeff_leadingTerm",
+  "MonomialOrder.leadingTerm",
+  "MonomialOrder.leadingTerm_C",
+  "MonomialOrder.leadingTerm_X",
+  "MonomialOrder.leadingTerm_add_of_lt",
+  "MonomialOrder.leadingTerm_eq_leadingTerm_iff",
+  "MonomialOrder.leadingTerm_eq_zero_iff",
+  "MonomialOrder.leadingTerm_leadingTerm",
+  "MonomialOrder.leadingTerm_monomial",
+  "MonomialOrder.leadingTerm_mul",
+  "MonomialOrder.leadingTerm_mul_of_isRegular_left",
+  "MonomialOrder.leadingTerm_mul_of_isRegular_right",
+  "MonomialOrder.leadingTerm_mul_of_left_mem_nonZeroDivisors",
+  "MonomialOrder.leadingTerm_mul_of_mul_leadingCoeff_ne_zero",
+  "MonomialOrder.leadingTerm_mul_of_right_mem_nonZeroDivisors",
+  "MonomialOrder.leadingTerm_neg",
+  "MonomialOrder.leadingTerm_of_subsingleton",
+  "MonomialOrder.leadingTerm_one",
+  "MonomialOrder.leadingTerm_pow",
+  "MonomialOrder.leadingTerm_pow_of_not_isNilpotent",
+  "MonomialOrder.leadingTerm_pow_of_pow_leadingCoeff_ne_zero",
+  "MonomialOrder.leadingTerm_prod_of_mem_nonZeroDivisors",
+  "MonomialOrder.leadingTerm_prod_of_regular"
+ ],
+ "node_id": "n003-proposition",
+ "output_contract": {
+  "declare": [
+   "assumptions_used",
+   "definitions_used",
+   "new_definitions_required",
+   "quantifier_scope",
+   "explanation"
+  ],
+  "must": [
+   "Bind every variable the source binds, with the same quantifier order.",
+   "Carry every hypothesis the source states, including standing assumptions.",
+   "Use the grounded Mathlib objects where they are offered; introduce a new definition only when nothing offered has the required meaning, and say so.",
+   "Do not strengthen, weaken, or specialise the statement.",
+   "Return the proposition only. No proof, no tactic block."
+  ],
+  "want": "ONE Lean 4 proposition that means exactly this source statement"
+ },
+ "schema": "oracle.frontier-formalizer.statement-capsule.v1",
+ "source_sha256": "5fc6085969dff994948365191fa84c563f2c1f3e2e1e09de4475b822722db50d",
+ "source_span": [
+  1252,
+  1570
+ ],
+ "source_statement": "\\label{prop:mc} For good ordinary $p$, the Iwasawa main conjecture for $E$ (Kato's divisibility with Skinner--Urban's converse) identifies $v_p$ of the $p$-adic leading term with $v_p(|\\text{Ш}(E)[p^\\infty]|\\prod c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2)$.",
+ "vocabulary": [
+  {
+   "id": "n000-definition",
+   "kind": "definition",
+   "sha256": "2681405a8e24a58889db5bc30ed06de8a0f0c619f2672b60309df79851bec810",
+   "statement": "\\label{def:q} For $E/\\mathbb{Q}$ with finite Sha, $q(E) = |\\text{Ш}(E)| \\prod_\\ell c_\\ell / |E(\\mathbb{Q})_{\\mathrm{tors}}|^2 \\in \\mathbb{Q}_{>0}$.",
+   "term": "BSD rational"
+  },
+  {
+   "id": "n001-definition",
+   "kind": "definition",
+   "sha256": "c67014551809ad6d82364f484cbbff9b8a5a1c007dec9e1ae9d8300be6feff7c",
+   "statement": "\\label{def:t} For $E/\\mathbb{Q}$ of rank $r$ with $L^{(r)}(E,1)/r! = t\\,\\Omega_E\\,\\mathrm{Reg}(E)$ and $t\\in\\mathbb{Q}$, call $t$ the leading rational.",
+   "term": "Leading rational"
+  }
+ ],
+ "offense_ground": {
+  "cited": [],
+  "neighbourhood": 0,
+  "k": 60
+ }
+}
