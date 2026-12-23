@@ -3770,7 +3770,7 @@ set_option maxHeartbeats 2000000 in
 -- RS20a (restart step 12 thinkbigger): chord point nonzero proved; nonsingularity over K of q1, q2 named
 -- RS19b: membership passed directly in the nonempty step
 -- RS19a (restart step 11 shot at the gap): primitive factorisation over the DVR proved; chord point nonzero named
--- RS18a (restart step 11 kbk process r1): RS16a + axiom receipts for the tangent and primitivity lemmas
+-- RS18a (restart step 11 kbk process r1): RS16a + kernel receipts for the tangent and primitivity lemmas
 -- RS16a (restart step 10 refire): lemma orientation fixed, primitive-part hole made visible
 -- RS15c (restart step 10 thinkbigger): tangent case K-side by add_eq_smul_of_not_equiv; holes = primitive part + nonsingular reduction
 -- RS14a (restart step 9 jspace): tangent case split off before the witness: the false hole becomes the true Silverman VII.2.1 tangent statement
@@ -3869,7 +3869,7 @@ theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := b
   -- RS22a: chord point nonzero, nonsingularity over K read off P and Q (one-line blocks)
   -- RS19b: primitive factorisation over the DVR, nonempty step repaired
   -- RS19a: the chord point's primitive part exists over the DVR (proved), chord point nonzero named
-  -- RS18a: RS16a with axiom receipts for every new local lemma
+  -- RS18a: RS16a with kernel receipts for every new local lemma
   -- RS16a: tangent case K-side via the chord point's primitive part (visible hole), convert closer
   -- RS15c: tangent case over K_v closed by the chord point's primitive part
   -- RS14a: tangent case split off before the witness is chosen; no false hole remains
