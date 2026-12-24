@@ -1,27 +1,84 @@
-# Birch and Swinnerton-Dyer in Lean 4
+# The Birch and Swinnerton-Dyer conjecture in Lean 4
 
 **Jared Wilder · Formal arithmetic geometry · Lean 4**
 
 ![Birch and Swinnerton-Dyer research program](docs/bsd-overview.svg)
 
-**Start here: three results, three files.** Each line is checked by the Lean kernel for every elliptic curve $E$ over $\mathbb Q$, with the conjecture stated word for word as Google DeepMind's FormalConjectures states it.
+The Birch and Swinnerton-Dyer conjecture is one of the seven Clay Millennium Prize Problems. For an elliptic curve it predicts two things: how many independent rational points the curve has, and the exact leading coefficient of its $L$-function at $s=1$:
 
-| Result | What the kernel proved | File | Axioms |
-|---|---|---|---|
-| **Strong BSD is equivalent to its arithmetic core** (unconditional) | `StrongBSD E` holds **if and only if** $L^{(r)}(E,1)/r! = t\,\Omega_E\,\mathrm{Reg}(E)$ for a rational $t$ with the BSD ratio's $p$-adic valuation at the finitely many primes dividing $t$ or the ratio. Analytic continuation, order of vanishing and finiteness of Sha are proved inside it. | [S5_IFF6a](solve/strongbsd/fullbsd-20261221/whole-proof/equivalence/README.md) (`fullBSD_iff_formula`, `fullBSD_iff_core`, `fullBSD_iff_core_bad`) | `[propext, Classical.choice, Quot.sound]` |
-| **Strong BSD from four named statements** | The whole theorem with 0 errors, holding as hypotheses only: real periods of $\Gamma_0(N)$ generators in $\mathbb Q\,\Omega_E$ (Eichler–Shimura), the $p$-part (Kato, Skinner–Urban), rank-1 rationality (Gross–Zagier), rank $\ge2$ rationality (open) | [COND53a](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND53a_fullBSD_Q.lean) | standard, plus `sorryAx` at exactly those four |
-| **The whole theorem at one kernel error** | One 4,242-line proof of `fullBSD_Q` whose only error is the BSD formula, held as six named cases | [OM5](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean) | no `sorry`, `admit` or added axiom |
+$$
+\lim_{s\to1}\frac{L(E,s)}{(s-1)^r}
+=\frac{\Omega_E\,\mathrm{Reg}(E)\,\lvert\text{Ш}(E)\rvert\,\prod_p c_p}
+{\lvert E(\mathbb Q)_{\mathrm{tors}}\rvert^2}.
+$$
 
-**Check them yourself:** [REPLAY.md](REPLAY.md) gives the pinned workspace and the one command per file. **Where the proof stands today:** [the live frontier](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md), the four statements the newest whole proof owes, each written out by the kernel.
+**This repository takes the full conjecture in its strong form, for every elliptic curve over the rational numbers, stated word for word as Google DeepMind's FormalConjectures states it. The Lean kernel proves that it holds exactly when one rational number has the value the formula predicts. Everything else the conjecture asserts is a kernel-checked theorem here: analytic continuation, order of vanishing equal to the rank, finiteness of Sha, and every local and analytic fact the formula needs.**
 
-**The strong Birch and Swinnerton-Dyer conjecture for every elliptic curve over $\mathbb Q$, stated word for word as Google DeepMind's FormalConjectures states it, now compiles in Lean with one kernel error, and that error is the Birch and Swinnerton-Dyer formula itself.** Everything else in the conjecture is proved and checked by the Lean kernel in a single 4,242-line file. That covers analytic continuation, order of vanishing equal to the Mordell–Weil rank, and finiteness of Sha. It covers the whole of Silverman's Chapter VII in every characteristic, the finiteness of every Tamagawa number, and the topology of $E(\mathbb Q_p)$, including continuity of the group law. It also proves that the leading coefficient, the period and the regulator are all positive. The last open statement, $\lim_{s\to1}L(E,s)/(s-1)^r=\Omega\,\mathrm{Reg}\,\lvert\text{Ш}\rvert\prod c_p/\lvert E_{\mathrm{tors}}\rvert^2$, is the open heart of the Millennium Problem. The kernel holds it as six named statements: the formula's rationality and its value at each prime, at rank $0$, rank $1$ and rank $\ge2$. **And the formula is now reduced to its open core.** OpenAI's library proves that every elliptic curve over $\mathbb Q$ is modular, with no hypotheses (`ModularityTheorem.assembled`). **The Lean kernel has now checked that composition** ([ALC1h](#the-kernel-record-alc1h)). Inside the frozen theorem, OpenAI's modularity theorem compiles on the standard axioms alone, `[propext, Classical.choice, Quot.sound]`, and the kernel's only open goals are six named classical statements. Two of the six are published theorems: rationality at rank $0$ is Manin–Drinfeld (1972), and rationality at rank $1$ is Gross–Zagier (1986) with Kolyvagin (1990). What remains is exactly what mathematics has not yet proved: rationality at rank $\ge2$ and the $p$-adic formula. All six statements hold on every curve measured, 50 of 50, 20 of 20 and 70 of 70. **All six are formalized by Jared Wilder's Frontier Formalizer**: four classical sources, 20 statement contracts, and six Lean statements with bridges into the frozen theorem's holes ([ALC1e](#the-six-statements-formalized-by-the-frontier-formalizer)). **For every elliptic curve over $\mathbb Q$ the kernel now proves the analytic heart of Manin–Drinfeld:** the Manin identity and integrality ([ALC1w](#the-kernel-record-alc1h)), Hecke's integral $L(E,1)=\frac{2\pi}{\sqrt N}\int_0^\infty f(ix/\sqrt N)\,dx$, and the period link $L(E,1)=\{0,i\infty\}_f$ ([ALC1z5](#the-period-link-for-every-elliptic-curve-over-q)). Rank-0 rationality now rests on one classical statement, the lattice comparison. **The Frontier Formalizer now drives the whole proof**: it decomposed the lattice comparison down to the Manin constant, read every twist and $p$-adic hole in its own shape, and left the kernel holding six plain classical statements on a 2-error file ([FF2h](#the-frontier-formalizer-closes-the-proof)). **It now fires whole proofs in one call.** Inside the frozen theorem the kernel has accepted the Hasse bound at every prime and the $p$-adic formula at every prime off a finite support, and the Eichler–Shimura argument for the Manin constant is kernel-checked down to its rank-two line ([FF4c–FF5h3](#the-frontier-formalizer-as-a-one-call-shooter)). Underneath sits the program that got here: **21 unconditional curve-specific weak-BSD theorems**, six of them at analytic rank two, kernel-checked from 2 December 2026, seventeen days before the first general weak-BSD proof appeared.
+## What the Lean kernel has checked
 
-| **3** | **1** | **6** | **0** | **147** | **38** | **193** | **69** | **21** | **6** |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Unconditional theorems: strong BSD over $\mathbb Q$ is equivalent to its arithmetic core | Kernel error in the whole-theorem proof of strong BSD over $\mathbb Q$ | Named statements inside it, all of them the BSD formula: rationality and $p$-parts at rank $0$, $1$ and $\ge2$ | Local facts left open | Supporting theorems and lemmas that compile with zero errors in the same file | Whole proofs of the frozen theorem fired by the Frontier Formalizer, the first 26 in under two hours | Theorems and lemmas in the Formalizer's 2-error whole proof FF5c, including Hasse at every prime | Kernel-checked pieces from the three frontier campaigns | Unconditional weak-BSD curve theorems | Curves of analytic rank two |
-| [The equivalence](#strong-bsd-over-q-is-equivalent-to-its-arithmetic-core) | [The whole theorem](#strong-bsd-over-q-the-whole-theorem) | [The last statement](#the-last-statement-the-bsd-formula) | [How it is built](#how-the-proof-is-built) | [Theorem table](#theorem-table) | [The one-call shooter](#the-frontier-formalizer-as-a-one-call-shooter) | [FF5c](solve/strongbsd/fullbsd-20261221/whole-proof/formalizer/FF5c_fullBSD_Q.lean) | [Campaigns](#the-frontier-campaigns) | [Curve receipts](docs/CURVE_RECEIPTS.md) | [Rank-two proofs](#analytic-rank-two) |
+Every row links to a Lean file with its kernel log beside it. "Standard axioms" means the kernel's own report reads `[propext, Classical.choice, Quot.sound]` and nothing else.
 
-**Go to:** [The equivalence](#strong-bsd-over-q-is-equivalent-to-its-arithmetic-core) · [Live frontier](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md) · [Replay](REPLAY.md) · [Strong BSD](#strong-bsd-over-q-the-whole-theorem) · [How it is built](#how-the-proof-is-built) · [How it came down](#how-the-whole-theorem-came-down) · [The last statement](#the-last-statement-the-bsd-formula) · [The alchemy: reduced to its open core](#the-alchemy-strong-bsd-over-q-reduced-to-its-open-core) · [The six statements, formalized](#the-six-statements-formalized-by-the-frontier-formalizer) · [The kernel record: ALC1h](#the-kernel-record-alc1h) · [The one-call shooter](#the-frontier-formalizer-as-a-one-call-shooter) · [Modularity and twists](#the-rationality-half-modularity-and-twists-inside-the-whole-proof) · [Theorem table](#theorem-table) · [The formula in classical form](#the-leading-term-formula-in-classical-form) · [Campaigns](#the-frontier-campaigns) · [E34 measured](#e34-the-rank-two-wall-measured) · [5077a1 measured](#5077a1-the-rank-three-wall-measured) · [E34 p-adic](#e34-p-adic-regulators-and-point-counts) · [Obligation graph](#the-obligation-graph) · [Weak BSD by curve](#curve-specific-weak-bsd) · [How E34 closes](#how-e34-closes) · [General theorems](#general-theorems) · [Exact certificates](#exact-analytic-certificates) · [Library](#mathematical-library) · [Packages](#research-packages) · [Reproducibility](#proofs-and-reproducibility) · [Credits](#credits-and-provenance) · [How to cite](#how-to-cite)
+### For every elliptic curve over $\mathbb Q$
+
+| Result | Kernel verdict | Open it |
+|---|---|---|
+| **The strong conjecture is equivalent to the arithmetic of one rational number.** Strong BSD for $E$ holds if and only if $L^{(r)}(E,1)/r! = t\,\Omega_E\,\mathrm{Reg}(E)$ for a rational $t$ that has the BSD ratio's $p$-adic valuation at the finitely many primes dividing $t$ or the ratio. | Three theorems, no hypotheses, standard axioms | [The equivalence](#strong-bsd-over-q-is-equivalent-to-its-arithmetic-core) · [file and log](solve/strongbsd/fullbsd-20261221/whole-proof/equivalence/README.md) |
+| **The whole conjecture follows from four named statements.** Three are in the literature: the periods of the newform against the real period (Eichler–Shimura, Manin), rationality at rank 1 (Gross–Zagier), and the $p$-part (proved for many primes: Kato, Skinner–Urban and later work). The fourth, rationality at rank $\ge2$, has no proof anywhere. At ranks 0 and 1 only the first three are used. | 0 errors; the four statements are its only hypotheses | [The whole theorem](#strong-bsd-over-q-the-whole-theorem) · [COND53a](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND53a_fullBSD_Q.lean) |
+| **The whole conjecture in one 4,242-line proof whose single open goal is the formula.** Analytic continuation, order of vanishing equal to the Mordell–Weil rank, finiteness of Sha and every local fact are proved inside it. | 1 kernel error, at the BSD formula; no `sorry` in the source | [How the proof is built](#how-the-proof-is-built) · [OM5](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean) |
+| **$L(E,1)$ is the modular symbol of the curve's newform:** $L(E,1)=\{0,i\infty\}_f$, with Hecke's integral $L(E,1)=\dfrac{2\pi}{\sqrt N}\displaystyle\int_0^\infty f\!\left(\tfrac{ix}{\sqrt N}\right)dx$. | Standard axioms | [The period link](#the-period-link-for-every-elliptic-curve-over-q) |
+| **The Manin identity at the cusps and Manin–Drinfeld integrality:** $(p+1-a_p)\,\{0,i\infty\}_f=-\sum_{1\le j<p}\{\delta_j\}_f$ with every $\delta_j\in\Gamma_0(N)$, for the newform of every $E/\mathbb Q$ and every prime $p\nmid N$. | Standard axioms | [ALC1w](#the-kernel-record-alc1h) |
+| **Heights and the regulator.** The canonical height obeys the parallelogram law, and a point of height zero is a torsion point. The Néron–Tate pairing is symmetric and additive. The regulator is nonzero. For any $r$ independent points, $\det\mathrm{Gram}(P_1,\dots,P_r)=n^2\,\mathrm{Reg}(E)$ with $n>0$, at every rank. | Standard axioms: 62 declarations, 0 errors | [Tower](solve/strongbsd/tower/Tower.lean) · [log](solve/strongbsd/tower/Tower.log) · [OM5:586–857](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L586) |
+| **The points over every $p$-adic field.** $E(\mathbb Q_p)$ is compact and Hausdorff, translation by a point is continuous, and the points with nonsingular reduction form an open subgroup. So **every Tamagawa number is finite, at every prime.** | Kernel-accepted inside the whole proof with zero errors; the topology lane on standard axioms | [OM5:2358–3488](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L2358) · [topology lane](solve/strongbsd/fullbsd-20261221/lemmas/local-topology/topo_lane.lean) |
+| **The leading coefficient is a positive real number, and it is the classical derivative $L^{(r)}(E,1)/r!$.** The real period is positive. The $L$-function is multiplicative with $\lvert a_n\rvert\le n^2$. | Standard axioms | [The formula in classical form](#the-leading-term-formula-in-classical-form) |
+| **OpenAI's modularity theorem compiles inside the frozen theorem**, and with it strong BSD over $\mathbb Q$ is six named classical statements. The file checks in 52 seconds. | Standard axioms on the modularity theorem; the six statements are the only open goals | [ALC1h](#the-kernel-record-alc1h) |
+
+### For specific curves
+
+| Result | Kernel verdict | Open it |
+|---|---|---|
+| **21 unconditional weak-BSD theorems, six of them at analytic rank two.** For $y^2=x^3-n^2x$ with $n=34, 41, 137, 257, 313, 353$, the kernel proves $L(E,1)=0$, $L'(E,1)=0$ and $L''(E,1)\ne0$ from exact certificates, and proves the rank is exactly two. The theorems of Gross–Zagier and Kolyvagin stop at rank one, so each of these proofs carries its own certificate. The rank-two theorems are dated 2 and 3 December 2026, seventeen days before OpenAI's general weak-BSD proof of 19 December. | Standard axioms on every final theorem; no `native_decide` | [Rank two](#analytic-rank-two) · [How $E_{34}$ closes](#how-e34-closes) · [all 21 receipts](docs/CURVE_RECEIPTS.md) |
+| **The formula itself, measured at rank two and rank three.** On $E_{34}$ (rank 2) the analytic order of Sha is 1 to 59 digits. On 5077a1 (rank 3), $L'''(E,1)/3!=\Omega\cdot\mathrm{Reg}$ to every printed digit, and the same ratio is 1 on five quadratic twists. The $p$-adic regulator of $E_{34}$ is nonzero at all ten good ordinary primes from 5 to 97. | PARI/GP at 60-digit precision; the $E_{34}$ run reproduces byte for byte | [$E_{34}$](#e34-the-rank-two-wall-measured) · [5077a1](#5077a1-the-rank-three-wall-measured) · [$p$-adic](#e34-p-adic-regulators-and-point-counts) |
+| **Weak BSD at any rank from a descent bound.** `weakBSD_rank_of_descent`: for any $E/\mathbb Q$ and any $r$, analytic order $r$, rank at least $r$, full rational 2-torsion and a 2-descent quotient of size at most $4\cdot2^r$ give weak BSD. | Standard axioms | [General theorems](#general-theorems) |
+| **A defect in a public benchmark statement.** `fc_modularity_false`: the `modularityConjecture` statement in the pinned FormalConjectures commit, as formalized, is false for every elliptic curve over $\mathbb Q$. The corrected form is the one this program uses. | Standard axioms | [General theorems](#general-theorems) |
+
+A search of the public record on 23 December 2026 (Mathlib, Lean, Isabelle and Rocq projects, arXiv) found no earlier machine-checked proof of any of these: the equivalence of strong BSD with its arithmetic core, the reduction of strong BSD to named statements, $L(E,1)$ as a modular symbol, Hecke's integral for $L(E,1)$, the Manin identity, Manin–Drinfeld integrality, the canonical height with the regulator and the Gram index, compactness of $E(\mathbb Q_p)$, or finiteness of Tamagawa numbers.
+
+### The four statements that are left
+
+The newest whole proof owes exactly four statements. The kernel wrote each one out as a standalone Lean theorem ([the live frontier](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md)):
+
+| Statement | In the literature |
+|---|---|
+| A $\Gamma_0(N)$ modular symbol of the newform is a rational multiple of the curve's real-period integral | Published (Manin–Drinfeld, Eichler–Shimura) |
+| The rank-1 twist identity that makes the BSD ratio rational | Published (Gross–Zagier, Kolyvagin) |
+| The rational $t$ has the BSD ratio's valuation at the finitely many primes that matter | Proved for many primes (Kato, Skinner–Urban and later work) |
+| At rank $\ge2$, $L^{(r)}(E,1)/r!\in\mathbb Q\,\Omega_E\,\mathrm{Reg}(E)$ | Open. The [frontier campaigns](#the-frontier-campaigns) attack it and the $p$-part, with 85 kernel-checked pieces so far |
+
+### Check it yourself
+
+Each strong-BSD proof is one standalone Lean file. [REPLAY.md](REPLAY.md) gives the pinned workspace (Lean `v4.34.1`, Mathlib `d13f23b7`, openai/math `25d68c07`) and the command:
+
+```sh
+lake env lean solve/strongbsd/fullbsd-20261221/whole-proof/equivalence/S5_IFF6a_fullBSD_Q.lean
+```
+
+The kernel prints the standard axioms for `fullBSD_iff_formula`, `fullBSD_iff_core` and `fullBSD_iff_core_bad`.
+
+### What it stands on
+
+The strong-BSD proof imports OpenAI's kernel-checked library [openai/math](https://github.com/openai/math), released 19 December 2026: weak BSD over $\mathbb Q$, finiteness of Sha, and the modularity theorem for every elliptic curve over $\mathbb Q$. The statement is FormalConjectures' (Google DeepMind), after Dokchitser and Dokchitser, *Annals of Math.* 172 (2010). Mathlib and TauCeti supply the foundations. Everything in the tables above is proved in this repository on top of them. The 21 curve theorems are separate: they were proved one curve at a time before that release, and they do not use it. Full credits are [below](#credits-and-provenance).
+
+### How it was built
+
+Jared Wilder's **Frontier Formalizer** reads a classical proof written in LaTeX and returns Lean statements bound to it. Deterministic tools do the reduction, and a model is left with between 1.7% and 3.6% of the input. On this problem it wrote the six classical statements with bridges into the proof, and it found that the proof's own twist hypothesis could be met by any function at all and replaced it with the true $L$-function of a quadratic twist. It cut the check of a whole proof from a 9,863-module build to the 1,416 modules the proof needs, which is why one whole proof checks in under a minute. This repository holds 1,092 whole-proof files of the frozen theorem, 232 of them fired by the Formalizer. [The six statements](#the-six-statements-formalized-by-the-frontier-formalizer) · [The one-call shooter](#the-frontier-formalizer-as-a-one-call-shooter)
+
+## Contents
+
+- **Strong BSD over $\mathbb Q$:** [The equivalence](#strong-bsd-over-q-is-equivalent-to-its-arithmetic-core) · [The whole theorem](#strong-bsd-over-q-the-whole-theorem) · [How it is built](#how-the-proof-is-built) · [How it came down](#how-the-whole-theorem-came-down) · [The last statement](#the-last-statement-the-bsd-formula) · [Reduced to its open core](#the-alchemy-strong-bsd-over-q-reduced-to-its-open-core) · [The six statements, formalized](#the-six-statements-formalized-by-the-frontier-formalizer) · [The kernel record](#the-kernel-record-alc1h) · [The period link](#the-period-link-for-every-elliptic-curve-over-q) · [The one-call shooter](#the-frontier-formalizer-as-a-one-call-shooter) · [Modularity and twists](#the-rationality-half-modularity-and-twists-inside-the-whole-proof) · [Theorem table](#theorem-table) · [The formula in classical form](#the-leading-term-formula-in-classical-form)
+- **The frontier:** [Campaigns](#the-frontier-campaigns) · [$E_{34}$ measured](#e34-the-rank-two-wall-measured) · [5077a1 measured](#5077a1-the-rank-three-wall-measured) · [$E_{34}$ $p$-adic](#e34-p-adic-regulators-and-point-counts) · [Obligation graph](#the-obligation-graph) · [Live frontier](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md)
+- **Weak BSD, curve by curve:** [All 21 curves](#curve-specific-weak-bsd) · [Rank two](#analytic-rank-two) · [How $E_{34}$ closes](#how-e34-closes) · [General theorems](#general-theorems) · [Exact certificates](#exact-analytic-certificates)
+- **The library:** [Mathematical library](#mathematical-library) · [Research packages](#research-packages)
+- **Checking and credit:** [Replay](REPLAY.md) · [Reproducibility](#proofs-and-reproducibility) · [Credits](#credits-and-provenance) · [How to cite](#how-to-cite)
 
 ## Strong BSD over Q is equivalent to its arithmetic core
 
@@ -49,7 +106,7 @@ So analytic continuation, the order of vanishing, finiteness of Sha and the step
 
 ## Strong BSD over Q: the whole theorem
 
-**The Lean kernel accepts the full Birch and Swinnerton-Dyer formula for every elliptic curve over $\mathbb Q$ from rationality of the BSD ratio at each rank, plus the $p$-part of the formula, and nothing else.**
+**From four named statements, the Lean kernel derives the full Birch and Swinnerton-Dyer formula for every elliptic curve over $\mathbb Q$: rationality of the BSD ratio at each rank, plus the $p$-part of the formula, and nothing else.**
 
 That is [`COND55a_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/conditional/COND55a_fullBSD_Q.lean). It has 0 errors, exactly four `sorry`s, and the axioms `[propext, sorryAx, Classical.choice, Quot.sound]`. Its four hypotheses:
 
@@ -131,7 +188,7 @@ Inside ④ the kernel has accepted every input except the formula itself:
   - The chord case. The sum of two nonsingular inequivalent points is a nonzero vector (`addXYZ_ne_zero_of_map`, [OM5:1967](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L1967)). The chord through two distinct points is nonzero (`cross3_ne_zero_of_map`, [OM5:2121](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L2121)).
   - The tangent case. The reduced chord is the tangent line, by a Taylor expansion of the cubic (`reduced_chord_is_tangent`, [OM5:2244](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L2244)). The class of the sum is the primitive part of the chord point (`add_eq_smul_of_not_equiv`, [OM5:1919](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L1919)).
   - So $E_0(\mathbb Q_p)$, the points with nonsingular reduction, is a subgroup.
-- **The topology of $E(\mathbb Q_p)$, complete.**
+- **The topology of $E(\mathbb Q_p)$.**
   - $E(\mathbb Q_p)$ carries the quotient topology from primitive $\mathbb Z_p$-solutions, and it agrees with the projective topology (`intTop_eq_projTop`, [OM5:2964](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L2964)). It is compact and Hausdorff (`compactSpace_intTop`, `t2Space_intTop`, [OM5:2923–2932](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L2923)). $E_0$ is open in it (`isOpen_E0_intTop`, [OM5:3155](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L3155)).
   - **Translation by a point is continuous** (`continuous_add_right_of_aux`, [OM5:3269](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L3269)). Its hypothesis, a point $R\neq Q$ with $Q+R\neq Q-R$, is supplied for every $Q$ by `point_escape` ([OM5:3308](solve/strongbsd/fullbsd-20261221/whole-proof/one-error/OM5_fullBSD_Q.lean#L3308)). This was the last local fact open in RS55a, and it is now closed inside the whole proof.
 - **Tamagawa numbers are finite at every prime.**
@@ -237,7 +294,7 @@ Three bridge theorems, `hole_of_main`, `padic_hole` and `twist_hole`, deliver ea
 
 ### The kernel record: ALC1h
 
-[`ALC1h_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1h_fullBSD_Q.lean) is the frozen theorem (hash `5253e404f8a29b90`). It contains OpenAI's modularity chain, our 147 supporting theorems and the Frontier Formalizer's six statements. The Lean kernel compiles it in 56 seconds ([log](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1h_fullBSD_Q.log)):
+[`ALC1h_fullBSD_Q.lean`](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1h_fullBSD_Q.lean) is the frozen theorem (hash `5253e404f8a29b90`). It contains OpenAI's modularity chain, our 147 supporting theorems and the Frontier Formalizer's six statements. The Lean kernel compiles it in 52 seconds ([log](solve/strongbsd/fullbsd-20261221/whole-proof/alchemy/ALC1h_fullBSD_Q.log)):
 
 - **The kernel reports two errors, and both are unsolved-goal blocks whose cases are exactly the six named statements:** `Q2a_hp_symbol_then_manin`, `Q2a_rank0_padic_every_p`, `Q2a_rank1_twist_pair`, `Q2a_rank1_padic_every_p`, `Q2a_rank_ge2_twist_pair` and `Q2a_rank_ge2_padic_every_p`. Nothing else in strong BSD over $\mathbb Q$ is open.
 - **OpenAI's modularity theorem is sorry-free inside it.** The kernel prints: `'OAI.NumberTheory.Transcendence.Modularity.EC.ModularityTheorem.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]`.
@@ -257,8 +314,8 @@ The single-error record [OM5](solve/strongbsd/fullbsd-20261221/whole-proof/one-e
 |---|---|---|
 | `lem:mellin`, first piece | `Eichler.eichler_at_zero_symbol`, `Eichler.eichler_at_zero_of_curve` | The Eichler integral along $iy$ tends to the modular symbol $\{0,i\infty\}_f$ (OpenAI's `symbol S f`) as $y\to0^+$ |
 | `prop:hasse` | `Hasse.holds` | $p+1-a_p>0$ at every good prime, from OpenAI's Hasse bound |
-| `def:lattice` | `Lattice.period_add`, `period_pow`, `lattice_nsmul`, `curve_period_add` | The closed $\Gamma_1(N)$-periods add and scale: $\Lambda_f$ is a group |
-| `lem:eigen` | `Manin.hecke_prime` | $a_p a_m=a_{pm}+p\,a_{m/p}$ at every prime $p\nmid N$ |
+| `def:lattice` | `Lattice.period_add`, `period_pow`, `lattice_nsmul`, `curve_period_add` | The closed $\Gamma_1(N)$-periods add and scale: $\Lambda_f$ is closed under addition and under multiples |
+| `lem:eigen` | `Manin.hecke_prime` | $a_p a_m=a_{pm}+p\,a_{m/p}$ at every prime $p\nmid N$, the last term present when $p\mid m$ |
 | — | `Manin.sum_exp_filter` | $\sum_{j<p}e^{2\pi i jd/p}=p$ if $p\mid d$, and $0$ otherwise |
 | `lem:hecke`, analytic core | `Manin.hecke_eichler` | $\sum_{j<p}F\big(\tfrac{z+j}{p}\big)+F(pz)=a_p\,F(z)$ for the Eichler primitive $F$, on the whole upper half-plane |
 | `lem:hecke` | `ManinCusps.manin_cusps`, `manin_cusps_of_curve` | **The Manin identity:** $\sum_{j<p}J(j/p)+\{0,i\infty\}_f=a_p\,\{0,i\infty\}_f$ |
@@ -415,7 +472,7 @@ The frozen statement asks for the trailing coefficient of $L$ at $1$, which is a
 
 ### The frontier campaigns
 
-Each frontier statement carries a forged Wilder Problem: the capability that is missing, the obstruction, the exact problem, its sub-problems and falsifiers. All three campaigns run on one rented Lean box built on the same import stack as the frozen theorem ([stack lock](solve/strongbsd/fullbsd-20261221/graph/QUESTION-LOCK-campaign-box-stack.json)). Together they have **69 kernel-checked pieces**. Their full records, kernel jobs, sealed lemmas and cable receipts are in [`wilder/campaigns`](solve/strongbsd/fullbsd-20261221/wilder/campaigns).
+Each frontier statement carries a forged Wilder Problem: the capability that is missing, the obstruction, the exact problem, its sub-problems and falsifiers. All three campaigns run on one rented Lean box built on the same import stack as the frozen theorem ([stack lock](solve/strongbsd/fullbsd-20261221/graph/QUESTION-LOCK-campaign-box-stack.json)). The campaign folder holds **85 kernel-checked pieces**, each a cable receipt with status `KERNEL_CHECKED`. Their full records, kernel jobs, sealed lemmas and cable receipts are in [`wilder/campaigns`](solve/strongbsd/fullbsd-20261221/wilder/campaigns).
 
 **The live frontier (2026-12-23).** The newest whole proof, [S5_141g](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md), owes four statements, and the kernel wrote each one out on its own. They are the period anchor (a $\Gamma_0(N)$ modular symbol against the curve's real-period integral, the Manin–Drinfeld comparison), the $p$-part at the bad primes, the rank-1 Gross–Zagier–Kolyvagin twist identity, and rationality at rank $\ge2$. The period anchor has its own Wilder Problem, [WP-bsd-period-anchor-integral](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/WP-bsd-period-anchor-integral.md).
 
@@ -455,7 +512,7 @@ The rank ≥ 3 campaign measured its first target, $E:y^2+y=x^3-7x+6$ (5077a1, c
 | Tamagawa product, torsion | $1$, $1$ |
 | **$L'''(E,1)/3!\,/\,(\Omega\cdot\mathrm{Reg})$** | $\mathbf{1.00000000000000000000000000000000000000000000000000000000000}$ |
 
-So $L'''(E,1)/3! = \Omega\cdot\mathrm{Reg}$ at full working precision, which is the strong-BSD prediction with $\lvert\text{Ш}\rvert=1$. Over $K=\mathbb Q(\sqrt D)$ for $D=-3,-4,-7$, the twisted quotient $L'''(E_K,1)/3!\,/\,(\Omega\cdot\mathrm{Reg}\cdot L(E^D,1))$ is the same rational $c=1$ at every one of those $D$. That is the twist decoupling of the per-rank frame, measured on the curve the rank-three identity has to be proved for.
+So $L'''(E,1)/3! = \Omega\cdot\mathrm{Reg}$ at full working precision, which is the strong-BSD prediction with $\lvert\text{Ш}\rvert=1$. Over $K=\mathbb Q(\sqrt D)$ for $D=-3,-4,-7,-40,-47$, the twisted quotient $L'''(E_K,1)/3!\,/\,(\Omega\cdot\mathrm{Reg}\cdot L(E^D,1))$ is the same rational $c=1$ at every one of those $D$. That is the twist decoupling of the per-rank frame, measured on the curve the rank-three identity has to be proved for.
 
 ### E34 p-adic regulators and point counts
 
@@ -498,7 +555,7 @@ $$
 \boxed{\mathrm{ord}_{s=1}\,L(E,s)=\mathrm{rank}\,E(\mathbb Q).}
 $$
 
-The repository records **21 unconditional curve-specific closures** across analytic ranks zero, one and two. The rank-two closures for $E_{41}$ and $E_{137}$ are dated 2026-12-02 in the [disclosure](DISCLOSURE-2026-12-02.md), seventeen days before OpenAI released its general weak-BSD proof over $\mathbb Q$ (Lean, 2026-12-19). These proofs are separate and explicit: each one computes its own central zero and its own second-derivative certificate. Every curve has a source-and-receipt entry in the [complete proof register](docs/CURVE_RECEIPTS.md).
+The repository records **21 unconditional curve-specific closures** across analytic ranks zero, one and two. The rank-two closures for $E_{41}$ and $E_{137}$ are dated 2026-12-02 in the [disclosure](DISCLOSURE-2026-12-02.md), seventeen days before OpenAI released its general weak-BSD proof over $\mathbb Q$ (Lean, 2026-12-19). The closure for $E_{34}$ and the fresh kernel replays for $n=137, 257, 313$ are dated 2026-12-03 ([E34 package](evidence/bsd-e34-full-close-20261203), [replay record](stage2/2026-12-03/PASS6_FRESH_KERNEL_REPLAYS.md)). These proofs are separate and explicit: each one computes its own central zero and its own second-derivative certificate. Every curve has a source-and-receipt entry in the [complete proof register](docs/CURVE_RECEIPTS.md).
 
 | Status | Curves and statements | What is proved |
 |---|---|---|
@@ -566,7 +623,7 @@ The curve closures sit inside a wider library of formal statements. Many of them
 
 | Proof engine | Scope |
 |---|---|
-| **Arbitrary-rank descent** | `weakBSD_rank_of_descent` turns analytic order, rational 2-torsion and an exact descent quotient bound into weak BSD for arbitrary rank. |
+| **Arbitrary-rank descent** | `weakBSD_rank_of_descent` turns analytic order, full rational 2-torsion and an exact descent quotient bound into weak BSD for arbitrary rank. |
 | **Rank-two bridge** | `weakBSD_rank_two_of_bridge_descent` connects central vanishing, second-derivative nonvanishing and algebraic descent to exact rank two. |
 | **Modularity and transfer** | `weakBSD_of_cuspForm`, `weakBSD_transfer`, `weakBSD_E32_of_minimal` and isogeny-class transfer principles. |
 | **Universal reduction** | `Rat_weakBSD_of_modularity1_rank` reduces weak BSD for general elliptic curves over $\mathbb Q$ to its stated period-one modularity and rank-equality inputs. [Proof source](solve/gapiso/whole/FullProofS105.lean). |
@@ -630,7 +687,7 @@ The program has produced a large body of formal arithmetic geometry, algebraic n
 
 [`bsd-cm31-native-euler`](evidence/bsd-cm31-native-euler-20261204) (7 modules, 17 endpoints) · [`bsd-cm31-all-good-primes`](evidence/bsd-cm31-all-good-primes-20261204) (14 modules, 36 endpoints) · [`bsd-cm31-global-product`](evidence/bsd-cm31-global-product-20261204) (21 modules, 61 endpoints).
 
-- **Jacobi sums of lifted characters, without Davenport–Hasse.** `BSDLift.jacobi_lift` proves $J_{\mathrm{lift}} = -J^2$ for norm-lifted characters over a quadratic extension. The proof uses complementary square fibres, two explicit coordinate bijections and finite sums.
+- **Jacobi sums of lifted characters, without Davenport–Hasse.** `BSDLift.jacobi_lift` proves $J_{\mathrm{lift}} = -J^2$ for norm-lifted characters over a quadratic extension $F(\sqrt d)$, for a nontrivial character and a nonsquare $d$ in odd characteristic. The proof uses complementary square fibres, two explicit coordinate bijections and finite sums.
 - **Point counts over quadratic extensions.** `BSDLift.quadratic_point_count` proves
   $$
   \#E(\mathbb F_{q^2}) = (q+1)^2 - (q+1-\#E(\mathbb F_q))^2
