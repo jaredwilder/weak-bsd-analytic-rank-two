@@ -1,0 +1,11 @@
+PAREN GATE OK OM180a_fullBSD_Q.lean
+HOLE LINT OK VERDICT REDUCED  OM180a_fullBSD_Q against OM179a_fullBSD_Q: obligations 4 -> 3
+  gone  Q2a_tM_bad_primes                      in fullBSD_Q              ⊢ padicValRat p tM = padicValRat p ↑(Nat.card ↥E.tateShafarevich) + padicValRat p ↑(toProj
+  gone  Q2a_tM_unit_good_primes                in fullBSD_Q              ⊢ padicValRat p tM = 0
+  new   Q2a_L1_value                           in fullBSD_Q              ⊢ (L 1).re = ↑q * period E
+D_Q.lean:5710:126)
+  holes: Q2a_L1_value Q2a_bsd_posrank_value
+KERNEL: OM180a_fullBSD_Q.lean:5710:126: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first
+rc=0

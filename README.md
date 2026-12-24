@@ -43,9 +43,19 @@ Every row links to a Lean file with its kernel log beside it. "Standard axioms" 
 
 A search of the public record on 23 December 2026 (Mathlib, Lean, Isabelle and Rocq projects, arXiv) found no earlier machine-checked proof of any of these: the equivalence of strong BSD with its arithmetic core, the reduction of strong BSD to named statements, $L(E,1)$ as a modular symbol, Hecke's integral for $L(E,1)$, the Manin identity, Manin–Drinfeld integrality, the canonical height with the regulator and the Gram index, compactness of $E(\mathbb Q_p)$, or finiteness of Tamagawa numbers.
 
-### The four statements that are left
+### What is left: the formula itself
 
-The newest whole proof owes exactly four statements. The kernel wrote each one out as a standalone Lean theorem ([the live frontier](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md)):
+**On the main line, every open goal is now the Birch and Swinnerton-Dyer formula.** The newest whole proof ([OM181f](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/OM181f_fullBSD_Q.lean), 24 December 2026, 8,701 lines, no `sorry` in the source) has three kernel errors, and each is a goal the proof names. With $q=\lvert\text{Ш}\rvert\prod_p c_p/\lvert E(\mathbb Q)_{\mathrm{tors}}\rvert^2$:
+
+| Open goal | What it says |
+|---|---|
+| Rank 0 | $\mathrm{Re}\,L(E,1)=q\,\Omega_E$ |
+| Rank 0, on the modular symbol | $\mathrm{Re}\,\{S\}_f=q\,\Omega_E$ |
+| Rank $\ge1$ | $L^{(r)}(E,1)/r!=q\,\Omega_E\,\mathrm{Reg}(E)$ |
+
+Everything else in the frozen theorem is accepted by the kernel inside that file. The line reached this in three kernel-judged steps, 5 open goals to 4 to 3 ([the live frontier](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md)).
+
+**The same distance, cut along the literature.** A second whole proof owes exactly four statements, and the kernel wrote each one out as a standalone Lean theorem:
 
 | Statement | In the literature |
 |---|---|
@@ -474,7 +484,7 @@ The frozen statement asks for the trailing coefficient of $L$ at $1$, which is a
 
 Each frontier statement carries a forged Wilder Problem: the capability that is missing, the obstruction, the exact problem, its sub-problems and falsifiers. All three campaigns run on one rented Lean box built on the same import stack as the frozen theorem ([stack lock](solve/strongbsd/fullbsd-20261221/graph/QUESTION-LOCK-campaign-box-stack.json)). The campaign folder holds **85 kernel-checked pieces**, each a cable receipt with status `KERNEL_CHECKED`. Their full records, kernel jobs, sealed lemmas and cable receipts are in [`wilder/campaigns`](solve/strongbsd/fullbsd-20261221/wilder/campaigns).
 
-**The live frontier (2026-12-23).** The newest whole proof, [S5_141g](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md), owes four statements, and the kernel wrote each one out on its own. They are the period anchor (a $\Gamma_0(N)$ modular symbol against the curve's real-period integral, the Manin–Drinfeld comparison), the $p$-part at the bad primes, the rank-1 Gross–Zagier–Kolyvagin twist identity, and rationality at rank $\ge2$. The period anchor has its own Wilder Problem, [WP-bsd-period-anchor-integral](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/WP-bsd-period-anchor-integral.md).
+**The live frontier (2026-12-24).** On the main line, [OM181f](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/OM181f_fullBSD_Q.lean) has three open goals, and all three are the formula itself: the value at rank 0, the same value on the modular symbol, and the value at positive rank. On line S, the newest vaulted whole proof, [S5_141g](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/README.md), owes four statements, and the kernel wrote each one out on its own. They are the period anchor (a $\Gamma_0(N)$ modular symbol against the curve's real-period integral, the Manin–Drinfeld comparison), the $p$-part at the bad primes, the rank-1 Gross–Zagier–Kolyvagin twist identity, and rationality at rank $\ge2$. The period anchor has its own Wilder Problem, [WP-bsd-period-anchor-integral](solve/strongbsd/fullbsd-20261221/whole-proof/frontier/WP-bsd-period-anchor-integral.md).
 
 | Wilder Problem | The statement it attacks | First target | Record |
 |---|---|---|---|
