@@ -1,0 +1,29 @@
+{
+ "verdict": "REDUCED",
+ "shot": "OM180a_fullBSD_Q",
+ "base": "OM179a_fullBSD_Q",
+ "before": 4,
+ "after": 3,
+ "gone": [
+  {
+   "name": "Q2a_tM_bad_primes",
+   "goal": "⊢ padicValRat p tM = padicValRat p ↑(Nat.card ↥E.tateShafarevich) + padicValRat p ↑(toProjective E).tamagawaProduct - ↑2 * padicValRat p ↑(Nat.card ↥(AddCommGro",
+   "owner": "fullBSD_Q"
+  },
+  {
+   "name": "Q2a_tM_unit_good_primes",
+   "goal": "⊢ padicValRat p tM = 0",
+   "owner": "fullBSD_Q"
+  }
+ ],
+ "new": [
+  {
+   "name": "Q2a_L1_value",
+   "goal": "⊢ (L 1).re = ↑q * period E",
+   "owner": "fullBSD_Q"
+  }
+ ],
+ "real_errors": [],
+ "clean": false,
+ "culprits": []
+}

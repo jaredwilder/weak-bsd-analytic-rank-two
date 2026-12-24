@@ -1,0 +1,24 @@
+{
+ "verdict": "REDUCED",
+ "shot": "OM181f_fullBSD_Q",
+ "base": "OM181e_fullBSD_Q",
+ "before": 3,
+ "after": 3,
+ "gone": [
+  {
+   "name": "Q5_L1_over_Omega_rational",
+   "goal": "⊢ ∃ q, q ≠ 0 ∧ (L 1).re = ↑q * (2 * ∫ (x : ℝ), (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)",
+   "owner": "one_Q5_loop_real_period_rational_n"
+  }
+ ],
+ "new": [
+  {
+   "name": "Q2a_L1_value",
+   "goal": "⊢ (L 1).re = ↑(↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2) * period E",
+   "owner": "one_Q5_loop_real_period_rational_n"
+  }
+ ],
+ "real_errors": [],
+ "clean": false,
+ "culprits": []
+}

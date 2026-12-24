@@ -1,0 +1,12 @@
+PAREN GATE OK OM179a_fullBSD_Q.lean
+HOLE LINT OK OM179a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== OM179a_fullBSD_Q errors=4 EXIT 1 holes: case Q2a_bsd_posrank_value case Q2a_tM_bad_primes case Q2a_tM_unit_good_primes case Q5_curve_period_witness 
+OM179a_fullBSD_Q.lean:5710:126: error: unsolved goals
+logs/OM179a_fullBSD_Q.log: 4 errors, 3 named holes
+  only unsolved goals (first: OM179a_fullBSD_Q.lean:5710:126)
+  holes: Q2a_bsd_posrank_value Q2a_tM_bad_primes Q2a_tM_unit_good_primes
+KERNEL: OM179a_fullBSD_Q.lean:5710:126: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first
