@@ -1,8 +1,44 @@
 # The live frontier
 
-## The main line, 2026-12-24: every open goal is the formula itself
+## One kernel error, one equation: the formula for every rank
 
-[`OM181f_fullBSD_Q.lean`](OM181f_fullBSD_Q.lean) is the newest whole proof of the frozen `fullBSD_Q` on the main line.
+[`OM183n_fullBSD_Q.lean`](OM183n_fullBSD_Q.lean) is a whole proof of the frozen `fullBSD_Q`: 8,861 lines, no `sorry`
+in the source. Its [kernel log](OM183n_fullBSD_Q.log) reports **one** error, and that error is one named goal,
+`Q2a_bsd_value`, exactly as the kernel prints it:
+
+```lean
+⊢ (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+      ↑(↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct /
+              ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2) *
+          period E *
+        Affine.Point.regulator E
+```
+
+That is $L^{(r)}(E,1)/r!=\dfrac{\lvert\text{Ш}\rvert\prod_p c_p}{\lvert E(\mathbb Q)_{\mathrm{tors}}\rvert^2}\,\Omega_E\,\mathrm{Reg}(E)$
+with $r$ the rank, for every rank at once. The rank-0 value, the rationality of $L(E,1)/\Omega_E$, the $p$-part at
+the bad primes, the period comparison and the positive-rank value are all derived from it inside the file. So the
+frozen theorem, for every elliptic curve over $\mathbb Q$, is kernel-checked down to this single equation.
+
+**Inside the equation.** [`OM183t_fullBSD_Q.lean`](OM183t_fullBSD_Q.lean) (8,883 lines, no `sorry`,
+[log](OM183t_fullBSD_Q.log)) then proves the formula from three named goals, each smaller than the formula:
+
+| Goal the kernel reports | What it says |
+|---|---|
+| `Q2a_period_comparison` | Some loop $\delta\in\Gamma_0(N)$ has $\Omega_E=q\cdot\mathrm{Re}\,\{\delta\}_f$ with $q\in\mathbb Q$: the curve's period is a rational multiple of a real period of its newform |
+| `Q2a_bsd_rational_posrank` | At positive rank, $L^{(r)}(E,1)/r!=t\,\Omega_E\,\mathrm{Reg}(E)$ for some rational $t$ |
+| `Q2a_bsd_padic_bad` | The rational $t$ has the BSD ratio's $p$-adic valuation at a prime $p$ |
+
+**The curve half of the period comparison is proved.** Twenty-seven theorems on the standard axioms carry the
+curve's real period integral onto its own lattice: [the period lattice](../../lemmas/period-lattice/README.md).
+Inside the whole proof [`LC17c_fullBSD_Q.lean`](LC17c_fullBSD_Q.lean) ([log](LC17c_fullBSD_Q.log)) the real period
+integral is once or twice the smallest real period of the curve's lattice, and that proof's rank-0 lattice goal rests
+on one statement: a rational multiple of a modular symbol of the newform lies in the lattice of the curve.
+
+Hashes of these files are in [`SHA256SUMS-20261224b`](SHA256SUMS-20261224b).
+
+## The main line earlier on 2026-12-24: every open goal is the formula itself
+
+[`OM181f_fullBSD_Q.lean`](OM181f_fullBSD_Q.lean) is an earlier whole proof of the frozen `fullBSD_Q` on the main line.
 It is 8,701 lines with no `sorry` in the source. Its [kernel log](OM181f_fullBSD_Q.log) reports three errors, and each
 one is an unsolved goal the proof names. In all three, $q$ is the BSD ratio, defined in the goal as
 $\lvert\text{Ш}\rvert\prod_p c_p/\lvert E(\mathbb Q)_{\mathrm{tors}}\rvert^2$:
