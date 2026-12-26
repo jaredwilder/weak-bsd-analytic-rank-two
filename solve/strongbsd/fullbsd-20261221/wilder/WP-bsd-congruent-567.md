@@ -23,6 +23,10 @@ n ≡ 5, 6, 7 (mod 8). The proof goes through the quadratic twist of the level-3
 W_{32n²}, which no library holds. For n ≡ 6 (mod 8), 2 divides both n and 32, so the coprime twist formula does not apply.
 That case needs the local root number at 2, or the model y² = x³ + 4n²x reached by a 2-isogeny.
 
+Level bookkeeping (outside review 12-26): the conductor of E_n is **32n²** for odd squarefree n and **16n²** for even
+squarefree n. E_{2m} is the twist of 32a by the fundamental discriminant 8m, and d² = 64m² = 16n². So a Fricke route
+(generalizing `E34Fricke.W_fricke`) splits by the parity of n.
+
 ## 3. Problem
 
 Construct a Lean proof, standard axioms only, over openai/math 25d68c07, Mathlib d13f23b7 and Lean v4.34.1, of
