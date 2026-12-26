@@ -14,6 +14,44 @@ $$
 
 **This repository takes the full conjecture in its strong form, for every elliptic curve over the rational numbers, stated word for word as Google DeepMind's FormalConjectures states it. The Lean kernel proves that it holds exactly when one rational number has the value the formula predicts. Everything else the conjecture asserts is a kernel-checked theorem here: analytic continuation, order of vanishing equal to the rank, finiteness of Sha, and every local and analytic fact the formula needs.**
 
+## The record, measured
+
+**1,432 distinct theorems, 11,423 declarations, every one on the standard axioms, in 2,479 kernel logs in this repository.** Every theorem is listed, with the log that proves it, in the [theorem index](docs/THEOREM-INDEX.md).
+
+| Area | Theorems on standard axioms |
+|---|---:|
+| Weak BSD and curve theorems | 796 |
+| The p-part machine | 313 |
+| Other packages | 111 |
+| Strong BSD record (all sessions) | 107 |
+| Strong BSD lemmas | 56 |
+| Strong BSD whole proofs | 49 |
+
+**Where this stands.**
+- **OpenAI's general proof** (19 December 2026) settles the rank half of BSD. Its own announcement says the leading coefficient is left undetermined in general ([report](https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof)).
+- **Google DeepMind's FormalConjectures** states strong BSD as `sorry`, tagged research-open (commit `3858303e`, `BSD.lean:186`).
+- **Mathlib has no Tate–Shafarevich group, Selmer group or $p$-adic $L$-function** ([arXiv 2609.08431](https://arxiv.org/abs/2609.08431)).
+- **This repository has all of them in the kernel.** It has:
+  - strong BSD in DeepMind's own statement, proved equivalent to one rational number;
+  - the whole proof at one kernel error, the order of Sha;
+  - the descent sequence $0\to E(K)/nE(K)\to\text{Sel}^{(n)}\to\text{Ш}[n]\to0$ with no hypothesis;
+  - Mazur's control theorem over any $\mathbb Z_p$-extension;
+  - the $p$-adic $L$-function built in $\mathbb Z_p[[T]]$ from the curve's Mazur–Tate elements, with its trivial-character value;
+  - the $p$-part of the formula derived from the main conjecture.
+- **It stands on OpenAI's library.** The whole program behind it is 914 campaigns, 39,846 files and 11,862 Lean files (inventory of 2 December 2026, [receipt index](docs/receipt-index/README.md)).
+
+**Everything we threw at the record:**
+
+| Check | What it tests | Result |
+|---|---|---|
+| The statement is DeepMind's | Every lead proof file's definitions and statement block against the frozen file | Hash `5253e404f8a29b90` in every lead file, once normalized, character for character the frozen statement ([the record](#strong-bsd-over-q-the-whole-theorem)) |
+| Axiom audit | Every `#print axioms` line in every kernel log, parsed | 11,423 declarations on `[propext, Classical.choice, Quot.sound]` only |
+| Where `sorryAx` appears | Every declaration whose receipt carries `sorryAx` | 1,590 declarations. 1,665 of the prints are the frozen theorem `fullBSD_Q` itself, in whole-proof heads, where the axiom marks the named open goals; the rest are work files |
+| The frontier head | [LC67a](solve/strongbsd/fullbsd-20261221/record-20261226/LC67a_fullBSD_Q.lean) | 10,087 lines, no `sorry` in the source, 1 kernel error: the order of Sha |
+| The p-part chain | [I149](solve/strongbsd/fullbsd-20261221/lemmas/p-part-machine/iwasawa/I149_end_to_end.lean) | 177 declarations, 0 errors, no `sorry`, standard axioms |
+| Byte identity | `sha256sum -c` on vault main `b16cabe` | record 2,248 / 2,248; p-part machine 315 / 315 |
+| Ledger coverage | Every strong-BSD win row in the VVC ledger, all sessions, against this tree | 626 of 721 vaulted; 83 cite library modules, tool names or files never saved to disk ([census](solve/strongbsd/fullbsd-20261221/record-20261226/CENSUS-after.txt)) |
+
 ## What the Lean kernel has checked
 
 Every row links to a Lean file with its kernel log beside it. "Standard axioms" means the kernel's own report reads `[propext, Classical.choice, Quot.sound]` and nothing else.
@@ -105,7 +143,7 @@ The strong-BSD proof imports OpenAI's kernel-checked library [openai/math](https
 
 ### How it was built
 
-Jared Wilder's **Frontier Formalizer** reads a classical proof written in LaTeX and returns Lean statements bound to it. Deterministic tools do the reduction, and a model is left with between 1.7% and 3.6% of the input. On this problem it wrote the six classical statements with bridges into the proof, and it found that the proof's own twist hypothesis could be met by any function at all and replaced it with the true $L$-function of a quadratic twist. It cut the check of a whole proof from a 9,863-module build to the 1,416 modules the proof needs, which is why one whole proof checks in under a minute. This repository holds 1,092 whole-proof files of the frozen theorem, 232 of them fired by the Formalizer. [The six statements](#the-six-statements-formalized-by-the-frontier-formalizer) · [The one-call shooter](#the-frontier-formalizer-as-a-one-call-shooter)
+Jared Wilder's **Frontier Formalizer** reads a classical proof written in LaTeX and returns Lean statements bound to it. Deterministic tools do the reduction, and a model is left with between 1.7% and 3.6% of the input. On this problem it wrote the six classical statements with bridges into the proof, and it found that the proof's own twist hypothesis could be met by any function at all and replaced it with the true $L$-function of a quadratic twist. It cut the check of a whole proof from a 9,863-module build to the 1,416 modules the proof needs, which is why one whole proof checks in under a minute. This repository holds 1,660 whole-proof files of the frozen theorem (counted on 26 December), 232 of them the Formalizer's FF series. [The six statements](#the-six-statements-formalized-by-the-frontier-formalizer) · [The one-call shooter](#the-frontier-formalizer-as-a-one-call-shooter)
 
 ## The whole record, session by session
 
