@@ -3,8 +3,6 @@
 
 # The Birch and Swinnerton-Dyer conjecture in Lean 4
 
-Jared Wilder
-
 **Jared Wilder · Formal arithmetic geometry · Lean 4**
 
 ![Birch and Swinnerton-Dyer research program](docs/bsd-overview.svg)
