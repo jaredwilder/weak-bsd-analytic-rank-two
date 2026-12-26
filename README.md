@@ -27,10 +27,24 @@ $$
 | Strong BSD lemmas | 56 |
 | Strong BSD whole proofs | 49 |
 
+**Where this stands.**
+- **OpenAI's general proof** (19 December 2026) settles the rank half of BSD. Its own announcement says the leading coefficient is left undetermined in general ([report](https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof)).
+- **Google DeepMind's FormalConjectures** states strong BSD as `sorry`, tagged research-open (commit `3858303e`, `BSD.lean:186`).
+- **Mathlib has no Tate–Shafarevich group, Selmer group or $p$-adic $L$-function** ([arXiv 2609.08431](https://arxiv.org/abs/2609.08431)).
+- **This repository has all of them in the kernel.** It has:
+  - strong BSD in DeepMind's own statement, proved equivalent to one rational number;
+  - the whole proof at one kernel error, the order of Sha;
+  - the descent sequence $0\to E(K)/nE(K)\to\text{Sel}^{(n)}\to\text{Ш}[n]\to0$ with no hypothesis;
+  - Mazur's control theorem over any $\mathbb Z_p$-extension;
+  - the $p$-adic $L$-function built in $\mathbb Z_p[[T]]$ from the curve's Mazur–Tate elements, with its trivial-character value;
+  - the $p$-part of the formula derived from the main conjecture.
+- **It stands on OpenAI's library.** The whole program behind it is 914 campaigns, 39,846 files and 11,862 Lean files (inventory of 2 December 2026, [receipt index](docs/receipt-index/README.md)).
+
 **Everything we threw at the record:**
 
 | Check | What it tests | Result |
 |---|---|---|
+| The statement is DeepMind's | Every lead proof file's definitions and statement block against the frozen file | Hash `5253e404f8a29b90` in every lead file, once normalized, character for character the frozen statement ([the record](#strong-bsd-over-q-the-whole-theorem)) |
 | Axiom audit | Every `#print axioms` line in every kernel log, parsed | 11,423 declarations on `[propext, Classical.choice, Quot.sound]` only |
 | Where `sorryAx` appears | Every declaration whose receipt carries `sorryAx` | 1,590 declarations. 1,665 of the prints are the frozen theorem `fullBSD_Q` itself, in whole-proof heads, where the axiom marks the named open goals; the rest are work files |
 | The frontier head | [LC67a](solve/strongbsd/fullbsd-20261221/record-20261226/LC67a_fullBSD_Q.lean) | 10,087 lines, no `sorry` in the source, 1 kernel error: the order of Sha |
