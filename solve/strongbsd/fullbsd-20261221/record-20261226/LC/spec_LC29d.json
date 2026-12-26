@@ -1,0 +1,9 @@
+{
+ "tag": "LC29d (step 23; fire with: bash LC/lc_fire.sh --priv LC29d_fullBSD_Q.lean): rank 1: the rationality goal is answered with the arithmetic number itself as the witness; the goal left is the formula.",
+ "edits": [
+  {
+   "old": "            field_simp [hnC']\n        exact hval",
+   "new": "            field_simp [hnC']\n          refine ⟨(Nat.card ↥(Affine.tateShafarevich E) : ℚ) * (Projective.tamagawaProduct (toProjective E) : ℚ) / (Nat.card ↥(AddCommGroup.torsion (Affine.Point E)) : ℚ) ^ (2 : ℕ), ?Q1_rank_one_derivative_is_the_arithmetic_number_times_period_times_regulator⟩\n        exact hval"
+  }
+ ]
+}

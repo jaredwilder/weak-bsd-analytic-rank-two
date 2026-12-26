@@ -1,0 +1,15 @@
+/root/lc_build/probe/LCMellin1.lean:31:36: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LCMellin1.lean:78:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LCMellin1.lean:78:6: warning: Unused tactic linter: `exact MeasureTheory.setIntegral_congr measurableSet_Ioi (fun t _ => by simp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'FullBSDQ.LCMellin.Tame.iteratedDeriv_mellin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBSDQ.LCMellin.isBigO_one_rpow_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

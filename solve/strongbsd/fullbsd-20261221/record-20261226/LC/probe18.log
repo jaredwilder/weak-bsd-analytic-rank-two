@@ -1,0 +1,15 @@
+PROBE LCProbe_probe_rper wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_rper.0.FullBSDQ.LC.real_period_exists' depends on axioms: [propext,
+PROBE LCProbe_probe_cyclic wall=40s errors=1 EXIT 1
+LCProbe_probe_cyclic.lean:93:6: error: mod_cast has type
+'_private.LCProbe_probe_cyclic.0.FullBSDQ.LC.real_periods_cyclic' depends on axioms: [propext,
+PROBE LCProbe_probe_tcont wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_tcont.0.FullBSDQ.LC.tail_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE LCProbe_probe_curvewp wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_curvewp.0.FullBSDQ.LC.torus_eq_curve_wp' depends on axioms: [propext,
+PROBE LCProbe_probe_turnmc wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_turnmc.0.FullBSDQ.LC.turning_curve_lattice' depends on axioms: [propext,
+PROBE LCProbe_probe_offmc wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_offmc.0.FullBSDQ.LC.off_curve_lattice' depends on axioms: [propext,
+PROBE LCProbe_probe_sign wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_sign.0.FullBSDQ.LC.sign_const_on_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]

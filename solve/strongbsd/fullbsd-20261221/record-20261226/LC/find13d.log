@@ -1,0 +1,61 @@
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.X_eq	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Y_eq	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.ana_X	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.cubic_inj	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+HITS 4
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.X_eq  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+310:lemma X_eq (h : x-y ∈ L.lattice) : ℘[L] x = ℘[L] y := by
+311-  simpa using (per_X h).sub_eq x |>.symm
+312-
+313-lemma Y_eq (h : x-y ∈ L.lattice) : ℘'[L] x = ℘'[L] y := by
+314-  simpa using (per_Y h).sub_eq x |>.symm
+315-
+316-lemma X_eq_iff (hx : x ∉ L.lattice) (hy : y ∉ L.lattice) :
+317-    ℘[L] x = ℘[L] y ↔ x-y ∈ L.lattice ∨ x+y ∈ L.lattice := by
+318-  refine ⟨fun e => ?_, ?_⟩
+319-  · have he : ℘'[L] x ^ 2 = ℘'[L] y ^ 2 := by
+320-      rw [L.derivWeierstrassP_sq _ hx, L.derivWeierstrassP_sq _ hy, e]
+321-    rcases sq_eq_sq_iff_eq_or_eq_neg.mp he with d | d
+322-    · exact .inl (cubic_inj hx hy e d)
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Y_eq  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+313:lemma Y_eq (h : x-y ∈ L.lattice) : ℘'[L] x = ℘'[L] y := by
+314-  simpa using (per_Y h).sub_eq x |>.symm
+315-
+316-lemma X_eq_iff (hx : x ∉ L.lattice) (hy : y ∉ L.lattice) :
+317-    ℘[L] x = ℘[L] y ↔ x-y ∈ L.lattice ∨ x+y ∈ L.lattice := by
+318-  refine ⟨fun e => ?_, ?_⟩
+319-  · have he : ℘'[L] x ^ 2 = ℘'[L] y ^ 2 := by
+320-      rw [L.derivWeierstrassP_sq _ hx, L.derivWeierstrassP_sq _ hy, e]
+321-    rcases sq_eq_sq_iff_eq_or_eq_neg.mp he with d | d
+322-    · exact .inl (cubic_inj hx hy e d)
+323-    · right
+324-      rw [← sub_neg_eq_add]
+325-      exact cubic_inj hx (by simpa) (by rw [L.weierstrassP_neg, e])
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.ana_X  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+151:lemma ana_X (h : x ∉ L.lattice) : AnalyticAt ℂ ℘[L] x :=
+152-  L.analyticOnNhd_weierstrassP x h
+153-
+154-lemma ana_Y (h : x ∉ L.lattice) : AnalyticAt ℂ ℘'[L] x :=
+155-  L.analyticOnNhd_derivWeierstrassP x h
+156-
+157-lemma deriv_X (h : x ∉ L.lattice) : HasDerivAt ℘[L] (℘'[L] x) x := by
+158-  simpa using (ana_X h).differentiableAt.hasDerivAt
+159-
+160-lemma expand_X (L : PeriodPair) (z : ℂ) : ℘[L] z = L.weierstrassPExcept 0 z + 1 / z^2 := by
+161-  simpa using (L.weierstrassPExcept_add 0 z).symm
+162-
+163-lemma expand_Y (L : PeriodPair) (z : ℂ) : ℘'[L] z = L.derivWeierstrassPExcept 0 z - 2 / z^3 := by
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.cubic_inj  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+305:lemma cubic_inj (hx : x ∉ L.lattice) (hy : y ∉ L.lattice)
+306-    (e : ℘[L] x = ℘[L] y) (d : ℘'[L] x = ℘'[L] y) :
+307-    x - y ∈ L.lattice := by
+308-  simpa using compare_lat rfl hy hx e.symm d.symm L.lattice.zero_mem
+309-
+310-lemma X_eq (h : x-y ∈ L.lattice) : ℘[L] x = ℘[L] y := by
+311-  simpa using (per_X h).sub_eq x |>.symm
+312-
+313-lemma Y_eq (h : x-y ∈ L.lattice) : ℘'[L] x = ℘'[L] y := by
+314-  simpa using (per_Y h).sub_eq x |>.symm
+315-
+316-lemma X_eq_iff (hx : x ∉ L.lattice) (hy : y ∉ L.lattice) :
+317-    ℘[L] x = ℘[L] y ↔ x-y ∈ L.lattice ∨ x+y ∈ L.lattice := by

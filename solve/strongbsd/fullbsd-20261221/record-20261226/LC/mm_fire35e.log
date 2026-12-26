@@ -1,0 +1,23 @@
+MM_SERVICE_ERROR cut)
+  File "/root/mm-strongbsd/mm_handle.py", line 229, in handle
+    prefix_mod = ensure_prefix(cands[0], cut)
+  File "/root/mm-strongbsd/mm_handle.py", line 180, in ensure_prefix
+    raise RuntimeError(f"prefix {name} did not build (rc={r.returncode}): {(r.stdout + r.stderr)[-800:]}")
+RuntimeError: prefix Pre_90588bd01364ba6d did not build (rc=1): /root/mm-strongbsd/olean/Pre_90588bd01364ba6d.lean:1:0: error: object file '/root/oai/lean/.lake/build/lib/lean/OAI/NumberTheory/Transcendence/Proofs/JointPeriods.olean' of module OAI.NumberTheory.Transcendence.Proofs.JointPeriods does not exist
+
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\__main__.py", line 139, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\__main__.py", line 103, in main
+    return client.main(rest)
+           ~~~~~~~~~~~^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\client.py", line 377, in main
+    run(paths, "--final" in a or "--final-all" in a, family=fam, emit=emit, no_lift="--no-lift" in a)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\client.py", line 258, in run
+    raise RuntimeError("mindmeld: the relay closed without a reply (host down?) - rerun; a fresh relay starts itself")
+RuntimeError: mindmeld: the relay closed without a reply (host down?) - rerun; a fresh relay starts itself

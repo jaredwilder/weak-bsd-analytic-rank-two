@@ -1,0 +1,29 @@
+PAREN GATE OK LC2a_fullBSD_Q.lean
+HOLE LINT OK LC2a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC2c_fullBSD_Q.lean
+HOLE LINT OK LC2c_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC3b_fullBSD_Q.lean
+HOLE LINT OK LC3b_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC2a_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_S_ratio_on_torus_cubic case Q2a_anchor_S_zero case inl case inr case neg 
+LC2a_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC2a_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC2a_fullBSD_Q.lean:4635:100)
+  holes: Q2a_S_ratio_on_torus_cubic Q2a_anchor_S_zero
+== LC2c_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_ratio_fixed_by_aut case inl case inr case neg 
+LC2c_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC2c_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC2c_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_ratio_fixed_by_aut
+== LC3b_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_aut_scales_period case inl case inr case neg 
+LC3b_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC3b_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC3b_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_aut_scales_period
+KERNEL: LC3b_fullBSD_Q.lean:4635:100: error: unsolved goals
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

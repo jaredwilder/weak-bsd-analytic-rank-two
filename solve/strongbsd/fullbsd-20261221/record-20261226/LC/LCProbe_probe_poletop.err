@@ -1,0 +1,15 @@
+LCProbe_probe_poletop.lean:91:60: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑?r).re
+in the target expression
+  (t ^ 2)⁻¹ +
+      ((↑σ.c.u ^ 2 *
+            (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassPExcept 0 (↑σ.c.u * ↑t)).re +
+        σ.c.r.re) =
+    (↑(t ^ 2)⁻¹ +
+        (↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassPExcept 0 (↑σ.c.u * ↑t) +
+          σ.c.r)).re
+
+C : WeierstrassCurve ℚ
+τ : UpperHalfPlane
+hCE : (C.map (algebraMap ℚ ℂ)).IsElliptic
+σ :

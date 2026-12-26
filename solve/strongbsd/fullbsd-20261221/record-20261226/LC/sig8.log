@@ -1,0 +1,162 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+
+lemma short_eqn (x y) : (Short τ).toAffine.Equation x y ↔
+    (2*y)^2 = 4*x^3 - (stdPair τ).g₂*x - (stdPair τ).g₃ := by
+  rw [Affine.equation_iff]
+  dsimp [Short,shortW,WeierstrassCurve.toAffine]
+  constructor <;> intro h
+  · linear_combination 4*h
+  · linear_combination h/4
+
+variable {τ} {z : ℂ}
+
+lemma wp_eqn (hz : z ∉ lat τ) :
+    (Short τ).toAffine.Equation (℘[stdPair τ] z) (℘'[stdPair τ] z / 2) := by
+  rw [short_eqn, mul_div_cancel₀ _ (by norm_num)]
+  exact derivWeierstrassP_sq _ z hz
+
+open Classical in
+def wp (τ : ℍ) (z : ℂ) : (Short τ).Pt :=
+  if hz : z ∈ lat τ then 0 else (Short τ).aff _ _ (wp_eqn hz)
+
+lemma wp_zero : wp τ z = 0 ↔ z ∈ lat τ := by
+  unfold wp; split <;> simp [*]
+
+lemma wp_aff (hz : z ∉ lat τ) :
+    wp τ z = (Short τ).aff _ _ (wp_eqn hz) := dite_eq_right hz
+
+
+open Filter Topology
+
+lemma wp_punct (τ : ℍ) (x z : ℂ) :
+    ∀ᶠ t in 𝓝[≠] x, wp τ (t + z) = wp τ t + wp τ z := by
+  classical
+  filter_upwards [punct_off (stdPair τ) x,
+    (punct_add x z).eventually (punct_off (stdPair τ) _),
+    show ∀ᶠ t in 𝓝[≠] x, z ∉ lat τ → ℘[stdPair τ] t ≠ ℘[stdPair τ] z from
+      eventually_imp_distrib_left.mpr (fun h => punct_X h _)] with t ht hs hn
+  rw [wp_aff hs, wp_aff ht]
+  by_cases hz : z ∈ lat τ
+  · rw [wp_zero.mpr hz, add_zero, aff_inj, per_X hz t, per_Y hz t]; exact ⟨rfl,rfl⟩
+  specialize hn hz
+  rw [wp_aff hz]
+  obtain ⟨m,h⟩ := exists_chord ht hz hs
+  have sl : (℘'[stdPair τ] t / 2 - ℘'[stdPair τ] z / 2) /
+      (℘[stdPair τ] t - ℘[stdPair τ] z) = m / 2 :=
+    (div_eq_iff (sub_ne_zero.mpr hn)).mpr (by rw [← sub_div, h.slope]; ring)
+====WEIER
+28:variable {f g : ℂ → ℂ} {x y z : ℂ} {L M : PeriodPair}
+31:def ExtHol (f : ℂ → ℂ) (x : ℂ) : Prop :=
+34:def fill (f : ℂ → ℂ) (x : ℂ) : ℂ :=
+37:lemma fill_of_eq (hg : ContinuousAt g x) (h : f =ᶠ[𝓝[≠] x] g) :
+41:lemma fill_apply (h : ContinuousAt f x) : fill f x = f x :=
+46:lemma analytic (h : AnalyticAt ℂ f x) : ExtHol f x := ⟨_, h, .rfl⟩
+48:lemma congr (hf : ExtHol f x) (h : f =ᶠ[𝓝[≠] x] g) : ExtHol g x :=
+51:lemma fill_eq (hf : ExtHol f x) : fill f =ᶠ[𝓝[≠] x] f := by
+58:lemma hol (hf : ExtHol f x) : AnalyticAt ℂ (fill f) x := by
+63:lemma add (hf : ExtHol f x) (hg : ExtHol g x) : ExtHol (fun t => f t + g t) x :=
+66:lemma sub (hf : ExtHol f x) (hg : ExtHol g x) : ExtHol (fun t => f t - g t) x :=
+69:lemma mul (hf : ExtHol f x) (hg : ExtHol g x) : ExtHol (fun t => f t * g t) x :=
+72:lemma comp (hf : ExtHol f (g x)) (hg : AnalyticAt ℂ g x)
+79:lemma punct_inj (hf : ContinuousAt f x) (hi : Function.Injective f) :
+83:lemma punct_add (x y : ℂ) : Tendsto (· + y) (𝓝[≠] x) (𝓝[≠] (x+y)) :=
+86:lemma punct_sub (x y : ℂ) : Tendsto (· - y) (𝓝[≠] x) (𝓝[≠] (x-y)) :=
+90:def Per (f : ℂ → ℂ) (z : ℂ) : Prop :=
+95:lemma of_periodic (h : Function.Periodic f z) : Per f z := fun _ => .of_forall h
+97:lemma add (hx : Per f x) (hy : Per f y) : Per f (x+y) := by
+102:lemma neg (hz : Per f z) : Per f (-z) := by
+107:lemma lattice (h₁ : Per f L.ω₁) (h₂ : Per f L.ω₂) {w} (hw : w ∈ L.lattice) : Per f w :=
+118:lemma translate (h : Per f z) (hx : ExtHol f (x+z)) : ExtHol f x :=
+121:lemma fill_periodic (h : Per f z) (hf : ∀ x, ExtHol f x) : Function.Periodic (fill f) z :=
+128:lemma elliptic_const (L : PeriodPair) (h₁ : Per f L.ω₁) (h₂ : Per f L.ω₂)
+135:lemma ext_lattice (h₁ : Per f L.ω₁) (h₂ : Per f L.ω₂) (h0 : ExtHol f 0)
+143:lemma off_lat (h : x ∉ L.lattice) : ∀ᶠ t in 𝓝 x, t ∉ L.lattice :=
+146:lemma punct_off (L : PeriodPair) (x : ℂ) : ∀ᶠ t in 𝓝[≠] x, t ∉ L.lattice := by
+151:lemma ana_X (h : x ∉ L.lattice) : AnalyticAt ℂ ℘[L] x :=
+154:lemma ana_Y (h : x ∉ L.lattice) : AnalyticAt ℂ ℘'[L] x :=
+157:lemma deriv_X (h : x ∉ L.lattice) : HasDerivAt ℘[L] (℘'[L] x) x := by
+160:lemma expand_X (L : PeriodPair) (z : ℂ) : ℘[L] z = L.weierstrassPExcept 0 z + 1 / z^2 := by
+163:lemma expand_Y (L : PeriodPair) (z : ℂ) : ℘'[L] z = L.derivWeierstrassPExcept 0 z - 2 / z^3 := by
+166:lemma per_X (h : z ∈ L.lattice) : Function.Periodic ℘[L] z :=
+169:lemma per_Y (h : z ∈ L.lattice) : Function.Periodic ℘'[L] z :=
+172:lemma meromorphic_id (hf : Meromorphic f) (hg : Meromorphic g)
+180:lemma pole_X (h : x ∈ L.lattice) : ¬ ExtHol ℘[L] x := by
+188:lemma surj_X (L : PeriodPair) (c : ℂ) : ∃ z, z ∉ L.lattice ∧ ℘[L] z = c := by
+215:lemma cubic_surj (L : PeriodPair) (h : y^2 = 4*x^3 - L.g₂*x - L.g₃) :
+223:lemma punct_Y (L : PeriodPair) (x : ℂ) : ∀ᶠ t in 𝓝[≠] x, ℘'[L] t ≠ 0 := by
+235:lemma deriv_Y (h : x ∉ L.lattice) :
+294:lemma lattice_ext (he : L.g₂ = M.g₂) (hd : L.g₃ = M.g₃) : L.lattice = M.lattice := by
+305:lemma cubic_inj (hx : x ∉ L.lattice) (hy : y ∉ L.lattice)
+310:lemma X_eq (h : x-y ∈ L.lattice) : ℘[L] x = ℘[L] y := by
+313:lemma Y_eq (h : x-y ∈ L.lattice) : ℘'[L] x = ℘'[L] y := by
+316:lemma X_eq_iff (hx : x ∉ L.lattice) (hy : y ∉ L.lattice) :
+332:lemma Y_zero (L : PeriodPair) (z : ℂ) : ℘'[L] z = 0 ↔ 2*z ∈ L.lattice := by
+342:structure LatticeScale (L M : PeriodPair) (a : ℂ) : Prop where
+346:variable {a : ℂ}
+348:def scalePair (L : PeriodPair) (a : ℂ) (ha : a ≠ 0) : PeriodPair where
+359:lemma scalePair_scale (L : PeriodPair) (a : ℂ) (ha : a ≠ 0) :
+370:lemma of_eq (h : L.lattice = M.lattice) : LatticeScale L M 1 :=
+373:lemma inv (s : LatticeScale L M a) : LatticeScale M L a⁻¹ :=
+376:lemma trans {N b} (s : LatticeScale L M a) (t : LatticeScale M N b) :
+380:def equiv (s : LatticeScale L M a) : L.lattice ≃ M.lattice :=
+383:lemma equiv_coe (s : LatticeScale L M a) (z : L.lattice) :
+386:lemma X (s : LatticeScale L M a) (z : ℂ) : ℘[M] (a*z) = ℘[L] z / a^2 := by
+394:lemma Y (s : LatticeScale L M a) (z : ℂ) : ℘'[M] (a*z) = ℘'[L] z / a^3 := by
+401:lemma G (s : LatticeScale L M a) (n : ℕ) : M.G n = L.G n / a^n := by
+407:lemma g₂ (s : LatticeScale L M a) : M.g₂ = L.g₂ / a^4 := by
+410:lemma g₃ (s : LatticeScale L M a) : M.g₃ = L.g₃ / a^6 := by
+413:lemma of_coeffs (ha : a ≠ 0) (h₂ : M.g₂ = L.g₂ / a^4) (h₃ : M.g₃ = L.g₃ / a^6) :
+422:variable {K : Type*} [Field K]
+425:def disc (p q : K) : K := p^3 - 27*q^2
+427:def invariant (p q : K) : K := 1728 * p^3 / disc p q
+429:def pairJ (L : PeriodPair) : ℂ := invariant L.g₂ L.g₃
+431:variable {p q r s : K}
+433:lemma disc_scale (t : K) : disc (p / t^4) (q / t^6) = disc p q / t^12 := by
+436:lemma invariant_scale {t : K} (ht : t ≠ 0) :
+441:variable [CharZero K]
+443:lemma nonsingular (h : disc p q ≠ 0) {u : K} (hu : 4*u^3 - p*u - q = 0) :
+451:lemma singular (h : disc p q = 0) :
+465:lemma disc_ne (L : PeriodPair) : disc L.g₂ L.g₃ ≠ 0 := by
+483:lemma invariant_zero (h : disc p q ≠ 0) : invariant p q = 0 ↔ p = 0 := by
+486:lemma invariant_special (h : disc p q ≠ 0) : invariant p q = 1728 ↔ q = 0 := by
+490:lemma inv_inj_right (hp : p ≠ 0) (h : invariant p q = invariant p s) : q^2 = s^2 := by
+497:variable [IsAlgClosed K]
+499:lemma invariant_surj (c : K) : ∃ p q, disc p q ≠ 0 ∧ invariant p q = c := by
+505:lemma scale_of_invariant (hpq : disc p q ≠ 0) (hrs : disc r s ≠ 0)
+532:lemma LatticeScale.pairJ_eq (s : LatticeScale L M a) : pairJ M = pairJ L := by
+535:lemma pairJ_eq : pairJ L = pairJ M ↔ ∃ a, LatticeScale L M a := by
+====UPPER
+    (e : a*(τ:ℂ) + b = c*(τ:ℂ) + d) : a = c ∧ b = d := by
+  have e₁ := congrArg Complex.im e
+  simp [τ.im_ne_zero] at e₁
+  subst c
+  simpa using e
+
+def stdPair (τ : ℍ) : PeriodPair where
+  ω₁ := τ
+  ω₂ := 1
+  indep := by
+    rw [LinearIndependent.pair_iff]
+    intro a b e
+    exact indep_real τ (by simpa [Complex.real_smul] using e)
+
+@[simp] lemma std_fst (τ : ℍ) : (stdPair τ).ω₁ = τ := rfl
+@[simp] lemma std_snd (τ : ℍ) : (stdPair τ).ω₂ = 1 := rfl
+
+/-- Standard lattice. -/
+abbrev lat (τ : ℍ) : Submodule ℤ ℂ := (stdPair τ).lattice
+
+lemma mem_lat : z ∈ lat τ ↔ ∃ a b : ℤ, a*(τ:ℂ) + b = z := by
+  simp [lat, mem_lattice]
+
+lemma tau_mem (τ : ℍ) : (τ : ℂ) ∈ lat τ := (stdPair τ).ω₁_mem_lattice
+
+lemma one_lat (τ : ℍ) : (1 : ℂ) ∈ lat τ := (stdPair τ).ω₂_mem_lattice
+
+lemma indep_int (τ : ℍ) {a b c d : ℤ}
+    (e : a*(τ:ℂ) + b = c*(τ:ℂ) + d) : a = c ∧ b = d := by
+  have h : (a : ℝ) = c ∧ (b : ℝ) = d := indep_real τ (by simpa)
+  exact_mod_cast h
+
+lemma indep_rat (τ : ℍ) {a b c d : ℚ}

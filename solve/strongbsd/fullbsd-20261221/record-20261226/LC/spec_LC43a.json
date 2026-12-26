@@ -1,0 +1,9 @@
+{
+ "tag": "LC43a (Gemini answer route 2, second brick; fire with: bash LC/lc_fire.sh --priv LC43a_fullBSD_Q.lean): the cusp symbol depends only on the cusp modulo 1.",
+ "edits": [
+  {
+   "old": "/-- LC41: the Mazur-Tate element of level `m`, built from the cusp symbols at a/m. -/",
+   "new": "open OAI.NumberTheory.Transcendence.MixedTate.Modular in\n/-- LC43 (615217b5): the cusp symbol depends only on the cusp modulo 1, for a form invariant under a group\ncontaining `T`. -/\ntheorem LCcuspSym_add_int {f : UpperHalfPlane → ℂ} (hf : Global (2 : ℤ) f)\n    {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)} (hinv : InvAt 2 Γ f) (hT : ModularGroup.T ∈ Γ)\n    (n : ℤ) (q : ℚ) : LCcuspSym ((n : ℚ) + q) f = LCcuspSym q f := by\n  have h1 : Bmat 1 ((n : ℚ) + q) 1 * qsl ModularGroup.S =\n      Umat (n : ℚ) * (Bmat 1 q 1 * qsl ModularGroup.S) := by\n    show Umat ((n : ℚ) + q) * qsl ModularGroup.S = Umat (n : ℚ) * (Umat q * qsl ModularGroup.S)\n    rw [U_add, mul_assoc]\n  have hsl : SlashAction.map (2 : ℤ) (Umat (n : ℚ)) f = f := by\n    rw [← qsl_T_zpow]\n    exact hinv.qsl_slash _ (Γ.zpow_mem hT n)\n  have h0 : eConst (Umat (n : ℚ)) f = 0 := hf.eConst_B (by norm_num) (n : ℚ)\n  show eConst (Bmat 1 ((n : ℚ) + q) 1 * qsl ModularGroup.S) f = eConst (Bmat 1 q 1 * qsl ModularGroup.S) f\n  rw [h1, hf.eConst_mul (pos_U _), hsl, h0, add_zero]\n\n/-- LC41: the Mazur-Tate element of level `m`, built from the cusp symbols at a/m. -/"
+  }
+ ]
+}

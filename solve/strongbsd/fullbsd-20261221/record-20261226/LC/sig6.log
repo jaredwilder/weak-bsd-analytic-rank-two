@@ -1,0 +1,59 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+===FILES_NEWFORM_AND_AGP
+./Transcendence/MixedTate/Twists/Comparator.lean
+./Transcendence/Modularity/GalEC/Complete.lean
+./Transcendence/Modularity/GalEC/Statement.lean
+./Transcendence/Modularity/GalEC/Weak.lean
+./Transcendence/Modularity/Switch/ExceptionsDone.lean
+./Transcendence/Proofs/ExponentialAndCurvePeriods.lean
+===MODTHM
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
+public import OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+public import OAI.NumberTheory.Transcendence.CurvePeriods.Approx.Defs
+
+/-!
+# Elliptic L-series, Sharp (Paper 6)
+
+This is the target about L-series of elliptic curves over the rationals
+mentioned after the table. We state both identification with a newform
+(thus inclusion in the table), and the sharp approximation corollary.
+
+We use Mathlib conventions: elliptic curve presented by a Weierstrass
+equation and the L-series using local minimal models.
+
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.Transcendence.Modularity.EC
+
+/-- Elliptic L-series are modular. Here trivial character is written
+`1`, so cuts off at primes dividing the level. -/
+def ModularityTheorem : Prop :=
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+    ∃ f : MixedTate.Modular.Newform, f.eps = 1 ∧
+      ∀ n : ℕ, f.a n = E.LFunction n
+
+/-- Sharp approximation for elliptic L-values. -/
+def SharpTheorem : Prop :=
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+    ∃ f : MixedTate.Modular.Newform, ∀ n : ℕ, 2 ≤ n →
+      LSeriesSummable (fun k => E.LFunction k) n ∧
+      E.LSeries n = f.L n ∧
+      (E.LSeries n).im = 0 ∧ CurvePeriods.Approx.Headline (E.LSeries n).re
+
+end OAI.NumberTheory.Transcendence.Modularity.EC
+===PERIODSGAL
+252-
+253-/-- Galois Betti planes, in the weight-two elementary period notation.
+254-Used also with `Weight.two` as the input in weight two for cor:C-forms. -/
+255:def PeriodsGal : Prop :=
+256-  ∀ (σ : Gal(ℂ/ℚ)) (f : Newform), ∃ a b : ℂ, ∀ γ ∈ Gamma1 f.level,
+257-    σ (f.period γ) =
+258-      a * (f.gal σ).period γ + b * conj ((f.gal σ).bar.period γ)
+259-
+260-end OAI.NumberTheory.Transcendence.MixedTate.Modular

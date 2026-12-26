@@ -1,0 +1,107 @@
+warning: belyi: repository '/root/oai/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/root/oai/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/root/oai/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/root/oai/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/root/oai/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/root/oai/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/root/oai/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/root/oai/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/root/oai/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/root/oai/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/root/oai/lean/.lake/packages/iut' has local changes
+warning: TauCeti: repository '/root/oai/lean/.lake/packages/TauCeti' has local changes
+LCProbe_probe_param3.lean:62:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LCProbe_probe_param3.lean:66:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LCProbe_probe_param3.lean:134:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LCProbe_probe_param3.lean:138:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LCProbe_probe_param3.lean:273:65: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+LCProbe_probe_param3.lean:528:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LCProbe_probe_param3.lean:528:8: warning: Unused tactic linter: `exact tendsto_inv_zero_atTop.comp h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LCProbe_probe_param3.lean:549:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LCProbe_probe_param3.lean:549:6: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LCProbe_probe_param3.lean:557:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LCProbe_probe_param3.lean:557:6: warning: Unused tactic linter: `(rw [← MeasureTheory.integral_add_compl measurableSet_Iic hf, Set.compl_Iic])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LCProbe_probe_param3.lean:567:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LCProbe_probe_param3.lean:605:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LCProbe_probe_param3.lean:695:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+LCProbe_probe_param3.lean:794:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LCProbe_probe_param3.lean:794:8: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' hy` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LCProbe_probe_param3.lean:831:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LCProbe_probe_param3.lean:855:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LCProbe_probe_param3.lean:831:12: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' hy.1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LCProbe_probe_param3.lean:855:10: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Iio' (by linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LCProbe_probe_param3.lean:901:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LCProbe_probe_param3.lean:901:8: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' (by linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LCProbe_probe_param3.lean:1110:9: warning: `MeasureTheory.setIntegral_eq_of_subset_of_forall_diff_eq_zero` has been deprecated: Use `MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero` instead
+'_private.LCProbe_probe_param3.0.FullBSDQ.LC.lattice_of_point_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.LCProbe_probe_param3.0.FullBSDQ.LC.lattice_of_two_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.LCProbe_probe_param3.0.FullBSDQ.LC.re_rat_of_real_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.LCProbe_probe_param3.0.FullBSDQ.LC.period_of_frequently_deriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.LCProbe_probe_param3.0.FullBSDQ.LC.lattice_of_y_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.LCProbe_probe_param3.0.FullBSDQ.LC.lattice_of_x_invariance_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0

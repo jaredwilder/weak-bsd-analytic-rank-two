@@ -1,0 +1,8 @@
+{
+ "tag": "LC45c (fire with: bash LC/lc_fire.sh --priv LC45c_fullBSD_Q.lean): LC45b plus the kernel's axiom lists for the new standalone theorems (period statement, denominator bound, regulator under height scaling, cusp symbol mod 1).",
+ "edits": [
+  {"old": "set_option maxHeartbeats 1600000 in\n-- FROZEN (/solve 615217b5, 12-24): the whole problem, statement never changed", "new": "#print axioms LC_period_statement\n#print axioms LC_rank0_value_den_all\n\nset_option maxHeartbeats 1600000 in\n-- FROZEN (/solve 615217b5, 12-24): the whole problem, statement never changed"},
+  {"old": "/-- Rank one: every non-torsion point has ⟨z, z⟩ = n² · Reg with n = [E(ℚ)/tors : ℤ z] > 0. -/", "new": "#print axioms LC_regulator_of_height_scaling\n\n/-- Rank one: every non-torsion point has ⟨z, z⟩ = n² · Reg with n = [E(ℚ)/tors : ℤ z] > 0. -/"},
+  {"old": "/-- LC41: the Mazur-Tate element of level `m`, built from the cusp symbols at a/m. -/", "new": "#print axioms LCcuspSym_add_int\n\n/-- LC41: the Mazur-Tate element of level `m`, built from the cusp symbols at a/m. -/"}
+ ]
+}

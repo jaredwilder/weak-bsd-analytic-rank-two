@@ -1,0 +1,2977 @@
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:149:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:150:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:238:70: warning: `if_false` has been deprecated: Use `ite_false` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:258:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:223:10: warning: This simp argument is unused:
+  hX2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:223:15: warning: This simp argument is unused:
+  hX2'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:300:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:301:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:302:13: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:300:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:301:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:300:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:301:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:302:13: warning: Unused tactic linter: `first
+| linarith
+| omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:348:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:383:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:429:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:426:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:447:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:471:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:513:24: warning: This simp argument is unused:
+  n1.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:513:33: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:514:66: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n2, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:514:70: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:514:83: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:520:32: warning: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:520:52: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:572:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.naiveHeight_eq_mw`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:575:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.naiveHeight_zero`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:593:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.tate_step`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:694:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.neronTate_comm`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:766:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:799:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:800:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:799:15: warning: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [naiveHeight_eq_mw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:852:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.naiveHeight_nonneg`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:991:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1044:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1045:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1044:6: warning: Unused tactic linter: `simp [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1045:6: warning: Unused tactic linter: `norm_num [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1057:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1148:19: warning: This simp argument is unused:
+  Real.zero_rpow (by norm_num : (-(1 / 2) : ℝ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1196:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1311:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1335:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1339:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1343:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1477:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1482:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1529:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1582:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1582:46: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1594:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1602:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1602:45: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1619:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1620:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1621:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1626:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1627:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1628:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1619:8: warning: Unused tactic linter: `linear_combination -e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1620:8: warning: Unused tactic linter: `linear_combination e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1621:8: warning: Unused tactic linter: `linear_combination -e0 - W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1626:8: warning: Unused tactic linter: `linear_combination -e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1627:8: warning: Unused tactic linter: `linear_combination e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1628:8: warning: Unused tactic linter: `linear_combination -e2 - W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1688:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1776:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1777:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1799:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1812:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1844:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1844:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1845:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1845:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1868:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1869:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1870:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1739:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1776:8: warning: Unused tactic linter: `exact (mul_eq_zero.mp this).resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1777:8: warning: Unused tactic linter: `exact this.resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1799:12: warning: Unused tactic linter: `exact (mul_eq_zero.mp hvℓ).resolve_left h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1812:10: warning: Unused tactic linter: `first
+| done
+| ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1844:36: warning: Unused tactic linter: `exact absurd h1 h1'` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1844:58: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1845:43: warning: Unused tactic linter: `exact absurd ‹ℓ' 1 = 0› h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1845:72: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1868:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1869:12: warning: Unused tactic linter: `linear_combination (-(p' 0 ^ 2) * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1870:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2 * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private._stdin.0.Q4aProof.nonsingular_of_line_on_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1904:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1905:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1914:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1915:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1952:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1992:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:1998:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2004:45: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2028:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2038:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2040:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2038:6: warning: Unused tactic linter: `(simp only [wPoly, wGrad, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons];
+  rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2040:6: warning: Unused tactic linter: `simp [wPoly, wGrad]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2072:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2072:6: warning: Unused tactic linter: `(simp [dot3, cross3, negVec, WeierstrassCurve.Projective.addXYZ,
+    WeierstrassCurve.Projective.addY, WeierstrassCurve.Projective.negY, WeierstrassCurve.Projective.addX,
+    WeierstrassCurve.Projective.negAddY, WeierstrassCurve.Projective.addZ];
+  ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2114:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2114:36: warning: Unused tactic linter: `(simp [dot3, negVec]; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2141:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2248:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2248:61: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2248:41: warning: Unused tactic linter: `simp [h0, h1, h2]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2248:61: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2308:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2342:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2342:10: warning: Unused tactic linter: `linear_combination y 1 * h0 - y 0 * h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2480:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2481:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2480:8: warning: Unused tactic linter: `(erw [WeierstrassCurve.map_Δ]; exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2481:8: warning: Unused tactic linter: `(simp only [WeierstrassCurve.Projective.map, WeierstrassCurve.map_Δ];
+  exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2493:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2513:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.piPow_eq_range`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2518:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2516:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.piPow_mem_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2531:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2550:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.isOpen_coset_piPow`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2595:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2596:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2615:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.continuous_div_piPow`:
+  [IsDiscreteValuationRing R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2643:48: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2655:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2665:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2688:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2691:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2637:19: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2744:53: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2754:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2767:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2709:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.exists_primitive_rep`:
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2835:0: warning: Definition `_private._stdin.0.Q4aProof.projTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2839:0: warning: Definition `_private._stdin.0.Q4aProof.intTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2866:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.toPtR_eq_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2932:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2935:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2943:75: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2969:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2970:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2978:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:2979:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3017:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3089:40: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3105:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3117:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3108:110: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3115:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3108:110: warning: Unused tactic linter: `exact hq` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3115:16: warning: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3148:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3149:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3136:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.continuous_shiftPts`:
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3159:28: warning: This simp argument is unused:
+  f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shiftVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3182:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3184:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3186:33: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3175:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.continuousAt_toPtK_of_formula`:
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3203:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3204:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3213:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3218:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3245:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.toPtK_surjective`:
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3257:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3276:44: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3287:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3315:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3343:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3354:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3365:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3364:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3394:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3402:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3496:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3499:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3523:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3542:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3544:22: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3585:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3595:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3607:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3688:12: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3718:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3727:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3736:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3747:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3818:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3844:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3870:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:3870:17: warning: Unused tactic linter: `rw [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4047:23: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4047:23: warning: Unused tactic linter: `(change _ - _ • (0 : ℂ) = _; rw [smul_zero, sub_zero])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4062:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4273:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4273:6: warning: Unused tactic linter: `exact
+  IsUnit.of_mul_eq_one ((γ 0 0 : ℤ) : ZMod f.level) (by rw [mul_comm]; exact this)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4287:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4289:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4291:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4318:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4345:42: warning: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [γ', Complex.conj_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4345:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private._stdin.0.FullBSDQ.FullBSDQ.S5Period.re_ratio_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:1973: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:9720: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:10358: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:18384: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:21007: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:22911: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:28527: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:16100: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:16109: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:16137: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:16039: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:16100: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:16109: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4442:16137: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4449:53: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4464:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4474:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4475:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4504:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4512:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4513:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4636:100: error: unsolved goals
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+him : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hex : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcont : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hpos : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc0 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hcne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hcim : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hcre : 0 < (meromorphicTrailingCoeffAt L 1).re
+hdpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hpad :
+  ∀ (t : ℚ),
+    (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+        ↑t * period E * Affine.Point.regulator E →
+      ∀ (p : ℕ), Nat.Prime p → padicValRat p t = padicValRat p q
+hr : ¬Module.finrank ℤ E.Point = 0
+htr :
+  meromorphicTrailingCoeffAt L 1 = iteratedDeriv (Module.finrank ℤ E.Point) L 1 / ↑(Module.finrank ℤ E.Point).factorial
+hre :
+  (meromorphicTrailingCoeffAt L 1).re =
+    (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+hO : period E * Affine.Point.regulator E ≠ 0
+h1 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 1
+hpos1 : 0 < Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+P0 : E.Point := Quotient.out ((Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) ⟨0, hpos1⟩)
+hP0✝ : P0 = Quotient.out ((Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) ⟨0, hpos1⟩)
+hr1 : Module.finrank ℤ E.Point = 1
+hord1 : meromorphicOrderAt L 1 = ↑1
+htr1 : meromorphicTrailingCoeffAt L 1 = iteratedDeriv 1 L 1 / ↑(Nat.factorial 1)
+hL1 : L 1 = 0
+hL1fun : (L * fun x => 1) = L
+hP0 : P0 ∉ Submodule.torsion ℤ E.Point
+n : ℕ
+hn0 : 0 < n
+hn : P0.neronTatePairing P0 = ↑n ^ 2 * Affine.Point.regulator E
+hnC : ↑↑n ≠ 0
+⊢ ∃ c', deriv L 1 = ↑c' * ↑(period E) * ↑(Affine.Point.regulator E)
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4695:6: error: unsolved goals
+case neg.refine_2
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+hnz : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+him : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+hex : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+hcont : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+hpos : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+hc0 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+hcne : meromorphicTrailingCoeffAt L 1 ≠ 0
+hcim : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hcre : 0 < (meromorphicTrailingCoeffAt L 1).re
+hdpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hpad :
+  ∀ (t : ℚ),
+    (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+        ↑t * period E * Affine.Point.regulator E →
+      ∀ (p : ℕ), Nat.Prime p → padicValRat p t = padicValRat p q
+hr : ¬Module.finrank ℤ E.Point = 0
+htr :
+  meromorphicTrailingCoeffAt L 1 = iteratedDeriv (Module.finrank ℤ E.Point) L 1 / ↑(Module.finrank ℤ E.Point).factorial
+hre :
+  (meromorphicTrailingCoeffAt L 1).re =
+    (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+hO : period E * Affine.Point.regulator E ≠ 0
+h1 : ¬Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 1
+⊢ ∃ q0, (meromorphicTrailingCoeffAt L 1).re = ↑q0 * period E * Affine.Point.regulator E
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4756:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4766:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4753:4: error: unsolved goals
+case inl
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2 : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+h0 : Module.finrank ℤ E.Point = 0
+htop : Submodule.torsion ℤ E.Point = ⊤
+hq0✝ : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hLS :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      L 1 = (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form
+u : ℚ
+hu0 : 0 < u
+hu :
+  period E =
+    ↑u *
+      (2 *
+        ∫ (x : ℝ),
+          (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+hq0 : q * u ≠ 0
+⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form).re =
+    ↑(q * u) *
+      (2 *
+        ∫ (x : ℝ),
+          (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4794:6: error: unsolved goals
+case inr.inl
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2✝ : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+hpos : Module.finrank ℤ E.Point > 0
+hPind :
+  ∀ (v : Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → ℤ),
+    IsOfFinAddOrder (∑ i, v i • (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point))) i) → v = 0
+n : ℕ
+hn : 0 < n
+hG :
+  (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det =
+    ↑n ^ 2 * Affine.Point.regulator E
+hregG :
+  Affine.Point.regulator E =
+    (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+      ↑n ^ 2
+h2 : 1 < Module.finrank ℤ E.Point
+⊢ (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑q * period E *
+      ((Affine.Point.neronTateMatrix
+            (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+        ↑n ^ 2)
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4798:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4795:6: error: unsolved goals
+case inr.inr
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2 : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+hpos : Module.finrank ℤ E.Point > 0
+hPind :
+  ∀ (v : Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → ℤ),
+    IsOfFinAddOrder (∑ i, v i • (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point))) i) → v = 0
+n : ℕ
+hn : 0 < n
+hG :
+  (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det =
+    ↑n ^ 2 * Affine.Point.regulator E
+hregG :
+  Affine.Point.regulator E =
+    (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+      ↑n ^ 2
+h1' : 1 ≥ Module.finrank ℤ E.Point
+hr1 : Module.finrank ℤ E.Point = 1
+hrq : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 1
+this : Unique (Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))
+⊢ (deriv L 1).re =
+    ↑q * period E *
+      ((Quotient.out ((Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) default)).canonicalHeight / ↑n ^ 2)
+case inl
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2 : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+h0 : Module.finrank ℤ E.Point = 0
+htop : Submodule.torsion ℤ E.Point = ⊤
+hq0✝ : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hLS :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      L 1 = (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form
+u : ℚ
+hu0 : 0 < u
+hu :
+  period E =
+    ↑u *
+      (2 *
+        ∫ (x : ℝ),
+          (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+hq0 : q * u ≠ 0
+⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form).re =
+    ↑(q * u) *
+      (2 *
+        ∫ (x : ℝ),
+          (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+case inr.inl
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2✝ : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+hpos : Module.finrank ℤ E.Point > 0
+hPind :
+  ∀ (v : Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → ℤ),
+    IsOfFinAddOrder (∑ i, v i • (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point))) i) → v = 0
+n : ℕ
+hn : 0 < n
+hG :
+  (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det =
+    ↑n ^ 2 * Affine.Point.regulator E
+hregG :
+  Affine.Point.regulator E =
+    (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+      ↑n ^ 2
+h2 : 1 < Module.finrank ℤ E.Point
+⊢ (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑q * period E *
+      ((Affine.Point.neronTateMatrix
+            (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+        ↑n ^ 2)
+case inr.inr
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2 : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+hpos : Module.finrank ℤ E.Point > 0
+hPind :
+  ∀ (v : Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → ℤ),
+    IsOfFinAddOrder (∑ i, v i • (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point))) i) → v = 0
+n : ℕ
+hn : 0 < n
+hG :
+  (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det =
+    ↑n ^ 2 * Affine.Point.regulator E
+hregG :
+  Affine.Point.regulator E =
+    (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+      ↑n ^ 2
+h1' : 1 ≥ Module.finrank ℤ E.Point
+hr1 : Module.finrank ℤ E.Point = 1
+hrq : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 1
+this : Unique (Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))
+⊢ (deriv L 1).re =
+    ↑q * period E *
+      ((Quotient.out ((Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) default)).canonicalHeight / ↑n ^ 2)
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4824:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4828:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4896:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:4900:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5105:65: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5277:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5277:8: warning: Unused tactic linter: `exact tendsto_inv_zero_atTop.comp h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5294:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5332:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5381:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5381:6: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5389:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5389:6: warning: Unused tactic linter: `(rw [← MeasureTheory.integral_add_compl measurableSet_Iic hf, Set.compl_Iic])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5457:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5556:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5556:8: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' hy` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5593:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5617:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5593:12: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' hy.1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5617:10: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Iio' (by linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5663:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5663:8: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' (by linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:5872:9: warning: `MeasureTheory.setIntegral_eq_of_subset_of_forall_diff_eq_zero` has been deprecated: Use `MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6383:2: error(lean.unknownIdentifier): Unknown constant `OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6388:82: error: Function expected at
+  Adapted
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  E
+
+Hint: The identifier `Adapted` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6407:13: error(lean.unknownIdentifier): Unknown identifier `packetMatches`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6393:113: error: unsolved goals
+x✝ : Sort u_1
+Adapted : x✝
+E : Modularity.EC ℚ
+U : sorry
+g : Modular.Newform
+hg : Twists.Associated E g
+γ : Matrix.SpecialLinearGroup (Fin 2) ℤ
+eu : Modularity.EC.EulerGoodTheory
+ksd : KS (Geometric Deep.comparisonPP) (sysRule Deep.comparisonPP ⊥)
+hz : Realizations (Geometric Deep.comparisonPP) (sysRule Deep.comparisonPP ⊥)
+w✝ : Sys ⊥ Unit
+input : Inputs (Geometric Deep.comparisonPP) w✝
+f : Newform 0 := two.symm g
+e : f.a = Twists.coeff E
+hr : ∀ (k : ℕ), ∃ r, f.a k = ↑r
+M : ℕ
+hM : 5 ≤ M
+hf : f.level ∣ M
+T : Elliptic.KSModel M
+S : Space T 0
+ι : FI
+r : S.Frames ι.α
+A : Packet ((sysRule Deep.comparisonPP ⊥).obj r) 0 M
+hA : S.Realized r (Geometric Deep.comparisonPP) (sysRule Deep.comparisonPP ⊥) A
+⊢ ∃ j,
+    sorry + (starRingEnd ℕ) sorry ≠ 0 ∧
+      ∃ R,
+        (Modular.symbol γ) ⇑g.form + (starRingEnd ℂ) ((Modular.symbol γ) ⇑g.form) = ↑R * (sorry + (starRingEnd ℂ) sorry)
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6502:3047: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6502:3128: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6502:13845: error(lean.unknownIdentifier): Unknown identifier `OAI.NumberTheory.Transcendence.MixedTate.Twists.Adapted`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6502:14307: error(lean.unknownIdentifier): Unknown identifier `OAI.NumberTheory.Transcendence.MixedTate.Twists.Adapted.nonempty`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6502:14300: error: Tactic `rcases` failed: `x✝ : ?m.2846` is not an inductive datatype
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6502:2877: error: unsolved goals
+case Q2a_the_real_lattice_period_of_the_curve_is_a_rational_multiple_of_each_plus_period_of_its_algebraic_frames
+E : Affine ℚ
+inst✝¹ : WeierstrassCurve.IsElliptic E
+C : WeierstrassCurve ℚ
+inst✝ : C.IsElliptic
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hfa : ∀ (n : ℕ), f.a n = ↑(C.LFunction n)
+hf1 : f.eps = 1
+γ1 : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hγ1 : γ1 ∈ CongruenceSubgroup.Gamma0 f.level
+h0 : ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re ≠ 0
+hCE : (C.map (algebraMap ℚ ℂ)).IsElliptic
+τ : UpperHalfPlane
+σ :
+  (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).Iso
+    { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }
+hker :
+  ∀ (z : ℂ),
+    (OAI.NumberTheory.Transcendence.Modularity.EC.unif τ) z = 0 ↔
+      z ∈ OAI.NumberTheory.Transcendence.MixedTate.Elliptic.lat τ
+hsurj : Function.Surjective ⇑(OAI.NumberTheory.Transcendence.Modularity.EC.unif τ)
+e :
+  σ.c • { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.toWeierstrassCurve =
+    (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).toWeierstrassCurve
+s2 : (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).b₂ = 0
+s4 :
+  (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).b₄ =
+    -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ / 2
+s6 :
+  (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).b₆ =
+    -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃
+key : ∀ (n : ℕ) (A B : ℂ), ↑σ.c.u⁻¹ ^ n * A = B → A = ↑σ.c.u ^ n * B
+h2 : ↑σ.c.u⁻¹ ^ 2 * ({ toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ + 12 * σ.c.r) = 0
+h2' : { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ + 12 * σ.c.r = ↑σ.c.u ^ 2 * 0
+h4 :
+  ↑σ.c.u⁻¹ ^ 4 *
+      ({ toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₄ +
+          σ.c.r * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ +
+        6 * σ.c.r ^ 2) =
+    -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ / 2
+h4' :
+  { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₄ +
+        σ.c.r * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ +
+      6 * σ.c.r ^ 2 =
+    ↑σ.c.u ^ 4 * (-(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ / 2)
+h6 :
+  ↑σ.c.u⁻¹ ^ 6 *
+      ({ toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₆ +
+            2 * σ.c.r * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₄ +
+          σ.c.r ^ 2 * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ +
+        4 * σ.c.r ^ 3) =
+    -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃
+h6' :
+  { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₆ +
+          2 * σ.c.r * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₄ +
+        σ.c.r ^ 2 * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ +
+      4 * σ.c.r ^ 3 =
+    ↑σ.c.u ^ 6 * -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃
+hΨ :
+  ∀ (X : ℂ),
+    Polynomial.eval (↑σ.c.u ^ 2 * X + σ.c.r) (C.map (algebraMap ℚ ℂ)).Ψ₂Sq =
+      ↑σ.c.u ^ 6 *
+        (4 * X ^ 3 - (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ * X -
+          (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃)
+hB1✝ :
+  ∀ z ∉ OAI.NumberTheory.Transcendence.MixedTate.Elliptic.lat τ,
+    ∃ x y, Polynomial.eval (↑σ.c.u ^ 2 * x + σ.c.r) (C.map (algebraMap ℚ ℂ)).Ψ₂Sq = ↑σ.c.u ^ 6 * (2 * y) ^ 2
+hΨt :
+  ∀ (X : ℂ),
+    Polynomial.eval (↑σ.c.u ^ 2 * X + σ.c.r) (C.map (algebraMap ℚ ℂ)).Ψ₂Sq =
+      ↑σ.c.u ^ 6 *
+        (4 * X ^ 3 - (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ * X -
+          (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃)
+hode :
+  ∀ (s : ℂ),
+    ↑σ.c.u * s ∉ (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).lattice →
+      HasDerivAt
+          (fun t =>
+            ↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * t) +
+              σ.c.r)
+          (↑σ.c.u ^ 3 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).derivWeierstrassP (↑σ.c.u * s))
+          s ∧
+        (↑σ.c.u ^ 3 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).derivWeierstrassP (↑σ.c.u * s)) ^
+            2 =
+          Polynomial.eval
+            (↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * s) +
+              σ.c.r)
+            (C.map (algebraMap ℚ ℂ)).Ψ₂Sq
+hr_rat : σ.c.r = ↑(-C.b₂ / 12)
+hg2_rat : ↑σ.c.u ^ 4 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ = ↑(-2 * C.b₄ + C.b₂ ^ 2 / 12)
+hg3_rat :
+  ↑σ.c.u ^ 6 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃ =
+    ↑(-C.b₆ + C.b₂ * C.b₄ / 6 - C.b₂ ^ 3 / 216)
+hturn :
+  ∀ (s : ℂ),
+    ↑σ.c.u ^ 3 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).derivWeierstrassP (↑σ.c.u * s) = 0 ↔
+      2 * (↑σ.c.u * s) ∈ (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).lattice
+hΩpos :
+  0 <
+    2 *
+      ∫ (x : ℝ), (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x
+hAlong :
+  ∀ (Xr : ℝ → ℝ) (s d : ℝ),
+    HasDerivAt Xr d s →
+      0 < Polynomial.eval (Xr s) (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).Ψ₂Sq →
+        d ^ 2 =
+            Polynomial.eval (Xr s)
+              (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).Ψ₂Sq →
+          d < 0 →
+            HasDerivAt
+              (fun t =>
+                ∫ (u : ℝ) in Set.Ioi (Xr t),
+                  (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand
+                    u)
+              1 s
+hLen :
+  ∀ (Xr d : ℝ → ℝ) (a b : ℝ),
+    (∀ t ∈ Set.Ioo a b,
+        HasDerivAt Xr (d t) t ∧
+          0 <
+              Polynomial.eval (Xr t)
+                (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).Ψ₂Sq ∧
+            d t ^ 2 =
+                Polynomial.eval (Xr t)
+                  (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).Ψ₂Sq ∧
+              d t < 0) →
+      ∀ (x y : ℝ),
+        x ∈ Set.Ioo a b →
+          y ∈ Set.Ioo a b →
+            (∫ (u : ℝ) in Set.Ioi (Xr y),
+                  (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand
+                    u) -
+                ∫ (u : ℝ) in Set.Ioi (Xr x),
+                  (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand
+                    u =
+              y - x
+Mc : PeriodPair
+hMs :
+  OAI.NumberTheory.Transcendence.MixedTate.Elliptic.LatticeScale
+    (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ) Mc (↑σ.c.u)⁻¹
+hMg2 : Mc.g₂ = ↑(-2 * C.b₄ + C.b₂ ^ 2 / 12)
+hMg3 : Mc.g₃ = ↑(-C.b₆ + C.b₂ * C.b₄ / 6 - C.b₂ ^ 3 / 216)
+hMconj : ∀ (z : ℂ), (starRingEnd ℂ) z ∈ Mc.lattice ↔ z ∈ Mc.lattice
+aR : ℝ
+haR : 0 < aR
+hcyc : ∀ (x : ℝ), ↑x ∈ Mc.lattice ↔ ∃ n, x = ↑n * aR
+hXreal :
+  ∀ (s : ℝ),
+    (↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑s) + σ.c.r).im =
+      0
+hrode :
+  ∀ (s : ℝ),
+    ↑σ.c.u * ↑s ∉ (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).lattice →
+      HasDerivAt
+          (fun t =>
+            (↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑t) +
+                σ.c.r).re)
+          (↑σ.c.u ^ 3 *
+              (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).derivWeierstrassP (↑σ.c.u * ↑s)).re
+          s ∧
+        (↑σ.c.u ^ 3 *
+                (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).derivWeierstrassP (↑σ.c.u * ↑s)).re ^
+            2 =
+          Polynomial.eval
+            (↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑s) +
+                σ.c.r).re
+            (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).Ψ₂Sq
+hbranch :
+  ∀ (a b : ℝ),
+    (∀ t ∈ Set.Ioo a b, ↑σ.c.u * ↑t ∉ (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).lattice) →
+      (∀ t ∈ Set.Ioo a b,
+          (↑σ.c.u ^ 3 *
+                (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).derivWeierstrassP (↑σ.c.u * ↑t)).re <
+            0) →
+        ∀ (x y : ℝ),
+          x ∈ Set.Ioo a b →
+            y ∈ Set.Ioo a b →
+              (∫ (v : ℝ) in
+                    Set.Ioi
+                      (↑σ.c.u ^ 2 *
+                            (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑y) +
+                          σ.c.r).re,
+                    (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand
+                      v) -
+                  ∫ (v : ℝ) in
+                    Set.Ioi
+                      (↑σ.c.u ^ 2 *
+                            (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑x) +
+                          σ.c.r).re,
+                    (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand
+                      v =
+                y - x
+hTail :
+  ∫ (x : ℝ) in
+      Set.Ioi
+        (↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑(aR / 2)) +
+            σ.c.r).re,
+      (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+    aR / 2
+hRest :
+  ∃ k,
+    ∫ (x : ℝ) in
+        Set.Iic
+          (↑σ.c.u ^ 2 *
+                (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑(aR / 2)) +
+              σ.c.r).re,
+        (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+      ↑k * (aR / 2)
+hCount :
+  ∃ k,
+    ∫ (x : ℝ), (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+      ↑k * (aR / 2)
+hB5 :
+  ∃ s0,
+    0 < s0 ∧
+      ↑(2 * s0) ∈ Mc.lattice ∧
+        ∫ (x : ℝ) in
+              Set.Ioi
+                (↑σ.c.u ^ 2 *
+                      (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑s0) +
+                    σ.c.r).re,
+              (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+            s0 ∧
+          ∃ k,
+            ∫ (x : ℝ),
+                (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+              ↑k *
+                ∫ (x : ℝ) in
+                  Set.Ioi
+                    (↑σ.c.u ^ 2 *
+                          (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑s0) +
+                        σ.c.r).re,
+                  (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x
+hB3 :
+  ∃ e s0 k,
+    ↑(2 * s0) ∈ Mc.lattice ∧
+      ∫ (x : ℝ) in Set.Ioi e,
+            (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+          s0 ∧
+        ∫ (x : ℝ),
+            (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+          ↑k *
+            ∫ (x : ℝ) in Set.Ioi e,
+              (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x
+hB2 :
+  ∃ e s0 k,
+    2 * (↑σ.c.u * ↑s0) ∈ (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).lattice ∧
+      ∫ (x : ℝ) in Set.Ioi e,
+            (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+          s0 ∧
+        ∫ (x : ℝ),
+            (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+          ↑k *
+            ∫ (x : ℝ) in Set.Ioi e,
+              (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x
+hB1 :
+  ∃ s0,
+    2 * (↑σ.c.u * ↑s0) ∈ (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).lattice ∧
+      ∃ k,
+        2 *
+            ∫ (x : ℝ),
+              (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+          ↑k * s0
+hB :
+  ∃ m n,
+    ↑σ.c.u *
+        ↑(2 *
+            ∫ (x : ℝ),
+              (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x) =
+      ↑m * ↑τ + ↑n
+⊢ ∀ (U : sorry) (j : Fin 2), sorry + (starRingEnd ℂ) sorry ≠ 0 → ∃ r, ↑aR = ↑r * (sorry + (starRingEnd ℂ) sorry)
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6907:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:6906:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7019:140: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7019:250: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7019:434: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7065:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7067:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7069:12: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7110:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7183:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:1138: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:2929: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:6274: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:8160: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:10768: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:11956: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:13937: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:21684: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:22322: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:30348: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:32971: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:34875: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:40491: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:46019: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:46157: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:46308: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:64651: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:66632: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:74379: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:75017: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:83043: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:85666: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:87570: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:93186: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:98714: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:98852: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:99003: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:117281: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:119262: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:127009: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:127647: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:135673: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:138296: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:140200: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:145816: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:151344: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:151482: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:151633: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7231:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7240:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7249:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7258:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7270:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7043:16: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.conj_conj, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7043:35: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:47399: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:48207: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56051: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56062: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56067: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56072: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56134: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56145: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56150: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56155: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56258: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56269: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56274: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56279: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56391: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56402: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56407: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56412: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56574: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56585: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56590: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:56595: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:100094: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:100902: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108746: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108757: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108762: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108767: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108829: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108840: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108845: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108850: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108953: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108964: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108969: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:108974: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:109086: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:109097: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:109102: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:109107: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:109269: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:109280: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:109285: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:109290: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:152724: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:153532: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161376: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161387: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161392: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161397: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161459: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161470: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161475: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161480: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161583: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161594: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161599: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161604: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161716: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161727: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161732: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161737: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161899: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161910: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161915: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:161920: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:170998: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:171060: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:171163: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:171275: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7219:171437: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7227:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im,
+    mul_zero, sub_zero] at hre
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7278:37: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, Complex.ofReal_one, Nat.cast_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7278:66: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC25a_fullBSD_Q.lean:7278:80: warning: This simp argument is unused:
+  inv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'_private._stdin.0.Q4aProof.add_eq_smul_of_not_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.Q4aProof.exists_isUnit_of_nonsingular_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private._stdin.0.FullBSDQ.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT 1

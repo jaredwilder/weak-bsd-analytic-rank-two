@@ -1,0 +1,181 @@
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Global	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.add	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.congr	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.congr_red	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.mono	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.neg	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.qsl_slash	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.slash	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.slash_SL	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.slash_U_int	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.slash_V	OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
+HITS 12
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Global  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+215:structure Global (k : ℤ) (f : ℍ → ℂ) : Prop where
+216-  holo : MDiff f
+217-  cusp {c : OnePoint ℝ} : IsCusp c 𝒮ℒ → c.IsZeroAt f k
+218-  inv : ∃ N : ℕ, NeZero N ∧ InvAt k Γ(N) f
+219-
+220-open Subgroup.IsArithmetic
+221-
+222-theorem of_arithmetic {H : Subgroup (GL (Fin 2) ℝ)} [H.IsArithmetic]
+223-    (f : CuspForm H k) (h : ∃ N : ℕ, NeZero N ∧ InvAt k Γ(N) f) :
+224-    Global k f where
+225-  holo := f.holo'
+226-  cusp hc := f.zero_at_cusps' ((isCusp_iff_isCusp_SL2Z H).mpr hc)
+227-  inv := h
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+148:def InvAt (k : ℤ) (Γ : Subgroup SL(2, ℤ)) (f : ℍ → ℂ) : Prop :=
+149-  ∀ γ ∈ Γ, f ∣[k] γ = f
+150-
+151-variable {Γ Δ : Subgroup SL(2, ℤ)}
+152-
+153-theorem invAt (f : CuspForm Γ k) : InvAt k Γ f :=
+154-  fun γ hγ => SlashInvariantFormClass.slash_action_eq f _ ⟨γ, hγ, rfl⟩
+155-
+156-namespace InvAt
+157-
+158-theorem mono (h : InvAt k Γ f) (hΓ : Δ ≤ Γ) : InvAt k Δ f :=
+159-  fun γ hγ => h γ (hΓ hγ)
+160-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.add  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+178:theorem add (hf : InvAt k Γ f) (hg : InvAt k Γ g) : InvAt k Γ (f + g) :=
+179-  fun γ hγ => by rw [SlashAction.add_slash, hf γ hγ, hg γ hγ]
+180-
+181-theorem smul (hf : InvAt k Γ f) (a : ℂ) : InvAt k Γ (a • f) :=
+182-  fun γ hγ => by rw [SL_smul_slash, hf γ hγ]
+183-
+184-theorem neg (hf : InvAt k Γ f) : InvAt k Γ (-f) := by simpa using hf.smul (-1)
+185-theorem sub (hf : InvAt k Γ f) (hg : InvAt k Γ g) : InvAt k Γ (f - g) :=
+186-  sub_eq_add_neg f g ▸ hf.add hg.neg
+187-
+188-theorem sum {ι : Type*} {s : Finset ι} {f : ι → ℍ → ℂ}
+189-    (h : ∀ i ∈ s, InvAt k Γ (f i)) : InvAt k Γ (∑ i ∈ s, f i) :=
+190-  fun γ hγ => by
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.congr  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+164:theorem congr (h : InvAt k Γ f) {γ δ : SL(2, ℤ)} (hγ : γ * δ⁻¹ ∈ Γ) :
+165-    f ∣[k] γ = f ∣[k] δ := by
+166-  symm
+167-  calc
+168-    _ = (f ∣[k] (γ * δ⁻¹)) ∣[k] δ := by rw [h _ hγ]
+169-    _ = _ := by rw [← SlashAction.slash_mul, inv_mul_cancel_right]
+170-
+171-theorem congr_red (h : InvAt k Γ(N) f) {γ δ : SL(2, ℤ)} (e : red N γ = red N δ) :
+172-    f ∣[k] γ = f ∣[k] δ :=
+173-  h.congr (gamma_of_red_eq e)
+174-
+175-theorem zero : InvAt k Γ 0 :=
+176-  fun _ _ => SlashAction.zero_slash _ _
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.congr_red  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+171:theorem congr_red (h : InvAt k Γ(N) f) {γ δ : SL(2, ℤ)} (e : red N γ = red N δ) :
+172-    f ∣[k] γ = f ∣[k] δ :=
+173-  h.congr (gamma_of_red_eq e)
+174-
+175-theorem zero : InvAt k Γ 0 :=
+176-  fun _ _ => SlashAction.zero_slash _ _
+177-
+178-theorem add (hf : InvAt k Γ f) (hg : InvAt k Γ g) : InvAt k Γ (f + g) :=
+179-  fun γ hγ => by rw [SlashAction.add_slash, hf γ hγ, hg γ hγ]
+180-
+181-theorem smul (hf : InvAt k Γ f) (a : ℂ) : InvAt k Γ (a • f) :=
+182-  fun γ hγ => by rw [SL_smul_slash, hf γ hγ]
+183-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.mono  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+158:theorem mono (h : InvAt k Γ f) (hΓ : Δ ≤ Γ) : InvAt k Δ f :=
+159-  fun γ hγ => h γ (hΓ hγ)
+160-
+161-theorem qsl_slash (h : InvAt k Γ f) (γ : SL(2, ℤ)) (hγ : γ ∈ Γ) :
+162-    f ∣[k] qsl γ = f := (slash_qsl ..).trans (h γ hγ)
+163-
+164-theorem congr (h : InvAt k Γ f) {γ δ : SL(2, ℤ)} (hγ : γ * δ⁻¹ ∈ Γ) :
+165-    f ∣[k] γ = f ∣[k] δ := by
+166-  symm
+167-  calc
+168-    _ = (f ∣[k] (γ * δ⁻¹)) ∣[k] δ := by rw [h _ hγ]
+169-    _ = _ := by rw [← SlashAction.slash_mul, inv_mul_cancel_right]
+170-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.neg  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+184:theorem neg (hf : InvAt k Γ f) : InvAt k Γ (-f) := by simpa using hf.smul (-1)
+185-theorem sub (hf : InvAt k Γ f) (hg : InvAt k Γ g) : InvAt k Γ (f - g) :=
+186-  sub_eq_add_neg f g ▸ hf.add hg.neg
+187-
+188-theorem sum {ι : Type*} {s : Finset ι} {f : ι → ℍ → ℂ}
+189-    (h : ∀ i ∈ s, InvAt k Γ (f i)) : InvAt k Γ (∑ i ∈ s, f i) :=
+190-  fun γ hγ => by
+191-    rw [SlashAction.sum_slash]
+192-    exact Finset.sum_congr rfl (fun i hi => h i hi γ hγ)
+193-
+194-theorem slash (hf : InvAt k Γ f)
+195-    (h : ∀ γ ∈ Δ, ∃ δ ∈ Γ, A * qsl γ = qsl δ * A) :
+196-    InvAt k Δ (f ∣[k] A) := by
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.qsl_slash  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+161:theorem qsl_slash (h : InvAt k Γ f) (γ : SL(2, ℤ)) (hγ : γ ∈ Γ) :
+162-    f ∣[k] qsl γ = f := (slash_qsl ..).trans (h γ hγ)
+163-
+164-theorem congr (h : InvAt k Γ f) {γ δ : SL(2, ℤ)} (hγ : γ * δ⁻¹ ∈ Γ) :
+165-    f ∣[k] γ = f ∣[k] δ := by
+166-  symm
+167-  calc
+168-    _ = (f ∣[k] (γ * δ⁻¹)) ∣[k] δ := by rw [h _ hγ]
+169-    _ = _ := by rw [← SlashAction.slash_mul, inv_mul_cancel_right]
+170-
+171-theorem congr_red (h : InvAt k Γ(N) f) {γ δ : SL(2, ℤ)} (e : red N γ = red N δ) :
+172-    f ∣[k] γ = f ∣[k] δ :=
+173-  h.congr (gamma_of_red_eq e)
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.slash  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+194:theorem slash (hf : InvAt k Γ f)
+195-    (h : ∀ γ ∈ Δ, ∃ δ ∈ Γ, A * qsl γ = qsl δ * A) :
+196-    InvAt k Δ (f ∣[k] A) := by
+197-  intro γ hγ
+198-  obtain ⟨δ, hδ, e⟩ := h γ hγ
+199-  rw [← slash_qsl, ← SlashAction.slash_mul, e, SlashAction.slash_mul, hf.qsl_slash δ hδ]
+200-
+201-theorem slash_SL (hf : InvAt k Γ(N) f) (δ : SL(2, ℤ)) : InvAt k Γ(N) (f ∣[k] δ) := by
+202-  rw [← slash_qsl]
+203-  apply hf.slash
+204-  intro γ hγ
+205-  refine ⟨δ*γ*δ⁻¹, (Gamma_normal N).conj_mem γ hγ δ, ?_⟩
+206-  rw [map_mul, map_mul, map_inv, inv_mul_cancel_right]
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.slash_SL  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+201:theorem slash_SL (hf : InvAt k Γ(N) f) (δ : SL(2, ℤ)) : InvAt k Γ(N) (f ∣[k] δ) := by
+202-  rw [← slash_qsl]
+203-  apply hf.slash
+204-  intro γ hγ
+205-  refine ⟨δ*γ*δ⁻¹, (Gamma_normal N).conj_mem γ hγ δ, ?_⟩
+206-  rw [map_mul, map_mul, map_inv, inv_mul_cancel_right]
+207-
+208-end InvAt
+209-
+210-/-! ### Cuspidality -/
+211-
+212-open scoped ModularGroup Manifold
+213-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.slash_U_int  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+449:theorem InvAt.slash_U_int (h : InvAt k (Gamma1 N) f) (n : ℤ) :
+450-    f ∣[k] Umat n = f := by
+451-  rw [← qsl_T_zpow]
+452-  exact h.qsl_slash _ (T_zpow_mem ..)
+453-
+454-section V
+455-variable {n : ℕ}
+456-
+457-private theorem vpos (hn : 0 < n) : 0 < (n : ℚ) * 1 := by positivity
+458-
+459-theorem val_V (hn : 0 < n) : (Vmat n).val = !![(n:ℚ), 0; 0, 1] :=
+460-  val_B (vpos hn) _
+461-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.InvAt.slash_V  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash)
+470:theorem slash_V (hn : 0 < n) (k : ℤ) (f : ℍ → ℂ) (z : ℍ) :
+471-    (f ∣[k] Vmat n) z = f (toReal (Vmat n) • z) * (n : ℂ)^(k - 1) := by
+472-  rw [Vmat, slash_B (vpos hn)]
+473-  simp
+474-
+475-end V
+476-
+477-section Fricke
+478-
+479-theorem val_W (h : 0 < N) : (W N).val = !![(0:ℚ), -1; N, 0] :=
+480-  gl_val (by simpa using h.ne')
+481-
+482-theorem det_W (h : 0 < N) : (W N).det.val = N := by simp [val_W h]

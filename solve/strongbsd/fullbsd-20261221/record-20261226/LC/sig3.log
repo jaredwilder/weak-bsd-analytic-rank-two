@@ -1,0 +1,136 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+open AlgebraicGeometry
+
+namespace OAI.NumberTheory.Transcendence.Modularity
+
+@[ext] structure EC (R : Type) [CommRing R] extends WeierstrassCurve R where
+  [elliptic : toWeierstrassCurve.IsElliptic]
+
+attribute [instance] EC.elliptic
+
+namespace EC
+
+open PSpace WeierstrassCurve WeierstrassCurve.Projective
+
+variable {R S T : Type} [CommRing R] [CommRing S] [CommRing T]
+variable (E : EC R)
+
+def map (f : R →+* S) : EC S :=
+  ⟨E.toWeierstrassCurve.map f⟩
+
+@[simp] lemma map_id : E.map (RingHom.id R) = E := rfl
+
+lemma map_map (f : R →+* S) (g : S →+* T) :
+    (E.map f).map g = E.map (g.comp f) := rfl
+
+@[simp] lemma map_coe (f : R →+* S) :
+    (E.map f).toWeierstrassCurve = E.toWeierstrassCurve.map f := rfl
+
+lemma coe_injective : Function.Injective (toWeierstrassCurve : EC R → _) := by
+  rintro ⟨⟩ ⟨⟩ h
+  cases h
+  rfl
+
+lemma map_injective {f : R →+* S} (hf : Function.Injective f) :
+    Function.Injective (fun C : EC R => C.map f) :=
+  fun _ _ h => coe_injective (WeierstrassCurve.map_injective hf (congrArg toWeierstrassCurve h))
+
+abbrev Plane := PSpace (Fin 3)
+
+/-- Equation in projective coordinates, tested after base change so it also makes
+sense when the line is nontrivial. -/
+def On (p : Plane.pt R) : Prop :=
+====SHORT
+
+namespace OAI.NumberTheory.Transcendence.Modularity.EC
+
+variable (τ : ℍ)
+
+
+def shortW : WeierstrassCurve ℂ :=
+  ⟨0,0,0,-(stdPair τ).g₂ / 4, -(stdPair τ).g₃ / 4⟩
+
+lemma shortW_delta : (shortW τ).Δ = disc (stdPair τ).g₂ (stdPair τ).g₃ := by
+  unfold Δ b₂ b₄ b₆ b₈ shortW disc; dsimp; ring
+
+/-- Standard curve. -/
+def Short : EC ℂ :=
+  @EC.mk ℂ _ (shortW τ) <| by
+    rw [isElliptic_iff, shortW_delta]
+    exact (disc_ne _).isUnit
+
+lemma short_j : (Short τ).j = MixedTate.Elliptic.j τ := by
+  have hc : (Short τ).c₄ = 12 * (stdPair τ).g₂ := by
+    unfold c₄ b₂ b₄ Short shortW; dsimp; ring
+  rw [j_pairJ, pairJ,invariant,WeierstrassCurve.j,hc]
+  simp only [Units.val_inv_eq_inv_val]
+  change ((shortW τ).Δ)⁻¹ * _ = _
+  rw [shortW_delta]
+  ring
+
+
+lemma exists_short (E : EC ℂ) : ∃ τ, Nonempty ((Short τ).Iso E) := by
+  obtain ⟨τ,h⟩ := surj_j E.j
+  exact ⟨τ,(j_iff ..).mp ((short_j τ).trans h)⟩
+
+lemma short_eqn (x y) : (Short τ).toAffine.Equation x y ↔
+    (2*y)^2 = 4*x^3 - (stdPair τ).g₂*x - (stdPair τ).g₃ := by
+  rw [Affine.equation_iff]
+  dsimp [Short,shortW,WeierstrassCurve.toAffine]
+    (div_eq_iff (sub_ne_zero.mpr hn)).mpr (by rw [← sub_div, h.slope]; ring)
+  apply (Short τ).affineEquiv.injective
+  rw [map_add,affineEquiv_aff,affineEquiv_aff,affineEquiv_aff,
+    Affine.Point.add_of_X_ne hn,Affine.Point.some.injEq,Affine.slope_of_X_ne hn,sl,
+    h.Y,h.X]
+  dsimp [Affine.addY,Affine.negY,Affine.negAddY,Affine.addX,Short,shortW,toAffine]
+  constructor <;> ring
+
+
+/-- Uniformization by ℘. -/
+def unif (τ : ℍ) : ℂ →+ (Short τ).Pt where
+  toFun := wp τ
+  map_zero' := wp_zero.mpr (zero_mem _)
+  map_add' x y := by
+    obtain ⟨t,a,b,c⟩ := ((wp_punct τ 0 (x+y)).and
+      ((wp_punct τ 0 x).and ((punct_add 0 x).eventually (wp_punct τ _ y)))).exists
+    rw [← add_assoc,c,b, add_assoc] at a
+    exact (add_left_cancel a).symm
+
+lemma unif_aff (hz : z ∉ lat τ) :
+    unif τ z = (Short τ).aff _ _ (wp_eqn hz) := wp_aff hz
+
+lemma unif_zero : unif τ z = 0 ↔ z ∈ lat τ := wp_zero
+
+lemma unif_eq {w : ℂ} : unif τ z = unif τ w ↔ z - w ∈ lat τ := by
+  rw [← unif_zero,map_sub,sub_eq_zero]
+
+lemma unif_surjective (τ : ℍ) : Function.Surjective (unif τ) := by
+  intro P
+  obtain rfl|h := eq_or_ne P 0
+  · exact ⟨0,map_zero _⟩
+  have hp := Pt.isAff_iff.mpr h
+  obtain ⟨z,hz,x,y⟩ := cubic_surj _ ((short_eqn ..).mp hp.eqn)
+  refine ⟨z,?_⟩
+  rw [unif_aff hz, ← hp.aff, aff_inj]
+  exact ⟨x,by rw [y]; ring⟩
+====STD
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean:27:structure Std {S : Scheme} (A : AGp S) (q : S.pt ℂ) (τ : ℍ) where
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean-28-  e : ℂ ≃ₗ[ℂ] A.Lie q
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean-29-  mem (z : ℂ) : e z ∈ A.lattice q ↔ z ∈ lat τ
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean-30-
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean-31-namespace Std
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean-32-
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean-33-variable {τ τ' : ℍ}
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean-34-
+OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Lattice.lean-35-section
+OAI/NumberTheory/Transcendence/IteratedPeriods/EllipticCohomologyComparison.lean:856:    Cell.Frames.PeriodBC.assembled AGp.ExpTheory.assembled Geo.Comparison.assembled
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:106:    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:272:    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:278:    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:283:    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:285:    (@OAI.NumberTheory.Transcendence.AGp.HomTheory.assembled)
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:291:    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:306:    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:313:    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)
+OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean:360:    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)

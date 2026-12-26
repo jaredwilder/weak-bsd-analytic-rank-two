@@ -1,0 +1,23 @@
+LC20b_fullBSD_Q.lean:6296:3483: error: unsolved goals
+case Q2a_the_x_coordinate_of_the_primitive_is_unchanged_by_gamma1_at_two_separated_points
+⊢ ∃ p,
+    p ≠ 0 ∧
+      ∃ t0 t1,
+        ↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t0 ∉ Mc.lattice ∧
+          ↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t0) ∉ Mc.lattice ∧
+            ↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t1 ∉ Mc.lattice ∧
+              ↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t1) ∉ Mc.lattice ∧
+                2 * ↑p *
+                      (OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t0 -
+                        OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t1) ∉
+                    Mc.lattice ∧
+                  Mc.weierstrassP
+                        (↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t0)) =
+                      Mc.weierstrassP (↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t0) ∧
+                    Mc.weierstrassP
+                        (↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t1)) =
+                      Mc.weierstrassP (↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t1)
+LC20b_fullBSD_Q.lean:6296:2877: error: unsolved goals
+--- signatures (first goal line per case)
+Q2a_the_x_coordinate_of_the_primitive_is_unchanged_by_gamma1_at_two_separated_points: ⊢ ∃ p,
+--- errors in file: 7 unsolved goals, 7 error lines total

@@ -1,0 +1,76 @@
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Y_zero	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.ana_Y	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.deriv_X	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.expand_X	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.per_X	OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
+HITS 5
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Y_zero  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+332:lemma Y_zero (L : PeriodPair) (z : ℂ) : ℘'[L] z = 0 ↔ 2*z ∈ L.lattice := by
+333-  rw [two_mul, ← sub_neg_eq_add, ← CharZero.eq_neg_self_iff, ← L.derivWeierstrassP_neg]
+334-  refine ⟨fun d => ?_, Y_eq⟩
+335-  by_cases h : z ∈ L.lattice
+336-  · exact sub_mem h (neg_mem h)
+337-  · exact cubic_inj h (by simpa) (L.weierstrassP_neg z).symm d
+338-
+339-/-! ### Scaling lattices -/
+340-
+341-/-- Multiplication by `a` identifies the lattices of `L` and `M`. -/
+342-structure LatticeScale (L M : PeriodPair) (a : ℂ) : Prop where
+343-  ne : a ≠ 0
+344-  mem (z : ℂ) : a*z ∈ M.lattice ↔ z ∈ L.lattice
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.ana_Y  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+154:lemma ana_Y (h : x ∉ L.lattice) : AnalyticAt ℂ ℘'[L] x :=
+155-  L.analyticOnNhd_derivWeierstrassP x h
+156-
+157-lemma deriv_X (h : x ∉ L.lattice) : HasDerivAt ℘[L] (℘'[L] x) x := by
+158-  simpa using (ana_X h).differentiableAt.hasDerivAt
+159-
+160-lemma expand_X (L : PeriodPair) (z : ℂ) : ℘[L] z = L.weierstrassPExcept 0 z + 1 / z^2 := by
+161-  simpa using (L.weierstrassPExcept_add 0 z).symm
+162-
+163-lemma expand_Y (L : PeriodPair) (z : ℂ) : ℘'[L] z = L.derivWeierstrassPExcept 0 z - 2 / z^3 := by
+164-  simpa using (L.derivWeierstrassPExcept_sub 0 z).symm
+165-
+166-lemma per_X (h : z ∈ L.lattice) : Function.Periodic ℘[L] z :=
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.deriv_X  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+157:lemma deriv_X (h : x ∉ L.lattice) : HasDerivAt ℘[L] (℘'[L] x) x := by
+158-  simpa using (ana_X h).differentiableAt.hasDerivAt
+159-
+160-lemma expand_X (L : PeriodPair) (z : ℂ) : ℘[L] z = L.weierstrassPExcept 0 z + 1 / z^2 := by
+161-  simpa using (L.weierstrassPExcept_add 0 z).symm
+162-
+163-lemma expand_Y (L : PeriodPair) (z : ℂ) : ℘'[L] z = L.derivWeierstrassPExcept 0 z - 2 / z^3 := by
+164-  simpa using (L.derivWeierstrassPExcept_sub 0 z).symm
+165-
+166-lemma per_X (h : z ∈ L.lattice) : Function.Periodic ℘[L] z :=
+167-  L.periodic_weierstrassP ⟨_, h⟩
+168-
+169-lemma per_Y (h : z ∈ L.lattice) : Function.Periodic ℘'[L] z :=
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.expand_X  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+160:lemma expand_X (L : PeriodPair) (z : ℂ) : ℘[L] z = L.weierstrassPExcept 0 z + 1 / z^2 := by
+161-  simpa using (L.weierstrassPExcept_add 0 z).symm
+162-
+163-lemma expand_Y (L : PeriodPair) (z : ℂ) : ℘'[L] z = L.derivWeierstrassPExcept 0 z - 2 / z^3 := by
+164-  simpa using (L.derivWeierstrassPExcept_sub 0 z).symm
+165-
+166-lemma per_X (h : z ∈ L.lattice) : Function.Periodic ℘[L] z :=
+167-  L.periodic_weierstrassP ⟨_, h⟩
+168-
+169-lemma per_Y (h : z ∈ L.lattice) : Function.Periodic ℘'[L] z :=
+170-  L.periodic_derivWeierstrassP ⟨_, h⟩
+171-
+172-lemma meromorphic_id (hf : Meromorphic f) (hg : Meromorphic g)
+=== OAI.NumberTheory.Transcendence.MixedTate.Elliptic.per_X  (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass)
+166:lemma per_X (h : z ∈ L.lattice) : Function.Periodic ℘[L] z :=
+167-  L.periodic_weierstrassP ⟨_, h⟩
+168-
+169-lemma per_Y (h : z ∈ L.lattice) : Function.Periodic ℘'[L] z :=
+170-  L.periodic_derivWeierstrassP ⟨_, h⟩
+171-
+172-lemma meromorphic_id (hf : Meromorphic f) (hg : Meromorphic g)
+173-    (h : f =ᶠ[𝓝[≠] x] g) (z) : f =ᶠ[𝓝[≠] z] g := by
+174-  rw [eventuallyEq_iff_sub] at h ⊢
+175-  have h := (meromorphicOrderAt_eq_top_iff (f := f - g)).mpr h
+176-  exact (meromorphicOrderAt_eq_top_iff (f := f - g)).mp <|
+177-    not_not.mp fun hn => (hf.sub hg).meromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected isPreconnected_univ
+178-      (Set.mem_univ z) (Set.mem_univ x) hn h

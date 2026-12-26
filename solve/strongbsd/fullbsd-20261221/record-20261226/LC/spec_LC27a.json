@@ -1,0 +1,25 @@
+{
+ "tag": "LC27a: THE RANK-0 LATTICE BLOCK IS PROVED. Some algebraic period frame of the curve has its periods in the rational span of the curve lattice: the library's elliptic cohomology calibration for the short model, carried to the curve by a rational change of variables (LC_curve_calibrated; needs the private build tree; fire with: bash LC/lc_priv.sh LC27a_fullBSD_Q.lean 520).",
+ "imports": [
+  "OAI.NumberTheory.Transcendence.Proofs.JointPeriods",
+  "OAI.NumberTheory.Transcendence.Proofs.PeriodsAndApproximation",
+  "OAI.NumberTheory.Transcendence.MixedTate.Twists.Proof",
+  "OAI.NumberTheory.Transcendence.MixedTate.Twists.Symbols",
+  "OAI.NumberTheory.Transcendence.IteratedPeriods.EllipticCohomologyComparison",
+  "OAI.NumberTheory.Transcendence.IteratedPeriods.EllipticCohomologyFrame",
+  "OAI.NumberTheory.Transcendence.MixedTate.Twists.Adapted",
+  "OAI.NumberTheory.Transcendence.MumfordTate.Realization.PeriodPull",
+  "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.QuasiSpec",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.Iso",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.AV",
+  "OAI.NumberTheory.Transcendence.Geo.Deligne.AlgHodge",
+  "OAI.NumberTheory.Transcendence.Geo.Deligne.HD"
+ ],
+ "prepend_file": "LC/LCLib_cal.lean",
+ "edits": [
+  {
+   "old": "have hA' : {ANCH} := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+   "new": "have hLatE : ∃ U : {ADAPTED} {ECQ}, ∀ j : Fin 2, ∃ d : ℚ, d ≠ 0 ∧ (d : ℂ) * U.v j ∈ Mc.lattice := (OAI.NumberTheory.Transcendence.MixedTate.Twists.LC_curve_calibrated C Mc hMg2 hMg3); have hA' : {ANCH} := (by obtain ⟨U, hU⟩ := hLatE; obtain ⟨j, hj, R, hR⟩ := FullBSDQ.LCLib.symbol_plus_rat {ECQ} U f ⟨hf1, funext fun n => hfa n⟩ γ1; obtain ⟨d, hd, hmem⟩ := hU j; obtain ⟨r, hr⟩ := FullBSDQ.LCLib.cal_of_lattice Mc hMconj aR hcyc (U.v j) d hd hmem hj; exact FullBSDQ.LCLib.re_rat_of_two_multiples _ aR haR.ne' _ R r hR hr); "
+  }
+ ]
+}

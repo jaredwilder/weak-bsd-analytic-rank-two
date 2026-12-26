@@ -1,0 +1,7 @@
+{
+  "tag": "LC23b: SCALING FORM on the period integral itself. The one goal left names no lattice: every ring automorphism g of C that scales the newform's real Gamma0 periods by l scales the curve's real period integral 2*int realPeriodIntegrand by the same l",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hScaleP : ∀ (g : ℂ ≃+* ℂ) (l : ℂ), (∀ x ∈ {G0}, g ((({SYM} x f).re : ℝ) : ℂ) = l * ((({SYM} x f).re : ℝ) : ℂ)) → g ((2 * ∫ (x : ℝ), {F} x : ℝ) : ℂ) = l * ((2 * ∫ (x : ℝ), {F} x : ℝ) : ℂ) := ?Q2a_every_automorphism_of_C_scales_the_period_integral_of_the_curve_like_the_real_periods_of_the_newform; have hGP : ∀ g : ℂ ≃+* ℂ, g ((({SYM} γ1 f).re : ℝ) : ℂ) * ((2 * ∫ (x : ℝ), {F} x : ℝ) : ℂ) = ((({SYM} γ1 f).re : ℝ) : ℂ) * g ((2 * ∫ (x : ℝ), {F} x : ℝ) : ℂ) := (fun g => by obtain ⟨l, hl⟩ := FullBSDQ.S5Period.re_gal_scale f _ hfa hf1 g; rw [hl γ1 hγ1, hScaleP g l hl]; ring); have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨q, hq⟩ := FullBSDQ.LC_re_rat_of_galois_fixed _ (2 * ∫ (x : ℝ), {F} x) hΩpos.ne' hGP; rw [Complex.ofReal_re] at hq; obtain ⟨k, hk⟩ := hCount; exact ⟨q * k, by rw [hq, hk]; push_cast; ring⟩); "}
+  ]
+}

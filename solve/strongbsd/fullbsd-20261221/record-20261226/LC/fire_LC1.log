@@ -1,0 +1,12 @@
+PAREN GATE OK LC1_fullBSD_Q.lean
+HOLE LINT OK LC1_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC1_fullBSD_Q errors=8 EXIT 1 holes: case Q2a_S_ratio_on_torus case Q2a_anchor_S_zero case inl case inr case neg 
+LC1_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC1_fullBSD_Q.log: 8 errors, 2 named holes
+  ERROR LC1_fullBSD_Q.lean:4817:3859: Function expected at
+      OAI.NumberTheory.Transcendence.Modularity.EC.unif_zero
+    but this term has type
+  holes: Q2a_S_ratio_on_torus Q2a_anchor_S_zero
+KERNEL: LC1_fullBSD_Q.lean:4817:3859: error: Function expected at

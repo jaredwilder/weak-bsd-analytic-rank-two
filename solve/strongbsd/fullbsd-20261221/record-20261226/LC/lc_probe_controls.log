@@ -1,0 +1,5 @@
+PROBE LCProbe_probe_psi wall=51s errors=0 EXIT 0
+'_private.LCProbe_probe_psi.0.FullBSDQ.LC.psi_on_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE LCProbe_probe_psi_neg wall=51s errors=1 EXIT 1
+LCProbe_probe_psi_neg.lean:81:2: error: ring failed, ring expressions not equal
+'_private.LCProbe_probe_psi_neg.0.FullBSDQ.LC.psi_on_torus' depends on axioms: [propext,

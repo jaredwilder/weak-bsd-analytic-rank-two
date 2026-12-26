@@ -1,0 +1,6 @@
+OUT s29c.out
+TESTED 1: TB15_232_fullBSD_Q.lean -> OPEN errors=5 holes=4
+TESTED 2: TB15_233_fullBSD_Q.lean -> OPEN errors=5 holes=4
+KERNEL: TB15_232_fullBSD_Q.lean:1017:26: error: `simp` made no progress
+KERNEL: TB15_233_fullBSD_Q.lean:1017:26: error: `simp` made no progress
+BEST TB15_232_fullBSD_Q.lean errors=5 holes=4

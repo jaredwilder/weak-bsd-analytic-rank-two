@@ -1,0 +1,11 @@
+LC19c_fullBSD_Q.lean:6120:3483: error: unsolved goals
+case Q2a_x_coordinate_of_the_primitive_is_unchanged_by_the_loop_gamma1
+⊢ ∃ m,
+    m ≠ 0 ∧
+      ∀ (t : UpperHalfPlane),
+        Mc.weierstrassP (↑m * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t)) =
+          Mc.weierstrassP (↑m * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t)
+LC19c_fullBSD_Q.lean:6120:2877: error: unsolved goals
+--- signatures (first goal line per case)
+Q2a_x_coordinate_of_the_primitive_is_unchanged_by_the_loop_gamma1: ⊢ ∃ m,
+--- errors in file: 7 unsolved goals, 7 error lines total

@@ -1,0 +1,14 @@
+PAREN GATE OK S5_141d_fullBSD_Q.lean
+HOLE LINT OK S5_141d_fullBSD_Q.lean
+OM GATE WARN SWALLOW S5_141d_fullBSD_Q.lean:4499:2259: have hu0 := by ... (parenthesize: := (by ...))
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== S5_141d_fullBSD_Q errors=4 EXIT 1 holes: case Q2a_gross_zagier_kolyvagin_twist case Q2a_padic_part_bad_primes case Q2a_period_anchor_integral case Q2a_rank_ge2_rationality case inr 
+S5_141d_fullBSD_Q.lean:4499:2311: error: No goals to be solved
+logs/S5_141d_fullBSD_Q.log: 4 errors, 4 named holes
+  ERROR S5_141d_fullBSD_Q.lean:4499:2311: No goals to be solved
+    S5_141d_fullBSD_Q.lean:4499:2099: error: unsolved goals
+    case inr
+  holes: Q2a_gross_zagier_kolyvagin_twist Q2a_padic_part_bad_primes Q2a_period_anchor_integral Q2a_rank_ge2_rationality
+KERNEL: S5_141d_fullBSD_Q.lean:4499:2311: error: No goals to be solved
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first

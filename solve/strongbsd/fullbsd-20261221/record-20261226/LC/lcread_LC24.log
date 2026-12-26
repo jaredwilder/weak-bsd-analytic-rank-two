@@ -1,0 +1,57 @@
+=== LC24a  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6369:2877 
+=== LC24b  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6369:2877 
+LC24b_fullBSD_Q.lean:6369:2877: error: unsolved goals
+case Q2a_the_real_symbol_and_the_real_period_satisfy_an_integer_linear_relation
+⊢ ∃ m n, (m ≠ 0 ∨ n ≠ 0) ∧ ↑m * ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re = ↑n * aR
+LC24b_fullBSD_Q.lean:6774:4: warning: Try this: 
+  haveI̵
+
+--- signatures (first goal line per named case)
+=== LC24c  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6369:2877 
+LC24c_fullBSD_Q.lean:6369:2877: error: unsolved goals
+case Q2a_the_real_symbol_and_the_real_period_have_a_common_measure
+⊢ ∃ unit m n, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re = ↑m * unit ∧ aR = ↑n * unit
+LC24c_fullBSD_Q.lean:6774:4: warning: Try this: 
+  haveI̵
+
+--- signatures (first goal line per named case)
+=== LC24d  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6369:2877 
+LC24d_fullBSD_Q.lean:6369:2877: error: unsolved goals
+case Q2a_an_integer_multiple_of_the_real_symbol_is_a_period_of_the_curve_wp_near_its_pole
+⊢ ∃ N,
+    0 < N ∧
+      ∃ᶠ (z : ℂ) in nhdsWithin 0 {0}ᶜ,
+        Mc.weierstrassP (z + ↑(↑N * ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re)) =
+          Mc.weierstrassP z
+=== LC24e  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6369:2877 
+LC24e_fullBSD_Q.lean:6369:2877: error: unsolved goals
+case Q2a_the_period_lattice_of_the_newform_lies_in_a_fixed_fraction_of_the_lattice_of_the_curve
+⊢ ∃ N,
+    0 < N ∧
+      ∀ δ ∈ CongruenceSubgroup.Gamma0 f.level,
+        ↑N * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form ∈ Mc.lattice
+LC24e_fullBSD_Q.lean:6774:4: warning: Try this: 
+=== HEAD LC24a
+LC24a_fullBSD_Q.lean:6369:2877: error: unsolved goals
+case Q2a_every_automorphism_of_C_that_moves_a_real_number_scales_the_period_integral_like_the_newform_periods
+⊢ ∀ (l : ℂ) (g : ℂ ≃+* ℂ),
+    (∃ r, g ↑r ≠ ↑r) →
+      (∀ x ∈ CongruenceSubgroup.Gamma0 f.level,
+          g ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol x) ⇑f.form).re =
+            l * ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol x) ⇑f.form).re) →
+        g
+            ↑(2 *
+                ∫ (x : ℝ),
+                  (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand
+                    x) =
+          l *
+            ↑(2 *
+                ∫ (x : ℝ),
+                  (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand
+                    x)
+LC24a_fullBSD_Q.lean:6774:4: warning: Try this: 
+  haveI̵
+
+--- signatures (first goal line per named case)
+Q2a_every_automorphism_of_C_that_moves_a_real_number_scales_the_period_integral_like_the_newform_periods: ⊢ ∀ (l : ℂ) (g : ℂ ≃+* ℂ),
+--- errors in file: 6 unsolved goals, 6 error lines total

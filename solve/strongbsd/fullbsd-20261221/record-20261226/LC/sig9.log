@@ -1,0 +1,96 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+FILES ./Analysis/SpecialFunctions/Elliptic/Weierstrass.lean
+57:/-- A pair of `ℝ`-linearly independent complex numbers.
+58-They span the period lattice in `lattice`,
+59-and are the periods of the elliptic functions we shall construct. -/
+60:structure PeriodPair : Type where
+61-  /-- The first period in a `PeriodPair`. -/
+62:  ω₁ : ℂ
+63-  /-- The second period in a `PeriodPair`. -/
+64:  ω₂ : ℂ
+65:  indep : LinearIndependent ℝ ![ω₁, ω₂]
+66-
+67-variable {M : Type*} [AddCommMonoid M] [TopologicalSpace M] (L : PeriodPair)
+68-
+--
+73:  basisOfLinearIndependentOfCardEqFinrank L.indep (by simp)
+74-
+75:@[simp] lemma basis_zero : L.basis 0 = L.ω₁ := by simp [PeriodPair.basis]
+76:@[simp] lemma basis_one : L.basis 1 = L.ω₂ := by simp [PeriodPair.basis]
+77-
+78-/-- The lattice spanned by a pair of periods. -/
+79:def lattice : Submodule ℤ ℂ := Submodule.span ℤ {L.ω₁, L.ω₂}
+80-
+81:lemma mem_lattice {L : PeriodPair} {x : ℂ} :
+82:    x ∈ L.lattice ↔ ∃ m n : ℤ, m * L.ω₁ + n * L.ω₂ = x := by
+83-  simp only [lattice, Submodule.mem_span_pair, zsmul_eq_mul]
+84-
+85:lemma ω₁_mem_lattice : L.ω₁ ∈ L.lattice := Submodule.subset_span (by simp)
+86:lemma ω₂_mem_lattice : L.ω₂ ∈ L.lattice := Submodule.subset_span (by simp)
+87-
+88-lemma mul_ω₁_add_mul_ω₂_mem_lattice {L : PeriodPair} {α β : ℚ} :
+89:    α * L.ω₁ + β * L.ω₂ ∈ L.lattice ↔ α.den = 1 ∧ β.den = 1 := by
+90-  refine ⟨fun H ↦ ?_, fun ⟨h₁, h₂⟩ ↦ ?_⟩
+91-  · obtain ⟨m, n, e⟩ := mem_lattice.mp H
+92:    have := LinearIndependent.pair_iff.mp L.indep (m - α) (n - β)
+93-      (by simp; linear_combination e)
+94-    simp only [sub_eq_zero] at this
+95-    norm_cast at this
+--
+103:lemma ω₁_div_two_notMem_lattice : L.ω₁ / 2 ∉ L.lattice := by
+104-  simpa [inv_mul_eq_div] using
+105-    (L.mul_ω₁_add_mul_ω₂_mem_lattice (α := 1 / 2) (β := 0)).not.mpr (by norm_num)
+106-
+107:lemma ω₂_div_two_notMem_lattice : L.ω₂ / 2 ∉ L.lattice := by
+108-  simpa [inv_mul_eq_div] using
+109-    (L.mul_ω₁_add_mul_ω₂_mem_lattice (α := 0) (β := 1 / 2)).not.mpr (by norm_num)
+110-
+--
+149:def latticeBasis : Basis (Fin 2) ℤ L.lattice :=
+150:  (Basis.span (v := ![L.ω₁, L.ω₂]) (L.indep.restrict_scalars' _)).map
+151:    (.ofEq _ _ (by simp [lattice, Set.pair_comm L.ω₂ L.ω₁]))
+152-
+153:@[simp] lemma latticeBasis_zero : L.latticeBasis 0 = L.ω₁ := by simp [latticeBasis]
+154:@[simp] lemma latticeBasis_one : L.latticeBasis 1 = L.ω₂ := by simp [latticeBasis]
+155-
+156-@[simp] lemma finrank_lattice : finrank ℤ L.lattice = 2 := finrank_eq_card_basis L.latticeBasis
+157-
+--
+159:def latticeEquivProd : L.lattice ≃ₗ[ℤ] ℤ × ℤ :=
+160-  L.latticeBasis.repr ≪≫ₗ Finsupp.linearEquivFunOnFinite _ _ _ ≪≫ₗ .finTwoArrow ℤ ℤ
+161-
+162-lemma latticeEquiv_symm_apply (x : ℤ × ℤ) :
+163:    (L.latticeEquivProd.symm x).1 = x.1 * L.ω₁ + x.2 * L.ω₂ := by
+164-  simp [latticeEquivProd, Finsupp.linearCombination]
+165-
+166-lemma hasSumLocallyUniformly_aux (f : L.lattice → ℂ → ℂ)
+--
+219:def weierstrassPExcept (l₀ : ℂ) (z : ℂ) : ℂ :=
+220-  ∑' l : L.lattice, if l = l₀ then 0 else (1 / (z - l) ^ 2 - 1 / l ^ 2)
+221-
+222-@[inherit_doc weierstrassPExcept]
+--
+268:def weierstrassP (z : ℂ) : ℂ := ∑' l : L.lattice, (1 / (z - l) ^ 2 - 1 / l ^ 2)
+269-
+270-@[inherit_doc weierstrassP] scoped notation3 "℘[" L "]" => weierstrassP L
+271-
+--
+295:  convert! L.hasSumLocallyUniformly_weierstrassPExcept (L.ω₁ / 2) using 3 with l
+296-  · rw [ite_eq_right]; exact fun e ↦ L.ω₁_div_two_notMem_lattice (e ▸ l.2)
+297-  · rw [L.weierstrassPExcept_of_notMem _ L.ω₁_div_two_notMem_lattice]
+298-
+--
+335:def derivWeierstrassPExcept (l₀ : ℂ) (z : ℂ) : ℂ :=
+336-  ∑' l : L.lattice, if l.1 = l₀ then 0 else -2 / (z - l) ^ 3
+337-
+338-@[inherit_doc derivWeierstrassPExcept]
+--
+519:def derivWeierstrassP (z : ℂ) : ℂ := - ∑' l : L.lattice, 2 / (z - l) ^ 3
+520-
+521-@[inherit_doc weierstrassP] scoped notation3 "℘'[" L "]" => derivWeierstrassP L
+522-
+--
+MeasureTheory/Integral/IntervalIntegral/Basic.lean:1176:theorem integral_Ioi_sub_Ioi (hf : IntegrableOn f (Ioi a) μ) (hab : a ≤ b) :
+MeasureTheory/Integral/IntervalIntegral/Basic.lean:1180:theorem integral_Ioi_sub_Ioi' (hf : IntegrableOn f (Ioi a) μ) (hg : IntegrableOn f (Ioi b) μ) :
+MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean:753:theorem integral_hasDerivAt_left (hf : IntervalIntegrable f volume a b)

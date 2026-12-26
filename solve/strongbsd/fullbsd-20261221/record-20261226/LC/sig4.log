@@ -1,0 +1,55 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+Modularity/EC/Iso.lean-145-The coefficients of F change to the coefficients of E. -/
+Modularity/EC/Iso.lean:146:@[ext] structure Iso (E F : EC R) where
+Modularity/EC/Iso.lean-147-  c : VariableChange R
+Modularity/EC/Iso.lean-148-  eq : c • F = E
+Modularity/EC/Iso.lean-149-
+Modularity/EC/Iso.lean-150-namespace Iso
+Modularity/EC/Iso.lean-151-
+Modularity/EC/Iso.lean-152-variable (σ : E.Iso F)
+Modularity/EC/Iso.lean-153-
+Modularity/EC/Iso.lean-154-lemma equation : σ.c • F.toWeierstrassCurve = E.toWeierstrassCurve :=
+Modularity/EC/Iso.lean-155-  congrArg toWeierstrassCurve σ.eq
+Modularity/EC/Iso.lean-156-
+===ISO
+Modularity/EC/AV.lean:52:def agp : AGp (Sp R) where
+Modularity/EC/AV.lean:69:def agpPoints (i : R →+* S) : E.agp.pt (Sp.pt i) ≃+ (E.map i).Pt where
+Modularity/EC/AV.lean:126:def agp : E.agp ⟶ F.agp :=
+Modularity/EC/AV.lean:190:def Iso.agp (σ : E.Iso F) : E.agp ≅ F.agp where
+Modularity/EC/AV.lean:196:lemma Iso.agp_hom (σ : E.Iso F) : σ.agp.hom = σ.hom.agp := rfl
+Modularity/EC/AV.lean:201:lemma Iso.trans_agp {G : EC R} (σ : E.Iso F) (τ : F.Iso G) :
+Modularity/EC/AV.lean:208:def cartAlg : SFT.Cart (Sp.map i) (E.map i).scheme E.scheme :=
+Modularity/EC/AV.lean:211:lemma cartRaw_symm (j : S →+* T) (P) :
+Modularity/EC/AV.lean:217:def cart : AGp.Cart (Sp.map i) (E.map i).agp E.agp where
+Modularity/EC/AV.lean:229:lemma cart_pt (j : S →+* T) (P) :
+Modularity/EC/AV.lean:243:lemma Iso.agp_comm (σ : E.Iso F) :
+Modularity/EC/AV.lean:250:def cartTo (E : EC R) (i : R →+* S) {E'} (h : E.map i = E') :
+Modularity/EC/AV.lean:259:lemma Iso.agp_comm_to (σ : E.Iso F) (hE : E.map i = E') (hF : F.map i = F') :
+Modularity/EC/AV.lean:285:lemma cart_id :
+Modularity/EC/AV.lean:289:lemma cart_comp (j : S →+* T) :
+Modularity/EC/AV.lean:294:lemma cartTo_id :
+Modularity/EC/AV.lean:298:lemma cartTo_comp (j : S →+* T) {E''} (hi : E.map i = E') (hj : E'.map j = E'') :
+Modularity/EC/AV.lean:304:lemma cartTo_congr {i i' : R →+* S} (hi : E.map i = E') (he : i = i') :
+Modularity/EC/Galois.lean:64:lemma Iso.u_injective [CharZero k] :
+Modularity/EC/Galois.lean:80:lemma Iso.refl_or_neg [CharZero k] (σ : E.Iso E) (h : E.j ≠ 0) (h' : E.j ≠ 1728) :
+Modularity/EC/IsoClassification.lean:189:lemma j_iff {K : Type} [Field K] [IsSepClosed K] (E F : EC K) :
+Modularity/EC/Isogeny.lean:201:lemma Iso.hasDegree {E F : EC R} (σ : E.Iso F) : σ.hom.HasDegree 1 :=
+Modularity/EC/Isogeny.lean:204:lemma Iso.degree [Nontrivial R] {E F : EC R} (σ : E.Iso F) : σ.hom.degree = 1 :=
+Modularity/EC/MapFiber.lean:134:def Pt.sec (Q : F.Pt) : Sp R ⟶ F.scheme.X :=
+Modularity/EC/Short.lean:240:lemma Iso.short_s : σ.c.s = 0 := by
+Modularity/EC/Short.lean:242:lemma Iso.short_r : σ.c.r = 0 := by
+Modularity/EC/Short.lean:246:lemma Iso.short_t : σ.c.t = 0 := by
+Modularity/EC/Short.lean:251:lemma Iso.scale : LatticeScale (stdPair τ) (stdPair τ') (σ.c.u : ℂ)⁻¹ := by
+Modularity/EC/Short.lean:265:lemma Iso.pt_unif (z) :
+===WP
+MixedTate/Elliptic/Weierstrass.lean:151:lemma ana_X (h : x ∉ L.lattice) : AnalyticAt ℂ ℘[L] x :=
+MixedTate/Elliptic/Weierstrass.lean:157:lemma deriv_X (h : x ∉ L.lattice) : HasDerivAt ℘[L] (℘'[L] x) x := by
+MixedTate/Elliptic/Weierstrass.lean:166:lemma per_X (h : z ∈ L.lattice) : Function.Periodic ℘[L] z :=
+MixedTate/Elliptic/Weierstrass.lean:310:lemma X_eq (h : x-y ∈ L.lattice) : ℘[L] x = ℘[L] y := by
+MixedTate/Elliptic/Weierstrass.lean:313:lemma Y_eq (h : x-y ∈ L.lattice) : ℘'[L] x = ℘'[L] y := by
+Modularity/EC/Short.lean:67:lemma wp_eqn (hz : z ∉ lat τ) :
+Modularity/EC/Short.lean:73:def wp (τ : ℍ) (z : ℂ) : (Short τ).Pt :=
+Modularity/EC/Short.lean:76:lemma wp_zero : wp τ z = 0 ↔ z ∈ lat τ := by
+Modularity/EC/Short.lean:79:lemma wp_aff (hz : z ∉ lat τ) :
+Modularity/EC/Short.lean:85:lemma wp_punct (τ : ℍ) (x z : ℂ) :

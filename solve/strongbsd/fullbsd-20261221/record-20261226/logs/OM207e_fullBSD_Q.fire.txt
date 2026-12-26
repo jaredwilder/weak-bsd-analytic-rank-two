@@ -1,0 +1,14 @@
+== OM207e_fullBSD_Q errors=9 EXIT 1 holes: case Q2a_den_support_global case Q2a_lattice_cmp case Q2a_lattice_int case Q2a_lattice_omega case Q2a_num_support_or case Q2a_rank_pos_ratio_nofact case Q2a_sha_num_prod case Q2a_tam_num_nat 
+OM207e_fullBSD_Q.lean:4808:4316: error: unsolved goals
+logs/OM207e_fullBSD_Q.log: 9 errors, 8 named holes
+  ERROR OM207e_fullBSD_Q.lean:4819:1151: Application type mismatch: The argument
+      Nat.card
+    has type
+  ERROR OM207e_fullBSD_Q.lean:4819:1239: Application type mismatch: The argument
+      Nat.card
+    has type
+  ERROR OM207e_fullBSD_Q.lean:4819:1278: Function expected at
+      padicValNat p ?m.1664
+    but this term has type
+  holes: Q2a_den_support_global Q2a_lattice_cmp Q2a_lattice_int Q2a_lattice_omega Q2a_num_support_or Q2a_rank_pos_ratio_nofact Q2a_sha_num_prod Q2a_tam_num_nat
+KERNEL: OM207e_fullBSD_Q.lean:4819:1151: error: Application type mismatch: The argument

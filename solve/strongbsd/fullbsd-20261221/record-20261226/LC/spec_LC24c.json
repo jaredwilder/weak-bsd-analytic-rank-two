@@ -1,0 +1,7 @@
+{
+  "tag": "LC24c: COMMON MEASURE. The one goal left: the real symbol of gamma1 and the curve's smallest real period are both integer multiples of one real unit (LC_re_rat_of_common_measure)",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hUnit : ∃ unit : ℝ, ∃ m n : ℤ, ({SYM} γ1 f).re = (m : ℝ) * unit ∧ aR = (n : ℝ) * unit := ?Q2a_the_real_symbol_and_the_real_period_have_a_common_measure; have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨unit, m, n, hx, ha⟩ := hUnit; exact FullBSDQ.LC_re_rat_of_common_measure _ aR haR.ne' unit m n hx ha); "}
+  ]
+}

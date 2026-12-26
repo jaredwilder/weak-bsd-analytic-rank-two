@@ -1,0 +1,219 @@
+WALL 199 s
+== LC22a_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_real_symbol_is_rational_multiple_of_the_real_period case inl case inr case neg 
+=== LC22a  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6313:2877 
+=== HEAD LC22a
+LC22a_fullBSD_Q.lean:4794:6: error: unsolved goals
+case inr.inr
+⊢ (deriv L 1).re =
+    ↑q * period E *
+      ((Quotient.out ((Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) default)).canonicalHeight / ↑n ^ 2)
+case inl
+case inl
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2 : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+h0 : Module.finrank ℤ E.Point = 0
+htop : Submodule.torsion ℤ E.Point = ⊤
+hq0✝ : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf1 : f.eps = 1
+hfa : ∀ (n : ℕ), f.a n = ↑((LFunction E) n)
+hLS :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      L 1 = (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form
+u : ℚ
+hu0 : 0 < u
+hu :
+  period E =
+    ↑u *
+      (2 *
+        ∫ (x : ℝ),
+          (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+hq0 : q * u ≠ 0
+⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form).re =
+    ↑(q * u) *
+      (2 *
+        ∫ (x : ℝ),
+          (map E (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+case inr.inl
+case inr.inl
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2✝ : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+hpos : Module.finrank ℤ E.Point > 0
+hPind :
+  ∀ (v : Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → ℤ),
+    IsOfFinAddOrder (∑ i, v i • (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point))) i) → v = 0
+n : ℕ
+hn : 0 < n
+hG :
+  (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det =
+    ↑n ^ 2 * Affine.Point.regulator E
+hregG :
+  Affine.Point.regulator E =
+    (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+      ↑n ^ 2
+h2 : 1 < Module.finrank ℤ E.Point
+⊢ (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑q * period E *
+      ((Affine.Point.neronTateMatrix
+            (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+        ↑n ^ 2)
+case inr.inr
+case inr.inr
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+hrank :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hL : HasMeromorphicContinuation E L
+hord : meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hSha : Finite ↥E.tateShafarevich
+this✝ : Finite ↥(AddCommGroup.torsion E.Point)
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hShaPos : 0 < Nat.card ↥E.tateShafarevich
+R : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hR : 0 < R
+h1 : ∀ (s : ℂ), 1 < s.re → L s ≠ 0
+h2 : ∀ (σ : ℝ), 1 < σ → (L ↑σ).im = 0
+h3 : ∃ σ₀, 1 < σ₀ ∧ 0 < (L ↑σ₀).re
+h4 : ContinuousOn (fun σ => (L ↑σ).re) (Set.Ioi 1)
+h5 : ∀ (σ : ℝ), 1 < σ → 0 < (L ↑σ).re
+h6 : 0 ≤ (meromorphicTrailingCoeffAt L 1).re
+h7 : meromorphicTrailingCoeffAt L 1 ≠ 0
+h8 : (meromorphicTrailingCoeffAt L 1).im = 0
+hper : 0 < period E
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+hreg : 0 < Affine.Point.regulator E
+hc : 0 < (meromorphicTrailingCoeffAt L 1).re
+hd : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ :=
+  ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hRq : R = q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+p : ℕ
+hp : Nat.Prime p
+hdvd : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+hpos : Module.finrank ℤ E.Point > 0
+hPind :
+  ∀ (v : Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) → ℤ),
+    IsOfFinAddOrder (∑ i, v i • (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point))) i) → v = 0
+n : ℕ
+hn : 0 < n
+hG :
+  (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det =
+    ↑n ^ 2 * Affine.Point.regulator E
+hregG :
+  Affine.Point.regulator E =
+    (Affine.Point.neronTateMatrix (Quotient.out ∘ ⇑(Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))).det /
+      ↑n ^ 2
+h1' : 1 ≥ Module.finrank ℤ E.Point
+hr1 : Module.finrank ℤ E.Point = 1
+hrq : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 1
+this : Unique (Fin (Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)))
+⊢ (deriv L 1).re =
+    ↑q * period E *
+      ((Quotient.out ((Module.finBasis ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)) default)).canonicalHeight / ↑n ^ 2)
+LC22a_fullBSD_Q.lean:4823:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+--- signatures (first goal line per case)
+inr.inr: ⊢ (deriv L 1).re =
+inl: ⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form).re =
+inr.inl: ⊢ (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+inr.inr: ⊢ (deriv L 1).re =
+--- errors in file: 6 unsolved goals, 6 error lines total

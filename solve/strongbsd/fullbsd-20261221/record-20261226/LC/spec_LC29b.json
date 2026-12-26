@@ -1,0 +1,9 @@
+{
+ "tag": "LC29b (step 23; fire with: bash LC/lc_fire.sh --priv LC29b_fullBSD_Q.lean): rank 0: at every prime two one-sided valuation bounds, joined by antisymmetry.",
+ "edits": [
+  {
+   "old": "hu0.ne'\n      trace_state",
+   "new": "hu0.ne'\n      have hLCq : (0 : ℚ) < q := hRq ▸ hR\n      have hLCt : (0 : ℚ) < t := by\n        have h := hd\n        rw [ht] at h\n        have h' := (mul_pos_iff_of_pos_right hreg).mp h\n        exact_mod_cast (mul_pos_iff_of_pos_right hper).mp h'\n      suffices hLCkey : t = q by\n        have h1' := ht\n        rw [hreg1, h0, iteratedDeriv_zero, Nat.factorial_zero, Nat.cast_one, div_one, mul_one, hLS L hLf, hu] at h1'\n        rw [h1', hLCkey]\n        push_cast\n        ring\n      have hLCle : ∀ ℓ : ℕ, ℓ.Prime → padicValNat ℓ (t.num.natAbs * q.den) ≤ padicValNat ℓ (q.num.natAbs * t.den) := ?Q2a_rank0_valuation_of_the_L_value_ratio_is_at_most_that_of_the_arithmetic_number\n      have hLCge : ∀ ℓ : ℕ, ℓ.Prime → padicValNat ℓ (q.num.natAbs * t.den) ≤ padicValNat ℓ (t.num.natAbs * q.den) := ?Q2a_rank0_valuation_of_the_arithmetic_number_is_at_most_that_of_the_L_value_ratio\n      have hLCv : ∀ ℓ : ℕ, ℓ.Prime → padicValNat ℓ (t.num.natAbs * q.den) = padicValNat ℓ (q.num.natAbs * t.den) := fun ℓ hℓ => le_antisymm (hLCle ℓ hℓ) (hLCge ℓ hℓ)\n      have hLCn : t.num.natAbs * q.den = q.num.natAbs * t.den :=\n        (Nat.eq_iff_prime_padicValNat_eq _ _ (Nat.mul_ne_zero (Int.natAbs_ne_zero.mpr (Rat.num_ne_zero.mpr hLCt.ne')) q.den_nz) (Nat.mul_ne_zero (Int.natAbs_ne_zero.mpr (Rat.num_ne_zero.mpr hLCq.ne')) t.den_nz)).mpr hLCv\n      apply Rat.eq_iff_mul_eq_mul.mpr\n      have h1n : t.num = (t.num.natAbs : ℤ) := (Int.natAbs_of_nonneg (Rat.num_pos.mpr hLCt).le).symm\n      have h2n : q.num = (q.num.natAbs : ℤ) := (Int.natAbs_of_nonneg (Rat.num_pos.mpr hLCq).le).symm\n      rw [h1n, h2n]\n      exact_mod_cast hLCn"
+  }
+ ]
+}

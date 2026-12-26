@@ -1,0 +1,2769 @@
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:161:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:162:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:250:70: warning: `if_false` has been deprecated: Use `ite_false` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:270:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:235:10: warning: This simp argument is unused:
+  hX2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:235:15: warning: This simp argument is unused:
+  hX2'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:312:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:313:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:314:13: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:312:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:313:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:312:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:313:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:314:13: warning: Unused tactic linter: `first
+| linarith
+| omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:360:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:395:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:441:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:438:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:459:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:483:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:525:24: warning: This simp argument is unused:
+  n1.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:525:33: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:526:66: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n2, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:526:70: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:526:83: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:532:32: warning: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:532:52: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:584:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.naiveHeight_eq_mw`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:587:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.naiveHeight_zero`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:605:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.tate_step`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:706:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.neronTate_comm`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:778:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:811:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:812:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:811:15: warning: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [naiveHeight_eq_mw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:864:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.FullBSDTower.naiveHeight_nonneg`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1003:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1056:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1057:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1056:6: warning: Unused tactic linter: `simp [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1057:6: warning: Unused tactic linter: `norm_num [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1085:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1086:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1085:15: warning: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [naiveHeight_eq_mw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1171:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1262:19: warning: This simp argument is unused:
+  Real.zero_rpow (by norm_num : (-(1 / 2) : ℝ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1310:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1425:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1449:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1453:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1457:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1591:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1596:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1643:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1696:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1696:46: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1708:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1716:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1716:45: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1733:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1734:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1735:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1740:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1741:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1742:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1733:8: warning: Unused tactic linter: `linear_combination -e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1734:8: warning: Unused tactic linter: `linear_combination e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1735:8: warning: Unused tactic linter: `linear_combination -e0 - W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1740:8: warning: Unused tactic linter: `linear_combination -e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1741:8: warning: Unused tactic linter: `linear_combination e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1742:8: warning: Unused tactic linter: `linear_combination -e2 - W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1802:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1890:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1891:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1913:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1926:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1958:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1958:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1959:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1959:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1982:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1983:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1984:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1853:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1890:8: warning: Unused tactic linter: `exact (mul_eq_zero.mp this).resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1891:8: warning: Unused tactic linter: `exact this.resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1913:12: warning: Unused tactic linter: `exact (mul_eq_zero.mp hvℓ).resolve_left h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1926:10: warning: Unused tactic linter: `first
+| done
+| ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1958:36: warning: Unused tactic linter: `exact absurd h1 h1'` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1958:58: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1959:43: warning: Unused tactic linter: `exact absurd ‹ℓ' 1 = 0› h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1959:72: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1982:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1983:12: warning: Unused tactic linter: `linear_combination (-(p' 0 ^ 2) * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:1984:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2 * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private._stdin.0.Q4aProof.nonsingular_of_line_on_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2018:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2019:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2028:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2029:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2066:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2106:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2112:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2118:45: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2142:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2152:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2154:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2152:6: warning: Unused tactic linter: `(simp only [wPoly, wGrad, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons];
+  rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2154:6: warning: Unused tactic linter: `simp [wPoly, wGrad]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2186:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2186:6: warning: Unused tactic linter: `(simp [dot3, cross3, negVec, WeierstrassCurve.Projective.addXYZ,
+    WeierstrassCurve.Projective.addY, WeierstrassCurve.Projective.negY, WeierstrassCurve.Projective.addX,
+    WeierstrassCurve.Projective.negAddY, WeierstrassCurve.Projective.addZ];
+  ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2228:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2228:36: warning: Unused tactic linter: `(simp [dot3, negVec]; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2255:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2362:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2362:61: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2362:41: warning: Unused tactic linter: `simp [h0, h1, h2]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2362:61: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2422:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2456:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2456:10: warning: Unused tactic linter: `linear_combination y 1 * h0 - y 0 * h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2594:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2595:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2594:8: warning: Unused tactic linter: `(erw [WeierstrassCurve.map_Δ]; exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2595:8: warning: Unused tactic linter: `(simp only [WeierstrassCurve.Projective.map, WeierstrassCurve.map_Δ];
+  exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2607:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2627:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.piPow_eq_range`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2632:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2630:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.piPow_mem_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2645:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2664:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.isOpen_coset_piPow`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2709:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2710:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2729:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.continuous_div_piPow`:
+  [IsDiscreteValuationRing R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2757:48: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2769:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2779:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2802:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2805:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2751:19: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2858:53: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2868:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2881:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2823:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.exists_primitive_rep`:
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2949:0: warning: Definition `_private._stdin.0.Q4aProof.projTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2953:0: warning: Definition `_private._stdin.0.Q4aProof.intTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:2980:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.toPtR_eq_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3046:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3049:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3057:75: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3083:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3084:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3092:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3093:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3131:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3203:40: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3219:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3231:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3222:110: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3229:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3222:110: warning: Unused tactic linter: `exact hq` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3229:16: warning: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3262:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3263:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3250:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.continuous_shiftPts`:
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3273:28: warning: This simp argument is unused:
+  f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shiftVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3296:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3298:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3300:33: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3289:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.continuousAt_toPtK_of_formula`:
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3317:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3318:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3327:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3332:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3359:0: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.Q4aProof.toPtK_surjective`:
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3371:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3390:44: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3401:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3429:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3457:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3468:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3479:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3478:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3508:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3516:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3610:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3613:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3637:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3656:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3658:22: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3699:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3709:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3721:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3802:12: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3832:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3841:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3850:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3861:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3932:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3958:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3984:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:3984:17: warning: Unused tactic linter: `rw [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4161:23: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4161:23: warning: Unused tactic linter: `(change _ - _ • (0 : ℂ) = _; rw [smul_zero, sub_zero])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4176:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4490:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4490:6: warning: Unused tactic linter: `exact
+  IsUnit.of_mul_eq_one ((γ 0 0 : ℤ) : ZMod f.level) (by rw [mul_comm]; exact this)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4530:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4532:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4534:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4561:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4588:42: warning: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [γ', Complex.conj_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4588:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private._stdin.0.FullBSDQ.FullBSDQ.S5Period.re_ratio_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:1973: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:9720: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:10358: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:18384: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:21007: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:22911: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:28527: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:16100: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:16109: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:16137: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:16039: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:16100: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:16109: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4685:16137: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4692:53: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4707:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4717:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4718:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4747:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4755:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4756:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4790:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4868:222: error: unsolved goals
+case LC_the_order_of_sha_is_the_normalized_real_derivative_times_torsion_squared_over_tamagawa
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+pf1 : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+htors : 0 < Nat.card ↥(AddCommGroup.torsion E.Point)
+hper : 0 < period E
+hreg : 0 < Affine.Point.regulator E
+hqpos :
+  0 <
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hne : ↑(Module.finrank ℤ E.Point).factorial ≠ 0
+hT2 : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2 ≠ 0
+hD : ↑(Module.finrank ℤ E.Point).factorial * (period E * Affine.Point.regulator E) ≠ 0
+hTamQ : ↑(toProjective E).tamagawaProduct ≠ 0
+hTam : ↑(toProjective E).tamagawaProduct ≠ 0
+hD2 :
+  ↑(Module.finrank ℤ E.Point).factorial * (period E * Affine.Point.regulator E) * ↑(toProjective E).tamagawaProduct ≠ 0
+⊢ ↑(Nat.card ↥E.tateShafarevich) =
+    (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2 /
+      (↑(Module.finrank ℤ E.Point).factorial * (period E * Affine.Point.regulator E) *
+        ↑(toProjective E).tamagawaProduct)
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4888:3: warning: Variable name `hrank` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrank
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4893:69: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4895:59: warning: Variable name `hSha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4896:3: warning: Variable name `this` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _this
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4898:3: warning: Variable name `hShaPos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hShaPos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4912:25: warning: Variable name `pf_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4964:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4995:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5009:232: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5045:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5046:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4964:10: warning: Unused tactic linter: `exact (Quotient.out_eq _).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:4995:16: warning: Unused tactic linter: `exact (Quotient.out_eq _).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5009:224: warning: Unused tactic linter: `done` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5009:232: warning: Unused tactic linter: `simp [Complex.mul_im]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5045:12: warning: Unused tactic linter: `exact Quotient.out_eq _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5046:12: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5055:3: warning: Variable name `hrank` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrank
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5060:69: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5061:3: warning: Variable name `hord` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hord
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5062:59: warning: Variable name `hSha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5063:3: warning: Variable name `this` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _this
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5065:3: warning: Variable name `hShaPos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hShaPos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5079:25: warning: Variable name `pf_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5130:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5134:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5202:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5206:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5411:65: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5583:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5583:8: warning: Unused tactic linter: `exact tendsto_inv_zero_atTop.comp h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5600:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5638:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5687:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5687:6: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5695:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5695:6: warning: Unused tactic linter: `(rw [← MeasureTheory.integral_add_compl measurableSet_Iic hf, Set.compl_Iic])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5763:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5862:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5862:8: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' hy` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5899:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5923:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5899:12: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' hy.1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5923:10: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Iio' (by linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5969:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:5969:8: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' (by linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:6178:9: warning: `MeasureTheory.setIntegral_eq_of_subset_of_forall_diff_eq_zero` has been deprecated: Use `MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:6938:3024: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:6938:3105: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:6938:4164: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:6938:4469: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7393:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7392:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:140: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:250: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:434: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7551:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7553:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7555:12: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7596:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7669:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:1138: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:2929: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:6274: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:8160: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:10768: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:11956: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:13937: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:21684: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:22322: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:30348: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:32971: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:34875: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:40491: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:46019: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:46157: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:46308: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:64651: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:66632: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:74379: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:75017: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:83043: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:85666: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:87570: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:93186: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:98714: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:98852: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:99003: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:117281: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:119262: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:127009: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:127647: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:135673: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:138296: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:140200: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:145816: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:151344: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:151482: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:151633: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7717:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7726:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7735:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7744:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7756:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7529:16: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.conj_conj, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7529:35: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:47399: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:48207: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56051: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56062: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56067: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56072: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56134: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56145: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56150: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56155: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56258: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56269: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56274: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56279: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56391: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56402: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56407: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56412: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56574: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56585: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56590: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56595: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:100094: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:100902: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108746: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108757: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108762: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108767: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108829: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108840: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108845: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108850: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108953: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108964: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108969: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108974: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109086: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109097: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109102: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109107: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109269: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109280: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109285: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109290: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:152724: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:153532: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161376: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161387: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161392: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161397: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161459: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161470: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161475: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161480: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161583: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161594: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161599: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161604: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161716: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161727: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161732: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161737: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161899: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg, hf1, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161910: warning: This simp argument is unused:
+  hf1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hMD, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161915: warning: This simp argument is unused:
+  hMD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hsym, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161920: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hq0, hreg, hf1, hMD, hL1] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170998: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171060: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171163: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171275: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171437: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7713:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im,
+    mul_zero, sub_zero] at hre
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7764:37: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, Complex.ofReal_one, Nat.cast_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7764:66: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7764:80: warning: This simp argument is unused:
+  inv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7440:338: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7440:561: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7450:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7455:235: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7456:235: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:189: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:477: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:700: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:1144: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:1511: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7464:211: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7465:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7466:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7467:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7468:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7484:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7492:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7500:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7501:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:912: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:1023: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:1095: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:9852: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:10051: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:28064: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:28073: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:28101: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56210: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56343: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56457: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:80759: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:80768: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:80796: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108905: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109038: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109152: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:133389: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:133398: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:133426: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161535: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161668: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161782: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170116: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170170: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170614: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170627: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171115: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171227: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171320: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:175408: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:175953: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:175966: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:179358: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:179903: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:179916: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7707:96: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7766:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7440:280: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7440:296: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7440:503: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7440:519: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7455:177: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7455:193: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7456:177: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7456:193: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:91: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:131: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:147: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:457: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:680: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:1124: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:1491: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7464:113: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7464:153: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7464:169: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:28003: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:80698: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:133328: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7440:338: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7440:561: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7450:64: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7455:235: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7456:235: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:95: warning: Unused tactic linter: `(try simp only [Function.comp_def])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:189: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:477: warning: Unused tactic linter: `first
+| exact Subsingleton.elim _ _
+| skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:700: warning: Unused tactic linter: `first
+| exact Subsingleton.elim _ _
+| skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:1144: warning: Unused tactic linter: `first
+| exact Subsingleton.elim _ _
+| skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7462:1511: warning: Unused tactic linter: `first
+| exact Subsingleton.elim _ _
+| skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7464:117: warning: Unused tactic linter: `(try simp only [Function.comp_def])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7464:211: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7465:22: warning: Unused tactic linter: `exact Q4aProof.wPoly_map_eq_zero _ (IsLocalRing.residue _) w hwK` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7466:22: warning: Unused tactic linter: `(convert Q4aProof.wPoly_map_eq_zero _ (IsLocalRing.residue _) w hwK using 3 <;>
+    first
+    | exact Subsingleton.elim _ _
+    | rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7467:22: warning: Unused tactic linter: `(rw [Q4aProof.wPoly_map, hwK, map_zero])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7468:22: warning: Unused tactic linter: `(rw [Q4aProof.wPoly_map];
+  convert congrArg (IsLocalRing.residue _) hwK using 2 <;>
+    first
+    | exact Subsingleton.elim _ _
+    | simp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7484:64: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7492:64: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7500:16: warning: Unused tactic linter: `(simp only [hm]; rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7501:16: warning: Unused tactic linter: `(rw [hm]; simp [WeierstrassCurve.Projective.Point.point])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:95: warning: Unused tactic linter: `exact ⟨fun h => h, fun h => h⟩` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:912: warning: Unused tactic linter: `(convert Valued.isOpen_integer (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v) using 1;
+  ext x; simp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:1023: warning: Unused tactic linter: `refine ?Q4a_Zp_open` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7505:1095: warning: Unused tactic linter: `refine ?Q4a_Zp_inducing` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:9852: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:10051: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:28064: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:28073: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:28101: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:53350: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56090: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56173: warning: Unused tactic linter: `exact hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56297: warning: Unused tactic linter: `exact_mod_cast hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56457: warning: Unused tactic linter: `first
+| exact hA
+| exact_mod_cast hA
+| exact absurd hA (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:56613: warning: Unused tactic linter: `exact_mod_cast hW` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:80759: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:80768: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:80796: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:106045: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108785: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108868: warning: Unused tactic linter: `exact hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:108992: warning: Unused tactic linter: `exact_mod_cast hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109152: warning: Unused tactic linter: `first
+| exact hA
+| exact_mod_cast hA
+| exact absurd hA (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:109308: warning: Unused tactic linter: `exact_mod_cast hW` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:133389: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:133398: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:133426: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:158675: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161415: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161498: warning: Unused tactic linter: `exact hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161622: warning: Unused tactic linter: `exact_mod_cast hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161782: warning: Unused tactic linter: `first
+| exact hA
+| exact_mod_cast hA
+| exact absurd hA (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:161938: warning: Unused tactic linter: `exact_mod_cast hW` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170116: warning: Unused tactic linter: `(rw [div_mul_eq_mul_div, eq_div_iff hn0]; linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170170: warning: Unused tactic linter: `(rw [div_mul_eq_mul_div, eq_div_iff hn0]; nlinarith [hm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170614: warning: Unused tactic linter: `rw [hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:170627: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171016: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171078: warning: Unused tactic linter: `exact hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171181: warning: Unused tactic linter: `exact_mod_cast hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171320: warning: Unused tactic linter: `first
+| exact hA
+| exact_mod_cast hA
+| exact absurd hA (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:171455: warning: Unused tactic linter: `exact_mod_cast hW` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:175331: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:175408: warning: Unused tactic linter: `(rw [mul_assoc, div_mul_eq_mul_div, eq_div_iff hn0]; nlinarith [hm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:175953: warning: Unused tactic linter: `rw [hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:175966: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:179281: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:179358: warning: Unused tactic linter: `(rw [mul_assoc, div_mul_eq_mul_div, eq_div_iff hn0]; nlinarith [hm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:179903: warning: Unused tactic linter: `rw [hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7705:179916: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7707:96: warning: Unused tactic linter: `simp only [hqdef, hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/probe/LC45b_fullBSD_Q.lean:7766:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private._stdin.0.Q4aProof.add_eq_smul_of_not_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.Q4aProof.exists_isUnit_of_nonsingular_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private._stdin.0.FullBSDQ.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+EXIT 1

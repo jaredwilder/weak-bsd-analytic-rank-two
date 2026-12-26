@@ -1,0 +1,33 @@
+TARGET OAI.NumberTheory.Transcendence.MixedTate.Twists.Proof  cone=929  to compile=12
+MIRROR of shared OAI build (symlinks) 3s
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Elliptic.PeriodSpec rc=0 20s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Plane.Spec rc=0 19s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Theorem rc=0 19s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.Comparator rc=0 19s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.Quadratic rc=0 24s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.Plane rc=0 20s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.Sign rc=0 21s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.ECTrace rc=0 21s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Modular.AVRanks rc=0 21s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.Adapted rc=0 26s 
+COMPILED OAI.NumberTheory.Transcendence.Groups.Affine.Independence rc=0 18s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.Proof rc=0 22s 
+PRIVATE FILES: ['A1.olean', 'A1.olean.hash', 'A1.olean.private', 'A1.olean.private.hash', 'A1.olean.server', 'A1.olean.server.hash', 'ACRange.olean', 'ACRange.olean.hash', 'ACRange.olean.private', 'ACRange.olean.private.hash', 'ACRange.olean.server', 'ACRange.olean.server.hash']
+PROBE /root/lc_build/probe/LCLib_proof.lean rc=0 22s
+@Adapted.values_mem : ∀ [OAI.NumberTheory.Transcendence.Geo.Mixed] [OAI.NumberTheory.Transcendence.MumfordTate.ConjJump]
+  [OAI.NumberTheory.Transcendence.MumfordTate.FrameMixed] [OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity]
+  [ECTrace] [OAI.NumberTheory.Transcendence.Deep.AbsoluteComparison]
+  {E : OAI.NumberTheory.Transcendence.Modularity.EC ℚ} (U : Adapted E),
+  Inputs →
+    ∀ [OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Theory] [OAI.NumberTheory.Transcendence.AGp.ExpTheory]
+      {s : Fin 2} {z : ℂ}, z ∈ values E s → z ∈ line U.v (sign s)
+@Adapted.line_info : ∀ [OAI.NumberTheory.Transcendence.Geo.Mixed] [OAI.NumberTheory.Transcendence.MumfordTate.ConjJump]
+  [OAI.NumberTheory.Transcendence.MumfordTate.FrameMixed] [OAI.NumberTheory.Transcendence.Arith.Local.FrobeniusDensity]
+  [ECTrace] [OAI.NumberTheory.Transcendence.Deep.AbsoluteComparison]
+  {E : OAI.NumberTheory.Transcendence.Modularity.EC ℚ} (U : Adapted E),
+  Inputs → ∀ (s : Fin 2), ∃ z, z ≠ 0 ∧ line U.v (sign s) = ↥OAI.NumberTheory.Transcendence.qbar ∙ z
+@Adapted.nonempty : ∀ [OAI.NumberTheory.Transcendence.Geo.Mixed] [OAI.NumberTheory.Transcendence.AGp.ExpTheory]
+  (E : OAI.NumberTheory.Transcendence.Modularity.EC ℚ), Nonempty (Adapted E)
+'OAI.NumberTheory.Transcendence.MixedTate.Twists.Adapted.values_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

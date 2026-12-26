@@ -1,0 +1,30 @@
+PAREN GATE OK LC17a_fullBSD_Q.lean
+HOLE LINT OK LC17a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC17b_fullBSD_Q.lean
+HOLE LINT OK LC17b_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC17c_fullBSD_Q.lean
+HOLE LINT OK LC17c_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC17a_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_real_symbol_is_rational_multiple_of_the_real_period case inl case inr case neg 
+LC17a_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC17a_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC17a_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_real_symbol_is_rational_multiple_of_the_real_period
+== LC17b_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_rational_multiple_of_the_modular_symbol_lies_in_the_lattice_of_the_curve case inl case inr case neg 
+LC17b_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC17b_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC17b_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_rational_multiple_of_the_modular_symbol_lies_in_the_lattice_of_the_curve
+== LC17c_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_some_Gamma0_loop_with_nonzero_real_symbol_has_a_rational_multiple_in_the_lattice_of_the_curve case inl case inr case neg 
+LC17c_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC17c_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC17c_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_some_Gamma0_loop_with_nonzero_real_symbol_has_a_rational_multiple_in_the_lattice_of_the_curve
+KERNEL: LC17c_fullBSD_Q.lean:4635:100: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

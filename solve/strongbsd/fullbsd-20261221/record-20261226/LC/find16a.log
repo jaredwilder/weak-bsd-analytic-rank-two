@@ -1,0 +1,8 @@
+OAI.NumberTheory.ShaFiniteness.exists_rat_of_fixed	OAI.NumberTheory.ShaFiniteness.Green.Galois
+HITS 1
+=== OAI.NumberTheory.ShaFiniteness.exists_rat_of_fixed  (OAI.NumberTheory.ShaFiniteness.Green.Galois)
+137:lemma exists_rat_of_fixed {z : ℂ} (h : ∀ g : AutC, g z = z) :
+138-    ∃ q : ℚ, ↑q = z :=
+139-  mem_iff_fixed (K := ⊥) |>.mpr fun g _ => h g
+140-
+141-end OAI.NumberTheory.ShaFiniteness

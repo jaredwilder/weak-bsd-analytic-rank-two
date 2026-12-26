@@ -1,0 +1,9 @@
+{
+ "tag": "LC29f (step 23; fire with: bash LC/lc_fire.sh --priv LC29f_fullBSD_Q.lean): rank 1 formula with the index cleared: n^2 * L'(1) = q * period * canonical height of the chosen generator.",
+ "edits": [
+  {
+   "old": "iteratedDeriv_one, Nat.factorial_one, Nat.cast_one, div_one]\n        trace_state",
+   "new": "iteratedDeriv_one, Nat.factorial_one, Nat.cast_one, div_one]\n        have hLCn2 : ((n : ℝ)) ^ 2 ≠ 0 := pow_ne_zero 2 (Nat.cast_ne_zero.mpr (by first | exact hn | exact hn.ne' | exact Nat.pos_iff_ne_zero.mp hn | omega))\n        rw [← mul_div_assoc, eq_div_iff hLCn2]\n        refine ?Q2a_rank_one_index_squared_times_derivative_is_arithmetic_number_times_period_times_height_of_the_generator"
+  }
+ ]
+}

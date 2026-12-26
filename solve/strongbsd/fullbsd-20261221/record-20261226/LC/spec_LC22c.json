@@ -1,0 +1,7 @@
+{
+  "tag": "LC22c: 6 kernel errors. One unproved goal left in the lattice block, as one sentence on the library's own primitive F of the newform: wp_Mc(m F(gamma1 . t)) = wp_Mc(m F(t)) for all t, some nonzero rational m; no case split on L(E,1), no Manin detour",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hX : ∃ m : ℚ, m ≠ 0 ∧ ∀ t : UpperHalfPlane, Mc.weierstrassP ((m : ℂ) * {EP} (γ1 • t)) = Mc.weierstrassP ((m : ℂ) * {EP} t) := ?Q2a_x_coordinate_of_the_primitive_is_unchanged_by_the_loop_gamma1; have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨m, hm, hall⟩ := hX; exact FullBSDQ.LC_re_rat_of_lattice Mc hMconj aR hcyc _ m hm (FullBSDQ.LC_lattice_of_x_invariance f {INV} Mc m hm γ1 hγ1 hall)); "}
+  ]
+}

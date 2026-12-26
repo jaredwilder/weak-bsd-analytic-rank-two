@@ -1,0 +1,11 @@
+{
+  "id": "solve-strongbsd-lc-private-build-jointperiods-20261224",
+  "session": "615217b5",
+  "statement": "Compile, into the private directory /root/lc_build on the campaign box (Vast 67380529), the 420 not-yet-compiled modules in the import cone of OAI.NumberTheory.Transcendence.Proofs.JointPeriods, so that TwistTheorem.assembled and Adapted.values_mem can be imported by a whole-proof file of fullBSD_Q. No mathematics is computed or searched; the job is a compile of existing library source, in parallel, about 20 s per module.",
+  "definition_source": "The library's own source on the box: /root/oai/lean/OAI/NumberTheory/Transcendence/MixedTate/Twists/Comparator.lean (structure TwistTheorem, docstring 'Paper 2, cor:twists') and Proofs/JointPeriods.lean:638 (TwistTheorem.assembled). Not my own understanding of the theorem: its statement was printed by the kernel in LC/private_build_proof.log on 2026-12-24.",
+  "asked_question": "on the rank-0 side, closing the lattice comparison / modular parametrization step (Q2a_ff_rect / WP-bsd-period-anchor-integral) would give you an unconditional, Lean-verified rank-0 strong BSD reduction up to only the $p$-part",
+  "narrower_than_asked": true,
+  "proxy_reason": "The build does not close the lattice comparison. It makes the library's existing theorem (every central twisted L-value of a curve over Q lies on the qbar-line of the curve's own period vector) callable from the whole proof, which today cannot import it because 0 of the 13 Twists files are compiled on the box. Two gaps stay unproved after the build: algebraic to rational, and the bridge from the library's period frames to the Weierstrass lattice in the proof.",
+  "novel_if": "Nothing in this job is new mathematics. New would be: a whole-proof file of fullBSD_Q that calls the library theorem and leaves a strictly smaller statement in the rank-0 lattice block than 'L(E,1) over the real period is rational'. A compiled tree alone only restates that the library's theorem is true.",
+  "bounds": "private directory only; the shared build tree is read, never written; 40 parallel compiles on a 128-core box; refuses on the first failed module; expected wall time under one hour"
+}

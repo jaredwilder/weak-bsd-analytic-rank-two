@@ -1,0 +1,7 @@
+{
+  "tag": "LC24d: REAL PERIOD OF wp. The one goal left: a positive integer multiple of the real symbol of gamma1 is a period of the curve's wp at points arbitrarily close to its pole (LC_period_of_frequently, then the cyclic real periods)",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hWp : ∃ N : ℕ, 0 < N ∧ Filter.Frequently (fun z : ℂ => Mc.weierstrassP (z + (((N : ℝ) * ({SYM} γ1 f).re : ℝ) : ℂ)) = Mc.weierstrassP z) (nhdsWithin (0 : ℂ) {0}ᶜ) := ?Q2a_an_integer_multiple_of_the_real_symbol_is_a_period_of_the_curve_wp_near_its_pole; have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨N, hN, hfr⟩ := hWp; obtain ⟨k, hk⟩ := (hcyc _).mp (FullBSDQ.LC_period_of_frequently Mc _ hfr); exact FullBSDQ.LC_re_rat_of_nat_multiple _ aR N hN k hk); "}
+  ]
+}

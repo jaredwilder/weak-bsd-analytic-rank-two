@@ -1,0 +1,9 @@
+{
+ "tag": "LC28c (step 22; fire with: bash LC/lc_fire.sh --priv LC28c_fullBSD_Q.lean): the rank-0 goal of the p-part theorem is PROVED from t = q, and t = q from two whole-multiple statements (q = m * t, t = n * q); those two are the goals left there.",
+ "edits": [
+  {
+   "old": "hu0.ne'\n      trace_state",
+   "new": "hu0.ne'\n      have hLCq : (0 : ℚ) < q := hRq ▸ hR\n      have hLCt : (0 : ℚ) < t := by\n        have h := hd\n        rw [ht] at h\n        have h' := (mul_pos_iff_of_pos_right hreg).mp h\n        exact_mod_cast (mul_pos_iff_of_pos_right hper).mp h'\n      suffices hLCkey : t = q by\n        have h1' := ht\n        rw [hreg1, h0, iteratedDeriv_zero, Nat.factorial_zero, Nat.cast_one, div_one, mul_one, hLS L hLf, hu] at h1'\n        rw [h1', hLCkey]\n        push_cast\n        ring\n      have hLCa : ∃ m : ℕ, q = (m : ℚ) * t := ?Q2a_rank0_the_arithmetic_number_is_a_whole_multiple_of_the_L_value_ratio\n      have hLCb : ∃ n : ℕ, t = (n : ℚ) * q := ?Q2a_rank0_the_L_value_ratio_is_a_whole_multiple_of_the_arithmetic_number\n      obtain ⟨m, hm⟩ := hLCa\n      obtain ⟨n, hn⟩ := hLCb\n      have hmn : ((m : ℚ) * n) * q = 1 * q := by rw [one_mul, mul_assoc, ← hn]; exact hm.symm\n      have hmn' : m * n = 1 := by exact_mod_cast mul_right_cancel₀ hLCq.ne' hmn\n      have hn1 : n = 1 := Nat.dvd_one.mp (Dvd.intro m (by rw [mul_comm]; exact hmn'))\n      rw [hn, hn1, Nat.cast_one, one_mul]"
+  }
+ ]
+}

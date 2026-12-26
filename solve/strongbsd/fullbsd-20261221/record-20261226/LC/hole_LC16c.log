@@ -1,0 +1,34 @@
+LC16c_fullBSD_Q.lean:5729:3483: error: unsolved goals
+case Q2a_real_symbol_is_rational_multiple_of_the_real_period
+⊢ ∃ q, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re = ↑q * aR
+
+case Q2a_one_real_root_or_the_integral_below_is_the_half_period
+⊢ ((↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑(aR / 2)) +
+                σ.c.r).re +
+            (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).b₂ / 4) ^
+          2 -
+        4 *
+          ((↑σ.c.u ^ 2 *
+                      (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑(aR / 2)) +
+                    σ.c.r).re ^
+                2 +
+              (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).b₂ *
+                  (↑σ.c.u ^ 2 *
+                        (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP
+                          (↑σ.c.u * ↑(aR / 2)) +
+                      σ.c.r).re /
+                4 +
+            (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).b₄ / 2) <
+      0 ∨
+    ∫ (x : ℝ) in
+        Set.Iic
+          (↑σ.c.u ^ 2 *
+                (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑(aR / 2)) +
+              σ.c.r).re,
+        (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+      aR / 2
+LC16c_fullBSD_Q.lean:5729:2877: error: unsolved goals
+--- signatures (first goal line per case)
+Q2a_real_symbol_is_rational_multiple_of_the_real_period: ⊢ ∃ q, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re = ↑q * aR
+Q2a_one_real_root_or_the_integral_below_is_the_half_period: ⊢ ((↑σ.c.u ^ 2 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑(aR / 2)) +
+--- errors in file: 7 unsolved goals, 7 error lines total

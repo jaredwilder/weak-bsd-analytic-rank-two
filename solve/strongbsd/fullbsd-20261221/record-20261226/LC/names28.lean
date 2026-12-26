@@ -1,0 +1,10 @@
+example := @Nat.eq_iff_prime_padicValNat_eq
+example := @Rat.eq_iff_mul_eq_mul
+example := @Rat.num_pos
+example := @Int.natAbs_of_nonneg
+example := @Rat.num_ne_zero
+example := @mul_pos_iff_of_pos_right
+example := @Rat.den_nz
+example := @Int.natAbs_ne_zero
+example := @eq_div_iff
+example := @mul_right_cancel₀

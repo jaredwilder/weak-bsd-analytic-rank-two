@@ -1,0 +1,12 @@
+PAREN GATE OK LC22b_fullBSD_Q.lean
+HOLE LINT OK LC22b_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC22b_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_twice_a_rational_multiple_of_the_real_symbol_of_gamma1_is_a_real_lattice_point_of_the_curve case inl case inr case neg 
+LC22b_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC22b_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC22b_fullBSD_Q.lean:4635:100)
+  holes: Q2a_twice_a_rational_multiple_of_the_real_symbol_of_gamma1_is_a_real_lattice_point_of_the_curve
+KERNEL: LC22b_fullBSD_Q.lean:4635:100: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

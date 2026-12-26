@@ -1,0 +1,11 @@
+WALL 182 s
+== PRIV LC47a_fullBSD_Q wall=179s errors=1 EXIT 1
+== PRIV LC47b_fullBSD_Q wall=180s errors=3 EXIT 1
+=== LC47a  errors=1  at: 5099:222 
+=== LC47b  errors=3  at: 5100:222 7284:4 7283:9 
+ONLY 1 unsolved-goals errors and no named lattice case in logs/LC47b_fullBSD_Q.log
+=== HEAD LC47a
+ONLY 1 unsolved-goals errors and no named lattice case in logs/LC47a_fullBSD_Q.log
+=== KERNEL LC47a_fullBSD_Q.lean - every error with its goal
+/root/lc_build/probe/LC47a_fullBSD_Q.lean:5099:222: error: unsolved goals
+⊢ ↑(Nat.card ↥E.tateShafarevich) =

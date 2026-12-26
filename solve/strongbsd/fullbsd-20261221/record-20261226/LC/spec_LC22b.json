@@ -1,0 +1,7 @@
+{
+  "tag": "LC22b: 6 kernel errors. One unproved goal left in the lattice block, in its weakest form: twice a nonzero rational multiple of Re symbol(gamma1) is a REAL lattice point of the curve's own lattice; no case split on L(E,1), no Manin detour",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hR : ∃ d : ℚ, d ≠ 0 ∧ ((2 * (d : ℝ) * ({SYM} γ1 f).re : ℝ) : ℂ) ∈ Mc.lattice := ?Q2a_twice_a_rational_multiple_of_the_real_symbol_of_gamma1_is_a_real_lattice_point_of_the_curve; have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨d, hd, hmem⟩ := hR; exact FullBSDQ.LC_re_rat_of_real_point Mc aR hcyc _ d hd hmem); "}
+  ]
+}

@@ -1,0 +1,30 @@
+PAREN GATE OK LC10a_fullBSD_Q.lean
+HOLE LINT OK LC10a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC10b2_fullBSD_Q.lean
+HOLE LINT OK LC10b2_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC10c_fullBSD_Q.lean
+HOLE LINT OK LC10c_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC10a_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_form_lattice_in_curve_lattice case Q2a_integral_is_rational_multiple_of_real_half_period case inl case inr case neg 
+LC10a_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC10a_fullBSD_Q.log: 7 errors, 3 named holes
+  only unsolved goals (first: LC10a_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_form_lattice_in_curve_lattice Q2a_integral_is_rational_multiple_of_real_half_period
+== LC10b2_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_imaginary_anchor_in_curve_lattice case Q2a_integral_is_rational_multiple_of_real_half_period case Q2a_real_anchor_in_curve_lattice case inl case inr case neg 
+LC10b2_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC10b2_fullBSD_Q.log: 7 errors, 4 named holes
+  only unsolved goals (first: LC10b2_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_imaginary_anchor_in_curve_lattice Q2a_integral_is_rational_multiple_of_real_half_period Q2a_real_anchor_in_curve_lattice
+== LC10c_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_form_lattice_in_curve_lattice case Q2a_integral_is_rational_multiple_of_real_half_period case inl case inr case neg 
+LC10c_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC10c_fullBSD_Q.log: 7 errors, 3 named holes
+  only unsolved goals (first: LC10c_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_form_lattice_in_curve_lattice Q2a_integral_is_rational_multiple_of_real_half_period
+KERNEL: LC10c_fullBSD_Q.lean:4635:100: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

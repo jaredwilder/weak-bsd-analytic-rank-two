@@ -1,0 +1,61 @@
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.Related	OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.regulator	OAI.NumberTheory.Transcendence.MixedTate.Modular.Packet
+OAI.NumberTheory.Transcendence.AGp.Mark.exists_isogeny_pair	OAI.NumberTheory.Transcendence.MixedTate.AV.Compare
+OAI.NumberTheory.Transcendence.Modularity.EC.Iso.scale	OAI.NumberTheory.Transcendence.Modularity.EC.Short
+HITS 4
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.Related  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform)
+98:def Related (f g : Newform) : Prop :=
+99-  f.level = g.level ∧ ∃ σ : Gal(ℂ/ℚ), ∀ n, σ (f.a n) = g.a n
+100-
+101-/-- Galois action, characterized by `GaloisTheory.gal_a` and injectivity of
+102-q-expansion on newforms. -/
+103-def gal (σ : Gal(ℂ/ℚ)) (f : Newform) : Newform :=
+104-  letI : Nonempty Newform := ⟨f⟩
+105-  Classical.epsilon fun g => f.level = g.level ∧ ∀ n, σ (f.a n) = g.a n
+106-
+107-abbrev conjQ : Gal(ℂ/ℚ) := Complex.conjAe.restrictScalars ℚ
+108-
+109-/-- Coefficient conjugate. -/
+110-def bar (f : Newform) : Newform := gal conjQ f
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.regulator  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Packet)
+214:def Newform.regulator (f : Newform) (m : ℕ) : ℂ :=
+215-  f.w * m.factorial * (m+1).factorial * (f.level : ℂ) ^ (m+1) *
+216-    tau ^ wt m * f.bar.L (m+2)
+217-
+218-namespace PureWitness
+219-
+220-variable {O : Orbit} {m : ℕ} {V : RSys ⊥ HT O.Ax} (W : PureWitness O m V)
+221-
+222-/-- Tests on the minus eigenspace. -/
+223-def testMinus : Matrix O O ℂ := W.test.submatrix id Sum.inr
+224-
+225-/-- The coordinates x give a minus generator: rational, with nonvanishing
+226-component on each plane. -/
+=== OAI.NumberTheory.Transcendence.AGp.Mark.exists_isogeny_pair  (OAI.NumberTheory.Transcendence.MixedTate.AV.Compare)
+87:lemma exists_isogeny_pair (h : m.J = m'.J) :
+88-    ∃ (f : A ⟶ B) (g : B ⟶ A) (d : ℕ),
+89-      0 < d ∧ f ≫ g = d • 𝟙 A ∧ g ≫ f = d • 𝟙 B := by
+90-  obtain ⟨a, ha', f, hf⟩ := m.exists_compare_hom m' h ha hb
+91-  obtain ⟨b, hb', g, hg⟩ := m'.exists_compare_hom m h.symm hb ha
+92-  rw [← compare_symm m m' h] at hg
+93-  refine ⟨f, g, a*b, Nat.mul_pos ha' hb', ha.d_injective q ?_, hb.d_injective q ?_⟩
+94-  · dsimp only
+95-    rw [d_comp, hf, hg, d_nsmul, d_id, mul_comm]
+96-    rw [LinearMap.smul_comp, LinearMap.comp_smul, mul_smul]
+97-    simp
+98-  · dsimp only
+99-    rw [d_comp, hf, hg, d_nsmul, d_id]
+=== OAI.NumberTheory.Transcendence.Modularity.EC.Iso.scale  (OAI.NumberTheory.Transcendence.Modularity.EC.Short)
+251:lemma Iso.scale : LatticeScale (stdPair τ) (stdPair τ') (σ.c.u : ℂ)⁻¹ := by
+252-  apply LatticeScale.of_coeffs (by simp)
+253-  · have := congrArg a₄ σ.equation
+254-    rw [variableChange_a₄,σ.short_r,σ.short_s,σ.short_t,Units.val_inv_eq_inv_val] at this
+255-    apply (eq_div_iff (by simp)).mpr
+256-    dsimp [Short,shortW] at this ⊢
+257-    linear_combination -4 * this
+258-  · have := congrArg a₆ σ.equation
+259-    rw [variableChange_a₆,σ.short_r,σ.short_t,Units.val_inv_eq_inv_val] at this
+260-    apply (eq_div_iff (by simp)).mpr
+261-    dsimp [Short,shortW] at this ⊢
+262-    linear_combination -4 * this
+263-

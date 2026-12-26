@@ -1,0 +1,14 @@
+{
+  "_what": "Mindmeld (warm Lean kernel) pointed at the strong-BSD campaign box and this session's PRIVATE build tree /root/lc_build (step 29, 615217b5). Host files live in the private folder; the shared tree is only read. Use: MINDMELD_CONFIG=<this file> python -m oracle.mindmeld deploy | fire FILE.lean --final",
+  "transport": {"kind": "ssh", "host": "ssh6.vast.ai", "port": 15138, "state_file": "", "key": "~/.ssh/oracle_vast_ed25519"},
+  "remote_dir": "/root/lc_build/mm",
+  "remote_path": "/root/.elan/bin:/usr/local/bin",
+  "project_dir": "/root/oai/lean",
+  "env_script": "",
+  "lean_path_extra": ["/root/lc_build"],
+  "prefix": "auto",
+  "route_imports": [],
+  "port_local": 7822,
+  "port_remote": 7823,
+  "cache_dir": "~/.mindmeld/cache-lc"
+}

@@ -1,0 +1,5 @@
+PROBE LCProbe_probe_branch wall=41s errors=0 EXIT 0
+'_private.LCProbe_probe_branch.0.FullBSDQ.LC.branch_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE LCProbe_probe_poletop wall=41s errors=1 EXIT 1
+LCProbe_probe_poletop.lean:91:60: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+'_private.LCProbe_probe_poletop.0.FullBSDQ.LC.torus_tendsto_atTop' depends on axioms: [propext,

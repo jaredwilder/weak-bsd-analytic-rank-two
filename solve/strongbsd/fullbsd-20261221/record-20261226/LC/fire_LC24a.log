@@ -1,0 +1,49 @@
+PAREN GATE OK LC24a_fullBSD_Q.lean
+HOLE LINT OK LC24a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC24b_fullBSD_Q.lean
+HOLE LINT OK LC24b_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC24c_fullBSD_Q.lean
+HOLE LINT OK LC24c_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC24d_fullBSD_Q.lean
+HOLE LINT OK LC24d_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC24e_fullBSD_Q.lean
+HOLE LINT OK LC24e_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC24a_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_every_automorphism_of_C_that_moves_a_real_number_scales_the_period_integral_like_the_newform_periods case inl case inr case neg 
+LC24a_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC24a_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC24a_fullBSD_Q.lean:4635:100)
+  holes: Q2a_every_automorphism_of_C_that_moves_a_real_number_scales_the_period_integral_like_the_newform_periods
+== LC24b_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_the_real_symbol_and_the_real_period_satisfy_an_integer_linear_relation case inl case inr case neg 
+LC24b_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC24b_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC24b_fullBSD_Q.lean:4635:100)
+  holes: Q2a_the_real_symbol_and_the_real_period_satisfy_an_integer_linear_relation
+== LC24c_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_the_real_symbol_and_the_real_period_have_a_common_measure case inl case inr case neg 
+LC24c_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC24c_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC24c_fullBSD_Q.lean:4635:100)
+  holes: Q2a_the_real_symbol_and_the_real_period_have_a_common_measure
+== LC24d_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_an_integer_multiple_of_the_real_symbol_is_a_period_of_the_curve_wp_near_its_pole case inl case inr case neg 
+LC24d_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC24d_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC24d_fullBSD_Q.lean:4635:100)
+  holes: Q2a_an_integer_multiple_of_the_real_symbol_is_a_period_of_the_curve_wp_near_its_pole
+== LC24e_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_the_period_lattice_of_the_newform_lies_in_a_fixed_fraction_of_the_lattice_of_the_curve case inl case inr case neg 
+LC24e_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC24e_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC24e_fullBSD_Q.lean:4635:100)
+  holes: Q2a_the_period_lattice_of_the_newform_lies_in_a_fixed_fraction_of_the_lattice_of_the_curve
+KERNEL: LC24e_fullBSD_Q.lean:4635:100: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first
+WALL 376 s

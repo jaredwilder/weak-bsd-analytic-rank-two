@@ -1,0 +1,8 @@
+== OM195h_fullBSD_Q errors=8 EXIT 1 holes: case Q2a_coprime_branch_empty case Q2a_free_branch_empty case Q2a_manin_anchor_conj_re case Q2a_ppart_sha_div case Q2a_ppart_tam_div case Q2a_ppart_tors_div 
+OM195h_fullBSD_Q.lean:4808:3238: error: unsolved goals
+logs/OM195h_fullBSD_Q.log: 8 errors, 6 named holes
+  ERROR OM195h_fullBSD_Q.lean:4808:6879: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal
+    E : Affine ℚ
+    inst : WeierstrassCurve.IsElliptic E
+  holes: Q2a_coprime_branch_empty Q2a_free_branch_empty Q2a_manin_anchor_conj_re Q2a_ppart_sha_div Q2a_ppart_tam_div Q2a_ppart_tors_div
+KERNEL: OM195h_fullBSD_Q.lean:4808:6879: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal
