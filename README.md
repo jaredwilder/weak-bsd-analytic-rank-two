@@ -14,6 +14,30 @@ $$
 
 **This repository takes the full conjecture in its strong form, for every elliptic curve over the rational numbers, stated word for word as Google DeepMind's FormalConjectures states it. The Lean kernel proves that it holds exactly when one rational number has the value the formula predicts. Everything else the conjecture asserts is a kernel-checked theorem here: analytic continuation, order of vanishing equal to the rank, finiteness of Sha, and every local and analytic fact the formula needs.**
 
+## The record, measured
+
+**1,432 distinct theorems, 11,423 declarations, every one on the standard axioms, in 2,479 kernel logs in this repository.** Every theorem is listed, with the log that proves it, in the [theorem index](docs/THEOREM-INDEX.md).
+
+| Area | Theorems on standard axioms |
+|---|---:|
+| Weak BSD and curve theorems | 796 |
+| The p-part machine | 313 |
+| Other packages | 111 |
+| Strong BSD record (all sessions) | 107 |
+| Strong BSD lemmas | 56 |
+| Strong BSD whole proofs | 49 |
+
+**Everything we threw at the record:**
+
+| Check | What it tests | Result |
+|---|---|---|
+| Axiom audit | Every `#print axioms` line in every kernel log, parsed | 11,423 declarations on `[propext, Classical.choice, Quot.sound]` only |
+| Where `sorryAx` appears | Every declaration whose receipt carries `sorryAx` | 1,590 declarations. 1,665 of the prints are the frozen theorem `fullBSD_Q` itself, in whole-proof heads, where the axiom marks the named open goals; the rest are work files |
+| The frontier head | [LC67a](solve/strongbsd/fullbsd-20261221/record-20261226/LC67a_fullBSD_Q.lean) | 10,087 lines, no `sorry` in the source, 1 kernel error: the order of Sha |
+| The p-part chain | [I149](solve/strongbsd/fullbsd-20261221/lemmas/p-part-machine/iwasawa/I149_end_to_end.lean) | 177 declarations, 0 errors, no `sorry`, standard axioms |
+| Byte identity | `sha256sum -c` on vault main `b16cabe` | record 2,248 / 2,248; p-part machine 315 / 315 |
+| Ledger coverage | Every strong-BSD win row in the VVC ledger, all sessions, against this tree | 626 of 721 vaulted; 83 cite library modules, tool names or files never saved to disk ([census](solve/strongbsd/fullbsd-20261221/record-20261226/CENSUS-after.txt)) |
+
 ## What the Lean kernel has checked
 
 Every row links to a Lean file with its kernel log beside it. "Standard axioms" means the kernel's own report reads `[propext, Classical.choice, Quot.sound]` and nothing else.
