@@ -1,0 +1,13 @@
+LC18a_fullBSD_Q.lean:6020:3483: error: unsolved goals
+case Q2a_rational_multiple_of_a_symbol_is_a_period_of_the_curve_wp_near_its_pole
+⊢ ∃ c,
+    c ≠ 0 ∧
+      ∃ δ ∈ CongruenceSubgroup.Gamma0 f.level,
+        ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form).re ≠ 0 ∧
+          ∃ᶠ (z : ℂ) in nhdsWithin 0 {0}ᶜ,
+            Mc.weierstrassP (z + ↑c * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form) =
+              Mc.weierstrassP z
+LC18a_fullBSD_Q.lean:6020:2877: error: unsolved goals
+--- signatures (first goal line per case)
+Q2a_rational_multiple_of_a_symbol_is_a_period_of_the_curve_wp_near_its_pole: ⊢ ∃ c,
+--- errors in file: 7 unsolved goals, 7 error lines total

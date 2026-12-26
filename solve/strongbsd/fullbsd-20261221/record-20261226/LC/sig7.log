@@ -1,0 +1,96 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+  180 Modularity/GalEC/Complete.lean
+   28 Modularity/GalEC/Weak.lean
+   76 MixedTate/Twists/Comparator.lean
+  284 total
+===WEAK
+module
+public import OAI.NumberTheory.Transcendence.Modularity.GalEC.Trace
+public import OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+/-!
+# Weak elliptic modularity
+The auxiliary `a q` are trace coefficients from the *given* equation,
+merely placeholders at possibly bad primes. See `GalEC.Trace`.
+-/
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Transcendence.Modularity.EC
+open Filter
+def WeakModular (E : EC ℚ) : Prop :=
+  ∃ f : MixedTate.Modular.Newform, ∀ᶠ q : Nat.Primes in cofinite,
+    f.a q = (E.a q : ℂ) ∧ f.eps (q : ℕ) = 1
+def WeakTheorem : Prop :=
+  ∀ E : EC ℚ, E.WeakModular
+end OAI.NumberTheory.Transcendence.Modularity.EC
+===COMPLETE
+module
+public import OAI.NumberTheory.Transcendence.Modularity.GalEC.Pair
+public import OAI.NumberTheory.Transcendence.Modularity.GalEC.Statement
+public import OAI.NumberTheory.Transcendence.Modularity.GalEC.Weak
+public import OAI.NumberTheory.Transcendence.Modularity.LLC.LgSpec
+public import OAI.NumberTheory.Transcendence.Modularity.Aut.Packets
+public import OAI.NumberTheory.Transcendence.Modularity.Aut.LocalAPI
+import OAI.NumberTheory.Transcendence.Modularity.Seed.Ports
+import Mathlib.NumberTheory.LSeries.PrimesInAP
+/-!
+# Arithmetic completion of weak modularity
+-/
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Transcendence.Modularity.EC
+open Arith Arith.Local Filter
+open MixedTate.Modular.Weight
+open GLq
+variable {p q : Nat.Primes} {f : NF 0}
+lemma eps_good (ht : f.eps = 1) (hg : f.Good q) : f.eps (q.val) = 1 := by
+  rw [ht]
+  exact MulChar.one_apply ((ZMod.isUnit_iff_coprime _ _).mpr
+    (q.2.coprime_iff_not_dvd.mpr hg))
+lemma eps_bad (hb : ¬ f.Good q) : f.eps (q.val) = 0 :=
+  f.eps.map_nonunit (fun hu => hb (q.2.coprime_iff_not_dvd.mp
+    ((ZMod.isUnit_iff_coprime _ _).mp hu)))
+lemma eps_trivial (h : ∀ᶠ q : Nat.Primes in cofinite, f.eps q.val = 1) :
+    f.eps = 1 := by
+  ext x
+  have hfinite : {q : Nat.Primes | f.eps q.val ≠ 1}.Finite := h
+  rw [MulChar.one_apply x.isUnit]
+  by_contra hn
+  exact Nat.infinite_setOfPred_prime_and_eq_mod x.isUnit
+    ((hfinite.image Subtype.val).subset (by
+      rintro q ⟨hq,e⟩
+      exact ⟨⟨q,hq⟩, show f.eps q ≠ 1 by rw [e]; exact hn, rfl⟩))
+def nfPair (f : NF 0) (q : Nat.Primes) : ℂ × ℂ :=
+  (f.a q.val, q.val * f.eps q.val)
+lemma nf_euler (f : NF 0) {t d : Nat.Primes → ℂ}
+    (h : ∀ p, nfPair f p = (t p,d p)) (n : ℕ) :
+    f.a n = euler t d n := by
+  have : (⟨f.a,f.a_zero⟩ : ArithmeticFunction ℂ) = euler t d := by
+    refine (eq_euler_iff ..).mpr ⟨f.a_one, fun p k => ?_⟩
+    obtain ⟨ht,hd⟩ := Prod.mk.inj (h p)
+    rw [← ht,← hd]
+    simpa only [zero_add,pow_one] using! f.prime_coeff p.2 k
+  exact DFunLike.congr_fun this n
+section
+variable [Packets] [GLq.Theory] {rho : NF 0 → GR GQ ℂ}
+lemma fits_form_good (hr : Attached₂ p rho) (hne : q ≠ p)
+    (ht : f.eps = 1) (hg : f.Good q) :
+    Recipe.Fits ((rho f).loc q).tr (nfPair f q) := by
+  have hf : ((rho f).loc q).tr (Frob q) = f.a q.val :=
+    hr.trace_frob f hne hg
+  rw [nfPair, eps_good ht hg, mul_one, ← hf]
+  refine .good (fun g h => ?_) ?_
+  · rw [GR.tr, hr.unram f hne hg _ h]
+    simp
+  · obtain ⟨_,_,ps,u⟩ := (Spherical.k_iff (f.generic q)).mp ((f.good_iff q).mp hg)
+    obtain ⟨t,s⟩ := f.satake hg (.inl ps)
+    have hs : f.S q = 1 := by rw [Newform.S, eps_good ht hg, pow_zero, mul_one]
+    rw [hf, ← Newform.T, t]
+    simpa only [← s,hs,mul_one] using Spherical.gap (f.generic q) ps u
+open Seed
+lemma st_of_unip (hr : Attached₂ p rho) (hne : q ≠ p)
+    (ht : f.eps = 1) (hb : ¬ f.Good q) (hu : Recipe.Unip ((rho f).loc q).tr) :
+    ∃ χ, IsSt (f.loc q) χ ∧ iner q χ = 1 := by
+  have hc := hr.compat f hne
+  have hd (g) (h : g ∈ inertia q) : (((rho f).loc q).det g).val = 1 := by
+    rw [hc.det (Packets.central_triv_loc f ht q) (inertia_art h)]

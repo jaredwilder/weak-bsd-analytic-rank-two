@@ -1,0 +1,151 @@
+OAI.NumberTheory.Transcendence.MixedTate.Modular.IsPrimitive	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.IsPrimitive.add	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.IsPrimitive.smul	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.IsPrimitive.unique	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.eConst	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.eConst_symbol	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.primitive_exists	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol_one	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+HITS 10
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.IsPrimitive  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+150:structure IsPrimitive (f F : ℍ → ℂ) : Prop where
+151-  deriv (z : ℍ) : HasDerivAt (F ∘ ofComplex) (τ * f z) z
+152-  infinity : Tendsto F atImInfty (𝓝 0)
+153-
+154-theorem WidthOk.isPrimitive (h : WidthOk f w) :
+155-    IsPrimitive f (fun z => diskPrim w f (qParam w z)) where
+156-  deriv z := by
+157-    have e := (h.analytic _ (h.q_mem z)).differentiableAt.hasDerivAt.comp (z : ℂ) (derivQ w z)
+158-    rw [← mul_assoc, mul_comm (deriv _ _), h.euler, mul_comm _ (f z), mul_assoc,
+159-      Complex.ofReal_natCast, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr h.pos.ne'), mul_comm (f z)] at e
+160-    exact deriv_congr_upper e (fun u => by simp)
+161-  infinity := by
+162-    rw [← diskPrim_zero w f]
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.IsPrimitive.add  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+192:theorem add (hf : IsPrimitive f F) (hg : IsPrimitive g H) : IsPrimitive (f+g) (F+H) where
+193-  deriv z := by rw [Pi.add_apply, mul_add]; exact (hf.deriv z).add (hg.deriv z)
+194-  infinity := by simpa using! hf.infinity.add hg.infinity
+195-
+196-theorem smul (hf : IsPrimitive f F) (z : ℂ) : IsPrimitive (z • f) (z • F) where
+197-  deriv x := by rw [Pi.smul_apply, mul_smul_comm]; exact (hf.deriv x).const_smul z
+198-  infinity := by simpa using! hf.infinity.const_smul z
+199-
+200-end IsPrimitive
+201-
+202-theorem primitive_exists : ∃ L : (ℍ → ℂ) →ₗ[ℂ] (ℍ → ℂ), ∀ f, Global k f → IsPrimitive f (L f) := by
+203-  let S : Submodule ℂ (ℍ → ℂ) :=
+204-    { carrier := {f | Global k f}
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.IsPrimitive.smul  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+196:theorem smul (hf : IsPrimitive f F) (z : ℂ) : IsPrimitive (z • f) (z • F) where
+197-  deriv x := by rw [Pi.smul_apply, mul_smul_comm]; exact (hf.deriv x).const_smul z
+198-  infinity := by simpa using! hf.infinity.const_smul z
+199-
+200-end IsPrimitive
+201-
+202-theorem primitive_exists : ∃ L : (ℍ → ℂ) →ₗ[ℂ] (ℍ → ℂ), ∀ f, Global k f → IsPrimitive f (L f) := by
+203-  let S : Submodule ℂ (ℍ → ℂ) :=
+204-    { carrier := {f | Global k f}
+205-      add_mem' := Global.add
+206-      zero_mem' := Global.zero
+207-      smul_mem' := fun _ _ hf => Global.smul hf _ }
+208-  choose E hE using show ∀ f : S, ∃ F, IsPrimitive f.val F from by
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.IsPrimitive.unique  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+185:theorem unique (hf : IsPrimitive f F) (hh : IsPrimitive f H) : F = H := by
+186-  funext z
+187-  rw [← sub_eq_zero]
+188-  apply tendsto_nhds_unique (l := atImInfty) (f := fun y => F y - H y)
+189-  · exact tendsto_const_nhds.congr (same_deriv_upper hf.deriv hh.deriv z)
+190-  · simpa using hf.infinity.sub hh.infinity
+191-
+192-theorem add (hf : IsPrimitive f F) (hg : IsPrimitive g H) : IsPrimitive (f+g) (F+H) where
+193-  deriv z := by rw [Pi.add_apply, mul_add]; exact (hf.deriv z).add (hg.deriv z)
+194-  infinity := by simpa using! hf.infinity.add hg.infinity
+195-
+196-theorem smul (hf : IsPrimitive f F) (z : ℂ) : IsPrimitive (z • f) (z • F) where
+197-  deriv x := by rw [Pi.smul_apply, mul_smul_comm]; exact (hf.deriv x).const_smul z
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.eConst  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+234:def eConst (A : G) (f : ℍ → ℂ) : ℂ :=
+235-  ePrimitive f (toReal A • I) - ePrimitive (f ∣[k] A) I
+236-
+237-variable {A B : G}
+238-
+239-def jac (A : G) (z : ℍ) : ℂ :=
+240-  A.det.val / (denom (toReal A) z)^2
+241-
+242-theorem deriv_smul (hA : 0 < A.det.val) (z : ℍ) :
+243-    HasDerivAt (fun x : ℂ => ((toReal A • ofComplex x : ℍ) : ℂ)) (jac A z) z := by
+244-  have h : 0 < (toReal A).val.det := toReal_pos hA
+245-  have e : (toReal A).val.det = (A.det.val : ℝ) := toReal_det _
+246-  simpa only [e, Complex.ofReal_ratCast, jac] using (hasStrictDerivAt_smul h z).hasDerivAt
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.eConst_symbol  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+296:theorem eConst_symbol (γ : SL(2, ℤ)) (f : ℍ → ℂ) : eConst (qsl γ) f = symbol γ f := rfl
+297-
+298-theorem symbol_one (f : ℍ → ℂ) : symbol 1 f = 0 := by simp [← eConst_symbol, eConst, SlashAction.slash_one]
+299-
+300-namespace Global
+301-
+302-variable (hf : Global k f)
+303-include hf
+304-
+305-theorem move (γ : SL(2, ℤ)) (z : ℍ) :
+306-    ePrimitive f (γ • z) = ePrimitive (f ∣[k] γ) z + symbol γ f := by
+307-  rw [← qsl_smul, hf.primitive_move (pos_qsl _), slash_qsl, eConst_symbol]
+308-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+222:def ePrimitive : (ℍ → ℂ) →ₗ[ℂ] (ℍ → ℂ) :=
+223-  primitive_exists.choose
+224-
+225-theorem Global.primitive (hf : Global k f) : IsPrimitive f (ePrimitive f) :=
+226-  primitive_exists.choose_spec f hf
+227-
+228-theorem WidthOk.primitive (h : WidthOk f w) (z : ℍ) :
+229-    ePrimitive f z = diskPrim w f (qParam w z) :=
+230-  congrFun (h.global.primitive.unique h.isPrimitive) z
+231-
+232-/-! ### Period cocycle -/
+233-
+234-def eConst (A : G) (f : ℍ → ℂ) : ℂ :=
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.primitive_exists  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+202:theorem primitive_exists : ∃ L : (ℍ → ℂ) →ₗ[ℂ] (ℍ → ℂ), ∀ f, Global k f → IsPrimitive f (L f) := by
+203-  let S : Submodule ℂ (ℍ → ℂ) :=
+204-    { carrier := {f | Global k f}
+205-      add_mem' := Global.add
+206-      zero_mem' := Global.zero
+207-      smul_mem' := fun _ _ hf => Global.smul hf _ }
+208-  choose E hE using show ∀ f : S, ∃ F, IsPrimitive f.val F from by
+209-    intro f
+210-    obtain ⟨_, h⟩ := WidthOk.exists_width f.property
+211-    exact ⟨_, h.isPrimitive⟩
+212-  let l : S →ₗ[ℂ] (ℍ → ℂ) :=
+213-    ⟨⟨E, fun _ _ => (hE _).unique ((hE _).add (hE _))⟩,
+214-      fun _ _ => (hE _).unique ((hE _).smul _)⟩
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+290:def symbol (γ : SL(2, ℤ)) : (ℍ → ℂ) →ₗ[ℂ] ℂ where
+291-  toFun := eConst (qsl γ)
+292-  map_add' f g := by simp [eConst, SlashAction.add_slash]; ring
+293-  map_smul' c f := by
+294-    simp [eConst, rat_smul_slash (pos_qsl γ), mul_sub]
+295-
+296-theorem eConst_symbol (γ : SL(2, ℤ)) (f : ℍ → ℂ) : eConst (qsl γ) f = symbol γ f := rfl
+297-
+298-theorem symbol_one (f : ℍ → ℂ) : symbol 1 f = 0 := by simp [← eConst_symbol, eConst, SlashAction.slash_one]
+299-
+300-namespace Global
+301-
+302-variable (hf : Global k f)
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol_one  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+298:theorem symbol_one (f : ℍ → ℂ) : symbol 1 f = 0 := by simp [← eConst_symbol, eConst, SlashAction.slash_one]
+299-
+300-namespace Global
+301-
+302-variable (hf : Global k f)
+303-include hf
+304-
+305-theorem move (γ : SL(2, ℤ)) (z : ℍ) :
+306-    ePrimitive f (γ • z) = ePrimitive (f ∣[k] γ) z + symbol γ f := by
+307-  rw [← qsl_smul, hf.primitive_move (pos_qsl _), slash_qsl, eConst_symbol]
+308-
+309-theorem limit (γ : SL(2, ℤ)) :
+310-    Tendsto (fun z => ePrimitive f (γ • z)) atImInfty (𝓝 (symbol γ f)) := by

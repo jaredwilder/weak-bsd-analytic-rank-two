@@ -1,0 +1,16 @@
+LC20a_fullBSD_Q.lean:6296:3483: error: unsolved goals
+case Q2a_the_curve_point_of_the_primitive_is_unchanged_by_gamma1_at_one_point
+⊢ ∃ p,
+    p ≠ 0 ∧
+      ∃ t0,
+        ↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t0 ∉ Mc.lattice ∧
+          ↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t0) ∉ Mc.lattice ∧
+            Mc.weierstrassP (↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t0)) =
+                Mc.weierstrassP (↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t0) ∧
+              Mc.derivWeierstrassP
+                  (↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t0)) =
+                Mc.derivWeierstrassP (↑p * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t0)
+LC20a_fullBSD_Q.lean:6296:2877: error: unsolved goals
+--- signatures (first goal line per case)
+Q2a_the_curve_point_of_the_primitive_is_unchanged_by_gamma1_at_one_point: ⊢ ∃ p,
+--- errors in file: 7 unsolved goals, 7 error lines total

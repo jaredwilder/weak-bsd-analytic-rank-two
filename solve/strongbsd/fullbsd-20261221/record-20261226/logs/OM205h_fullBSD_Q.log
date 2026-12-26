@@ -1,0 +1,3086 @@
+warning: belyi: repository '/root/oai/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/root/oai/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/root/oai/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/root/oai/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/root/oai/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/root/oai/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/root/oai/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/root/oai/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/root/oai/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/root/oai/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/root/oai/lean/.lake/packages/iut' has local changes
+warning: TauCeti: repository '/root/oai/lean/.lake/packages/TauCeti' has local changes
+OM205h_fullBSD_Q.lean:148:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:149:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:237:70: warning: `if_false` has been deprecated: Use `ite_false` instead
+OM205h_fullBSD_Q.lean:257:10: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:222:10: warning: This simp argument is unused:
+  hX2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:222:15: warning: This simp argument is unused:
+  hX2'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hX2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:299:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:300:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:301:13: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:299:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:300:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:299:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:300:32: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:301:13: warning: Unused tactic linter: `first
+| linarith
+| omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:347:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:382:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:428:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:425:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:446:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:470:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:512:24: warning: This simp argument is unused:
+  n1.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:512:33: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:513:66: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n2, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:513:70: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n1.symm, n2.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:513:83: warning: This simp argument is unused:
+  n2.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, n0, n1, n2, n1.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:519:32: warning: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:519:52: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:571:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.FullBSDTower.naiveHeight_eq_mw`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:574:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.FullBSDTower.naiveHeight_zero`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:592:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.FullBSDTower.tate_step`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:693:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.FullBSDTower.neronTate_comm`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:765:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:798:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:799:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:798:15: warning: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [naiveHeight_eq_mw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:851:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.FullBSDTower.naiveHeight_nonneg`:
+  [WeierstrassCurve.IsElliptic E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [WeierstrassCurve.IsElliptic E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:990:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:1043:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1044:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1043:6: warning: Unused tactic linter: `simp [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1044:6: warning: Unused tactic linter: `norm_num [sq_abs]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1056:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:1147:19: warning: This simp argument is unused:
+  Real.zero_rpow (by norm_num : (-(1 / 2) : ℝ) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:1195:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:1310:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:1334:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:1338:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:1342:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:1476:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:1481:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:1528:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+OM205h_fullBSD_Q.lean:1581:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1581:46: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1593:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:1601:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1601:45: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1618:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1619:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1620:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1625:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1626:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1627:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1618:8: warning: Unused tactic linter: `linear_combination -e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1619:8: warning: Unused tactic linter: `linear_combination e0 + W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1620:8: warning: Unused tactic linter: `linear_combination -e0 - W.a₁ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1625:8: warning: Unused tactic linter: `linear_combination -e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1626:8: warning: Unused tactic linter: `linear_combination e2 + W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1627:8: warning: Unused tactic linter: `linear_combination -e2 - W.a₃ * e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1687:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:1775:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1776:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1798:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1811:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1843:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1843:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1844:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1844:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1867:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1868:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1869:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:1738:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:1775:8: warning: Unused tactic linter: `exact (mul_eq_zero.mp this).resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1776:8: warning: Unused tactic linter: `exact this.resolve_left hr2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1798:12: warning: Unused tactic linter: `exact (mul_eq_zero.mp hvℓ).resolve_left h0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1811:10: warning: Unused tactic linter: `first
+| done
+| ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1843:36: warning: Unused tactic linter: `exact absurd h1 h1'` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1843:58: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1844:43: warning: Unused tactic linter: `exact absurd ‹ℓ' 1 = 0› h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1844:72: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1867:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1868:12: warning: Unused tactic linter: `linear_combination (-(p' 0 ^ 2) * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:1869:12: warning: Unused tactic linter: `linear_combination (p' 0 ^ 2 * p' 2) * hpx` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private.OM205h_fullBSD_Q.0.Q4aProof.nonsingular_of_line_on_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OM205h_fullBSD_Q.lean:1903:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+OM205h_fullBSD_Q.lean:1904:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:1913:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+OM205h_fullBSD_Q.lean:1914:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:1951:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:1991:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:1997:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:2003:45: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:2027:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:2037:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2039:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2037:6: warning: Unused tactic linter: `(simp only [wPoly, wGrad, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons];
+  rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2039:6: warning: Unused tactic linter: `simp [wPoly, wGrad]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2071:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2071:6: warning: Unused tactic linter: `(simp [dot3, cross3, negVec, WeierstrassCurve.Projective.addXYZ,
+    WeierstrassCurve.Projective.addY, WeierstrassCurve.Projective.negY, WeierstrassCurve.Projective.addX,
+    WeierstrassCurve.Projective.negAddY, WeierstrassCurve.Projective.addZ];
+  ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2113:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2113:36: warning: Unused tactic linter: `(simp [dot3, negVec]; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2140:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:2247:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2247:61: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2247:41: warning: Unused tactic linter: `simp [h0, h1, h2]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2247:61: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2307:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:2341:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2341:10: warning: Unused tactic linter: `linear_combination y 1 * h0 - y 0 * h1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2479:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2480:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:2479:8: warning: Unused tactic linter: `(erw [WeierstrassCurve.map_Δ]; exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2480:8: warning: Unused tactic linter: `(simp only [WeierstrassCurve.Projective.map, WeierstrassCurve.map_Δ];
+  exact (hg.map (IsLocalRing.residue R)).ne_zero)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:2492:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2512:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.piPow_eq_range`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:2517:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:2515:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.piPow_mem_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:2530:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2549:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.isOpen_coset_piPow`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing R] [CompactSpace R] [T2Space R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:2594:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2595:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2614:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.continuous_div_piPow`:
+  [IsDiscreteValuationRing R]
+  [Finite (IsLocalRing.ResidueField R)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:2642:48: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:2654:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:2664:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:2687:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:2690:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM205h_fullBSD_Q.lean:2636:19: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:2743:53: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:2753:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:2766:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:2708:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.exists_primitive_rep`:
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:2834:0: warning: Definition `_private.OM205h_fullBSD_Q.0.Q4aProof.projTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+OM205h_fullBSD_Q.lean:2838:0: warning: Definition `_private.OM205h_fullBSD_Q.0.Q4aProof.intTop` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+OM205h_fullBSD_Q.lean:2865:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.toPtR_eq_iff`:
+  [IsDomain R]
+  [IsDiscreteValuationRing R]
+  [TopologicalSpace R]
+  [IsTopologicalRing R]
+  [CompactSpace R]
+  [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)]
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain
+  R] [IsDiscreteValuationRing
+  R] [TopologicalSpace
+  R] [IsTopologicalRing
+  R] [CompactSpace
+  R] [T2Space
+  R] [Finite (IsLocalRing.ResidueField R)] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:2931:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2934:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2942:75: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:2968:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2969:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2977:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:2978:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3016:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3088:40: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM205h_fullBSD_Q.lean:3104:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3116:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM205h_fullBSD_Q.lean:3107:110: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:3114:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:3107:110: warning: Unused tactic linter: `exact hq` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:3114:16: warning: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:3147:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3148:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3135:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.continuous_shiftPts`:
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:3158:28: warning: This simp argument is unused:
+  f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shiftVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:3181:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3183:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM205h_fullBSD_Q.lean:3185:33: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM205h_fullBSD_Q.lean:3174:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.continuousAt_toPtK_of_formula`:
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:3202:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3203:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3212:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:3217:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:3244:0: warning: automatically included section variable(s) unused in theorem `_private.OM205h_fullBSD_Q.0.Q4aProof.toPtK_surjective`:
+  [TopologicalSpace K]
+  [IsTopologicalDivisionRing K]
+  [T2Space K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OM205h_fullBSD_Q.lean:3256:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3275:44: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:3286:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+OM205h_fullBSD_Q.lean:3314:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3342:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3353:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:3364:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3363:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3393:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3401:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:3495:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3498:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3522:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3541:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3543:22: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3584:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:3594:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:3606:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+OM205h_fullBSD_Q.lean:3687:12: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:3717:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3726:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3735:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3746:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3817:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:3843:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:3869:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:3869:17: warning: Unused tactic linter: `rw [mul_comm]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4046:23: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4046:23: warning: Unused tactic linter: `(change _ - _ • (0 : ℂ) = _; rw [smul_zero, sub_zero])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4061:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4272:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4272:6: warning: Unused tactic linter: `exact
+  IsUnit.of_mul_eq_one ((γ 0 0 : ℤ) : ZMod f.level) (by rw [mul_comm]; exact this)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4286:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4288:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4290:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4317:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4344:42: warning: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [γ', Complex.conj_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:4344:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private.OM205h_fullBSD_Q.0.FullBSDQ.FullBSDQ.S5Period.re_ratio_rat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OM205h_fullBSD_Q.lean:4506:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:4538:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4538:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4538:49: warning: Unused tactic linter: `(push_cast; field_simp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4538:75: warning: Unused tactic linter: `(push_cast; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4559:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:4605:30: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4605:56: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4605:30: warning: Unused tactic linter: `(push_cast; field_simp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4605:56: warning: Unused tactic linter: `(push_cast; field_simp; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4634:687: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4634:8434: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4634:9072: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:4621:32: warning: Variable name `inst` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _inst
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4634:14814: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4634:14823: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4634:14851: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4634:14753: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:4634:14814: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4634:14823: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4634:14851: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4637:3469: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:4637:6092: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4637:7996: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4637:13612: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:4644:53: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:4720:687: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4720:8434: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4720:9072: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:4648:3: warning: Variable name `hrank` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrank
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4653:15: warning: Variable name `hLf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4653:69: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4654:3: warning: Variable name `hord` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hord
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4655:3: warning: Variable name `hSha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4655:47: warning: Variable name `this` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _this
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4656:3: warning: Variable name `htors` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htors
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4657:3: warning: Variable name `hShaPos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hShaPos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4720:14814: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4720:14823: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4720:14851: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4720:14753: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:4720:14814: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4720:14823: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4720:14851: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4793:687: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4793:8434: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4793:9072: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:4723:3: warning: Variable name `hrank` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrank
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4728:15: warning: Variable name `hLf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4728:69: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4729:3: warning: Variable name `hord` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hord
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4730:3: warning: Variable name `hSha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4730:47: warning: Variable name `this` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _this
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4731:3: warning: Variable name `htors` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htors
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4732:3: warning: Variable name `hShaPos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hShaPos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4793:14814: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4793:14823: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4793:14851: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:4793:14753: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:4793:14814: warning: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4793:14823: warning: Unused tactic linter: `(simp only [hC0]; congr!)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4793:14851: warning: Unused tactic linter: `exact congrArg WeierstrassCurve.Δ (congrArg (· • _) (Subsingleton.elim _ _))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:4808:458: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4808:4316: error: unsolved goals
+case Q2a_lattice_omega
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+f0 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf01 : f0.eps = 1
+hf0a : ∀ (n : ℕ), f0.a n = ↑((LFunction E) n)
+hlink0 :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      L 1 = (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f0.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM :
+  ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f0.level
+hrelM :
+  ∀ (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f.level ∣ f0.level →
+      (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hMD :
+  (f0.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form
+hne : f0.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form) / (f0.a pM - (↑pM + 1))
+k0 : ℚ := ↑((LFunction E) pM) - (↑pM + 1)
+hv : 0 < (∑ i, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form).re) / ↑k0
+hk0 : k0 = ↑((LFunction E) pM) - (↑pM + 1)
+hck0 : f0.a pM - (↑pM + 1) = ↑k0
+hcast0 : ↑k0 = ↑↑k0
+hsum✝ : ∑ i, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form).re ≠ 0
+i0 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM
+hi0 : ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re ≠ 0
+δ' : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδ' : δ' ∈ CongruenceSubgroup.Gamma0 f0.level
+hconj :
+  (starRingEnd ℂ) ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form) =
+    (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form
+hsum :
+  ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form +
+        (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form) /
+      2 =
+    ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re
+hre :
+  ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re =
+    (((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form +
+          (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form) /
+        2).re
+⊢ ℝ
+
+case Q2a_lattice_int
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+f0 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf01 : f0.eps = 1
+hf0a : ∀ (n : ℕ), f0.a n = ↑((LFunction E) n)
+hlink0 :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      L 1 = (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f0.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM :
+  ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f0.level
+hrelM :
+  ∀ (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f.level ∣ f0.level →
+      (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hMD :
+  (f0.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form
+hne : f0.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form) / (f0.a pM - (↑pM + 1))
+k0 : ℚ := ↑((LFunction E) pM) - (↑pM + 1)
+hv : 0 < (∑ i, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form).re) / ↑k0
+hk0 : k0 = ↑((LFunction E) pM) - (↑pM + 1)
+hck0 : f0.a pM - (↑pM + 1) = ↑k0
+hcast0 : ↑k0 = ↑↑k0
+hsum✝ : ∑ i, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form).re ≠ 0
+i0 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM
+hi0 : ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re ≠ 0
+δ' : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδ' : δ' ∈ CongruenceSubgroup.Gamma0 f0.level
+hconj :
+  (starRingEnd ℂ) ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form) =
+    (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form
+hsum :
+  ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form +
+        (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form) /
+      2 =
+    ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re
+hre :
+  ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re =
+    (((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form +
+          (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form) /
+        2).re
+⊢ ∃ n, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re = ↑n * ?Q2a_lattice_omega
+
+case Q2a_lattice_cmp
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr : Module.finrank ℤ E.Point = 0
+hq0 : Module.finrank ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point) = 0
+hreg1 : Affine.Point.regulator E = 1
+f0 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+hf01 : f0.eps = 1
+hf0a : ∀ (n : ℕ), f0.a n = ↑((LFunction E) n)
+hlink0 :
+  ∀ (L : ℂ → ℂ),
+    OAI.NumberTheory.EllipticRank.IsLFunction E L →
+      L 1 = (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form
+hap : ∀ (p : Nat.Primes), |↑((LFunction E) ↑p)| < ↑↑p + 1
+pM : ℕ
+hpM : Nat.Prime pM
+hmodM : pM ≡ 1 [MOD f0.level]
+δM : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM → Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδM :
+  ∀ (i : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM), δM i ∈ CongruenceSubgroup.Gamma1 f0.level
+hrelM :
+  ∀ (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform),
+    f.level ∣ f0.level →
+      (f.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form =
+        ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f.form
+hMD :
+  (f0.a pM - (↑pM + 1)) * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form =
+    ∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form
+hne : f0.a pM - (↑pM + 1) ≠ 0
+hsym :
+  (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form =
+    (∑ i, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form) / (f0.a pM - (↑pM + 1))
+k0 : ℚ := ↑((LFunction E) pM) - (↑pM + 1)
+hv : 0 < (∑ i, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form).re) / ↑k0
+hk0 : k0 = ↑((LFunction E) pM) - (↑pM + 1)
+hck0 : f0.a pM - (↑pM + 1) = ↑k0
+hcast0 : ↑k0 = ↑↑k0
+hsum✝ : ∑ i, ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i)) ⇑f0.form).re ≠ 0
+i0 : OAI.NumberTheory.Transcendence.MixedTate.Modular.Weight.Index pM
+hi0 : ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re ≠ 0
+δ' : Matrix.SpecialLinearGroup (Fin 2) ℤ
+hδ' : δ' ∈ CongruenceSubgroup.Gamma0 f0.level
+hconj :
+  (starRingEnd ℂ) ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form) =
+    (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form
+hsum :
+  ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form +
+        (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form) /
+      2 =
+    ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re
+hre :
+  ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form).re =
+    (((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol (δM i0)) ⇑f0.form +
+          (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ') ⇑f0.form) /
+        2).re
+⊢ ∃ c, ?Q2a_lattice_omega = ↑c * period E
+OM205h_fullBSD_Q.lean:4808:5746: error: unsolved goals
+case Q2a_rank_pos_ratio_nofact
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+hr : ¬Module.finrank ℤ E.Point = 0
+hf : ↑(Module.finrank ℤ E.Point).factorial ≠ 0
+⊢ ∃ t, (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / (period E * Affine.Point.regulator E) = ↑t
+OM205h_fullBSD_Q.lean:4816:149: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4816:979: error: unsolved goals
+case Q2a_ppart_tors_numden
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+htpos : 0 < t
+p : ℕ
+hp : Nat.Prime p
+hdiv : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+this : Fact (Nat.Prime p)
+hS0 : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hc0 : ↑(toProjective E).tamagawaProduct ≠ 0
+hT0 : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+hS : p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+hT : p ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+⊢ ↑(padicValNat p t.num.natAbs) - ↑(padicValNat p t.den) =
+    ↑(padicValNat p (Nat.card ↥E.tateShafarevich)) + ↑(padicValNat p (toProjective E).tamagawaProduct) -
+      ↑2 * ↑(padicValNat p (Nat.card ↥(AddCommGroup.torsion E.Point)))
+OM205h_fullBSD_Q.lean:4816:1318: error: unsolved goals
+case Q2a_ppart_sha_num
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+htpos : 0 < t
+p : ℕ
+hp : Nat.Prime p
+hdiv : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+this : Fact (Nat.Prime p)
+hS0 : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hc0 : ↑(toProjective E).tamagawaProduct ≠ 0
+hT0 : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+hS : p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+hT : ¬p ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+hSh : p ∣ Nat.card ↥E.tateShafarevich
+hd : ¬p ∣ t.den
+⊢ ↑(padicValNat p t.num.natAbs) =
+    ↑(padicValNat p (Nat.card ↥E.tateShafarevich)) + ↑(padicValNat p (toProjective E).tamagawaProduct)
+
+case Q2a_den_off_tors_sha
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+htpos : 0 < t
+p : ℕ
+hp : Nat.Prime p
+hdiv : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+this : Fact (Nat.Prime p)
+hS0 : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hc0 : ↑(toProjective E).tamagawaProduct ≠ 0
+hT0 : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+hS : p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+hT : ¬p ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+hSh : p ∣ Nat.card ↥E.tateShafarevich
+⊢ ¬p ∣ t.den
+OM205h_fullBSD_Q.lean:4816:1671: error: unsolved goals
+case Q2a_ppart_tam_num
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+htpos : 0 < t
+p : ℕ
+hp : Nat.Prime p
+hdiv : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+this : Fact (Nat.Prime p)
+hS0 : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hc0 : ↑(toProjective E).tamagawaProduct ≠ 0
+hT0 : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+hS : p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+hT : ¬p ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+hSh : ¬p ∣ Nat.card ↥E.tateShafarevich
+hTm : p ∣ (toProjective E).tamagawaProduct
+hd : ¬p ∣ t.den
+⊢ ↑(padicValNat p t.num.natAbs) = ↑(padicValNat p (toProjective E).tamagawaProduct)
+
+case Q2a_den_off_tors_tam
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+htpos : 0 < t
+p : ℕ
+hp : Nat.Prime p
+hdiv : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+this : Fact (Nat.Prime p)
+hS0 : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hc0 : ↑(toProjective E).tamagawaProduct ≠ 0
+hT0 : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+hS : p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+hT : ¬p ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+hSh : ¬p ∣ Nat.card ↥E.tateShafarevich
+hTm : p ∣ (toProjective E).tamagawaProduct
+⊢ ¬p ∣ t.den
+OM205h_fullBSD_Q.lean:4816:5739: error: unsolved goals
+case Q2a_den_coprime_tors
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+htpos : 0 < t
+p : ℕ
+hp : Nat.Prime p
+hdiv : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+this : Fact (Nat.Prime p)
+hS0 : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hc0 : ↑(toProjective E).tamagawaProduct ≠ 0
+hT0 : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+hS : ¬p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+h1 : ¬p ∣ Nat.card ↥E.tateShafarevich
+h2 : ¬p ∣ (toProjective E).tamagawaProduct
+h3 : ¬p ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+hqden : ↑q.den ∣ ↑(Nat.card ↥(AddCommGroup.torsion E.Point) ^ 2)
+hqnum : q.num ∣ ↑(Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct)
+hpqd : ¬p ∣ q.den
+hpqn : ¬p ∣ q.num.natAbs
+hpt : p ∣ t.num.natAbs * t.den
+ℓ : ℕ
+hℓ : Nat.Prime ℓ
+hdvd : ℓ ∣ t.num.natAbs * t.den
+hnd : ¬ℓ ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+hnum : ℓ ∣ t.num.natAbs → ℓ ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct
+hd : ℓ ∣ t.den
+hnt : ¬ℓ ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+⊢ ¬ℓ ∣ t.den
+
+case Q2a_num_coprime_shac
+E : Affine ℚ
+inst : WeierstrassCurve.IsElliptic E
+pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)
+hfin : Module.Finite ℤ (E.Point ⧸ Submodule.torsion ℤ E.Point)
+L : ℂ → ℂ
+hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L
+hΩ : 0 < period E
+hReg : 0 < Affine.Point.regulator E
+hvpos : 0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial
+q : ℚ
+hqpos : 0 < q
+hq :
+  q =
+    ↑(Nat.card ↥E.tateShafarevich) * ↑(toProjective E).tamagawaProduct / ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2
+t : ℚ
+ht :
+  (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial =
+    ↑t * period E * Affine.Point.regulator E
+htpos : 0 < t
+p : ℕ
+hp : Nat.Prime p
+hdiv : p ∣ t.num.natAbs * t.den * q.num.natAbs * q.den
+this : Fact (Nat.Prime p)
+hS0 : ↑(Nat.card ↥E.tateShafarevich) ≠ 0
+hc0 : ↑(toProjective E).tamagawaProduct ≠ 0
+hT0 : ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ≠ 0
+hS : ¬p ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+h1 : ¬p ∣ Nat.card ↥E.tateShafarevich
+h2 : ¬p ∣ (toProjective E).tamagawaProduct
+h3 : ¬p ∣ Nat.card ↥(AddCommGroup.torsion E.Point)
+hqden : ↑q.den ∣ ↑(Nat.card ↥(AddCommGroup.torsion E.Point) ^ 2)
+hqnum : q.num ∣ ↑(Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct)
+hpqd : ¬p ∣ q.den
+hpqn : ¬p ∣ q.num.natAbs
+hpt : p ∣ t.num.natAbs * t.den
+ℓ : ℕ
+hℓ : Nat.Prime ℓ
+hdvd : ℓ ∣ t.num.natAbs * t.den
+hnd : ¬ℓ ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct * Nat.card ↥(AddCommGroup.torsion E.Point)
+hn : ℓ ∣ t.num.natAbs
+hns : ¬ℓ ∣ Nat.card ↥E.tateShafarevich * (toProjective E).tamagawaProduct
+⊢ ¬ℓ ∣ t.num.natAbs
+OM205h_fullBSD_Q.lean:4816:1233: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hT, Nat.cast_zero, mul_zero, sub_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:4816:1243: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hT, Nat.cast_zero, mul_zero, sub_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:4816:1942: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [padicValNat.eq_zero_of_not_dvd hTm, Nat.cast_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:4843:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:4839:32: warning: Variable name `hdiv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdiv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4860:3: warning: Variable name `hrank` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrank
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4865:69: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4866:3: warning: Variable name `hord` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hord
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4867:59: warning: Variable name `hSha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4868:3: warning: Variable name `this` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _this
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4884:25: warning: Variable name `pf_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:4910:49: warning: Variable name `pf_2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:5099:93: warning: Variable name `pf_3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:5913:568: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:1686: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:2117: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:2137: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:2240: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:2313: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:2563: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:2926: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:3097: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:3331: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:3979: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:4392: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:4454: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:4548: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:5913:568: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:1686: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:2117: warning: Unused tactic linter: `field_simp [htam]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:2137: warning: Unused tactic linter: `simp [htam]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:2240: warning: Unused tactic linter: `exact (fun i => CongruenceSubgroup.Gamma1_in_Gamma0 _ (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:2313: warning: Unused tactic linter: `(have h :=
+    ‹0 < (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re / ↑(Module.finrank ℤ E.Point).factorial›;
+  simp only [‹Module.finrank ℤ E.Point = 0›, iteratedDeriv_zero, Nat.factorial_zero, Nat.cast_one, div_one] at h;
+  rw [hL1] at h; exact h.ne')` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:2563: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:2926: warning: Unused tactic linter: `exact ‹0 < period E›` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:3097: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:3331: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:3979: warning: Unused tactic linter: `(simp [padicValRat, padicValInt, padicValNat.eq_zero_of_not_dvd h1,
+    padicValNat.eq_zero_of_not_dvd h2, padicValNat.eq_zero_of_not_dvd h3,
+    padicValNat.eq_zero_of_not_dvd h4])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:4392: warning: Unused tactic linter: `exact CongruenceSubgroup.Gamma1_in_Gamma0 _ (by assumption)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:4454: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5913:4548: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:5941:25: warning: Variable name `pf_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:5972:51: warning: Variable name `pf_2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:6167:95: warning: Variable name `pf_3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:7001:109: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:7001:109: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:7028:25: warning: Variable name `pf_1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:7054:49: warning: Variable name `pf_2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:7243:93: warning: Variable name `pf_3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf_3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OM205h_fullBSD_Q.lean:8057:109: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8057:109: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8530:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8529:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8642:140: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8642:250: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8642:434: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8688:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8690:12: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8692:12: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8733:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:8806:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:8844:853: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:2093: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:8844:5731: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:8354: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:10258: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:15874: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:21402: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:21540: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:21691: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:38559: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:8844:42197: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:44820: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:46724: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:52340: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:57868: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:58006: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:58157: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:74960: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:8844:78598: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:81221: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:83125: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:88741: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:94269: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:94407: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:94558: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:114504: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:115692: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:8844:119332: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:121955: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:123859: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:129475: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:135003: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:135141: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:135292: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:152162: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:8844:155802: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:158425: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:160329: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:165945: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:171473: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:171611: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:171762: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:188567: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+OM205h_fullBSD_Q.lean:8844:192207: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:194830: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:196734: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:202350: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OM205h_fullBSD_Q.lean:8844:207878: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:208016: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8844:208167: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8856:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+OM205h_fullBSD_Q.lean:8865:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8874:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8883:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8895:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OM205h_fullBSD_Q.lean:8666:16: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.conj_conj, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8666:35: warning: This simp argument is unused:
+  Complex.conj_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def, map_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:22782: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:23590: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:59248: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:60056: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:95649: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:96457: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:136383: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:137191: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:172853: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:173661: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:209258: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:210066: warning: This simp argument is unused:
+  UpperHalfPlane.coe_specialLinearGroup_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.div_re, Complex.div_im, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:226059: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:226121: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:226224: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:226336: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8844:226498: warning: This simp argument is unused:
+  hq0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr0, hreg] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8852:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im,
+    mul_zero, sub_zero] at hre
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8903:37: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, Complex.ofReal_one, Nat.cast_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8903:66: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, inv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8903:80: warning: This simp argument is unused:
+  inv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_one, Real.sqrt_one, mul_one, Complex.ofReal_one, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OM205h_fullBSD_Q.lean:8577:338: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8577:561: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8587:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8592:235: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8593:235: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8599:189: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8599:477: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8599:700: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8599:1144: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8599:1511: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8601:211: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8602:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8603:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8604:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8605:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8621:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8629:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8637:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8638:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8642:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8642:912: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8642:1023: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8642:1095: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:31300: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:67766: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:104167: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:111566: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:111620: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:112316: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:112329: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:112556: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:112569: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:113211: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:113476: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:113523: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:113789: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:113803: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:113878: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:114068: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:144903: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:181373: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:217778: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:225177: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:225231: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:225675: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:225688: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:226176: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:226288: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:226381: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:230469: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:231014: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:231027: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:234419: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:234964: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8844:234977: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8846:96: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8905:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OM205h_fullBSD_Q.lean:8577:280: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8577:296: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8577:503: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8577:519: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8592:177: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8592:193: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8593:177: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8593:193: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8599:91: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8599:131: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8599:147: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8599:457: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8599:680: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8599:1124: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8599:1491: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8601:113: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8601:153: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8601:169: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OM205h_fullBSD_Q.lean:8577:338: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8577:561: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8587:64: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8592:235: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8593:235: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8599:95: warning: Unused tactic linter: `(try simp only [Function.comp_def])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8599:189: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8599:477: warning: Unused tactic linter: `first
+| exact Subsingleton.elim _ _
+| skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8599:700: warning: Unused tactic linter: `first
+| exact Subsingleton.elim _ _
+| skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8599:1144: warning: Unused tactic linter: `first
+| exact Subsingleton.elim _ _
+| skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8599:1511: warning: Unused tactic linter: `first
+| exact Subsingleton.elim _ _
+| skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8601:117: warning: Unused tactic linter: `(try simp only [Function.comp_def])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8601:211: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8602:22: warning: Unused tactic linter: `exact Q4aProof.wPoly_map_eq_zero _ (IsLocalRing.residue _) w hwK` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8603:22: warning: Unused tactic linter: `(convert Q4aProof.wPoly_map_eq_zero _ (IsLocalRing.residue _) w hwK using 3 <;>
+    first
+    | exact Subsingleton.elim _ _
+    | rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8604:22: warning: Unused tactic linter: `(rw [Q4aProof.wPoly_map, hwK, map_zero])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8605:22: warning: Unused tactic linter: `(rw [Q4aProof.wPoly_map];
+  convert congrArg (IsLocalRing.residue _) hwK using 2 <;>
+    first
+    | exact Subsingleton.elim _ _
+    | simp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8621:64: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8629:64: warning: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8637:16: warning: Unused tactic linter: `(simp only [hm]; rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8638:16: warning: Unused tactic linter: `(rw [hm]; simp [WeierstrassCurve.Projective.Point.point])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8642:95: warning: Unused tactic linter: `exact ⟨fun h => h, fun h => h⟩` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8642:912: warning: Unused tactic linter: `(convert Valued.isOpen_integer (IsDedekindDomain.HeightOneSpectrum.adicCompletion ℚ v) using 1;
+  ext x; simp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8642:1023: warning: Unused tactic linter: `refine ?Q4a_Zp_open` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8642:1095: warning: Unused tactic linter: `refine ?Q4a_Zp_inducing` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:28733: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:31300: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:65199: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:67766: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:101600: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:104167: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:111566: warning: Unused tactic linter: `(rw [div_mul_eq_mul_div, eq_div_iff hn0]; linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:111620: warning: Unused tactic linter: `(rw [div_mul_eq_mul_div, eq_div_iff hn0]; nlinarith [hm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:112316: warning: Unused tactic linter: `rw [hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:112329: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:112556: warning: Unused tactic linter: `rw [hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:112569: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:113211: warning: Unused tactic linter: `(simp [padicValRat, padicValInt, padicValNat.eq_zero_of_not_dvd h1,
+    padicValNat.eq_zero_of_not_dvd h2, padicValNat.eq_zero_of_not_dvd h3,
+    padicValNat.eq_zero_of_not_dvd h4])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:113476: warning: Unused tactic linter: `exact (by positivity : (0 : ℝ) < period E).ne'` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:113523: warning: Unused tactic linter: `assumption` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:113789: warning: Unused tactic linter: `exact hRpos` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:113803: warning: Unused tactic linter: `exact
+  lt_of_lt_of_eq hRpos
+    (by
+      first
+      | rfl
+      | simp only [hRdef, hqdef])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:113878: warning: Unused tactic linter: `exact
+  bsd_value_core E L hLf (by assumption) (by assumption) (by assumption)
+    (by
+      first
+      | assumption
+      | exact hRpos
+      |
+        exact
+          lt_of_lt_of_eq hRpos
+            (by
+              first
+              | rfl
+              | simp only [hRdef, hqdef]))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:114068: warning: Unused tactic linter: `(simp only [hqdef];
+  exact
+    bsd_value_core E L hLf (by assumption) (by assumption) (by assumption)
+      (by
+        first
+        | assumption
+        | exact hRpos
+        |
+          exact
+            lt_of_lt_of_eq hRpos
+              (by
+                first
+                | rfl
+                | simp only [hRdef, hqdef])))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:142334: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:144903: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:178804: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:181373: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:215209: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:217778: warning: Unused tactic linter: `infer_instance` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:225177: warning: Unused tactic linter: `(rw [div_mul_eq_mul_div, eq_div_iff hn0]; linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:225231: warning: Unused tactic linter: `(rw [div_mul_eq_mul_div, eq_div_iff hn0]; nlinarith [hm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:225675: warning: Unused tactic linter: `rw [hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:225688: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:226077: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:226139: warning: Unused tactic linter: `exact hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:226242: warning: Unused tactic linter: `exact_mod_cast hW.resolve_right (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:226381: warning: Unused tactic linter: `first
+| exact hA
+| exact_mod_cast hA
+| exact absurd hA (ne_of_gt (by assumption))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:226516: warning: Unused tactic linter: `exact_mod_cast hW` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:230392: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:230469: warning: Unused tactic linter: `(rw [mul_assoc, div_mul_eq_mul_div, eq_div_iff hn0]; nlinarith [hm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:231014: warning: Unused tactic linter: `rw [hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:231027: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:234342: warning: Unused tactic linter: `linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:234419: warning: Unused tactic linter: `(rw [mul_assoc, div_mul_eq_mul_div, eq_div_iff hn0]; nlinarith [hm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:234964: warning: Unused tactic linter: `rw [hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8844:234977: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8846:96: warning: Unused tactic linter: `simp only [hqdef, hRdef]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OM205h_fullBSD_Q.lean:8905:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private.OM205h_fullBSD_Q.0.Q4aProof.add_eq_smul_of_not_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.OM205h_fullBSD_Q.0.Q4aProof.exists_isUnit_of_nonsingular_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.OM205h_fullBSD_Q.0.FullBSDQ.fullBSD_Q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+WALL 378 s
+EXIT 1

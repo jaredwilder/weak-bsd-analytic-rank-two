@@ -1,0 +1,16 @@
+LC18b_fullBSD_Q.lean:6020:3483: error: unsolved goals
+case Q2a_two_parameters_differing_by_a_rational_multiple_of_a_symbol_give_the_same_point_of_the_curve
+⊢ ∃ c,
+    c ≠ 0 ∧
+      ∃ δ ∈ CongruenceSubgroup.Gamma0 f.level,
+        ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form).re ≠ 0 ∧
+          ∃ z ∉ Mc.lattice,
+            z + ↑c * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form ∉ Mc.lattice ∧
+              Mc.weierstrassP (z + ↑c * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form) =
+                  Mc.weierstrassP z ∧
+                Mc.derivWeierstrassP (z + ↑c * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form) =
+                  Mc.derivWeierstrassP z
+LC18b_fullBSD_Q.lean:6020:2877: error: unsolved goals
+--- signatures (first goal line per case)
+Q2a_two_parameters_differing_by_a_rational_multiple_of_a_symbol_give_the_same_point_of_the_curve: ⊢ ∃ c,
+--- errors in file: 7 unsolved goals, 7 error lines total

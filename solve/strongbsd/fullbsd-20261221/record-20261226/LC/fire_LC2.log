@@ -1,0 +1,24 @@
+PAREN GATE OK LC2a_fullBSD_Q.lean
+HOLE LINT OK LC2a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC2b_fullBSD_Q.lean
+HOLE LINT OK LC2b_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC2a_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_S_ratio_on_torus_cubic case Q2a_anchor_S_zero case inl case inr case neg 
+LC2a_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC2a_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC2a_fullBSD_Q.lean:4635:100)
+  holes: Q2a_S_ratio_on_torus_cubic Q2a_anchor_S_zero
+== LC2b_fullBSD_Q errors=7 EXIT 1 holes: case inl case inr case neg 
+LC2b_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC2b_fullBSD_Q.log: 7 errors, 0 named holes
+  ERROR LC2b_fullBSD_Q.lean:4818:5284: Unknown identifier `hSr`
+    LC2b_fullBSD_Q.lean:4818:5273: error: Tactic `rcases` failed: `x✝ : ?m.745` is not an inductive datatype
+    LC2b_fullBSD_Q.lean:5223:4: warning: Try this: 
+  ERROR LC2b_fullBSD_Q.lean:4818:5273: Tactic `rcases` failed: `x✝ : ?m.745` is not an inductive datatype
+    LC2b_fullBSD_Q.lean:5223:4: warning: Try this: 
+      haveI̵
+  holes: 
+KERNEL: LC2b_fullBSD_Q.lean:4818:5284: error(lean.unknownIdentifier): Unknown identifier `hSr`

@@ -1,0 +1,6 @@
+REFUSED: NEW TOOL WITH NO HOME - the pre-push orphan guard would refuse it and block every session's push.
+Account for each one in this same commit (pick one per file):
+  1. add its row to oracle/TOOLS.md and include oracle/TOOLS.md in this commit:
+       | `oracle/evidence/solve-strongbsd-20261221/LC/lc_walls.py` | lc_walls.py - what the /solve judge will demand of the NEXT reply, read from its own state file (read-only). | `python oracle/evidence/solve-strongbsd-20261221/LC/lc_walls.py --selftest` |
+  2. or wire it: import it / name it from the door, lane, script or test that runs it
+  3. or allowlist it with a reason in oracle/scripts/orphan-allowlist.d/<topic>.json

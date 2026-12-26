@@ -1,0 +1,11 @@
+LCProbe_probe_treal.lean:62:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LCProbe_probe_treal.lean:66:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+LCProbe_probe_treal.lean:163:65: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'_private.LCProbe_probe_treal.0.FullBSDQ.LC.torus_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

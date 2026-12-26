@@ -1,0 +1,27 @@
+MM_SERVICE_ERROR rsion E.Point)) ^ 2 ≠ 0
+hD : ↑(Module.finrank ℤ E.Point).factorial * (period E * Affine.Point.regulator E) ≠ 0
+hTamQ : ↑(toProjective E).tamagawaProduct ≠ 0
+hTam : ↑(toProjective E).tamagawaProduct ≠ 0
+hD2 :
+  ↑(Module.finrank ℤ E.Point).factorial * (period E * Affine.Point.regulator E) * ↑(toProjective E).tamagawaProduct ≠ 0
+⊢ ↑(Nat.card ↥E.tateShafarevich) =
+    (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2 /
+      (↑(Module.finrank ℤ E.Point).factorial * (period E * Affine.Point.regulator E) *
+        ↑(toProjective E).tamagawaProduct)
+
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\__main__.py", line 139, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\__main__.py", line 103, in main
+    return client.main(rest)
+           ~~~~~~~~~~~^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\client.py", line 377, in main
+    run(paths, "--final" in a or "--final-all" in a, family=fam, emit=emit, no_lift="--no-lift" in a)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\client.py", line 258, in run
+    raise RuntimeError("mindmeld: the relay closed without a reply (host down?) - rerun; a fresh relay starts itself")
+RuntimeError: mindmeld: the relay closed without a reply (host down?) - rerun; a fresh relay starts itself

@@ -1,0 +1,23 @@
+{
+ "tag": "LC34c (step 28; fire with: bash LC/lc_fire.sh --priv LC34c_fullBSD_Q.lean): positive rank with the regulator PROVED to be Gram determinant over index squared under the formula.",
+ "edits": [
+  {
+   "from": "    rcases Nat.eq_zero_or_pos (Module.finrank ℤ (Affine.Point E)) with h0 | hpos\n    · have htop",
+   "to": "/-- LC5 (615217b5, 12-24; probe LC/probe_psi.lean",
+   "keep_to": true,
+   "new": "    exact LC_leading_term_formula E L hLf\n\n"
+  },
+  {
+   "old": "            field_simp [hnC']\n        exact hval",
+   "new": "            field_simp [hnC']\n          refine ⟨(Nat.card ↥(Affine.tateShafarevich E) : ℚ) * (Projective.tamagawaProduct (toProjective E) : ℚ) / (Nat.card ↥(AddCommGroup.torsion (Affine.Point E)) : ℚ) ^ (2 : ℕ), ?_⟩\n          have hLCd : deriv L 1 = meromorphicTrailingCoeffAt L (1 : ℂ) := by\n            rw [htr1, iteratedDeriv_one, Nat.factorial_one, Nat.cast_one, div_one]\n          refine Complex.ext ?_ (by rw [hLCd, hcim]; first | (simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im, mul_zero, zero_mul, sub_zero, add_zero]; done) | simp [Complex.mul_im])\n          simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im, mul_zero, zero_mul, sub_zero, add_zero]\n          have hLCf := LC_leading_term_formula E L hLf\n          rw [hr1, iteratedDeriv_one, Nat.factorial_one, Nat.cast_one, div_one] at hLCf\n          exact hLCf\n        exact hval"
+  },
+  {
+   "old": "Affine.Point.regulator E\n      done",
+   "new": "Affine.Point.regulator E\n      rw [hre]\n      exact ⟨(Nat.card ↥(Affine.tateShafarevich E) : ℚ) * (Projective.tamagawaProduct (toProjective E) : ℚ) / (Nat.card ↥(AddCommGroup.torsion (Affine.Point E)) : ℚ) ^ (2 : ℕ), LC_leading_term_formula E L hLf⟩"
+  },
+  {
+   "old": "theorem proved_Q2a_shared_lead (E : Affine ℚ)",
+   "new": "/-- LC33 (615217b5, step 27): THE LEADING TERM FORMULA, stated once. Both theorems below are proved from it. -/\ntheorem LC_leading_term_formula (E : Affine ℚ) [inst : WeierstrassCurve.IsElliptic E]\n    [pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)]\n    [pf1 : Module.Finite ℤ (Affine.Point E ⧸ Submodule.torsion ℤ (Affine.Point E))]\n    (L : ℂ → ℂ) (hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L) :\n    Complex.re (iteratedDeriv (Module.finrank ℤ (Affine.Point E)) L (1 : ℂ)) /\n        (↑(Nat.factorial (Module.finrank ℤ (Affine.Point E))) : ℝ) =\n      (((Nat.card ↥(Affine.tateShafarevich E) : ℚ) * (Projective.tamagawaProduct (toProjective E) : ℚ) / (Nat.card ↥(AddCommGroup.torsion (Affine.Point E)) : ℚ) ^ (2 : ℕ) : ℚ) : ℝ) * period E * Affine.Point.regulator E := by\n  rcases Nat.eq_zero_or_pos (Module.finrank ℤ (Affine.Point E)) with h0 | hpos\n  · rw [h0, iteratedDeriv_zero, Nat.factorial_zero, Nat.cast_one, div_one]\n    obtain ⟨f, hf1, hfa, hLS⟩ := FullBSDQ.Formalizer.PeriodLink.period_link_of_curve (E : WeierstrassCurve ℚ)\n    rw [hLS L hLf]\n    obtain ⟨u, hu0, hu⟩ := S5_period_eq E\n    rw [hu]\n    refine ?LC_rank_zero_real_modular_symbol_is_arithmetic_number_times_rational_times_period_integral_times_regulator\n  · have hPind : ∀ v : Fin (Module.finrank ℤ (Affine.Point E ⧸ Submodule.torsion ℤ (Affine.Point E))) → ℤ,\n        IsOfFinAddOrder (∑ i, v i • (Quotient.out ∘ Module.finBasis ℤ (Affine.Point E ⧸ Submodule.torsion ℤ (Affine.Point E))) i) → v = 0 := by\n      intro v hv\n      obtain ⟨n, hn, hn'⟩ := (isOfFinAddOrder_iff_nsmul_eq_zero).mp hv\n      have hmem : (∑ i, v i • (Quotient.out ∘ Module.finBasis ℤ (Affine.Point E ⧸ Submodule.torsion ℤ (Affine.Point E))) i) ∈ Submodule.torsion ℤ (Affine.Point E) :=\n        (Submodule.mem_torsion_iff _).mpr ⟨⟨(n : ℤ), mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast hn.ne')⟩, by\n          rw [Submonoid.smul_def]\n          show ((n : ℤ)) • _ = 0\n          rw [natCast_zsmul]; exact hn'⟩\n      have h0 := (Submodule.Quotient.mk_eq_zero _).mpr hmem\n      rw [← Submodule.mkQ_apply, map_sum] at h0\n      simp only [map_zsmul, Function.comp_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_out] at h0\n      exact funext fun i => Fintype.linearIndependent_iff.mp (Module.finBasis ℤ _).linearIndependent v h0 i\n    obtain ⟨n, hn, hG⟩ := FullBSDTower.gram_index_sq_any_rank E rfl _ hPind\n    have hregG : Affine.Point.regulator E = (Affine.Point.neronTateMatrix (Quotient.out ∘ Module.finBasis ℤ (Affine.Point E ⧸ Submodule.torsion ℤ (Affine.Point E)))).det / (n : ℝ) ^ 2 := by\n      rw [hG]; field_simp\n    rw [hregG]\n    refine ?LC_positive_rank_normalized_derivative_is_arithmetic_number_times_period_times_gram_determinant_over_index_squared\n\ntheorem proved_Q2a_shared_lead (E : Affine ℚ)"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+== OM204a_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_newform_lattice case Q2a_ppart_sha_nat case Q2a_ppart_tam_nat case Q2a_ppart_tors_nat case Q2a_rank_pos_ratio 
+OM204a_fullBSD_Q.lean:4808:4316: error: unsolved goals
+logs/OM204a_fullBSD_Q.log: 6 errors, 5 named holes
+  ERROR OM204a_fullBSD_Q.lean:4816:5440: invalid 'by' tactic, expected type has not been provided
+    OM204a_fullBSD_Q.lean:4816:1185: warning: This simp argument is unused:
+      zero_add
+  holes: Q2a_newform_lattice Q2a_ppart_sha_nat Q2a_ppart_tam_nat Q2a_ppart_tors_nat Q2a_rank_pos_ratio
+KERNEL: OM204a_fullBSD_Q.lean:4816:5440: error: invalid 'by' tactic, expected type has not been provided
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first

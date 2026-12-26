@@ -1,0 +1,17 @@
+WALL 197 s
+== LC22c_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_x_coordinate_of_the_primitive_is_unchanged_by_the_loop_gamma1 case inl case inr case neg 
+=== LC22c  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6314:2877 
+=== HEAD LC22c
+LC22c_fullBSD_Q.lean:6314:2877: error: unsolved goals
+case Q2a_x_coordinate_of_the_primitive_is_unchanged_by_the_loop_gamma1
+⊢ ∃ m,
+    m ≠ 0 ∧
+      ∀ (t : UpperHalfPlane),
+        Mc.weierstrassP (↑m * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) (γ1 • t)) =
+          Mc.weierstrassP (↑m * OAI.NumberTheory.Transcendence.MixedTate.Modular.ePrimitive (⇑f.form) t)
+LC22c_fullBSD_Q.lean:6719:4: warning: Try this: 
+  haveI̵
+
+--- signatures (first goal line per named case)
+Q2a_x_coordinate_of_the_primitive_is_unchanged_by_the_loop_gamma1: ⊢ ∃ m,
+--- errors in file: 6 unsolved goals, 6 error lines total

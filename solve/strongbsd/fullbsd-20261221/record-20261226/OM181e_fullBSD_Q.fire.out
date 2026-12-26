@@ -1,0 +1,8 @@
+PAREN GATE OK OM181e_fullBSD_Q.lean
+HOLE LINT OK VERDICT REDUCED  OM181e_fullBSD_Q against OM181b_fullBSD_Q: obligations 3 -> 3
+  gone  Q5_L1_over_Omega_rational              in one_Q5_loop_real_period_rational_n ⊢ ∃ q, q ≠ 0 ∧ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑
+  new   Q5_L1_over_Omega_rational              in one_Q5_loop_real_period_rational_n ⊢ ∃ q, q ≠ 0 ∧ (L 1).re = ↑q * (2 * ∫ (x : ℝ), (map E (NumberField.InfinitePlace.embedding
+fullBSD_Q.lean:5749:168)
+  holes: Q2a_bsd_posrank_value Q2a_symbolS_value
+KERNEL: OM181e_fullBSD_Q.lean:5749:168: error: unsolved goals
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

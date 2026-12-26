@@ -1,0 +1,30 @@
+PAREN GATE OK LC23b_fullBSD_Q.lean
+HOLE LINT OK LC23b_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC23a_fullBSD_Q.lean
+HOLE LINT OK LC23a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC23c_fullBSD_Q.lean
+HOLE LINT OK LC23c_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC23b_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_every_automorphism_of_C_scales_the_period_integral_of_the_curve_like_the_real_periods_of_the_newform case inl case inr case neg 
+LC23b_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC23b_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC23b_fullBSD_Q.lean:4635:100)
+  holes: Q2a_every_automorphism_of_C_scales_the_period_integral_of_the_curve_like_the_real_periods_of_the_newform
+== LC23a_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_every_automorphism_of_C_scales_the_real_period_of_the_curve_like_the_real_periods_of_the_newform case inl case inr case neg 
+LC23a_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC23a_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC23a_fullBSD_Q.lean:4635:100)
+  holes: Q2a_every_automorphism_of_C_scales_the_real_period_of_the_curve_like_the_real_periods_of_the_newform
+== LC23c_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_real_symbol_over_the_period_integral_is_fixed_by_every_automorphism_of_the_complex_numbers case inl case inr case neg 
+LC23c_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC23c_fullBSD_Q.log: 6 errors, 1 named holes
+  only unsolved goals (first: LC23c_fullBSD_Q.lean:4635:100)
+  holes: Q2a_real_symbol_over_the_period_integral_is_fixed_by_every_automorphism_of_the_complex_numbers
+KERNEL: LC23c_fullBSD_Q.lean:4635:100: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

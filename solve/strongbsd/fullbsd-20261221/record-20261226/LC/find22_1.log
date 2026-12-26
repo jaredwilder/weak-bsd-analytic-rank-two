@@ -1,0 +1,43 @@
+HITS 0
+OAI/AlgebraicGeometry/ZilberPink/FlagGeneration/CurveDetection/CollisionLimitEpimorphism.lean:44:def InverseLeadingTerm (G : Geometry B) (j : Pass J B.D) (d : J.A) : Prop :=
+OAI/AlgebraicGeometry/ZilberPink/FlagGeneration/CurveDetection/CollisionLimitEpimorphism.lean:71:lemma InverseLeadingTerm.intro_eval {j : Pass J B.D} {d} (hd : InverseLeadingTerm G j d) (x) :
+OAI/CategoryTheory/BigradedDG/BarFiltration.lean:628:lemma leadingTerm_cycle {n} (x : W.bar) (h : x ∈ filtration W (n+1)) (g : W.bar.d x = 0) :
+OAI/CategoryTheory/BigradedDG/SquareZero/HomologyQuotient.lean:394:lemma leadingTerm_choice {v w : Weight} (one : (v+w).1 = 1) :
+OAI/CategoryTheory/BigradedDG/SquareZero/MarkingTransport.lean:288:structure LeadingTerm (P : WeightFiltration V) (n : ℕ) (x : V) (y : P.gr) : Prop where
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:51:def leadingTerm (n : ℕ) (x : V) (h : x ∈ P.F n) : P.gr := P.lead n ⟨x, h⟩
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:53:lemma leadingTerm_congr {m n : ℕ} (e : m = n) {x y : V} (h : x = y)
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:57:lemma leadingTerm_zero {n : ℕ} {x : V} (hx : x ∈ P.F n) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:99:lemma grDesc_leadingTerm (n x hx) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:124:lemma grTo_leadingTerm (n x hx) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:164:lemma grPair_leadingTerm (m n x y hx hy) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:183:lemma gr_leadingTerm (n x hx) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:206:lemma gradedOperator_leadingTerm (n x hx) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:212:lemma leadingTerm_weight_aux (n x hx) (w : Weight) (hw : x ∈ P.weightSpace w) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:239:lemma leadingTerm_weight (n x hx) (w : Weight) (hw : x ∈ P.weightSpace w) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:303:lemma leadingTerm_smul_congr {m n : ℕ} (e : m = n) {x y} {c : ℂ}
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:309:lemma leadingTerm_in_G {n d x} (hx : x ∈ P.F n) (dx : x ∈ X.G d) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:348:theorem grMul_leadingTerm (m n x y hx hy) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:380:def leadingTermPlain (V : Cochain) : V ⟶ (plain V).gr :=
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:385:theorem leadingTermPlain_apply (V : Cochain) (x : V) :
+OAI/CategoryTheory/FilteredDG/AssociatedGraded.lean:402:lemma leadingTermPlain_filteredMap (V : Cochain) (u : Weight) :
+OAI/CategoryTheory/FilteredDG/GradedCategory.lean:31:lemma comp_leadingTerm (a b d : A.Obj) (m n : ℕ) (x y hx hy) :
+OAI/CategoryTheory/FilteredDG/GradedCells.lean:209:lemma appendGenerator_leadingTerm {a b} (i : C.I) (u v y z)
+OAI/CategoryTheory/FilteredDG/GradedCells.lean:278:lemma leadingTerm (b n x hx) :
+OAI/CategoryTheory/FilteredDG/GradedCells.lean:329:lemma mem_leadingTerm {a b n w} (h : C.GeneratedStage a b n w) :
+OAI/CategoryTheory/FilteredDG/GradedTensor.lean:141:lemma fiber_leadingTerm (a b : A.Obj × B.Obj) (m n x y hx hy) :
+OAI/CategoryTheory/FilteredDG/GradedTensor.lean:290:lemma grTotal_μ_leadingTerm (i j : A.Obj × B.Obj) (m n x y hx hy) :
+OAI/CategoryTheory/FilteredDG/GradedTensorProjection.lean:52:lemma atOrder_leadingTerm (m x hx) :
+OAI/Geometry/ExoticSphere/CrossingBounds/CyclicProduct.lean:257:theorem leadingTermCriterion (O : OrdinaryTheory) (T : DenseEmbedding G O) (t : CrossingCircuit M m)
+OAI/Geometry/ExoticSphere/CrossingBounds/LeadingAction.lean:168:def LeadingTermCriterion (O : OrdinaryTheory) (T : DenseEmbedding G O) (t : CrossingCircuit M m) :
+OAI/Geometry/ExoticSphere/Sweep/LeadingTerm.lean:260:lemma leadingTermCriterion_crossingCircuit (H : CategoryTheory.BigradedDG.Morita.PerfectHulls)
+OAI/Geometry/ExoticSphere/Width/PhaseLift.lean:405:private theorem actsBijectively_leadingTerm (l : S.PhaseDecomposition)
+OAI/Geometry/ExoticSphere/Width/PhaseLift.lean:429:theorem leadingTerm_bijective (l : S.PhaseDecomposition)
+OAI/NumberTheory/Ostmann/QuadraticSieveDualCorrelationsParts.lean:35:noncomputable def dualCorrelationLeadingTerm (W : 𝓢(ℝ, ℂ)) (M : ℝ) (Δ K q : ℕ) : ℂ :=
+OAI/NumberTheory/Ostmann/QuadraticSieveDualCorrelationsParts.lean:69:theorem dualCorrelationLeadingTerm_eq (W : 𝓢(ℝ, ℂ)) (hc : HasCompactSupport W)
+OAI/NumberTheory/Transcendence/PeriodBounds/ThetaGates/LeadingTerms.lean:43:def columnLeadingTerms (v : Plane ℝ) (j : Bool) : FaceTerms where
+OAI/RingTheory/AnisotropicPresentation.lean:43:def AnisotropicLeadingTerms (P : ι → k[X]) : Prop :=
+OAI/RingTheory/AnisotropicPresentation.lean:93:theorem AnisotropicLeadingTerms.natDegree_eq_zero {P : ι → k[X]}
+OAI/Topology/HahnSeries/Pivots.lean:29:def HasLeadingTerm (f : LaurentSeries k) (j : ℤ) : Prop :=
+OAI/Topology/HahnSeries/Pivots.lean:301:lemma isCompact_leadingTerm [Finite k] (j : ℤ) :
+OAI/Topology/HahnSeries/Pivots.lean:307:lemma isClosed_leadingTerm (j : ℤ) :
+BOX_HITS 41

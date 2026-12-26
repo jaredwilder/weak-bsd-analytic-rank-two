@@ -1,0 +1,7 @@
+{
+  "tag": "LC23a: SCALING FORM on the lattice period. Every ring automorphism g of C scales all real Gamma0 periods of the newform by one factor l (in-file re_gal_scale); the one goal left says g scales the curve's smallest real period aR by the same l",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hScale : ∀ (g : ℂ ≃+* ℂ) (l : ℂ), (∀ x ∈ {G0}, g ((({SYM} x f).re : ℝ) : ℂ) = l * ((({SYM} x f).re : ℝ) : ℂ)) → g (aR : ℂ) = l * (aR : ℂ) := ?Q2a_every_automorphism_of_C_scales_the_real_period_of_the_curve_like_the_real_periods_of_the_newform; have hG : ∀ g : ℂ ≃+* ℂ, g ((({SYM} γ1 f).re : ℝ) : ℂ) * (aR : ℂ) = ((({SYM} γ1 f).re : ℝ) : ℂ) * g (aR : ℂ) := (fun g => by obtain ⟨l, hl⟩ := FullBSDQ.S5Period.re_gal_scale f _ hfa hf1 g; rw [hl γ1 hγ1, hScale g l hl]; ring); have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨q, hq⟩ := FullBSDQ.LC_re_rat_of_galois_fixed _ aR haR.ne' hG; rw [Complex.ofReal_re] at hq; exact ⟨q, hq⟩); "}
+  ]
+}

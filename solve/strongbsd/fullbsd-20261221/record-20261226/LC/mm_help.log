@@ -1,0 +1,24 @@
+python -m oracle.mindmeld <command>   (standalone: python -m mindmeld <command> once the folder is installed)
+
+fire CAND.lean [CAND2.lean ...] [--final] [--variants V] [--family F]
+                   judge one or K candidate versions of the next step on the warm kernel; MM_STEP lines first
+                   (goal after your edited lines + their errors), MM_FINAL / MM_PICK / LEAN_RESULT with --final
+evict FAM [FAM ...]   close finished proof families' warm documents (frees ~1.5 GB each)
+status             is the relay up, which host version answers
+deploy             copy the host files + the launcher generated from your config onto the Lean machine
+relay              run the writer-side relay in the foreground (fire starts it automatically)
+gauge ID8 [ID8 ...]   kernel-judged attempts per hour of a Claude Code session's real writer<->kernel loop
+selftest           offline checks of every part (no Lean machine needed)
+certify FILE.lean ...   prove the fast path's verdict equals the kernel's verdict on the file as written
+                   (IDENTICAL / EXPLAINED with a probe / DIFFERENT)
+
+mm_fire.py - the /solve fire path through the warm kernel. Drop-in for `bash fire.sh FILE.lean`:
+
+  python oracle/evidence/kbk-mindmeld-process/mm_fire.py FILE.lean [--final]
+
+1. auto-lifts the block the writer is editing to the last declaration (mm_lift.auto, against this file's last shot)
+2. sends it through the one warm ssh session (mm_relay; started here if it is not running)
+3. prints the STEP line first (goal after the edited lines + that region's errors, ~2 s), then - with --final -
+   the full verdict and a LEAN_RESULT line in the old fire.sh form. Error lines are given in YOUR file's numbering.
+The proof stays open in a warm lean --server on the Lean machine named in config (host/mm_serve.py).
+

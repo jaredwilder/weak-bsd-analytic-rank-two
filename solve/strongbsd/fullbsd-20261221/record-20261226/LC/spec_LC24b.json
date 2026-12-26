@@ -1,0 +1,7 @@
+{
+  "tag": "LC24b: INTEGER RELATION. The one goal left: the real symbol of gamma1 and the curve's smallest real period satisfy one nontrivial integer linear relation m * Re symbol = n * aR (LC_re_rat_of_int_relation)",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hRel : ∃ m n : ℤ, (m ≠ 0 ∨ n ≠ 0) ∧ (m : ℝ) * ({SYM} γ1 f).re = (n : ℝ) * aR := ?Q2a_the_real_symbol_and_the_real_period_satisfy_an_integer_linear_relation; have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨m, n, hmn, hrel⟩ := hRel; exact FullBSDQ.LC_re_rat_of_int_relation _ aR haR.ne' m n hmn hrel); "}
+  ]
+}

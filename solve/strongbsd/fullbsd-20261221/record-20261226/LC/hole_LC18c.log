@@ -1,0 +1,16 @@
+LC18c_fullBSD_Q.lean:6021:3483: error: unsolved goals
+case Q2a_x_coordinate_of_the_modular_parametrization_is_invariant_under_a_loop_near_the_cusp
+⊢ ∃ c,
+    c ≠ 0 ∧
+      ∃ δ ∈ CongruenceSubgroup.Gamma0 f.level,
+        ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form).re ≠ 0 ∧
+          ∃ F,
+            Filter.Tendsto F UpperHalfPlane.atImInfty (nhds 0) ∧
+              (∀ (t : UpperHalfPlane),
+                  F (δ • t) = F t + (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol δ) ⇑f.form) ∧
+                ∃ᶠ (t : UpperHalfPlane) in UpperHalfPlane.atImInfty,
+                  F t ≠ 0 ∧ Mc.weierstrassP (↑c * F (δ • t)) = Mc.weierstrassP (↑c * F t)
+LC18c_fullBSD_Q.lean:6021:2877: error: unsolved goals
+--- signatures (first goal line per case)
+Q2a_x_coordinate_of_the_modular_parametrization_is_invariant_under_a_loop_near_the_cusp: ⊢ ∃ c,
+--- errors in file: 7 unsolved goals, 7 error lines total

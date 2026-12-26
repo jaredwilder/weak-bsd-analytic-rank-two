@@ -1,0 +1,39 @@
+=== LC23b  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6314:2877 
+=== LC23a  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6314:2877 
+LC23a_fullBSD_Q.lean:6314:2877: error: unsolved goals
+case Q2a_every_automorphism_of_C_scales_the_real_period_of_the_curve_like_the_real_periods_of_the_newform
+⊢ ∀ (g : ℂ ≃+* ℂ) (l : ℂ),
+    (∀ x ∈ CongruenceSubgroup.Gamma0 f.level,
+        g ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol x) ⇑f.form).re =
+          l * ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol x) ⇑f.form).re) →
+      g ↑aR = l * ↑aR
+=== LC23c  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6314:2877 
+LC23c_fullBSD_Q.lean:6314:2877: error: unsolved goals
+case Q2a_real_symbol_over_the_period_integral_is_fixed_by_every_automorphism_of_the_complex_numbers
+⊢ ∀ (g : ℂ ≃+* ℂ),
+    g ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re *
+        ↑(2 *
+            ∫ (x : ℝ),
+              (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x) =
+=== HEAD LC23b
+LC23b_fullBSD_Q.lean:6314:2877: error: unsolved goals
+case Q2a_every_automorphism_of_C_scales_the_period_integral_of_the_curve_like_the_real_periods_of_the_newform
+⊢ ∀ (g : ℂ ≃+* ℂ) (l : ℂ),
+    (∀ x ∈ CongruenceSubgroup.Gamma0 f.level,
+        g ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol x) ⇑f.form).re =
+          l * ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol x) ⇑f.form).re) →
+      g
+          ↑(2 *
+              ∫ (x : ℝ),
+                (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand
+                  x) =
+        l *
+          ↑(2 *
+              ∫ (x : ℝ),
+                (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+LC23b_fullBSD_Q.lean:6719:4: warning: Try this: 
+  haveI̵
+
+--- signatures (first goal line per named case)
+Q2a_every_automorphism_of_C_scales_the_period_integral_of_the_curve_like_the_real_periods_of_the_newform: ⊢ ∀ (g : ℂ ≃+* ℂ) (l : ℂ),
+--- errors in file: 6 unsolved goals, 6 error lines total

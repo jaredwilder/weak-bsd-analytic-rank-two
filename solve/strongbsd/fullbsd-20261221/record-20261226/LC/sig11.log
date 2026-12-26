@@ -1,0 +1,42 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+124:lemma isClosed_lattice : IsClosed (X := ℂ) L.lattice :=
+128:lemma isClosed_of_subset_lattice {s : Set ℂ} (hs : s ⊆ L.lattice) : IsClosed s := by
+186:lemma weierstrassP_bound (r : ℝ) (hr : 0 < r) (s : ℂ) (hs : ‖s‖ < r) (l : ℂ) (h : 2 * r ≤ ‖l‖) :
+225:lemma hasSumLocallyUniformly_weierstrassPExcept (l₀ : ℂ) :
+237:lemma hasSum_weierstrassPExcept (l₀ : ℂ) (z : ℂ) :
+243:lemma differentiableOn_weierstrassPExcept (l₀ : ℂ) :
+251:lemma weierstrassPExcept_neg (l₀ : ℂ) (z : ℂ) :
+272:lemma weierstrassPExcept_add (l₀ : L.lattice) (z : ℂ) :
+281:lemma weierstrassPExcept_def (l₀ : L.lattice) (z : ℂ) :
+286:lemma weierstrassPExcept_of_notMem (l₀ : ℂ) (hl : l₀ ∉ L.lattice) :
+303:lemma differentiableOn_weierstrassP :
+317:lemma not_continuousAt_weierstrassP (x : ℂ) (hx : x ∈ L.lattice) : ¬ ContinuousAt ℘[L] x := by
+341:lemma hasSumLocallyUniformly_derivWeierstrassPExcept (l₀ : ℂ) :
+363:lemma hasSum_derivWeierstrassPExcept (l₀ : ℂ) (z : ℂ) :
+368:lemma differentiableOn_derivWeierstrassPExcept (l₀ : ℂ) :
+379:lemma eqOn_deriv_weierstrassPExcept_derivWeierstrassPExcept (l₀ : ℂ) :
+416:lemma derivWeierstrassPExcept_neg (l₀ : ℂ) (z : ℂ) :
+433:lemma derivWeierstrassPExcept_add_coe (l₀ : ℂ) (z : ℂ) (l : L.lattice) :
+523:lemma derivWeierstrassPExcept_sub (l₀ : L.lattice) (z : ℂ) :
+532:lemma derivWeierstrassPExcept_def (l₀ : L.lattice) (z : ℂ) :
+536:lemma derivWeierstrassPExcept_of_notMem (l₀ : ℂ) (hl : l₀ ∉ L.lattice) :
+554:lemma differentiableOn_derivWeierstrassP :
+629:lemma coeff_weierstrassPExceptSeries (l₀ x : ℂ) (i : ℕ) :
+663:lemma summable_weierstrassPExceptSummand (l₀ z x : ℂ)
+713:lemma weierstrassPExcept_eq_tsum (l₀ z x : ℂ)
+731:lemma weierstrassPExceptSeries_hasSum (l₀ z x : ℂ)
+738:lemma hasFPowerSeriesOnBall_weierstrassPExcept (l₀ x : ℂ) (r : NNReal) (hr0 : 0 < r)
+764:lemma hasFPowerSeriesAt_weierstrassPExcept (l : ℂ) :
+773:lemma analyticOnNhd_weierstrassPExcept (l₀ : ℂ) : AnalyticOnNhd ℂ ℘[L - l₀] (L.lattice \ {l₀})ᶜ :=
+777:lemma analyticAt_weierstrassPExcept (l₀ : ℂ) : AnalyticAt ℂ ℘[L - l₀] l₀ :=
+781:lemma iteratedDeriv_weierstrassPExcept_self (l : ℂ) {n : ℕ} :
+802:lemma hasFPowerSeriesOnBall_derivWeierstrassPExcept (l₀ x : ℂ) (r : NNReal) (hr0 : 0 < r)
+814:lemma hasFPowerSeriesAt_derivWeierstrassPExcept (l : ℂ) :
+822:lemma analyticOnNhd_derivWeierstrassPExcept (l₀ : ℂ) :
+827:lemma analyticAt_derivWeierstrassPExcept (l₀ : ℂ) :
+831:lemma iteratedDeriv_derivWeierstrassPExcept_self (l : ℂ) {n : ℕ} :
+840:lemma deriv_derivWeierstrassPExcept_self (l : ℂ) :
+844:lemma analyticOnNhd_derivWeierstrassP : AnalyticOnNhd ℂ ℘'[L] L.latticeᶜ :=
+862:lemma weierstrassPExceptSeries_of_notMem (l₀ : ℂ) (hl₀ : l₀ ∉ L.lattice) :
+869:lemma weierstrassPExceptSummand_of_notMem (l₀ : ℂ) (hl₀ : l₀ ∉ L.lattice) :

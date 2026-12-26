@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\devops\door.py", line 608, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\devops\door.py", line 604, in main
+    return a.fn(a) if getattr(a, "fn", None) else cmd_see(a)
+           ~~~~^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\devops\door.py", line 382, in cmd_commit
+    r = hands.commit(a.paths, a.message or f"commit: {len(a.paths)} file(s)")
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\devops\hands.py", line 448, in commit
+    _git("commit", "--only", "-F", msg_path, "--pathspec-from-file=-", "--pathspec-file-nul",
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         cwd=cwd, inp=nul(paths))
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\tools\devops\hands.py", line 136, in _git
+    raise RuntimeError(f"git {' '.join(argv[:3])} failed: ...{err[-1200:]}" if len(err) > 1200
+                       else f"git {' '.join(argv[:3])} failed: {err}")
+RuntimeError: git commit --only -F failed: --- stderr ---
+fatal: Unable to create 'C:/Users/jared/Local Sites/woocommerce-enterprise/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.

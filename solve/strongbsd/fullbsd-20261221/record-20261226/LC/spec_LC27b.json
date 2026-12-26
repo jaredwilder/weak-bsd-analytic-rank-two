@@ -1,0 +1,25 @@
+{
+ "tag": "LC27b: THE RANK-0 LATTICE BLOCK IS PROVED, second route: some algebraic period frame is calibrated to the smallest real period (LC_curve_calibrated, then cal_of_lattice; needs the private build tree; fire with: bash LC/lc_priv.sh LC27b_fullBSD_Q.lean 520).",
+ "imports": [
+  "OAI.NumberTheory.Transcendence.Proofs.JointPeriods",
+  "OAI.NumberTheory.Transcendence.Proofs.PeriodsAndApproximation",
+  "OAI.NumberTheory.Transcendence.MixedTate.Twists.Proof",
+  "OAI.NumberTheory.Transcendence.MixedTate.Twists.Symbols",
+  "OAI.NumberTheory.Transcendence.IteratedPeriods.EllipticCohomologyComparison",
+  "OAI.NumberTheory.Transcendence.IteratedPeriods.EllipticCohomologyFrame",
+  "OAI.NumberTheory.Transcendence.MixedTate.Twists.Adapted",
+  "OAI.NumberTheory.Transcendence.MumfordTate.Realization.PeriodPull",
+  "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.QuasiSpec",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.Iso",
+  "OAI.NumberTheory.Transcendence.Modularity.EC.AV",
+  "OAI.NumberTheory.Transcendence.Geo.Deligne.AlgHodge",
+  "OAI.NumberTheory.Transcendence.Geo.Deligne.HD"
+ ],
+ "prepend_file": "LC/LCLib_cal.lean",
+ "edits": [
+  {
+   "old": "have hA' : {ANCH} := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+   "new": "have hCal : ∃ U : {ADAPTED} {ECQ}, ∀ j : Fin 2, U.v j + (starRingEnd ℂ) (U.v j) ≠ 0 → ∃ r : ℚ, (aR : ℂ) = (r : ℂ) * (U.v j + (starRingEnd ℂ) (U.v j)) := (by obtain ⟨U, hU⟩ := OAI.NumberTheory.Transcendence.MixedTate.Twists.LC_curve_calibrated C Mc hMg2 hMg3; exact ⟨U, fun j hj => by obtain ⟨d, hd, hmem⟩ := hU j; exact FullBSDQ.LCLib.cal_of_lattice Mc hMconj aR hcyc (U.v j) d hd hmem hj⟩); have hA' : {ANCH} := (by obtain ⟨U, hU⟩ := hCal; obtain ⟨j, hj, R, hR⟩ := FullBSDQ.LCLib.symbol_plus_rat {ECQ} U f ⟨hf1, funext fun n => hfa n⟩ γ1; obtain ⟨r, hr⟩ := hU j hj; exact FullBSDQ.LCLib.re_rat_of_two_multiples _ aR haR.ne' _ R r hR hr); "
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "tag": "LC24e: THE CLASSICAL STATEMENT WHOLE. The one goal left: for some positive integer N, N times every Gamma0(level) symbol of the newform lies in the curve's own lattice (the period lattice of the newform sits in (1/N) of the curve's)",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hIncl : ∃ N : ℕ, 0 < N ∧ ∀ δ ∈ {G0}, (N : ℂ) * {SYM} δ f ∈ Mc.lattice := ?Q2a_the_period_lattice_of_the_newform_lies_in_a_fixed_fraction_of_the_lattice_of_the_curve; have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨N, hN, hall⟩ := hIncl; exact FullBSDQ.LC_re_rat_of_lattice Mc hMconj aR hcyc _ (N : ℚ) (Nat.cast_ne_zero.mpr hN.ne') (by rw [Rat.cast_natCast]; exact hall γ1 hγ1)); "}
+  ]
+}

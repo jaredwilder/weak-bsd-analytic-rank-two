@@ -1,0 +1,24 @@
+LC15b_fullBSD_Q.lean:5699:3483: error: unsolved goals
+case Q2a_real_symbol_is_rational_multiple_of_the_period_integral
+⊢ ∃ q,
+    ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re =
+      ↑q *
+        (2 *
+          ∫ (x : ℝ),
+            (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x)
+
+case Q2a_integral_below_the_largest_root_is_rational_multiple_of_the_half_period
+⊢ ∃ k,
+    ∫ (x : ℝ) in
+        Set.Iic
+          (↑σ.c.u ^ 2 *
+                (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).weierstrassP (↑σ.c.u * ↑(aR / 2)) +
+              σ.c.r).re,
+        (C.map (NumberField.InfinitePlace.embedding_of_isReal Rat.isReal_infinitePlace)).realPeriodIntegrand x =
+      ↑k * (aR / 2)
+LC15b_fullBSD_Q.lean:5699:2877: error: unsolved goals
+--- signatures (first goal line per case)
+Q2a_real_symbol_is_rational_multiple_of_the_period_integral: ⊢ ∃ q,
+Q2a_integral_below_the_largest_root_is_rational_multiple_of_the_half_period: ⊢ ∃ k,
+--- errors in file: 7 unsolved goals, 7 error lines total
+NO LOG logs/NOPE_fullBSD_Q.log

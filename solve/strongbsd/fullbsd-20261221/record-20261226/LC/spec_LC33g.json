@@ -1,0 +1,23 @@
+{
+ "tag": "LC33g (step 27; fire with: bash LC/lc_fire.sh --priv LC33g_fullBSD_Q.lean): the formula stated once; rank 0 on the modular symbol, positive rank split 1 | 2 | 3+.",
+ "edits": [
+  {
+   "from": "    rcases Nat.eq_zero_or_pos (Module.finrank ℤ (Affine.Point E)) with h0 | hpos\n    · have htop",
+   "to": "/-- LC5 (615217b5, 12-24; probe LC/probe_psi.lean",
+   "keep_to": true,
+   "new": "    exact LC_leading_term_formula E L hLf\n\n"
+  },
+  {
+   "old": "            field_simp [hnC']\n        exact hval",
+   "new": "            field_simp [hnC']\n          refine ⟨(Nat.card ↥(Affine.tateShafarevich E) : ℚ) * (Projective.tamagawaProduct (toProjective E) : ℚ) / (Nat.card ↥(AddCommGroup.torsion (Affine.Point E)) : ℚ) ^ (2 : ℕ), ?_⟩\n          have hLCd : deriv L 1 = meromorphicTrailingCoeffAt L (1 : ℂ) := by\n            rw [htr1, iteratedDeriv_one, Nat.factorial_one, Nat.cast_one, div_one]\n          refine Complex.ext ?_ (by rw [hLCd, hcim]; first | (simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im, mul_zero, zero_mul, sub_zero, add_zero]; done) | simp [Complex.mul_im])\n          simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ratCast_re, Complex.ratCast_im, mul_zero, zero_mul, sub_zero, add_zero]\n          have hLCf := LC_leading_term_formula E L hLf\n          rw [hr1, iteratedDeriv_one, Nat.factorial_one, Nat.cast_one, div_one] at hLCf\n          exact hLCf\n        exact hval"
+  },
+  {
+   "old": "Affine.Point.regulator E\n      done",
+   "new": "Affine.Point.regulator E\n      rw [hre]\n      exact ⟨(Nat.card ↥(Affine.tateShafarevich E) : ℚ) * (Projective.tamagawaProduct (toProjective E) : ℚ) / (Nat.card ↥(AddCommGroup.torsion (Affine.Point E)) : ℚ) ^ (2 : ℕ), LC_leading_term_formula E L hLf⟩"
+  },
+  {
+   "old": "theorem proved_Q2a_shared_lead (E : Affine ℚ)",
+   "new": "/-- LC33 (615217b5, step 27): THE LEADING TERM FORMULA, stated once. Both theorems below are proved from it. -/\ntheorem LC_leading_term_formula (E : Affine ℚ) [inst : WeierstrassCurve.IsElliptic E]\n    [pf : IsTopologicalGroup (Field.absoluteGaloisGroup ℚ)]\n    [pf1 : Module.Finite ℤ (Affine.Point E ⧸ Submodule.torsion ℤ (Affine.Point E))]\n    (L : ℂ → ℂ) (hLf : OAI.NumberTheory.EllipticRank.IsLFunction E L) :\n    Complex.re (iteratedDeriv (Module.finrank ℤ (Affine.Point E)) L (1 : ℂ)) /\n        (↑(Nat.factorial (Module.finrank ℤ (Affine.Point E))) : ℝ) =\n      (((Nat.card ↥(Affine.tateShafarevich E) : ℚ) * (Projective.tamagawaProduct (toProjective E) : ℚ) / (Nat.card ↥(AddCommGroup.torsion (Affine.Point E)) : ℚ) ^ (2 : ℕ) : ℚ) : ℝ) * period E * Affine.Point.regulator E := by\n  rcases Nat.eq_zero_or_pos (Module.finrank ℤ (Affine.Point E)) with h0 | hpos\n  · rw [h0, iteratedDeriv_zero, Nat.factorial_zero, Nat.cast_one, div_one]\n    obtain ⟨f, hf1, hfa, hLS⟩ := FullBSDQ.Formalizer.PeriodLink.period_link_of_curve (E : WeierstrassCurve ℚ)\n    rw [hLS L hLf]\n    obtain ⟨u, hu0, hu⟩ := S5_period_eq E\n    rw [hu]\n    refine ?LC_rank_zero_real_modular_symbol_is_arithmetic_number_times_rational_times_period_integral_times_regulator\n  · rcases Nat.lt_or_ge 1 (Module.finrank ℤ (Affine.Point E)) with h2 | h1'\n    · rcases Nat.lt_or_ge 2 (Module.finrank ℤ (Affine.Point E)) with h3 | h2'\n      · refine ?LC_rank_three_up_normalized_derivative_is_arithmetic_number_times_period_times_regulator\n      · have hr2 : Module.finrank ℤ (Affine.Point E) = 2 := by omega\n        rw [hr2]\n        refine ?LC_rank_two_normalized_second_derivative_is_arithmetic_number_times_period_times_regulator\n    · have hr1 : Module.finrank ℤ (Affine.Point E) = 1 := by omega\n      rw [hr1, Nat.factorial_one, Nat.cast_one, div_one]\n      refine ?LC_rank_one_real_first_derivative_is_arithmetic_number_times_period_times_regulator\n\ntheorem proved_Q2a_shared_lead (E : Affine ℚ)"
+  }
+ ]
+}

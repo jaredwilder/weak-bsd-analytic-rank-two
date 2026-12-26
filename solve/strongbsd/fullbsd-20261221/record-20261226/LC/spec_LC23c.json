@@ -1,0 +1,7 @@
+{
+  "tag": "LC23c: GALOIS-FIXED FORM on the period integral. The one goal left: Re symbol(gamma1) over the curve's real period integral is fixed by every ring automorphism of C (no lattice, no scaling factor in the statement)",
+  "edits": [
+    {"old": "have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hFix : ∀ g : ℂ ≃+* ℂ, g ((({SYM} γ1 f).re : ℝ) : ℂ) * ((2 * ∫ (x : ℝ), {F} x : ℝ) : ℂ) = ((({SYM} γ1 f).re : ℝ) : ℂ) * g ((2 * ∫ (x : ℝ), {F} x : ℝ) : ℂ) := ?Q2a_real_symbol_over_the_period_integral_is_fixed_by_every_automorphism_of_the_complex_numbers; have hA' : ∃ q : ℚ, ({SYM} γ1 f).re = (q : ℝ) * aR := (by obtain ⟨q, hq⟩ := FullBSDQ.LC_re_rat_of_galois_fixed _ (2 * ∫ (x : ℝ), {F} x) hΩpos.ne' hFix; rw [Complex.ofReal_re] at hq; obtain ⟨k, hk⟩ := hCount; exact ⟨q * k, by rw [hq, hk]; push_cast; ring⟩); "}
+  ]
+}

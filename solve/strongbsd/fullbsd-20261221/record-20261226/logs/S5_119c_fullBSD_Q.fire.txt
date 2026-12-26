@@ -1,0 +1,14 @@
+== S5_119c_fullBSD_Q errors=13 EXIT 1 holes: case refine_2 
+S5_119c_fullBSD_Q.lean:5400:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+logs/S5_119c_fullBSD_Q.log: 13 errors, 0 named holes
+  ERROR S5_119c_fullBSD_Q.lean:5400:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+      ↑(?m * ?n)
+    in the target expression
+  ERROR S5_119c_fullBSD_Q.lean:5405:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+      ↑(?m * ?n)
+    in the target expression
+  ERROR S5_119c_fullBSD_Q.lean:5491:14: Unknown constant `OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.isogeny_on_period_basis`
+    S5_119c_fullBSD_Q.lean:5521:2: warning: Try this: 
+      haveI̵
+  holes: 
+KERNEL: S5_119c_fullBSD_Q.lean:5400:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern

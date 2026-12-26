@@ -1,0 +1,14 @@
+WALL 172 s
+== PRIV LC38a_fullBSD_Q wall=172s errors=2 EXIT 1
+=== LC38a  errors=2  at: 4579:2 4599:2 
+=== HEAD LC38a
+/root/lc_build/probe/LC38a_fullBSD_Q.lean:4579:2: error: unsolved goals
+--- signatures (first goal line per named case)
+--- errors in file: 2 unsolved goals, 2 error lines total
+=== KERNEL LC38a_fullBSD_Q.lean - every error with its goal
+/root/lc_build/probe/LC38a_fullBSD_Q.lean:4579:2: error: unsolved goals
+⊢ ↑(Nat.card ↥E.tateShafarevich) ≤
+⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f.form).re *
+/root/lc_build/probe/LC38a_fullBSD_Q.lean:4599:2: error: unsolved goals
+⊢ ↑(Nat.card ↥E.tateShafarevich) ≤
+⊢ (iteratedDeriv (Module.finrank ℤ E.Point) L 1).re * ↑(Nat.card ↥(AddCommGroup.torsion E.Point)) ^ 2 /

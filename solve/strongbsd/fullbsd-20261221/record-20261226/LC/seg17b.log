@@ -1,0 +1,8 @@
+exact FullBSDQ.LC_ratio_of_lattice τ ((σ.c.u : ℂˣ) : ℂ) (Units.ne_zero _) _ _ hΩpos.ne' hC hB); obtain ⟨q, hq⟩ := hSr; exact anchor_ratio_via_S C f hfa hf1 γ1 hγ1 h0 _ q hq hS0; refine ?Q2a_anchor_S_zero))) : ∀ (C : WeierstrassCurve ℚ) [C.IsElliptic] (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform), (∀ n, f.a n = (C.LFunction n : ℂ)) → f.eps = 1 → ∀ γ ∈ CongruenceSubgroup.Gamma0 f.level, ∃ q : ℚ, (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ f).re = q * C.period)
+  -- S5_132a: positive-rank formula argued: leading term = t * Omega * Reg (rationality hole) and t = q prime by prime (p-part hole), t > 0 from hvpos, Omega, Reg
+  -- S5_131a: anchor proved from the cleaner period statement (every Gamma0 real period in Q * Omega_E) + a nonzero Gamma1 real period from L(1) > 0 at rank 0
+  -- S5_130b: rank-0 rationality argued: period_link + Manin trick + Galois descent; only the period anchor (f against E.period) left
+  -- S5_128b: per-prime identity closed at good primes; hole left only on the finite set p | t.num t.den q.num q.den
+  -- S5_127a (rationality hole moved to term position): rank 0 = rationality + per-prime identity via rat_eq_of_pos_padic; rank > 0 its own hole
+  -- S5_124b: anchor copies + p-adic hole derived from the hoisted BSD formula at rank 0 (period scale u lifted to a lemma)
+  -- S5_122c (period chain, imports for GaloisTheory/EichlerTheory/conj_eichler grafted onto the OM rationality hole): Q2a_rank0_manin_rational filled from hlink +

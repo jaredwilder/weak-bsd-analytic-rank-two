@@ -1,0 +1,11 @@
+== OM198b_fullBSD_Q errors=4 EXIT 1 holes: case Q2a_bsd_rank1_height case Q2a_manin_anchor_conj_re 
+OM198b_fullBSD_Q.lean:4808:3238: error: unsolved goals
+logs/OM198b_fullBSD_Q.log: 4 errors, 2 named holes
+  ERROR OM198b_fullBSD_Q.lean:4809:20: Unknown identifier `hrat`
+    OM198b_fullBSD_Q.lean:4809:9: error: Tactic `rcases` failed: `x✝ : ?m.1137` is not an inductive datatype
+    OM198b_fullBSD_Q.lean:4843:2: warning: Try this: 
+  ERROR OM198b_fullBSD_Q.lean:4809:9: Tactic `rcases` failed: `x✝ : ?m.1137` is not an inductive datatype
+    OM198b_fullBSD_Q.lean:4843:2: warning: Try this: 
+      haveI̵
+  holes: Q2a_bsd_rank1_height Q2a_manin_anchor_conj_re
+KERNEL: OM198b_fullBSD_Q.lean:4809:20: error(lean.unknownIdentifier): Unknown identifier `hrat`

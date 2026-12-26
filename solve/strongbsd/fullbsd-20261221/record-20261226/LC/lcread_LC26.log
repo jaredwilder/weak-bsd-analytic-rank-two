@@ -1,0 +1,27 @@
+=== LC26b  errors=6  at: 4639:100 4698:6 4756:4 4797:6 4798:6 6505:2877 
+=== LC26a  errors=6  at: 4639:100 4698:6 4756:4 4797:6 4798:6 6505:2877 
+/root/lc_build/probe/LC26a_fullBSD_Q.lean:6505:2877: error: unsolved goals
+case Q2a_the_real_lattice_period_of_the_curve_is_a_rational_multiple_of_each_plus_period_of_its_algebraic_frames
+⊢ ∀ (U : OAI.NumberTheory.Transcendence.MixedTate.Twists.Adapted { toWeierstrassCurve := C, elliptic := inst✝ })
+    (j : Fin 2), U.v j + (starRingEnd ℂ) (U.v j) ≠ 0 → ∃ r, ↑aR = ↑r * (U.v j + (starRingEnd ℂ) (U.v j))
+/root/lc_build/probe/LC26a_fullBSD_Q.lean:6910:4: warning: Try this: 
+  haveI̵
+
+=== LC26c  errors=6  at: 4639:100 4698:6 4756:4 4797:6 4798:6 6505:2877 
+/root/lc_build/probe/LC26c_fullBSD_Q.lean:6505:2877: error: unsolved goals
+case Q2a_some_algebraic_period_frame_of_the_curve_has_its_periods_in_the_rational_span_of_the_curve_lattice
+⊢ ∃ U, ∀ (j : Fin 2), ∃ d, d ≠ 0 ∧ ↑d * U.v j ∈ Mc.lattice
+/root/lc_build/probe/LC26c_fullBSD_Q.lean:6910:4: warning: Try this: 
+  haveI̵
+
+--- signatures (first goal line per named case)
+=== HEAD LC26b
+/root/lc_build/probe/LC26b_fullBSD_Q.lean:6505:2877: error: unsolved goals
+case Q2a_some_algebraic_period_frame_of_the_curve_is_calibrated_to_its_real_lattice_period
+⊢ ∃ U, ∀ (j : Fin 2), U.v j + (starRingEnd ℂ) (U.v j) ≠ 0 → ∃ r, ↑aR = ↑r * (U.v j + (starRingEnd ℂ) (U.v j))
+/root/lc_build/probe/LC26b_fullBSD_Q.lean:6910:4: warning: Try this: 
+  haveI̵
+
+--- signatures (first goal line per named case)
+Q2a_some_algebraic_period_frame_of_the_curve_is_calibrated_to_its_real_lattice_period: ⊢ ∃ U, ∀ (j : Fin 2), U.v j + (starRingEnd ℂ) (U.v j) ≠ 0 → ∃ r, ↑aR = ↑r * (U.v j + (starRingE
+--- errors in file: 6 unsolved goals, 6 error lines total

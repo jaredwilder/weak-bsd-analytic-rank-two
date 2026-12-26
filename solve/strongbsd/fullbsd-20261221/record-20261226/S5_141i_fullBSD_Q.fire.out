@@ -1,0 +1,12 @@
+PAREN GATE OK S5_141i_fullBSD_Q.lean
+HOLE LINT OK S5_141i_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== S5_141i_fullBSD_Q errors=3 EXIT 1 holes: case Q2a_gross_zagier_kolyvagin_twist case Q2a_padic_part_bad_primes case Q2a_period_anchor_integral case Q2a_rank_ge2_rationality case inr 
+S5_141i_fullBSD_Q.lean:4499:2099: error: unsolved goals
+logs/S5_141i_fullBSD_Q.log: 3 errors, 4 named holes
+  only unsolved goals (first: S5_141i_fullBSD_Q.lean:4499:2099)
+  holes: Q2a_gross_zagier_kolyvagin_twist Q2a_padic_part_bad_primes Q2a_period_anchor_integral Q2a_rank_ge2_rationality
+KERNEL: S5_141i_fullBSD_Q.lean:4499:2099: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

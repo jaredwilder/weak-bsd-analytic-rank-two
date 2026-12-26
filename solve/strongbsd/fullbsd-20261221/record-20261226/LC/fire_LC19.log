@@ -1,0 +1,30 @@
+PAREN GATE OK LC19a_fullBSD_Q.lean
+HOLE LINT OK LC19a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC19b_fullBSD_Q.lean
+HOLE LINT OK LC19b_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC19c_fullBSD_Q.lean
+HOLE LINT OK LC19c_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC19a_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_x_coordinate_of_the_primitive_is_unchanged_by_a_loop_at_points_arbitrarily_high case inl case inr case neg 
+LC19a_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC19a_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC19a_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_x_coordinate_of_the_primitive_is_unchanged_by_a_loop_at_points_arbitrarily_high
+== LC19b_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_x_coordinate_of_the_primitive_is_unchanged_by_a_loop_with_nonzero_real_symbol case inl case inr case neg 
+LC19b_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC19b_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC19b_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_x_coordinate_of_the_primitive_is_unchanged_by_a_loop_with_nonzero_real_symbol
+== LC19c_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_x_coordinate_of_the_primitive_is_unchanged_by_the_loop_gamma1 case inl case inr case neg 
+LC19c_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC19c_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC19c_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_x_coordinate_of_the_primitive_is_unchanged_by_the_loop_gamma1
+KERNEL: LC19c_fullBSD_Q.lean:4635:100: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

@@ -1,0 +1,35 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+28:- `PeriodPair.weierstrassP_neg`: The Weierstrass `℘`-function is even.
+37:- `PeriodPair.weierstrassP_neg`: `℘'` is odd.
+186:lemma weierstrassP_bound (r : ℝ) (hr : 0 < r) (s : ℂ) (hs : ‖s‖ < r) (l : ℂ) (h : 2 * r ≤ ‖l‖) :
+310:lemma weierstrassP_neg (z : ℂ) : ℘[L] (-z) = ℘[L] z := by
+466:private lemma weierstrassP_add_coe_aux (z : ℂ) (l : L.lattice) (hl : l.1 / 2 ∉ L.lattice) :
+484:lemma weierstrassP_add_coe (z : ℂ) (l : L.lattice) : ℘[L] (z + l) = ℘[L] z := by
+503:lemma weierstrassP_zero : ℘[L] 0 = 0 := by simp [weierstrassP]
+506:lemma weierstrassP_coe (l : L.lattice) : ℘[L] l = 0 := by
+510:lemma weierstrassP_sub_coe (z : ℂ) (l : L.lattice) : ℘[L] (z - l) = ℘[L] z := by
+945:def G (n : ℕ) : ℂ := ∑' l : L.lattice, (l ^ n)⁻¹
+951:lemma G_eq_zero_of_odd (n : ℕ) (hn : Odd n) : L.G n = 0 := by
+957:def g₂ : ℂ := 60 * L.G 4
+960:def g₃ : ℂ := 140 * L.G 6
+1075:lemma derivWeierstrassP_sq (z : ℂ) (hz : z ∉ L.lattice) :
+/-- The Eisenstein series as a function on lattices.
+It takes `L` to the sum `∑ l⁻ʳ` over `l ∈ L`.
+TODO: Establish connections with the `ModularForm` library. -/
+def G (n : ℕ) : ℂ := ∑' l : L.lattice, (l ^ n)⁻¹
+
+@[simp]
+lemma sumInvPow_zero : L.sumInvPow 0 = L.G := by
+  ext; simp [sumInvPow, G]
+
+lemma G_eq_zero_of_odd (n : ℕ) (hn : Odd n) : L.G n = 0 := by
+  rw [← CharZero.eq_neg_self_iff, G, ← tsum_neg, ← (Equiv.neg _).tsum_eq]
+  congr with l
+  simp only [Equiv.neg_apply, NegMemClass.coe_neg, neg_inv, hn.neg_pow]
+
+/-- The lattice invariant `g₂ := 60 G₄`. -/
+def g₂ : ℂ := 60 * L.G 4
+Analysis/Complex/Basic.lean:518:theorem conj_tsum (f : α → 𝕜) : conj (∑'[L] a, f a) = ∑'[L] a, conj (f a) :=
+Analysis/Complex/Basic.lean:586:theorem conj_tsum (f : α → ℂ) : conj (∑'[L] a, f a) = ∑'[L] a, conj (f a) :=
+Topology/Algebra/InfiniteSum/Constructions.lean:365:theorem tsum_star [T2Space α] : star (∑'[L] b, f b) = ∑'[L] b, star (f b) :=

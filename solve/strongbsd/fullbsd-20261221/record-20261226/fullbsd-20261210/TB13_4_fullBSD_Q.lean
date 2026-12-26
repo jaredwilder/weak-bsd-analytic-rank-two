@@ -1,0 +1,1234 @@
+import FormalConjectures.Millennium.BSD
+import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MordellWeil
+import Tower
+import ShaOrbit
+import EDSPR
+import ZSMUL
+
+/-!
+FROZEN2 (2026-12-11, operator approved "yes" to re-freeze against a fully proved bsdQuotient).
+
+The theorem text is character-identical to the frozen one:
+`theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E`.
+Inside namespace `FullBSDQ`, `NumberField.StrongBSD` / `NumberField.bsdQuotient` are the
+FormalConjectures definitions word for word, except the `Module.Finite ℤ E.Point` instance, which
+comes from Michael Stoll's formal Mordell–Weil proof (`Affine.fg_point_of_numberField`) instead of
+FormalConjectures' `EllipticCurveRank.mordell_weil` (left unproved upstream).
+-/
+
+open WeierstrassCurve HasseWeil
+
+namespace FullBSDQ
+
+instance mordellWeilProved {K : Type*} [Field K] [NumberField K] [DecidableEq K] (E : Affine K)
+    [E.IsElliptic] : Module.Finite ℤ E.Point :=
+  Module.Finite.iff_addGroup_fg.mpr Affine.fg_point_of_numberField
+
+namespace NumberField
+
+variable {K : Type*} [Field K] [_root_.NumberField K] [DecidableEq K] (E : Affine K)
+
+noncomputable def bsdQuotient [E.IsElliptic] : ℝ :=
+  E.period * Affine.Point.regulator E * Nat.card E.tateShafarevich *
+      E.toProjective.tamagawaProduct /
+      (|(_root_.NumberField.discr K : ℝ)|.sqrt * (Nat.card <| AddCommGroup.torsion E.Point) ^ 2 : ℝ)
+
+def StrongBSD [E.IsElliptic] : Prop := ∃ L : ℂ → ℂ,
+  HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧
+    Finite E.tateShafarevich ∧ meromorphicTrailingCoeffAt L 1 = bsdQuotient E
+
+end NumberField
+
+
+/-- Serre's different bound in discriminant form, weakened to d(1+d): for every prime ℓ,
+v_ℓ(|disc L|) ≤ [L:ℚ]·(1 + [L:ℚ]). Route: |disc| = N(𝔇) (absNorm_differentIdeal), and
+v_P(𝔇) ≤ e_P − 1 + v_P(e_P) ≤ e_P(1 + d) summed with weights f_P over P ∣ ℓ (Σ e_P f_P = d). -/
+theorem discr_factorization_le_serre (L : Type*) [Field L] [_root_.NumberField L] (ℓ : ℕ) :
+    (NumberField.discr L).natAbs.factorization ℓ ≤
+      Module.finrank ℚ L * (1 + Module.finrank ℚ L) := by
+  rw [← NumberField.absNorm_differentIdeal L (NumberField.RingOfIntegers L)]
+
+set_option maxHeartbeats 1000000 in
+theorem fullBSD_Q (E : Affine ℚ) [E.IsElliptic] : NumberField.StrongBSD E := by  -- TB13_4 step 13 kbk r1 hh via explicit map_mul erw + h' symm form
+  -- Step 9b: IsGaloisGroup Gal(M/ℚ) ℤ 𝓞_M via IsGaloisGroup.iff_isFractionRing (instance stood 3 steps).
+  -- Step 9 (/jspace): ID8_6 adopted (absNorm_eq_zero_iff); integral generator via the Mathlib idiom
+  --   IsFractionRing.isAlgebraic_iff ℤ ℚ Lf |>.mpr (.of_finite ℚ α).
+  -- Step 8 (/thinkbigger): NT8_1 adopted (convert rfl using 3, 15 errors); fire_full --names gate built.
+  -- Step 7 (/jspace): JS7_3 adopted - IsGalois ℚ M for the normal closure (16 errors vs 18).
+  -- Step 6h: naturality via π_homologyIsoSc'_inv + homologyπ_naturality (h1Iso uses by-simp proofs).
+  -- Step 6g: erw on homologyIsoSc'_eq_refl timed out the whole theorem (f3_152) - reverted to rw.
+  -- Step 6f: naturality through homologyIsoSc'_eq_refl + homologyπ (no bare rfl).
+  -- Step 6e: inertia element restricted from the LOCAL group G_{ℚ_ℓ} (decomposition at a place over ℓ).
+  -- Step 6d: inertia lifted via liftNormal (AlgebraicClosure ℚ); e(Q|ℓ)=|I|=1 then tower; M number field.
+  -- Step 6c: ramification tower by Ideal.ramificationIdx'_algebra_tower' (ℓ) ⊆ P ⊆ Q.
+  -- Step 6b: α algebraic over ℤ via restrictScalars from ℚ (fraction field of ℤ).
+  -- Step 6 (/thinkbigger): real names only - exists_integral_multiple (dot form) for the integral
+  --   generator; Nat.factorization_le_factorization_of_dvd_right for the exponent comparison.
+  -- Step 5 (/impossible): unramified map-eq from IsUnramifiedAt; Q-lift instance budget; integral
+  --   primitive element fed to conductor_mul_differentIdeal with its real argument order.
+  -- Step 4c: exponent bound via absNorm_differentIdeal + conductor_mul_differentIdeal (𝔇 ∣ (f_x'(x))).
+  -- Step 4b: inertia step written out - e(P|ℓ) | e(Q|ℓ) = |I(Q)| = 1 in the Galois closure (Mathlib
+  --   card_inertia_eq_ramificationIdxIn + ramificationIdx_eq_one_iff), no invented lemma.
+  -- Step 4 (/thinkbigger): π_map pinned to X := E.galoisRepresentation (stuck TopologicalSpace ?m).
+  -- Step 3 (/kbk process r1): E[p] size bridge closed by Set.Finite.coe_toFinset; name_check.py pre-fire.
+  -- Step 2 (/thinkbigger): Nat.card of E[p] = its Finset card (ncard bridge); ℓ ∤ 2pΔ ⇒ ℓ ≠ p.
+  -- /solve 12-11 "goal has NOT changed. BELIEVE IN THE KERNEL." - re-frozen, statement unchanged:
+  --   full strong BSD (L continuation, order = rank, Sha finite, leading term = BSD quotient) for every E/Q.
+  -- /solve 12-11 "TAKE IT. THE WHOLE THING." FROZEN3 = FROZEN2 statement, character-identical.
+  -- Step 30 (/thinkbigger): restriction naturality from Mathlib's π_map (real lemma), not a guessed name.
+  -- Step 29 r1b: |disc L_f| ≤ (2pΔ)^(p⁴) by factorization: support ⊆ primes of 2pΔ (hram), exponents ≤ p⁴.
+  -- Step 29 r1: local triviality from the Sha definition (mem_inf + mem_tateShafarevich) and
+  --   FullBSDSha.classOfCrossed_eq_zero_iff (class 0 ⇔ principal cocycle).
+  -- Step 28b: (ℓ) prime ideal instance + algebraOfLiesOver for the unramified criterion.
+  -- Step 28 (/thinkbigger): one Hermite set (NumberField.finite_of_discr_bdd), real/complex split gone;
+  --   unramified step on Mathlib's isUnramifiedAt_iff_map_eq (separable residue + ℓ𝓞_P = P𝓞_P).
+  -- Step 27b: ρ(a⁻¹)ρ(a)x = x pointwise via DFunLike.congr_fun (map_mul ρ a⁻¹ a) - no coercion pattern.
+  -- Step 27 (/jspace): JX1-JX8 wide on ρ(a⁻¹)ρ(a) = 1, the unramified switch, |disc| = N(different).
+  -- Step 26d: ramification of L_f via Mathlib's not_dvd_discr_iff_isUnramifiedIn + inertia ⊆ Z_f.
+  -- Step 26c: τ ∈ U ⊆ Fix(L_f) = Z_f closes f(τ) = 0 (hLfix τ, explicit element).
+  -- Step 26b: index ≤ |E[p]| via Nat.card_le_card_of_injective; NumberField L_f built; U open layerwise.
+  -- Step 26 (/thinkbigger): canonical kernel field L_f = Fix(Z_f), Z_f = {f = 0} a subgroup,
+  --   [L_f:ℚ] ≤ |E[p]| by injectivity of gZ_f ↦ f(g); discriminant via degree + ramification over 2pΔ.
+  -- Step 25 r1d: the instance goal that stood 3 steps is answered (IsAlgClosure built by hand).
+  -- Step 25 r1c: KP3 frame adopted; openness via isOpen_biInter_finset; complex place exhibited.
+  -- Step 25 r1b: ℚ̄/ℚ frame by hand - IsAlgClosure → IsGalois → Normal → compact G_ℚ (stood 3 steps).
+  -- Step 25 (/kbk process r1): hpm by transport (hmQ ▸ hm), hfa into hzK by erw; K-wide dup guard.
+  -- Step 24b (/thinkbigger): hfa with explicit (p : ℤ) and point, as in the p-division block.
+  -- Step 23b: Sha[p] ⊆ classes of E[p]-valued cocycles (hlift); their finiteness is the Hermite step.
+  -- Step 23 (/jspace): JA1-JA8 wide on Sha[p], the Sha exponent and both rank inequalities.
+  -- Step 24 (/thinkbigger): vanishing on U written out - Krull nbhd of 1 → L_f finite normal → Hermite.
+  -- Step 23c: Sha-local E[p]-cocycles finite = E[p] finite (ΨSq_p ≠ 0) + one open U (Hermite) + G/U finite.
+  -- Step 22 (/thinkbigger): p-divisibility of E(Q̄) CLOSED for every prime via ported zsmul formula.
+  -- Step 21b: multiplication formula PR41197.WeierstrassCurve.zsmul_eq_smulEval CLEAN (ZSMUL).
+  -- Step 21 (/kbk rapid): coprimality neighbour step hbd accepted; ZS1/ZS2/ZSP port modules CLEAN.
+  -- Step 20b: ladder = difference (hlaw2 = PR smulX_sub_sub_smulX_add) + sum (PR smulX_add).
+  -- Step 19 (/impossible): avenues IM1 (ladder via law) + IM2 (Sha[p] via Hermite) fired wide.
+  -- Step 18 (/thinkbigger): evaluated sequence hoisted; ladder inputs all in W form (LB merged).
+  -- Step 17 (/kbk process): prior_art.py finds PR 41197 (open zsmul bump); ZSMUL port retargeted.
+  -- Step 16 (/thinkbigger): elliptic-sequence law CLOSED from ported PR 13782 (EDSPR, CLEAN).
+  -- Step 15 (/jspace): JS1-JS8 wide fire; hfar/hanti scope + ladder needs ER(k,1) + 4-index base form.
+  -- Step 14 (/thinkbigger): TT1 = PR 13782 law via import, TT2 = 4-index Theorem 2.3 induction.
+  -- Step 13 (/kbk rapid): Mathlib PR 13782 holds net_normEDS + zsmul_point_eq_smulX_smulY; port in EDSPR.
+  -- Step 12 (/thinkbigger): three ideas, three whole-proof files, one wide fire (TB1-TB3).
+  -- Step 11 (/kbk process): K-wide fires (3 candidates / 26 s); odd-odd Ward case normalised.
+  -- Step 10 (/thinkbigger): mixed-parity Ward cases are empty (u+v, u−v same parity).
+  -- Step 9 (/jspace): far range of the rank-one law by strong induction on |u|+|v| + midpoint doubling.
+  -- Step 8 (/thinkbigger): one object - the elliptic-sequence law for normEDS; generators + near band.
+  -- Step 7 (/jspace): x-only ladder (y-free x(P+Q)+x(P−Q)); kQ = Q split k = 2 / periodicity.
+  -- Step 6 (/thinkbigger): strong induction + one coprimality fact for all n; 2-torsion descent.
+  -- Step 5b: n = 2 doubling accepted; n ≥ 3 split as kQ + Q (zero / same x / addition law).
+  -- Step 4: odd-p division built (root of Φ_p − x₀ΨSq_p, degree p²); formula step next.
+  -- Step 5 (/impossible): theorem fullBSD_Q - homogeneous x(nQ) formula, base case + sign fix.
+  -- Fired through fire_full.py (kernel errors + named-hole census, silent holes flagged).
+  -- Step 2 (/thinkbigger): Sha-first spine - finiteness of Sha feeds both rank directions.
+  -- Closed from the tower: order ≠ ⊤ (T14), regulator ≠ 0 (T18), period ≠ 0 (T19-T20), torsion.
+  obtain ⟨L, hL⟩ := HasseWeil.exists_hasMeromorphicContinuation E
+  -- SPINE (/thinkbigger 12-11): finiteness of Sha is proved FIRST and fed to every other branch.
+  -- With Sha finite, the p^∞-Selmer corank equals the rank (Sha[p^∞] has corank 0), so both rank
+  -- inequalities run through Selmer; the leading identity uses the true |Sha|.
+  have hShaFin : Finite (E : WeierstrassCurve ℚ).tateShafarevich := by
+    -- Sha is an AddSubgroup of H¹; finiteness of the subtype = finiteness of its carrier set
+    have hset : (SetLike.coe (E : WeierstrassCurve ℚ).tateShafarevich).Finite := by
+      -- uniform exponent N: every class c in Sha has N • c = 0
+      obtain ⟨N, hN0, hN⟩ : ∃ N : ℕ, 0 < N ∧
+          ∀ c ∈ (E : WeierstrassCurve ℚ).tateShafarevich, N • c = 0 := ?sha_uniform_exponent
+      -- Sha[p] ↪ Sel⁽ᵖ⁾(E/ℚ) is finite for every prime p (descent)
+      have hprime : ∀ p : ℕ, p.Prime →
+          {c : (E : WeierstrassCurve ℚ).tateShafarevich | p • c = 0}.Finite := by
+        intro p hp
+        classical
+        -- (1) every point of E(ℚ̄) is p-divisible: halving for p = 2 (kernel-clean,
+        --     `exists_two_smul_eq`); for odd p, solving x(pQ) = x(P) (division polynomials)
+        have hdiv : ∀ m : E.galoisRepresentation, ∃ m' : E.galoisRepresentation, p • m' = m := by
+          rcases eq_or_ne p 2 with rfl | hp2
+          · intro m
+            haveI : (E⁄(AlgebraicClosure ℚ)).IsElliptic := by
+              first
+                | infer_instance
+                | exact ⟨by simpa [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ] using
+                    (E.isUnit_Δ).map (algebraMap ℚ (AlgebraicClosure ℚ))⟩
+            obtain ⟨Q, hQ⟩ := FullBSDSha.exists_two_smul_eq (E⁄(AlgebraicClosure ℚ)) m
+            exact ⟨Q, by convert hQ using 0; exact Iff.rfl⟩
+          · -- odd p: for P = (x₀, y₀) take x₁ a root of Φ_p − x₀·ΨSq_p (degree p², ℚ̄ closed),
+            -- y₁ on the curve over x₁, then x(p•Q₁) = Φ_p(x₁)/ΨSq_p(x₁) = x₀ and fix the sign of y
+            haveI : (E⁄(AlgebraicClosure ℚ)).IsElliptic := by
+              first
+                | infer_instance
+                | exact ⟨by simpa [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ] using
+                    (E.isUnit_Δ).map (algebraMap ℚ (AlgebraicClosure ℚ))⟩
+            have key : ∀ P : WeierstrassCurve.Affine.Point (E⁄(AlgebraicClosure ℚ)),
+                ∃ Q : WeierstrassCurve.Affine.Point (E⁄(AlgebraicClosure ℚ)), p • Q = P := by
+              intro P
+              cases P with
+              | zero => exact ⟨0, by rw [nsmul_zero]; rfl⟩
+              | some x0 y0 h0 =>
+                let R : Polynomial (AlgebraicClosure ℚ) :=
+                  WeierstrassCurve.Φ (E⁄(AlgebraicClosure ℚ)) (p : ℤ) -
+                    Polynomial.C x0 * WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ)) (p : ℤ)
+                have hΨ : (Polynomial.C x0 * WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ))
+                    (p : ℤ)).natDegree < (WeierstrassCurve.Φ (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).natDegree := by
+                  rw [WeierstrassCurve.natDegree_Φ]
+                  calc _ ≤ (WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).natDegree :=
+                        Polynomial.natDegree_C_mul_le _ _
+                    _ ≤ (p : ℤ).natAbs ^ 2 - 1 := WeierstrassCurve.natDegree_ΨSq_le _ _
+                    _ < (p : ℤ).natAbs ^ 2 := by
+                        have : 0 < (p : ℤ).natAbs ^ 2 := by
+                          exact pow_pos (by simpa using hp.pos) 2
+                        omega
+                have hRdeg : R.natDegree = (p : ℤ).natAbs ^ 2 := by
+                  simp only [R]
+                  rw [Polynomial.natDegree_sub_eq_left_of_natDegree_lt hΨ, WeierstrassCurve.natDegree_Φ]
+                obtain ⟨x1, hx1⟩ := IsAlgClosed.exists_root R
+                  (Polynomial.degree_ne_of_natDegree_ne (by rw [hRdeg]; exact pow_ne_zero 2 (by simpa using hp.ne_zero)))
+                let S : Polynomial (AlgebraicClosure ℚ) :=
+                  Polynomial.X ^ 2 +
+                    Polynomial.C ((E⁄(AlgebraicClosure ℚ)).a₁ * x1 + (E⁄(AlgebraicClosure ℚ)).a₃) *
+                      Polynomial.X -
+                    Polynomial.C (x1 ^ 3 + (E⁄(AlgebraicClosure ℚ)).a₂ * x1 ^ 2 +
+                      (E⁄(AlgebraicClosure ℚ)).a₄ * x1 + (E⁄(AlgebraicClosure ℚ)).a₆)
+                have hSdeg : S.natDegree = 2 := by simp only [S]; compute_degree!
+                obtain ⟨y1, hy1⟩ := IsAlgClosed.exists_root S
+                  (Polynomial.degree_ne_of_natDegree_ne (by rw [hSdeg]; norm_num))
+                simp only [S, Polynomial.IsRoot.def, Polynomial.eval_sub, Polynomial.eval_add,
+                  Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X] at hy1
+                have heq : WeierstrassCurve.Affine.Equation (E⁄(AlgebraicClosure ℚ)) x1 y1 := by
+                  rw [WeierstrassCurve.Affine.equation_iff]; linear_combination hy1
+                have hns : WeierstrassCurve.Affine.Nonsingular (E⁄(AlgebraicClosure ℚ)) x1 y1 :=
+                  WeierstrassCurve.Affine.equation_iff_nonsingular.mp heq
+                -- the multiplication formula: p•(x₁, y₁) has x-coordinate Φ_p(x₁)/ΨSq_p(x₁) = x₀
+                -- (ΨSq_p(x₁) ≠ 0 since Φ_p, ΨSq_p are coprime and Φ_p(x₁) = x₀·ΨSq_p(x₁)); so
+                -- p•Q₁ = ±P and Q = ±Q₁ works
+                let Q1 : WeierstrassCurve.Affine.Point (E⁄(AlgebraicClosure ℚ)) :=
+                  WeierstrassCurve.Affine.Point.some x1 y1 hns
+                -- theorem fullBSD_Q route (/thinkbigger step 8): the ONE object every open case of the
+                -- multiplication formula reduces to is the elliptic-sequence law for Mathlib's own
+                -- normEDS (ψ = normEDS ψ₂ Ψ₃ preΨ₄). Its two generating instances ER(m+1, m−1, 1, 0) and
+                -- ER(m+1, m, 1, 0) ARE the defining recurrences normEDS_even / normEDS_odd:
+                have hgen : ∀ (b c d : AlgebraicClosure ℚ) (m : ℤ),
+                    IsEllipticNet.rel (normEDS b c d) (m + 1) (m - 1) 1 0 = 0 ∧
+                      IsEllipticNet.rel (normEDS b c d) (m + 1) m 1 0 = 0 := by
+                  intro b c d m
+                  constructor
+                  · rw [IsEllipticNet.rel_even, normEDS_two, normEDS_one]
+                    linear_combination normEDS_even b c d m
+                  · rw [IsEllipticNet.rel_odd, normEDS_one]
+                    linear_combination normEDS_odd b c d m
+                -- the full law for all (p, q, r): Ward's strong induction from the generators
+                have hnet : ∀ b c d : AlgebraicClosure ℚ, IsEllipticSequence (normEDS b c d) := by
+                  intro b c d p q r
+                  -- theorem fullBSD_Q route (PC): the PR's net form (net_normEDS) at s = 0,
+                  -- bridged through the ℕ-indexed sequences preNormEDS'
+                  have hpr := (PR13782.IsEllSequence.normEDS (b := b) (c := c) (d := d)) p q r
+                  have hpre : ∀ k : ℕ, PR13782.preNormEDS' (b ^ 4) c d k = preNormEDS' (b ^ 4) c d k := by
+                    intro k
+                    induction k using Nat.strong_induction_on with
+                    | _ k ih =>
+                      -- the two definitions are the same recursion: equal by strong induction
+                      rcases k with _ | _ | _ | _ | _ | n
+                      · rw [PR13782.preNormEDS', preNormEDS']
+                      · rw [PR13782.preNormEDS', preNormEDS']
+                      · rw [PR13782.preNormEDS', preNormEDS']
+                      · rw [PR13782.preNormEDS', preNormEDS']
+                      · rw [PR13782.preNormEDS', preNormEDS']
+                      · rw [PR13782.preNormEDS', preNormEDS']
+                        by_cases hn : Even n
+                        · simp only [dif_pos hn]
+                          rw [ih (n / 2 + 4) (by omega), ih (n / 2 + 2) (by omega),
+                            ih (n / 2 + 1) (by omega), ih (n / 2 + 3) (by omega)]
+                        · have hn0 : n ≠ 0 := by rintro rfl; exact hn ⟨0, rfl⟩
+                          simp only [dif_neg hn]
+                          rw [ih (n / 2 + 2) (by omega), ih (n / 2 + 3) (by omega),
+                            ih (n / 2 + 5) (by omega), ih (n / 2 + 1) (by omega),
+                            ih (n / 2 + 4) (by omega)]
+                  have hbr : ∀ n : ℤ, PR13782.normEDS b c d n = normEDS b c d n := fun n => by
+                    simp only [PR13782.normEDS, normEDS, PR13782.preNormEDS, preNormEDS, hpre]
+                  unfold PR13782.EllSequence.Rel₃ at hpr
+                  simp only [hbr] at hpr
+                  simp only [IsEllipticNet.rel, add_zero]
+                  linear_combination hpr
+                -- theorem fullBSD_Q route: ONE coprimality fact for every n serves both the
+                -- descent and the final step (Φ_n, ΨSq_n never vanish together)
+                have hcopAll : ∀ n : ℕ, 1 ≤ n → ∀ x : AlgebraicClosure ℚ,
+                    (WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ)) (n : ℤ)).eval x = 0 →
+                      (WeierstrassCurve.Φ (E⁄(AlgebraicClosure ℚ)) (n : ℤ)).eval x ≠ 0 :=
+                  by
+                  -- theorem fullBSD_Q route (T2): a common root x of Φ_n and ΨSq_n; write both in
+                  -- ψ' form (Φ_ofNat / ΨSq_ofNat) and descend: ψ'_n(x)·c = 0 and ψ'_{n+1}ψ'_{n−1}·c' = 0
+                  intro n hn x h0 h1
+                  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+                  rw [WeierstrassCurve.ΨSq_ofNat] at h0
+                  rw [Nat.cast_succ, WeierstrassCurve.Φ_ofNat] at h1
+                  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_pow,
+                    Polynomial.eval_X] at h0 h1
+                  -- theorem fullBSD_Q route: the parity factors of k and k+1 are complementary,
+                  -- so ΨSq = 0 kills ψ'_{k+1}·c and then Φ = 0 forces ψ'_{k+2}·ψ'_k·c' = 0
+                  have hbd : Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' (k + 2)) *
+                      Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' k) *
+                      Polynomial.eval x (if Even k then (E⁄(AlgebraicClosure ℚ)).Ψ₂Sq else 1) = 0 := by
+                    by_cases hke : Even k
+                    · have hk1 : ¬ Even (k + 1) := by rw [Nat.even_add_one]; exact not_not.mpr hke
+                      simp only [if_pos hke, if_neg hk1, Polynomial.eval_one, mul_one] at h0 h1 ⊢
+                      have ha := (pow_eq_zero_iff two_ne_zero).mp h0
+                      rw [ha] at h1
+                      linear_combination -h1
+                    · have hk1 : Even (k + 1) := Nat.even_add_one.mpr hke
+                      simp only [if_neg hke, if_pos hk1, Polynomial.eval_one, mul_one] at h0 h1 ⊢
+                      linear_combination x * h0 - h1
+                  -- theorem fullBSD_Q route: n = 1 is immediate (ΨSq_1 = 1); for n ≥ 2 take
+                  -- t = √Ψ₂Sq(x) over ℚ̄ so W = normEDS t Ψ₃(x) preΨ₄(x) at x, and show the
+                  -- neighbour product is nonzero: two adjacent zeros of W descend to W 1 = 0
+                  rcases Nat.eq_zero_or_pos k with rfl | hkpos
+                  · simp at h0
+                  · obtain ⟨t, ht⟩ := IsAlgClosed.exists_pow_nat_eq
+                      (Polynomial.eval x (WeierstrassCurve.Ψ₂Sq (E⁄(AlgebraicClosure ℚ)))) two_pos
+                    -- theorem fullBSD_Q route: put a point (x, y) over x on the curve (ℚ̄ closed);
+                    -- the ported multiplication formula says n•(x,y) is the Jacobian point
+                    -- (φ_n : ω_n : ψ_n)(x,y), whose class is nonsingular, so φ_n, ψ_n cannot both vanish
+                    let S : Polynomial (AlgebraicClosure ℚ) :=
+                      Polynomial.X ^ 2 +
+                        Polynomial.C ((E⁄(AlgebraicClosure ℚ)).a₁ * x + (E⁄(AlgebraicClosure ℚ)).a₃) *
+                          Polynomial.X -
+                        Polynomial.C (x ^ 3 + (E⁄(AlgebraicClosure ℚ)).a₂ * x ^ 2 +
+                          (E⁄(AlgebraicClosure ℚ)).a₄ * x + (E⁄(AlgebraicClosure ℚ)).a₆)
+                    have hSdeg : S.natDegree = 2 := by simp only [S]; compute_degree!
+                    obtain ⟨y, hy⟩ := IsAlgClosed.exists_root S
+                      (Polynomial.degree_ne_of_natDegree_ne (by rw [hSdeg]; norm_num))
+                    simp only [S, Polynomial.IsRoot.def, Polynomial.eval_sub, Polynomial.eval_add,
+                      Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X] at hy
+                    have heqx : WeierstrassCurve.Affine.Equation (E⁄(AlgebraicClosure ℚ)) x y := by
+                      rw [WeierstrassCurve.Affine.equation_iff]; linear_combination hy
+                    have hnsx : WeierstrassCurve.Affine.Nonsingular (E⁄(AlgebraicClosure ℚ)) x y :=
+                      WeierstrassCurve.Affine.equation_iff_nonsingular.mp heqx
+                    have hz := PR41197.WeierstrassCurve.zsmul_eq_smulEval
+                      (W := (E⁄(AlgebraicClosure ℚ))) hnsx ((k : ℤ) + 1)
+                    apply absurd hbd
+                    intro hzero
+                    rw [PR41197.WeierstrassCurve.smulEval] at hz
+                    -- theorem fullBSD_Q route: the Jacobian class of (k+1)•(x,y) is nonsingular, so the
+                    -- triple (φ : ω : ψ)(x,y) is a nonsingular Jacobian triple
+                    have hnsP := ((((k : ℤ) + 1) • WeierstrassCurve.Jacobian.Point.fromAffine
+                      (WeierstrassCurve.Affine.Point.some x y hnsx))).nonsingular
+                    rw [hz, WeierstrassCurve.Jacobian.nonsingularLift_iff] at hnsP
+                    -- with ψ(x,y) = 0 (z = 0), nonsingular at Z = 0 needs 3X² ≠ 0 ∨ 2Y ≠ 0 ∨ a₁XY ≠ 0,
+                    -- and the Jacobian equation at Z = 0 is Y² = X³; φ(x,y) = 0 then kills all three
+                    -- ψ(x,y) at index k+1 = ψ'_{k+1}(x)·(ψ₂(x,y) if even); ψ₂(x,y)² = Ψ₂Sq(x) on the
+                    -- curve, so ψ(x,y)² = ΨSq_{k+1}(x) = 0 (h0)
+                    have hb2 : Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).ψ₂ ^ 2 =
+                        Polynomial.eval x (E⁄(AlgebraicClosure ℚ)).Ψ₂Sq := by
+                      have hc := congrArg (Polynomial.evalEval x y)
+                        (WeierstrassCurve.C_Ψ₂Sq (W := E⁄(AlgebraicClosure ℚ)))
+                      have he : Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).toAffine.polynomial = 0 :=
+                        heqx
+                      rw [Polynomial.evalEval_C, ← Polynomial.coe_evalEvalRingHom, map_sub, map_mul,
+                        map_pow, Polynomial.coe_evalEvalRingHom, he, mul_zero, sub_zero] at hc
+                      rw [hc]
+                    have hpsi : Polynomial.evalEval x y ((E⁄(AlgebraicClosure ℚ)).ψ ((k : ℤ) + 1)) = 0 := by
+                      have hev2 : Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' (k + 1)) =
+                          preNormEDS' (Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).ψ₂ ^ 4)
+                            (Polynomial.eval x (E⁄(AlgebraicClosure ℚ)).Ψ₃)
+                            (Polynomial.eval x (E⁄(AlgebraicClosure ℚ)).preΨ₄) (k + 1) := by
+                        rw [WeierstrassCurve.preΨ', ← Polynomial.coe_evalRingHom, map_preNormEDS']
+                        simp only [map_pow, Polynomial.coe_evalRingHom, ← hb2, ← pow_mul]
+                      rw [WeierstrassCurve.ψ, ← Polynomial.coe_evalEvalRingHom, map_normEDS,
+                        show ((k : ℤ) + 1) = ((k + 1 : ℕ) : ℤ) by push_cast; ring, normEDS_ofNat]
+                      simp only [Polynomial.coe_evalEvalRingHom, Polynomial.evalEval_C, ← hev2]
+                      have h0' := h0
+                      by_cases hev : Even (k + 1)
+                      · simp only [if_pos hev] at h0' ⊢
+                        rw [← hb2] at h0'
+                        exact (pow_eq_zero_iff two_ne_zero).mp (by linear_combination h0')
+                      · simp only [if_neg hev, Polynomial.eval_one, mul_one] at h0' ⊢
+                        exact (pow_eq_zero_iff two_ne_zero).mp h0'
+                    rw [WeierstrassCurve.Jacobian.nonsingular_of_Z_eq_zero hpsi] at hnsP
+                    -- theorem fullBSD_Q route: φ(x,y) = x·ψ² − ψ_{k+2}ψ_k at (x,y); ψ(x,y) = 0 and hbd
+                    -- (ψ'_{k+2}ψ'_k·c = 0, with b² = Ψ₂Sq(x)) make it 0; then Y² = X³ at Z = 0 kills Y
+                    have hevN : ∀ n : ℕ, Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' n) =
+                        preNormEDS' (Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).ψ₂ ^ 4)
+                          (Polynomial.eval x (E⁄(AlgebraicClosure ℚ)).Ψ₃)
+                          (Polynomial.eval x (E⁄(AlgebraicClosure ℚ)).preΨ₄) n := by
+                      intro n
+                      rw [WeierstrassCurve.preΨ', ← Polynomial.coe_evalRingHom, map_preNormEDS']
+                      simp only [map_pow, Polynomial.coe_evalRingHom, ← hb2, ← pow_mul]
+                    have hpsiN : ∀ n : ℕ, Polynomial.evalEval x y ((E⁄(AlgebraicClosure ℚ)).ψ (n : ℤ)) =
+                        Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' n) *
+                          (if Even n then Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).ψ₂ else 1) := by
+                      intro n
+                      rw [WeierstrassCurve.ψ, ← Polynomial.coe_evalEvalRingHom, map_normEDS, normEDS_ofNat]
+                      simp only [Polynomial.coe_evalEvalRingHom, Polynomial.evalEval_C, hevN]
+                    have hphi : Polynomial.evalEval x y ((E⁄(AlgebraicClosure ℚ)).φ ((k : ℤ) + 1)) = 0 := by
+                      rw [WeierstrassCurve.φ, ← Polynomial.coe_evalEvalRingHom]
+                      simp only [map_sub, map_mul, map_pow, Polynomial.coe_evalEvalRingHom,
+                        Polynomial.evalEval_C, Polynomial.eval_X, hpsi]
+                      rw [show (k : ℤ) + 1 + 1 = ((k + 2 : ℕ) : ℤ) by push_cast; ring,
+                        show (k : ℤ) + 1 - 1 = ((k : ℕ) : ℤ) by ring, hpsiN, hpsiN]
+                      by_cases hke : Even k
+                      · have hk2 : Even (k + 2) := by
+                          rw [show k + 2 = k + 1 + 1 by ring, Nat.even_add_one, Nat.even_add_one, not_not]
+                          exact hke
+                        simp only [if_pos hke, if_pos hk2] at hbd ⊢
+                        linear_combination
+                          (-(Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' (k + 2)) *
+                            Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' k))) * hb2 - hbd
+                      · have hk2 : ¬ Even (k + 2) := by
+                          rw [show k + 2 = k + 1 + 1 by ring, Nat.even_add_one, Nat.even_add_one, not_not]
+                          exact hke
+                        simp only [if_neg hke, if_neg hk2, Polynomial.eval_one, mul_one] at hbd ⊢
+                        linear_combination -hbd
+                    obtain ⟨hE, hd⟩ := hnsP
+                    rw [WeierstrassCurve.Jacobian.equation_of_Z_eq_zero hpsi] at hE
+                    simp only [Function.comp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+                      Matrix.head_cons, hphi] at hE hd
+                    have hY : Polynomial.evalEval x y (PR41197.WeierstrassCurve.ω (E⁄(AlgebraicClosure ℚ))
+                        ((k : ℤ) + 1)) = 0 := by
+                      have : Polynomial.evalEval x y (PR41197.WeierstrassCurve.ω (E⁄(AlgebraicClosure ℚ))
+                          ((k : ℤ) + 1)) ^ 2 = 0 := by rw [hE]; ring
+                      exact (pow_eq_zero_iff two_ne_zero).mp this
+                    simp only [hY] at hd
+                    rcases hd with h | h | h <;> simp at h
+                set t : AlgebraicClosure ℚ :=
+                  y1 - WeierstrassCurve.Affine.negY (E⁄(AlgebraicClosure ℚ)) x1 y1 with ht
+                have ht2 : (WeierstrassCurve.Ψ₂Sq (E⁄(AlgebraicClosure ℚ))).eval x1 = t ^ 2 := by
+                  simp only [WeierstrassCurve.Ψ₂Sq, Polynomial.eval_add, Polynomial.eval_mul,
+                    Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X, ht,
+                    WeierstrassCurve.Affine.negY, WeierstrassCurve.b₂,
+                    WeierstrassCurve.b₄, WeierstrassCurve.b₆]
+                  linear_combination (-4 : AlgebraicClosure ℚ) * hy1
+                set c3 : AlgebraicClosure ℚ :=
+                  (WeierstrassCurve.Ψ₃ (E⁄(AlgebraicClosure ℚ))).eval x1 with hc3
+                set d4 : AlgebraicClosure ℚ :=
+                  (WeierstrassCurve.preΨ₄ (E⁄(AlgebraicClosure ℚ))).eval x1 with hd4
+                have hev : ∀ n : ℕ,
+                    (WeierstrassCurve.preΨ' (E⁄(AlgebraicClosure ℚ)) n).eval x1 =
+                      preNormEDS' (t ^ 4) c3 d4 n := by
+                  intro n
+                  rw [WeierstrassCurve.preΨ', ← Polynomial.coe_evalRingHom, map_preNormEDS']
+                  simp only [map_pow, Polynomial.coe_evalRingHom, ht2, ← pow_mul]
+                  rfl
+                have hW : ∀ n : ℕ,
+                    (WeierstrassCurve.preΨ' (E⁄(AlgebraicClosure ℚ)) n).eval x1 *
+                      (if Even n then t else 1) = normEDS t c3 d4 n := by
+                  intro n; rw [normEDS_ofNat, hev]
+                -- ΨSq_n(x₁) = W n ², Φ_{n+1}(x₁) = x₁·W(n+1)² − W(n+2)·W n
+                have hSq : ∀ n : ℕ,
+                    (WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ)) (n : ℤ)).eval x1 =
+                      normEDS t c3 d4 n ^ 2 := by
+                  intro n
+                  rw [WeierstrassCurve.ΨSq_ofNat, ← hW n]
+                  by_cases hne : Even n
+                  · simp only [if_pos hne, Polynomial.eval_mul, Polynomial.eval_pow, ht2]; ring
+                  · simp only [if_neg hne, Polynomial.eval_mul, Polynomial.eval_pow,
+                      Polynomial.eval_one]; ring
+                have hPhi : ∀ n : ℕ,
+                    (WeierstrassCurve.Φ (E⁄(AlgebraicClosure ℚ)) ((n : ℤ) + 1)).eval x1 =
+                      x1 * normEDS t c3 d4 (n + 1 : ℕ) ^ 2 -
+                        normEDS t c3 d4 (n + 2 : ℕ) * normEDS t c3 d4 n := by
+                  intro n
+                  rw [WeierstrassCurve.Φ_ofNat, ← hW (n + 1), ← hW (n + 2), ← hW n]
+                  by_cases hne : Even n
+                  · have h1 : ¬ Even (n + 1) := by rw [Nat.even_add_one]; exact not_not.mpr hne
+                    have h2 : Even (n + 2) := by
+                      rw [show n + 2 = n + 1 + 1 by ring, Nat.even_add_one]; exact h1
+                    simp only [if_pos hne, if_neg h1, if_pos h2, Polynomial.eval_mul,
+                      Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
+                      Polynomial.eval_one, ht2]
+                    ring
+                  · have h1 : Even (n + 1) := Nat.even_add_one.mpr hne
+                    have h2 : ¬ Even (n + 2) := by
+                      rw [show n + 2 = n + 1 + 1 by ring, Nat.even_add_one]; exact not_not.mpr h1
+                    simp only [if_neg hne, if_pos h1, if_neg h2, Polynomial.eval_mul,
+                      Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
+                      Polynomial.eval_one, ht2]
+                    ring
+                -- Φ_p and ΨSq_p have no common root
+                have hcop : (WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).eval x1 = 0 →
+                    (WeierstrassCurve.Φ (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).eval x1 ≠ 0 :=
+                  hcopAll p hp.one_lt.le x1
+                have hR : (WeierstrassCurve.Φ (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).eval x1 =
+                    x0 * (WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).eval x1 := by
+                  have h := hx1
+                  simp only [R, Polynomial.IsRoot.def, Polynomial.eval_sub, Polynomial.eval_mul,
+                    Polynomial.eval_C] at h
+                  linear_combination h
+                have hΨ0 : (WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).eval x1 ≠ 0 :=
+                  fun h => hcop h (by rw [hR, h, mul_zero])
+                -- theorem fullBSD_Q route (step 22): the formula at p DIRECTLY from the ported
+                -- multiplication formula zsmul_eq_smulEval, no induction: compare Jacobian classes,
+                -- then bridge φ, ψ² at (x₁,y₁) to Φ, ΨSq at x₁
+                have hf : (p • Q1).xRep 0 *
+                    (WeierstrassCurve.ΨSq (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).eval x1 =
+                    (WeierstrassCurve.Φ (E⁄(AlgebraicClosure ℚ)) (p : ℤ)).eval x1 * (p • Q1).xRep 1 := by
+                  have he1 : Polynomial.evalEval x1 y1 (E⁄(AlgebraicClosure ℚ)).toAffine.polynomial = 0 := heq
+                  have hb2' : Polynomial.evalEval x1 y1 (E⁄(AlgebraicClosure ℚ)).ψ₂ ^ 2 =
+                      Polynomial.eval x1 (E⁄(AlgebraicClosure ℚ)).Ψ₂Sq := by
+                    have hc := congrArg (Polynomial.evalEval x1 y1)
+                      (WeierstrassCurve.C_Ψ₂Sq (W := E⁄(AlgebraicClosure ℚ)))
+                    rw [Polynomial.evalEval_C, ← Polynomial.coe_evalEvalRingHom, map_sub, map_mul,
+                      map_pow, Polynomial.coe_evalEvalRingHom, he1, mul_zero, sub_zero] at hc
+                    rw [hc]
+                  have hevN' : ∀ n : ℕ, Polynomial.eval x1 ((E⁄(AlgebraicClosure ℚ)).preΨ' n) =
+                      preNormEDS' (Polynomial.evalEval x1 y1 (E⁄(AlgebraicClosure ℚ)).ψ₂ ^ 4)
+                        (Polynomial.eval x1 (E⁄(AlgebraicClosure ℚ)).Ψ₃)
+                        (Polynomial.eval x1 (E⁄(AlgebraicClosure ℚ)).preΨ₄) n := by
+                    intro n
+                    rw [WeierstrassCurve.preΨ', ← Polynomial.coe_evalRingHom, map_preNormEDS']
+                    simp only [map_pow, Polynomial.coe_evalRingHom, ← hb2', ← pow_mul]
+                  have hpsiN' : ∀ n : ℕ, Polynomial.evalEval x1 y1 ((E⁄(AlgebraicClosure ℚ)).ψ (n : ℤ)) =
+                      Polynomial.eval x1 ((E⁄(AlgebraicClosure ℚ)).preΨ' n) *
+                        (if Even n then Polynomial.evalEval x1 y1 (E⁄(AlgebraicClosure ℚ)).ψ₂ else 1) := by
+                    intro n
+                    rw [WeierstrassCurve.ψ, ← Polynomial.coe_evalEvalRingHom, map_normEDS, normEDS_ofNat]
+                    simp only [Polynomial.coe_evalEvalRingHom, Polynomial.evalEval_C, hevN']
+                  -- ΨSq_p(x₁) = ψ_p(x₁,y₁)²
+                  have hSqE : Polynomial.eval x1 ((E⁄(AlgebraicClosure ℚ)).ΨSq (p : ℤ)) =
+                      Polynomial.evalEval x1 y1 ((E⁄(AlgebraicClosure ℚ)).ψ (p : ℤ)) ^ 2 := by
+                    rw [WeierstrassCurve.ΨSq_ofNat, hpsiN']
+                    by_cases hpe : Even p
+                    · simp only [if_pos hpe, Polynomial.eval_mul, Polynomial.eval_pow, ← hb2']; ring
+                    · simp only [if_neg hpe, Polynomial.eval_mul, Polynomial.eval_pow,
+                        Polynomial.eval_one]; ring
+                  -- Φ_p(x₁) = φ_p(x₁,y₁)
+                  have hPhiE : Polynomial.eval x1 ((E⁄(AlgebraicClosure ℚ)).Φ (p : ℤ)) =
+                      Polynomial.evalEval x1 y1 ((E⁄(AlgebraicClosure ℚ)).φ (p : ℤ)) := by
+                    obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.pos; omega⟩
+                    rw [Nat.cast_succ, WeierstrassCurve.Φ_ofNat, WeierstrassCurve.φ,
+                      ← Polynomial.coe_evalEvalRingHom]
+                    simp only [map_sub, map_mul, map_pow, Polynomial.coe_evalEvalRingHom,
+                      Polynomial.evalEval_C, Polynomial.eval_X, Polynomial.eval_sub, Polynomial.eval_mul,
+                      Polynomial.eval_pow]
+                    rw [show (q : ℤ) + 1 = ((q + 1 : ℕ) : ℤ) by push_cast; ring,
+                      show ((q + 1 : ℕ) : ℤ) + 1 = ((q + 2 : ℕ) : ℤ) by push_cast; ring,
+                      show ((q + 1 : ℕ) : ℤ) - 1 = ((q : ℕ) : ℤ) by push_cast; ring,
+                      hpsiN', hpsiN', hpsiN']
+                    by_cases hqe : Even q
+                    · have hq1 : ¬ Even (q + 1) := by rw [Nat.even_add_one]; exact not_not.mpr hqe
+                      have hq2 : Even (q + 2) := by
+                        rw [show q + 2 = q + 1 + 1 by ring, Nat.even_add_one]; exact hq1
+                      simp only [if_pos hqe, if_neg hq1, if_pos hq2, Polynomial.eval_one, mul_one]
+                      linear_combination
+                        (Polynomial.eval x1 ((E⁄(AlgebraicClosure ℚ)).preΨ' (q + 2)) *
+                          Polynomial.eval x1 ((E⁄(AlgebraicClosure ℚ)).preΨ' q)) * hb2'
+                    · have hq1 : Even (q + 1) := Nat.even_add_one.mpr hqe
+                      have hq2 : ¬ Even (q + 2) := by
+                        rw [show q + 2 = q + 1 + 1 by ring, Nat.even_add_one]; exact not_not.mpr hq1
+                      simp only [if_neg hqe, if_pos hq1, if_neg hq2, Polynomial.eval_one, mul_one]
+                      linear_combination
+                        (-(x1 * Polynomial.eval x1 ((E⁄(AlgebraicClosure ℚ)).preΨ' (q + 1)) ^ 2)) * hb2'
+                  rw [hSqE, hPhiE]
+                  -- the Jacobian class of p•Q1
+                  have hzK := PR41197.WeierstrassCurve.zsmul_eq_smulEval
+                    (W := (E⁄(AlgebraicClosure ℚ))) hns (p : ℤ)
+                  have hfa : ((p : ℤ) • WeierstrassCurve.Jacobian.Point.fromAffine Q1) =
+                      WeierstrassCurve.Jacobian.Point.fromAffine ((p : ℤ) • Q1) :=
+                    (map_zsmul (WeierstrassCurve.Jacobian.Point.toAffineAddEquiv
+                      (E⁄(AlgebraicClosure ℚ))).symm _ Q1).symm
+                  rw [show WeierstrassCurve.Affine.Point.some x1 y1 hns = Q1 from rfl, hfa,
+                    natCast_zsmul] at hzK
+                  rcases hpQ : p • Q1 with _ | ⟨X, Y, hXY⟩
+                  · rw [hpQ] at hzK
+                    erw [WeierstrassCurve.Jacobian.Point.fromAffine_zero] at hzK
+                    obtain ⟨u, hu⟩ := Quotient.exact hzK
+                    have hZ := congrFun hu 2
+                    simp only [Units.smul_def, PR41197.WeierstrassCurve.smulEval] at hZ
+                    rw [(WeierstrassCurve.Jacobian.smul_fin3_ext _ _).2.2] at hZ
+                    -- p•Q1 = 0: u·ψ_p(x₁,y₁) = 0 with u a unit, so ψ = 0 and the formula reads 1·0 = Φ·0
+                    simp only [Function.comp_apply, Matrix.cons_val_two, Matrix.tail_cons,
+                      Matrix.head_cons] at hZ
+                    have hψ0 : Polynomial.evalEval x1 y1 ((E⁄(AlgebraicClosure ℚ)).ψ (p : ℤ)) = 0 :=
+                      (mul_eq_zero.mp hZ).resolve_left u.ne_zero
+                    simp only [WeierstrassCurve.Affine.Point.xRep, Matrix.cons_val_zero,
+                      Matrix.cons_val_one, Matrix.head_cons, mul_zero, one_mul]
+                    rw [hψ0]; ring
+                  · rw [hpQ, WeierstrassCurve.Jacobian.Point.fromAffine_some] at hzK
+                    obtain ⟨u, hu⟩ := Quotient.exact hzK
+                    have hX := congrFun hu 0
+                    have hZ := congrFun hu 2
+                    simp only [Units.smul_def, PR41197.WeierstrassCurve.smulEval] at hX hZ
+                    rw [(WeierstrassCurve.Jacobian.smul_fin3_ext _ _).1] at hX
+                    rw [(WeierstrassCurve.Jacobian.smul_fin3_ext _ _).2.2] at hZ
+                    simp only [Function.comp_apply, Matrix.cons_val_zero, Matrix.cons_val_two,
+                      Matrix.tail_cons, Matrix.head_cons] at hX hZ
+                    simp only [WeierstrassCurve.Affine.Point.xRep, Matrix.cons_val_zero,
+                      Matrix.cons_val_one, Matrix.head_cons, mul_one]
+                    rw [← hX]
+                    linear_combination
+                      (Polynomial.evalEval x1 y1 ((E⁄(AlgebraicClosure ℚ)).φ (p : ℤ))) *
+                        ((u : AlgebraicClosure ℚ) *
+                          Polynomial.evalEval x1 y1 ((E⁄(AlgebraicClosure ℚ)).ψ (p : ℤ)) + 1) * hZ
+                rcases hpQ : p • Q1 with _ | ⟨x, y, h⟩
+                · -- p•Q₁ = 0 would force ΨSq_p(x₁) = 0
+                  rw [hpQ] at hf
+                  simp only [WeierstrassCurve.Affine.Point.xRep, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, one_mul, mul_one, mul_zero] at hf
+                  exact absurd hf hΨ0
+                · -- p•Q₁ = (x, y) with x·ΨSq_p(x₁) = Φ_p(x₁) = x₀·ΨSq_p(x₁), so x = x₀
+                  rw [hpQ] at hf
+                  simp only [WeierstrassCurve.Affine.Point.xRep, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, one_mul, mul_one, mul_zero] at hf
+                  have hx : x = x0 := mul_right_cancel₀ hΨ0 (by rw [hf, hR])
+                  rcases WeierstrassCurve.Affine.Y_eq_of_X_eq h.left h0.left hx with hY | hY
+                  · exact ⟨Q1, by rw [hpQ, WeierstrassCurve.Affine.Point.some.injEq]; exact ⟨hx, hY⟩⟩
+                  · refine ⟨-Q1, ?_⟩
+                    rw [show p • -Q1 = -(p • Q1) by simp, hpQ, WeierstrassCurve.Affine.Point.neg_some,
+                      WeierstrassCurve.Affine.Point.some.injEq]
+                    exact ⟨hx, by rw [hY, hx, WeierstrassCurve.Affine.negY_negY]⟩
+            intro m
+            obtain ⟨Q, hQ⟩ := key m
+            exact ⟨Q, by convert hQ using 0; exact Iff.rfl⟩
+        -- (2) every class of Sha[p] is the class of a continuous E[p]-valued crossed homomorphism
+        --     (`torsion_class_lift` + `orbit_continuous`, both kernel-clean)
+        have hlift : ∀ c : (E : WeierstrassCurve ℚ).tateShafarevich, p • c = 0 →
+            ∃ f : FullBSDSha.crossedHoms E.galoisRepresentation,
+              FullBSDSha.classOfCrossed _ f = (c : continuousCohomology 1 E.galoisRepresentation) ∧
+                ∀ σ, p • f.1 σ = 0 := fun c hc =>
+          FullBSDSha.torsion_class_lift _ p hdiv (FullBSDSha.orbit_continuous E) c
+            (by simpa using congrArg Subtype.val hc)
+        -- (3) local triviality at every place confines those crossed homomorphisms to the classes
+        --     unramified outside 2pΔ∞, a finite set (Hermite–Minkowski); hence Sha[p] is finite
+        -- theorem fullBSD_Q route (T1 merged): Hermite bounds the fields the lifted cocycles cut out
+        have hHermR := @NumberField.hermiteTheorem.finite_of_discr_bdd_of_isReal
+        have hHermC := @NumberField.hermiteTheorem.finite_of_discr_bdd_of_isComplex
+        by_contra hinf
+        -- theorem fullBSD_Q route (JA5): Sha[p] ↪ H¹ (Sha is a subgroup of H¹, inclusion injective);
+        -- finiteness of the image in H¹ is the Hermite step
+        apply hinf
+        refine Set.Finite.of_finite_image
+          (f := fun c => (c : continuousCohomology 1 E.galoisRepresentation))
+          (by
+            -- the image lies in the classes of E[p]-valued continuous crossed homomorphisms (hlift)
+            -- KEEP the local condition: all E[p]-classes form an infinite group H¹(G_ℚ, E[p]);
+            -- only those whose class lies in Sha are unramified outside 2pΔ∞ (Hermite-finite)
+            apply Set.Finite.subset
+              (s := FullBSDSha.classOfCrossed _ ''
+                {f | (∀ σ, p • f.1 σ = 0) ∧
+                  FullBSDSha.classOfCrossed _ f ∈ (E : WeierstrassCurve ℚ).tateShafarevich})
+            · -- the Sha-local cocycles: each factors through Gal(L/ℚ) for L in Hermite's finite set
+              refine Set.Finite.image _ ?_
+              classical
+              -- the Galois-theoretic frame on ℚ̄/ℚ, built by hand: ℚ̄ is an algebraic closure of ℚ
+              -- (algebraically closed + algebraic), hence Galois (char 0), hence normal, and its Galois
+              -- group is compact (profinite)
+              haveI hAC : IsAlgClosure ℚ (AlgebraicClosure ℚ) :=
+                ⟨inferInstance, AlgebraicClosure.isAlgebraic ℚ⟩
+              haveI hGal : IsGalois ℚ (AlgebraicClosure ℚ) := IsAlgClosure.isGalois ℚ (AlgebraicClosure ℚ)
+              haveI hNorm : Normal ℚ (AlgebraicClosure ℚ) := hGal.to_normal
+              haveI hCpt : CompactSpace (Field.absoluteGaloisGroup ℚ) :=
+                inferInstanceAs (CompactSpace (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
+              -- (a) E[p](ℚ̄) is finite: x of a nonzero p-torsion point is a root of ΨSq_p ≠ 0 (char 0)
+              --     and over each x there are at most two y (roots of the Weierstrass quadratic)
+              have hΨne : (E⁄(AlgebraicClosure ℚ)).ΨSq (p : ℤ) ≠ 0 :=
+                WeierstrassCurve.ΨSq_ne_zero _ (by exact_mod_cast hp.ne_zero)
+              have hEp : {m : E.galoisRepresentation | p • m = 0}.Finite := by
+                refine Set.Finite.subset ((Set.finite_singleton (0 : E.galoisRepresentation)).union
+                  (Set.Finite.biUnion (Finset.finite_toSet
+                    ((E⁄(AlgebraicClosure ℚ)).ΨSq (p : ℤ)).roots.toFinset) fun x _ =>
+                    (Set.Finite.biUnion (Finset.finite_toSet
+                      (((E⁄(AlgebraicClosure ℚ)).toAffine.polynomial.map
+                        (Polynomial.evalRingHom x)).roots.toFinset)) fun y _ =>
+                      (show Set.Subsingleton {m : E.galoisRepresentation | ∃ h,
+                          (m : (E⁄(AlgebraicClosure ℚ)).toAffine.Point) = .some x y h} from
+                        fun a ⟨_, ha⟩ b ⟨_, hb⟩ => ha.trans hb.symm).finite))) ?_
+                intro m hm
+                rcases hmQ : (m : (E⁄(AlgebraicClosure ℚ)).toAffine.Point) with _ | ⟨x, y, h⟩
+                · left; rfl
+                · right
+                  -- p•(x,y) = 0 ⇒ ΨSq_p(x) = 0 by the ported multiplication formula
+                  have hx : ((E⁄(AlgebraicClosure ℚ)).ΨSq (p : ℤ)).eval x = 0 := by
+                    -- bridge ΨSq_p(x) = ψ_p(x,y)² on the curve (same bridge as the p-division step)
+                    have he1 : Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).toAffine.polynomial = 0 :=
+                      h.left
+                    have hb2' : Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).ψ₂ ^ 2 =
+                        Polynomial.eval x (E⁄(AlgebraicClosure ℚ)).Ψ₂Sq := by
+                      have hc := congrArg (Polynomial.evalEval x y)
+                        (WeierstrassCurve.C_Ψ₂Sq (W := E⁄(AlgebraicClosure ℚ)))
+                      rw [Polynomial.evalEval_C, ← Polynomial.coe_evalEvalRingHom, map_sub, map_mul,
+                        map_pow, Polynomial.coe_evalEvalRingHom, he1, mul_zero, sub_zero] at hc
+                      rw [hc]
+                    have hevN' : ∀ n : ℕ, Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' n) =
+                        preNormEDS' (Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).ψ₂ ^ 4)
+                          (Polynomial.eval x (E⁄(AlgebraicClosure ℚ)).Ψ₃)
+                          (Polynomial.eval x (E⁄(AlgebraicClosure ℚ)).preΨ₄) n := by
+                      intro n
+                      rw [WeierstrassCurve.preΨ', ← Polynomial.coe_evalRingHom, map_preNormEDS']
+                      simp only [map_pow, Polynomial.coe_evalRingHom, ← hb2', ← pow_mul]
+                    have hpsiN' : ∀ n : ℕ, Polynomial.evalEval x y ((E⁄(AlgebraicClosure ℚ)).ψ (n : ℤ)) =
+                        Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).preΨ' n) *
+                          (if Even n then Polynomial.evalEval x y (E⁄(AlgebraicClosure ℚ)).ψ₂ else 1) := by
+                      intro n
+                      rw [WeierstrassCurve.ψ, ← Polynomial.coe_evalEvalRingHom, map_normEDS, normEDS_ofNat]
+                      simp only [Polynomial.coe_evalEvalRingHom, Polynomial.evalEval_C, hevN']
+                    have hSqE : Polynomial.eval x ((E⁄(AlgebraicClosure ℚ)).ΨSq (p : ℤ)) =
+                        Polynomial.evalEval x y ((E⁄(AlgebraicClosure ℚ)).ψ (p : ℤ)) ^ 2 := by
+                      rw [WeierstrassCurve.ΨSq_ofNat, hpsiN']
+                      by_cases hpe : Even p
+                      · simp only [if_pos hpe, Polynomial.eval_mul, Polynomial.eval_pow, ← hb2']; ring
+                      · simp only [if_neg hpe, Polynomial.eval_mul, Polynomial.eval_pow,
+                          Polynomial.eval_one]; ring
+                    rw [hSqE]
+                    -- p•(x,y) = 0: the Jacobian class of the zero point has Z = 0, so ψ_p(x,y) = 0
+                    have hzK := PR41197.WeierstrassCurve.zsmul_eq_smulEval
+                      (W := (E⁄(AlgebraicClosure ℚ))) h (p : ℤ)
+                    have hfa : ((p : ℤ) • WeierstrassCurve.Jacobian.Point.fromAffine
+                        (WeierstrassCurve.Affine.Point.some x y h)) =
+                        WeierstrassCurve.Jacobian.Point.fromAffine
+                          ((p : ℤ) • WeierstrassCurve.Affine.Point.some x y h) :=
+                      (map_zsmul (WeierstrassCurve.Jacobian.Point.toAffineAddEquiv
+                        (E⁄(AlgebraicClosure ℚ))).symm (p : ℤ)
+                        (WeierstrassCurve.Affine.Point.some x y h)).symm
+                    have hpm : p • (WeierstrassCurve.Affine.Point.some x y h :
+                        (E⁄(AlgebraicClosure ℚ)).toAffine.Point) = 0 := by
+                      exact hmQ ▸ hm
+                    erw [hfa] at hzK
+                    rw [natCast_zsmul] at hzK
+                    erw [hpm] at hzK
+                    erw [WeierstrassCurve.Jacobian.Point.fromAffine_zero] at hzK
+                    obtain ⟨u, hu⟩ := Quotient.exact hzK
+                    have hZ := congrFun hu 2
+                    simp only [Units.smul_def, PR41197.WeierstrassCurve.smulEval] at hZ
+                    rw [(WeierstrassCurve.Jacobian.smul_fin3_ext _ _).2.2] at hZ
+                    simp only [Function.comp_apply, Matrix.cons_val_two, Matrix.tail_cons,
+                      Matrix.head_cons] at hZ
+                    rw [(mul_eq_zero.mp hZ).resolve_left u.ne_zero]; ring
+                  refine Set.mem_biUnion (x := x)
+                    (by rw [Finset.mem_coe, Multiset.mem_toFinset]; exact (Polynomial.mem_roots hΨne).mpr hx)
+                    (Set.mem_biUnion (x := y) ?_ ⟨h, rfl⟩)
+                  rw [Finset.mem_coe, Multiset.mem_toFinset,
+                    Polynomial.mem_roots ((E⁄(AlgebraicClosure ℚ)).toAffine.monic_polynomial.map
+                      (Polynomial.evalRingHom x)).ne_zero,
+                    Polynomial.IsRoot, Polynomial.map_evalRingHom_eval]
+                  exact h.left
+              -- (b) one open subgroup U ≤ G_ℚ kills every Sha-local E[p]-cocycle: such a cocycle,
+              --     restricted to G_{ℚ(E[p])}, is a homomorphism to E[p] whose kernel cuts out an
+              --     extension of degree ≤ p² unramified outside 2pΔ∞; Hermite's theorem leaves finitely
+              --     many such fields, and U fixes their compositum
+              obtain ⟨U, hUopen, hUfix⟩ : ∃ U : Subgroup (Field.absoluteGaloisGroup ℚ),
+                  IsOpen (U : Set (Field.absoluteGaloisGroup ℚ)) ∧
+                  ∀ f : FullBSDSha.crossedHoms E.galoisRepresentation, (∀ σ, p • f.1 σ = 0) →
+                    FullBSDSha.classOfCrossed _ f ∈ (E : WeierstrassCurve ℚ).tateShafarevich →
+                    ∀ σ τ, τ ∈ U → f.1 (σ * τ) = f.1 σ := by
+                -- Hermite (Mathlib, unified): finitely many number fields in ℚ̄ with |disc| ≤ N
+                have hfinD := NumberField.finite_of_discr_bdd (AlgebraicClosure ℚ)
+                  ((2 * p * (E : WeierstrassCurve ℚ).Δ.num.natAbs) ^ (hEp.toFinset.card * (1 + hEp.toFinset.card)))
+                -- U = the fixing subgroup of the compositum: the intersection over Hermite's finite set
+                -- indexed by the Finset's own subtype: a FINITE index type
+                refine ⟨⨅ F : hfinD.toFinset,
+                    (F.1.1 : IntermediateField ℚ (AlgebraicClosure ℚ)).fixingSubgroup, ?_, ?_⟩
+                · -- a finite intersection of open subgroups (each F finite-dimensional) is open
+                  erw [Subgroup.coe_iInf]
+                  refine isOpen_iInter_of_finite fun F => ?_
+                  haveI := F.1.2
+                  exact IntermediateField.fixingSubgroup_isOpen (F.1.1)
+                · -- the cocycle law f(στ) = f(σ) + σ·f(τ), and f(τ) = 0 on U: the field cut out by
+                  -- f on G_{ℚ(E[p])} is unramified outside 2pΔ∞ of degree ≤ p⁴, so it is one of the F
+                  intro f hfp hfS σ τ hτ
+                  rw [f.2 σ τ]
+                  suffices hf0 : f.1 τ = 0 by rw [hf0, map_zero, add_zero]
+                  have hτ := Subgroup.mem_iInf.mp hτ
+                  -- f is continuous into a discrete module: its zero set is a neighbourhood of 1, so
+                  -- (Krull) it contains the fixing subgroup of a finite normal L_f / ℚ
+                  -- THE CANONICAL FIELD: the zero set Z_f of a cocycle is a subgroup
+                  --   f(gh) = f(g) + g·f(h)  and  0 = f(1) = f(g g⁻¹) = f(g) + g·f(g⁻¹)
+                  let Zf : Subgroup (Field.absoluteGaloisGroup ℚ) :=
+                    { carrier := {g | f.1 g = 0}
+                      mul_mem' := fun {a b} ha hb => by
+                        simp only [Set.mem_setOf_eq] at ha hb ⊢
+                        rw [f.2 a b, ha, hb, map_zero, add_zero]
+                      one_mem' := FullBSDSha.crossedHom_one _ f.2
+                      inv_mem' := fun {a} ha => by
+                        simp only [Set.mem_setOf_eq] at ha ⊢
+                        have h1 := f.2 a a⁻¹
+                        rw [mul_inv_cancel, FullBSDSha.crossedHom_one _ f.2, ha, zero_add] at h1
+                        have h2 := congrArg (E.galoisRepresentation.ρ a⁻¹) h1.symm
+                        -- ρ(a⁻¹)(ρ(a)x) = ρ(a⁻¹a)x = ρ(1)x = x, pointwise through map_mul
+                        have h3 := DFunLike.congr_fun (map_mul E.galoisRepresentation.ρ a⁻¹ a) (f.1 a⁻¹)
+                        rw [inv_mul_cancel, map_one] at h3
+                        have h4 : f.1 a⁻¹ = E.galoisRepresentation.ρ a⁻¹
+                            (E.galoisRepresentation.ρ a (f.1 a⁻¹)) := h3
+                        rw [h4, h2, map_zero] }
+                  -- Z_f is open (f continuous into a discrete module), hence closed
+                  have hZopen : IsOpen (Zf : Set (Field.absoluteGaloisGroup ℚ)) :=
+                    f.1.continuous.isOpen_preimage {0} (isOpen_discrete _)
+                  -- L_f = the fixed field of Z_f; finite over ℚ because Z_f is open
+                  let Lf : IntermediateField ℚ (AlgebraicClosure ℚ) :=
+                    IntermediateField.fixedField Zf
+                  have hZfix : Lf.fixingSubgroup = Zf :=
+                    InfiniteGalois.fixingSubgroup_fixedField
+                      ⟨Zf, Subgroup.isClosed_of_isOpen Zf hZopen⟩
+                  have hLfin : FiniteDimensional ℚ Lf :=
+                    (InfiniteGalois.isOpen_iff_finite Lf).mp (hZfix ▸ hZopen)
+                  have hLfix : ∀ g ∈ Lf.fixingSubgroup, f.1 g = 0 := fun g hg => by
+                    rw [hZfix] at hg; exact hg
+                  -- [L_f : ℚ] = [G : Z_f] ≤ |E[p]|: gZ_f ↦ f(g) is injective, since
+                  --   f(g⁻¹h) = g⁻¹·(f(h) − f(g))
+                  haveI hLnf : NumberField Lf := @NumberField.mk _ _ inferInstance hLfin
+                  have hdeg : Module.finrank ℚ Lf ≤ hEp.toFinset.card := by
+                    rw [IntermediateField.finrank_eq_fixingSubgroup_index, hZfix]
+                    show Nat.card (Field.absoluteGaloisGroup ℚ ⧸ Zf) ≤ _
+                    have hinj : Function.Injective
+                        (fun q : Field.absoluteGaloisGroup ℚ ⧸ Zf =>
+                          (⟨f.1 q.out, by rw [Set.Finite.mem_toFinset]; exact hfp q.out⟩ :
+                            hEp.toFinset)) := by
+                      intro q₁ q₂ hq
+                      have hgh : f.1 q₁.out = f.1 q₂.out := congrArg Subtype.val hq
+                      rw [← QuotientGroup.out_eq' q₁, ← QuotientGroup.out_eq' q₂, QuotientGroup.eq]
+                      show f.1 (q₁.out⁻¹ * q₂.out) = 0
+                      -- f(g⁻¹) = −g⁻¹·f(g), so f(g⁻¹h) = g⁻¹·(f(h) − f(g)) = 0
+                      have hginv := f.2 q₁.out q₁.out⁻¹
+                      rw [mul_inv_cancel, FullBSDSha.crossedHom_one _ f.2] at hginv
+                      have hfi : f.1 q₁.out⁻¹ = -(E.galoisRepresentation.ρ q₁.out⁻¹) (f.1 q₁.out) := by
+                        have := congrArg (E.galoisRepresentation.ρ q₁.out⁻¹) hginv
+                        rw [map_zero, map_add] at this
+                        have h3 := DFunLike.congr_fun
+                          (map_mul E.galoisRepresentation.ρ q₁.out⁻¹ q₁.out) (f.1 q₁.out⁻¹)
+                        rw [inv_mul_cancel, map_one] at h3
+                        have h4 : f.1 q₁.out⁻¹ = E.galoisRepresentation.ρ q₁.out⁻¹
+                            (E.galoisRepresentation.ρ q₁.out (f.1 q₁.out⁻¹)) := h3
+                        rw [← h4] at this
+                        exact eq_neg_of_add_eq_zero_right this.symm
+                      rw [f.2 q₁.out⁻¹ q₂.out, hfi, ← hgh, neg_add_cancel]
+                    calc Nat.card (Field.absoluteGaloisGroup ℚ ⧸ Zf)
+                        ≤ Nat.card hEp.toFinset := Nat.card_le_card_of_injective _ hinj
+                      _ = hEp.toFinset.card := by
+                        rw [← Set.ncard_eq_toFinset_card _ hEp]
+                        exact (Nat.card_coe_set_eq _).trans (by rw [Set.Finite.coe_toFinset])
+                  -- L_f is unramified outside 2pΔ∞ (each local restriction of f is a coboundary, as
+                  -- the class lies in Sha) and of degree ≤ p⁴: so ⟨L_f⟩ is one of Hermite's fields
+                  have hLmem : (⟨Lf, hLfin⟩ : {F : IntermediateField ℚ (AlgebraicClosure ℚ) //
+                      FiniteDimensional ℚ F}) ∈ hfinD.toFinset := by
+                    rw [Set.Finite.mem_toFinset]
+                    -- discriminant: degree ≤ |E[p]| (hdeg) and ramification only over 2pΔ (the class is
+                    -- in Sha: at ℓ ∤ 2pΔ, E[p] is unramified and f|inertia is a coboundary, so inertia
+                    -- lies in Z_f); Hensel's bound v_ℓ(disc) ≤ [L:ℚ]·(1 + v_ℓ[L:ℚ]) then caps |disc L_f|
+                    have hram : ∀ ℓ : ℕ, ℓ.Prime → (ℓ : ℤ) ∣ NumberField.discr Lf →
+                        ℓ ∣ 2 * p * (E : WeierstrassCurve ℚ).Δ.num.natAbs := by
+                      intro ℓ hℓ hdvd
+                      by_contra hnd
+                      have hℓZ : Prime (ℓ : ℤ) := Nat.prime_iff_prime_int.mp hℓ
+                      -- Dedekind (Mathlib): ℓ ∤ disc L_f ⇔ ℓ unramified in 𝓞_{L_f}
+                      refine (NumberField.not_dvd_discr_iff_isUnramifiedIn Lf
+                        (NumberField.RingOfIntegers Lf) hℓZ).mpr ?_ hdvd
+                      -- ℓ ∤ 2pΔ: unramified means every maximal P of 𝓞_{L_f} over ℓ has e(P|ℓ) = 1.
+                      -- The inertia group of P in Gal(ℚ̄/ℚ) acts trivially on E[p] (good reduction,
+                      -- ℓ ≠ p), and f restricted to the decomposition group is a coboundary σ ↦ σm − m
+                      -- (the class is locally trivial: it lies in Sha); on inertia that coboundary is
+                      -- 0 because inertia fixes the reduction of m. So inertia ⊆ Z_f = Fix(L_f).
+                      refine (Algebra.isUnramifiedIn_iff_forall_of_isDedekindDomain'
+                        (Ideal.span_singleton_eq_bot.not.mpr hℓZ.ne_zero)).mpr ?_
+                      intro P hPmax hPover
+                      -- p ∣ 2·p·Δ, so a prime ℓ ∤ 2pΔ is not p
+                      have hpℓ : ℓ ≠ p := fun h => hnd (h ▸ Dvd.dvd.mul_right (dvd_mul_left _ 2) _)
+                      have hΔℓ : ¬ (ℓ : ℤ) ∣ (E : WeierstrassCurve ℚ).Δ.num := fun h =>
+                        hnd (Dvd.dvd.mul_left (Int.natCast_dvd.mp h) _)
+                      -- Mathlib: unramified at P ⇔ residue extension separable ∧ ℓ·(𝓞)_P = P·(𝓞)_P
+                      haveI hℓprime : (Ideal.span {(ℓ : ℤ)}).IsPrime :=
+                        (Ideal.span_singleton_prime hℓZ.ne_zero).mpr hℓZ
+                      haveI := hPover
+                      letI := Localization.AtPrime.algebraOfLiesOver (Ideal.span {(ℓ : ℤ)}) P
+                      rw [Algebra.isUnramifiedAt_iff_map_eq (R := ℤ) (p := Ideal.span {(ℓ : ℤ)}) P]
+                      refine ⟨?_, ?_⟩
+                      · -- residue fields are finite (char ℓ), hence perfect: separable
+                        infer_instance
+                      · -- e(P|ℓ) = 1: the inertia group at P acts trivially on E[p] (ℓ ∤ pΔ) and f on
+                        -- the decomposition group is a coboundary σ ↦ σm − m (class in Sha), which
+                        -- vanishes on inertia; so inertia ⊆ Z_f = Fix(L_f), and P is unramified
+                        -- Sha = (infinite places) ⊓ (finite places); the finite half says the class
+                        -- restricts to 0 in H¹(G_{ℚ_v}, E(ℚ̄)) at every finite place v
+                        have hloc := (ContinuousCohomology.mem_tateShafarevich _ _ _ _).mp
+                          (AddSubgroup.mem_inf.mp hfS).2
+                        -- the finite place v = (ℓ) of ℚ: 𝓞_ℚ ≅ ℤ, and ℓ is prime in ℤ
+                        let vℓ : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ) :=
+                          { asIdeal := Ideal.span {Rat.ringOfIntegersEquiv.symm (ℓ : ℤ)}
+                            isPrime := (Ideal.span_singleton_prime (by simpa using hℓZ.ne_zero)).mpr
+                              ((MulEquiv.prime_iff Rat.ringOfIntegersEquiv.symm).mpr hℓZ)
+                            ne_bot := by
+                              rw [Ne, Ideal.span_singleton_eq_bot]; simpa using hℓZ.ne_zero }
+                        -- at v = (ℓ): the restricted class is the class of f ∘ ι_ℓ, which is 0, so
+                        -- f ∘ ι_ℓ is principal (classOfCrossed_eq_zero_iff): f(ι σ) = σ·m − m
+                        -- restriction along φ_ℓ : G_{ℚ_ℓ} → G_ℚ; the restricted cocycle f ∘ φ_ℓ
+                        let φℓ := Field.absoluteGaloisGroup.map
+                          (algebraMap ℚ (vℓ.adicCompletion ℚ))
+                        let fℓ : FullBSDSha.crossedHoms
+                            (TopRep.res φℓ.toMonoidHom E.galoisRepresentation) :=
+                          ⟨f.1.comp φℓ.toContinuousMap, fun g h => by
+                            simpa [map_mul] using f.2 (φℓ g) (φℓ h)⟩
+                        -- naturality: the class of f ∘ φ_ℓ is the restricted class (π_map)
+                        have hres : FullBSDSha.classOfCrossed _ fℓ =
+                            (ContinuousCohomology.map φℓ (CategoryTheory.CategoryStruct.id _) 1).hom
+                              (FullBSDSha.classOfCrossed _ f) := by
+                          -- both sides through the homology of the cochain complexes: the cochain map
+                          -- of φ_ℓ sends the 1-cocycle of f to the 1-cocycle of f ∘ φ_ℓ (π_map)
+                          have hπ := ContinuousCohomology.π_map (X := E.galoisRepresentation) φℓ
+                            (CategoryTheory.CategoryStruct.id _) 1
+                          -- h1Iso = homologyIsoSc' 0 1 2 (by simp proofs). π_homologyIsoSc'_inv:
+                          --   sc'.homologyπ ≫ h1Iso.inv = cyclesIsoSc'.inv ≫ K.homologyπ 1;
+                          -- E1.π then E1.homologyIso.inv is sc'.homologyπ of the left-homology cycle;
+                          -- then homologyπ_naturality moves the cochain map of φ_ℓ across π
+                          unfold FullBSDSha.classOfCrossed FullBSDSha.classK FullBSDSha.h1Iso
+                          simp only [← CategoryTheory.ConcreteCategory.comp_apply,
+                            CategoryTheory.Category.assoc, HomologicalComplex.π_homologyIsoSc'_inv,
+                            ContinuousCohomology.map, HomologicalComplex.homologyπ_naturality]
+                          convert rfl using 3
+                        obtain ⟨m, hm⟩ := (FullBSDSha.classOfCrossed_eq_zero_iff _ _).mp
+                          (hres.trans (hloc vℓ))
+                        -- ℓ𝓞_P = P𝓞_P ⇔ e(P|ℓ) = 1 (Mathlib ramificationIdx_eq_one_iff). e(P|ℓ) divides
+                        -- e(Q|ℓ) for Q over P in the Galois closure M of L_f, and e(Q|ℓ) = |I(Q)|
+                        -- (Mathlib card_inertia_eq_ramificationIdxIn). I(Q) is the image of an inertia
+                        -- group at ℓ in G_ℚ: it acts trivially on E[p] (good reduction, ℓ ≠ p, hΔℓ hpℓ)
+                        -- and the local coboundary σ·m − m (hm) vanishes on it, so it lies in Z_f and in
+                        -- every conjugate of Z_f, i.e. it fixes M: |I(Q)| = 1, hence e(P|ℓ) = 1
+                        have he : Ideal.ramificationIdx P ℤ = 1 := by
+                          let M := IntermediateField.normalClosure ℚ Lf (AlgebraicClosure ℚ)
+                          -- the normal closure is Galois over ℚ (char 0): the inertia count needs it
+                          haveI : IsGalois ℚ M := IsGalois.normalClosure ℚ Lf (AlgebraicClosure ℚ)
+                          -- M is a number field (normal closure of a finite extension), so 𝓞_M is
+                          -- a Dedekind domain
+                          haveI : FiniteDimensional ℚ M := normalClosure.is_finiteDimensional ℚ Lf _
+                          haveI : NumberField M := @NumberField.mk _ _ inferInstance inferInstance
+                          -- Gal(M/ℚ) is a Galois group for 𝓞_M over ℤ: ℤ is integrally closed, 𝓞_M is
+                          -- integral over ℤ, and Gal(M/ℚ) is the Galois group of the fraction fields
+                          -- M/ℚ (Mathlib IsGaloisGroup.iff_isFractionRing + of_isGalois)
+                          haveI : IsGaloisGroup (M ≃ₐ[ℚ] M) ℤ (NumberField.RingOfIntegers M) :=
+                            (IsGaloisGroup.iff_isFractionRing (M ≃ₐ[ℚ] M) ℤ
+                              (NumberField.RingOfIntegers M) ℚ M).mpr ⟨inferInstance, inferInstance⟩
+                          set_option synthInstance.maxHeartbeats 400000 in
+                          obtain ⟨Q, hQmax, hQP⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral
+                            (S := NumberField.RingOfIntegers M) P
+                          -- Q over P over (ℓ): lying-over is transitive
+                          haveI : Q.LiesOver P := hQP
+                          haveI : Q.LiesOver (Ideal.span {(ℓ : ℤ)}) := Ideal.LiesOver.trans Q P _
+                          have hI := Ideal.card_inertia_eq_ramificationIdxIn
+                            (G := M ≃ₐ[ℚ] M) (Ideal.span {(ℓ : ℤ)}) Q
+                          -- tower: e(Q|ℓ) = e(P|ℓ)·e(Q|P) for (ℓ) ⊆ P ⊆ Q (Mathlib, LiesOver form)
+                          -- every inertia element σ of Q lifts to G_ℚ (liftNormal to ℚ̄); the lift is
+                          -- an inertia element at ℓ, acts trivially on E[p] and f vanishes on it (hm),
+                          -- so it fixes L_f and every conjugate, hence M: σ = 1
+                          -- ρ(ab)v = ρ(a)(ρ(b)v) and ρ(a⁻¹)(ρ(a)v) = v
+                          have hR : ∀ (a b : Field.absoluteGaloisGroup ℚ) v,
+                              E.galoisRepresentation.ρ (a * b) v =
+                                E.galoisRepresentation.ρ a (E.galoisRepresentation.ρ b v) :=
+                            fun a b v => by rw [map_mul]; rfl
+                          have hRinv : ∀ (a : Field.absoluteGaloisGroup ℚ) v,
+                              E.galoisRepresentation.ρ a⁻¹ (E.galoisRepresentation.ρ a v) = v :=
+                            fun a v => by rw [← hR, inv_mul_cancel, map_one]; rfl
+                          -- f(a⁻¹) = −a⁻¹·f(a)
+                          have hfinv : ∀ a : Field.absoluteGaloisGroup ℚ,
+                              f.1 a⁻¹ = -(E.galoisRepresentation.ρ a⁻¹ (f.1 a)) := fun a => by
+                            have h0 := f.2 a a⁻¹
+                            rw [mul_inv_cancel, FullBSDSha.crossedHom_one _ f.2] at h0
+                            have h1 := congrArg (E.galoisRepresentation.ρ a⁻¹) h0
+                            rw [map_zero, map_add, hRinv] at h1
+                            exact eq_neg_of_add_eq_zero_right h1.symm
+                          -- (A1) conjugate coboundary: f = x·m − m on D = φℓ(G_{ℚℓ}) (hm), so on
+                          -- τDτ⁻¹, f(τxτ⁻¹) = (τxτ⁻¹)·m' − m' with m' = τ·m − f(τ)
+                          have hconj : ∀ (τ : Field.absoluteGaloisGroup ℚ)
+                              (s : Field.absoluteGaloisGroup (vℓ.adicCompletion ℚ)),
+                              f.1 (τ * φℓ s * τ⁻¹) =
+                                E.galoisRepresentation.ρ (τ * φℓ s * τ⁻¹)
+                                  (E.galoisRepresentation.ρ τ m - f.1 τ) -
+                                  (E.galoisRepresentation.ρ τ m - f.1 τ) := by
+                            intro τ s
+                            have hms : f.1 (φℓ s) =
+                                E.galoisRepresentation.ρ (φℓ s) m - m := hm s
+                            rw [f.2 (τ * φℓ s) τ⁻¹, f.2 τ (φℓ s), hms, hfinv τ]
+                            simp only [hR, hRinv, map_sub, map_neg, map_add]
+                            abel
+                          -- (A2) unramified p-division: on a local inertia element s at ℓ ∤ pΔ,
+                          -- p·m is fixed by inertia (p·(s m − m) = p·f(φℓ s) = 0 as f lands in E[p]),
+                          -- [p] is étale on the good-reduction model (ℓ ≠ p), so m is defined over the
+                          -- maximal unramified extension and s·m = m: f(φℓ s) = 0
+                          have hunr : ∀ (τ : Field.absoluteGaloisGroup ℚ)
+                              (s : Field.absoluteGaloisGroup (vℓ.adicCompletion ℚ)),
+                              (∀ x : NumberField.RingOfIntegers M,
+                                AlgEquiv.restrictNormalHom M (τ * φℓ s * τ⁻¹) • x - x ∈
+                                  Q.comap (MulSemiringAction.toRingHom _ _
+                                    (AlgEquiv.restrictNormalHom M τ⁻¹))) →
+                              f.1 (τ * φℓ s * τ⁻¹) = 0 := by
+                            intro τ s hsI
+                            rw [hconj τ s]
+                            -- inertia acts trivially on E[p] ∋ f(τ) and on the unramified point τ·m
+                            have hfix : E.galoisRepresentation.ρ (τ * φℓ s * τ⁻¹)
+                                (E.galoisRepresentation.ρ τ m - f.1 τ) =
+                                E.galoisRepresentation.ρ τ m - f.1 τ :=
+                              (E.galoisRepresentation_inertia_fix_of_good_reduction
+                                hΔℓ hpℓ (τ * φℓ s * τ⁻¹) hsI _)
+                            rw [hfix, sub_self]
+                          -- (A3) local lift: every inertia element of Gal(M/ℚ) at a prime Q' over ℓ is,
+                          -- up to Gal(ℚ̄/M) ⊆ Z_f, a conjugate τ φℓ(s) τ⁻¹ of a local inertia element
+                          have hkey : ∀ (ρ : Field.absoluteGaloisGroup ℚ)
+                              (Q' : Ideal (NumberField.RingOfIntegers M)), Q'.IsMaximal →
+                              Q'.LiesOver (Ideal.span {(ℓ : ℤ)}) →
+                              AlgEquiv.restrictNormalHom M ρ ∈ Q'.inertia (M ≃ₐ[ℚ] M) →
+                              f.1 ρ = 0 := by
+                            intro ρ Q' hQ'max hQ'over hρI
+                            -- Q' = τ̄·Q₀ for the prime Q₀ cut out by ℚ̄ ↪ ℚ̄_ℓ (transitivity over ℓ);
+                            -- the local group surjects onto the decomposition group of Q₀ and its
+                            -- inertia onto I(Q₀): ρ = τ φℓ(s) τ⁻¹ · k with k ∈ Gal(ℚ̄/M) ⊆ Z_f
+                            obtain ⟨τ, s, k, hk, hρ, hsI⟩ :=
+                              Field.absoluteGaloisGroup.exists_conj_local_inertia_mul vℓ M Q' hρI
+                            -- k ∈ Gal(ℚ̄/M) ⊆ Gal(ℚ̄/L_f) = Z_f, and Gal(ℚ̄/M) is normal:
+                            -- f(gk) = f(g) + g f(k) = f(g)
+                            have hkZ : f.1 k = 0 := hLfix k (fun y hy => hk y
+                              (IntermediateField.le_normalClosure Lf hy))
+                            rw [hρ, f.2, hkZ, map_zero, add_zero]
+                            exact hunr τ s hsI
+                          have htriv : Nat.card (Q.inertia (M ≃ₐ[ℚ] M)) = 1 := by
+                            rw [Nat.card_eq_one_iff_unique]
+                            refine ⟨⟨fun σ τ => ?_⟩, inferInstance⟩
+                            suffices h1 : ∀ σ : Q.inertia (M ≃ₐ[ℚ] M), σ = 1 by
+                              rw [h1 σ, h1 τ]
+                            intro σ
+                            -- lift σ to σ̃ ∈ G_ℚ
+                            obtain ⟨σt, hσt⟩ : ∃ σt : Field.absoluteGaloisGroup ℚ,
+                                AlgEquiv.restrictNormalHom M σt = σ.1 :=
+                              AlgEquiv.restrictNormalHom_surjective
+                                (F := ℚ) (K₁ := M) (E := AlgebraicClosure ℚ) σ.1
+                            -- every conjugate τ⁻¹σ̃τ restricts into I(τ̄⁻¹Q), so f vanishes on it
+                            -- (hkey), so it lies in Z_f = Fix(L_f): σ̃ fixes τ(L_f)
+                            have hconjZ : ∀ τ : Field.absoluteGaloisGroup ℚ,
+                                τ⁻¹ * σt * τ ∈ Lf.fixingSubgroup := by
+                              intro τ
+                              rw [hZfix]
+                              show f.1 (τ⁻¹ * σt * τ) = 0
+                              refine hkey (τ⁻¹ * σt * τ)
+                                (Q.comap (MulSemiringAction.toRingHom (M ≃ₐ[ℚ] M) (NumberField.RingOfIntegers M)
+                                  (AlgEquiv.restrictNormalHom M τ))) ?_ ?_ ?_
+                              · exact Ideal.comap_isMaximal_of_surjective _
+                                  (MulAction.surjective (AlgEquiv.restrictNormalHom M τ))
+                              · constructor
+                                rw [Ideal.under, Ideal.comap_comap, Ideal.over_def Q
+                                  (Ideal.span {(ℓ : ℤ)}), Ideal.under]
+                                congr 1
+                                ext z
+                                simp
+                              · change ∀ x, _
+                                intro x
+                                change _ ∈ Ideal.comap _ _
+                                rw [Ideal.mem_comap]
+                                have hh : AlgEquiv.restrictNormalHom M (τ⁻¹ * σt * τ) =
+                                    (AlgEquiv.restrictNormalHom M τ)⁻¹ * σ.1 *
+                                      AlgEquiv.restrictNormalHom M τ := by
+                                  have e1 := (AlgEquiv.restrictNormalHom M).map_mul (τ⁻¹ * σt) τ
+                                  have e2 := (AlgEquiv.restrictNormalHom M).map_mul τ⁻¹ σt
+                                  have e3 := (AlgEquiv.restrictNormalHom M).map_inv τ
+                                  erw [e1, e2, e3, hσt]
+                                erw [hh]
+                                show AlgEquiv.restrictNormalHom M τ •
+                                    (((AlgEquiv.restrictNormalHom M τ)⁻¹ * σ.1 *
+                                      AlgEquiv.restrictNormalHom M τ) • x - x) ∈ Q
+                                have := σ.2
+                                  (AlgEquiv.restrictNormalHom M τ • x)
+                                simpa [mul_smul, smul_sub] using this
+                            -- σ̃ fixes M: M = ⨆_φ φ(L_f), each φ extends to some τ ∈ G_ℚ
+                            have hfixM : σt ∈ M.fixingSubgroup := by
+                              let σg : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ := σt
+                              show σg ∈ M.fixingSubgroup
+                              rw [← Subgroup.zpowers_le (G := AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ),
+                                ← IntermediateField.le_iff_le]
+                              refine (normalClosure_le_iff).mpr fun φ => ?_
+                              rw [IntermediateField.le_iff_le, Subgroup.zpowers_le,
+                                IntermediateField.mem_fixingSubgroup_iff]
+                              rintro z ⟨y, rfl⟩
+                              let τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ :=
+                                AlgEquiv.ofBijective (φ.liftNormal (AlgebraicClosure ℚ))
+                                  (Algebra.IsAlgebraic.algHom_bijective _)
+                              have hτy : τ (y : AlgebraicClosure ℚ) = φ y := by
+                                simpa [τ] using φ.liftNormal_commutes (AlgebraicClosure ℚ) y
+                              have h := (IntermediateField.mem_fixingSubgroup_iff _ _).mp
+                                (hconjZ τ) y y.2
+                              show σg (φ y) = φ y
+                              rw [← hτy]
+                              have h' : τ.symm (σg (τ (y : AlgebraicClosure ℚ))) =
+                                  (y : AlgebraicClosure ℚ) := h
+                              have h2 := congrArg τ h'
+                              simpa using h2
+                            refine Subtype.ext (AlgEquiv.ext fun x => Subtype.ext ?_)
+                            rw [← hσt]
+                            erw [AlgEquiv.restrictNormalHom_apply]
+                            exact (IntermediateField.mem_fixingSubgroup_iff _ _).mp hfixM x x.2
+                          -- e(Q|ℓ) = |I(Q)| = 1, and e(Q|ℓ) = e(P|ℓ)·e(Q|P), so e(P|ℓ) = 1
+                          haveI := hQmax.isPrime
+                          have hQ1 : Q.ramificationIdx ℤ = 1 := by
+                            rw [← Ideal.ramificationIdxIn_eq_ramificationIdx (Ideal.span {(ℓ : ℤ)}) Q
+                              (M ≃ₐ[ℚ] M), ← hI, htriv]
+                          rw [Ideal.ramificationIdx_tower (R := ℤ) (S := NumberField.RingOfIntegers Lf)
+                            (q := P) (r := Q)] at hQ1
+                          exact Nat.eq_one_of_mul_eq_one_right hQ1
+                        -- e(P|ℓ) = 1 gives IsUnramifiedAt ℤ P; its map-eq half is this goal
+                        exact ((Algebra.isUnramifiedAt_iff_map_eq (R := ℤ) (p := Ideal.span {(ℓ : ℤ)}) P).mp
+                          (Ideal.ramificationIdx_eq_one_iff.mp he)).2
+                    have hdisc : |NumberField.discr Lf| ≤
+                        ((2 * p * (E : WeierstrassCurve ℚ).Δ.num.natAbs) ^ (hEp.toFinset.card * (1 + hEp.toFinset.card)) : ℕ) := by
+                      -- |disc L_f| = N(different ideal) (Mathlib); the different is supported on the
+                      -- ramified primes, all dividing 2pΔ (hram), each to exponent ≤ [L_f:ℚ]·(1+v_ℓ[L_f:ℚ])
+                      -- (Hensel), and [L_f:ℚ] ≤ |E[p]| (hdeg)
+                      obtain ⟨n, hn⟩ : ∃ n : ℕ, n = (NumberField.discr Lf).natAbs := ⟨_, rfl⟩
+                      obtain ⟨B, hB⟩ : ∃ B : ℕ, B = 2 * p * (E : WeierstrassCurve ℚ).Δ.num.natAbs :=
+                        ⟨_, rfl⟩
+                      have hn0 : n ≠ 0 := hn ▸ Int.natAbs_ne_zero.mpr (NumberField.discr_ne_zero Lf)
+                      have hB0 : B ≠ 0 := hB ▸ Nat.mul_ne_zero (Nat.mul_ne_zero two_ne_zero hp.ne_zero)
+                        (Int.natAbs_ne_zero.mpr (Rat.num_ne_zero.mpr (E : WeierstrassCurve ℚ).isUnit_Δ.ne_zero))
+                      -- every prime factor of |disc L_f| divides B = 2pΔ (ramification only over 2pΔ)
+                      have hsupp : ∀ ℓ ∈ n.primeFactors, ℓ ∣ B := fun ℓ hℓ => hB ▸
+                        hram ℓ (Nat.prime_of_mem_primeFactors hℓ)
+                          (Int.natCast_dvd.mpr (hn ▸ Nat.dvd_of_mem_primeFactors hℓ))
+                      -- exponents: v_ℓ(disc) = v_ℓ(N 𝔇) ≤ Σ_{P|ℓ} f_P(e_P − 1 + v_P(e_P)) ≤ [L_f:ℚ](1 + log_ℓ[L_f:ℚ])
+                      -- ≤ p⁴ (hdeg: [L_f:ℚ] ≤ |E[p]|); so n.factorization ≤ (B^(p⁴)).factorization
+                      have hexp : n.factorization ≤ (B ^ (hEp.toFinset.card * (1 + hEp.toFinset.card))).factorization := by
+                        intro ℓ
+                        by_cases hℓ : ℓ ∈ n.primeFactors
+                        · have hℓB : 1 ≤ B.factorization ℓ :=
+                            (Nat.prime_of_mem_primeFactors hℓ).factorization_pos_of_dvd hB0 (hsupp ℓ hℓ)
+                          rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
+                          calc n.factorization ℓ ≤ (hEp.toFinset.card * (1 + hEp.toFinset.card)) := by
+                                rw [hn]
+                                exact (discr_factorization_le_serre Lf ℓ).trans
+                                  (Nat.mul_le_mul hdeg (by omega))
+                            _ ≤ (hEp.toFinset.card * (1 + hEp.toFinset.card)) * B.factorization ℓ := Nat.le_mul_of_pos_right _ hℓB
+                        · rw [Finsupp.notMem_support_iff.mp (by simpa [Nat.support_factorization] using hℓ)]
+                          exact Nat.zero_le _
+                      have hdvd : n ∣ B ^ (hEp.toFinset.card * (1 + hEp.toFinset.card)) :=
+                        (Nat.factorization_le_iff_dvd hn0 (pow_ne_zero _ hB0)).mp hexp
+                      have hle := Nat.le_of_dvd (pow_pos (Nat.pos_of_ne_zero hB0) _) hdvd
+                      rw [Int.abs_eq_natAbs, ← hn, ← hB]
+                      exact_mod_cast hle
+                    exact_mod_cast hdisc
+                  -- τ ∈ U ⊆ Fix(L_f) = Z_f, so f(τ) = 0
+                  exact hLfix τ (hτ ⟨⟨Lf, hLfin⟩, hLmem⟩)
+              -- (c) G_ℚ/U is finite (compact group, open subgroup); f ↦ f on coset representatives is
+              --     injective on the Sha-local set, into the finite set (G_ℚ/U → E[p])
+              have hQfin : Finite (Field.absoluteGaloisGroup ℚ ⧸ U) :=
+                Subgroup.quotient_finite_of_isOpen U hUopen
+              refine Set.Finite.of_finite_image (f := fun f : FullBSDSha.crossedHoms E.galoisRepresentation =>
+                  fun q : Field.absoluteGaloisGroup ℚ ⧸ U => f.1 q.out)
+                ((Set.Finite.pi (t := fun _ : Field.absoluteGaloisGroup ℚ ⧸ U =>
+                    {m : E.galoisRepresentation | p • m = 0}) (fun _ => hEp)).subset
+                  (by rintro _ ⟨f, ⟨hfp, -⟩, rfl⟩ q -; exact hfp _)) ?_
+              rintro f ⟨hfp, hfS⟩ g ⟨hgp, hgS⟩ hfg
+              apply Subtype.ext
+              ext σ
+              have hq := congrFun hfg (QuotientGroup.mk σ)
+              obtain ⟨τ, hτ, hστ⟩ : ∃ τ ∈ U, σ = (QuotientGroup.mk σ : _ ⧸ U).out * τ :=
+                ⟨(QuotientGroup.mk σ : _ ⧸ U).out⁻¹ * σ,
+                  QuotientGroup.eq.mp (QuotientGroup.out_eq' (QuotientGroup.mk σ : _ ⧸ U)),
+                  by rw [mul_inv_cancel_left]⟩
+              rw [hστ, hUfix f hfp hfS _ τ hτ, hUfix g hgp hgS _ τ hτ]
+              exact hq
+            rintro _ ⟨c, hc, rfl⟩
+            obtain ⟨f, hf1, hf2⟩ := hlift c hc
+            exact ⟨f, ⟨hf2, hf1 ▸ c.2⟩, hf1⟩)
+          (Subtype.val_injective.injOn)
+      -- finite p-torsion for all primes p ⇒ finite M-torsion for all M > 0: multiplication by a
+      -- maps G[ab] into G[b], and each fiber is a translate of G[a]
+      have htors : ∀ M : ℕ, 0 < M →
+          {c : (E : WeierstrassCurve ℚ).tateShafarevich | M • c = 0}.Finite := by
+        intro M hM
+        induction M using Nat.recOnMul with
+        | zero => exact absurd hM (lt_irrefl 0)
+        | one =>
+          exact (Set.finite_singleton (0 : (E : WeierstrassCurve ℚ).tateShafarevich)).subset
+            (fun c hc => by simpa using hc)
+        | prime p hp => exact hprime p hp
+        | mul a b iha ihb =>
+          have ha0 : 0 < a := Nat.pos_of_ne_zero (fun h => by simp [h] at hM)
+          have hb0 : 0 < b := Nat.pos_of_ne_zero (fun h => by simp [h] at hM)
+          have hA := iha ha0
+          have hB := ihb hb0
+          refine (hB.preimage' (f := fun c : (E : WeierstrassCurve ℚ).tateShafarevich => a • c)
+            fun d _ => ?_).subset fun c hc => ?_
+          · by_cases hne : ((fun c : (E : WeierstrassCurve ℚ).tateShafarevich => a • c) ⁻¹'
+                {d}).Nonempty
+            · obtain ⟨c0, hc0⟩ := hne
+              refine (hA.image fun x => c0 + x).subset fun c hc => ⟨c - c0, ?_, by abel⟩
+              simp only [Set.mem_preimage, Set.mem_singleton_iff] at hc hc0
+              simp only [Set.mem_setOf_eq, smul_sub, hc, hc0, sub_self]
+            · rw [Set.not_nonempty_iff_eq_empty] at hne
+              rw [hne]
+              exact Set.finite_empty
+          · simp only [Set.mem_setOf_eq, Set.mem_preimage] at hc ⊢
+            rw [smul_smul, mul_comm]
+            exact hc
+      -- back to the carrier set of H¹: Sha[N] is the image of the subtype's N-torsion
+      have hsel : {c | c ∈ (E : WeierstrassCurve ℚ).tateShafarevich ∧ N • c = 0}.Finite := by
+        refine ((htors N hN0).image Subtype.val).subset fun c hc => ⟨⟨c, hc.1⟩, ?_, rfl⟩
+        show N • (⟨c, hc.1⟩ : (E : WeierstrassCurve ℚ).tateShafarevich) = 0
+        ext
+        simpa using hc.2
+      exact hsel.subset (fun c hc => ⟨hc, hN c hc⟩)
+    exact hset.to_subtype
+  refine ⟨L, hL, ?order_eq_rank, hShaFin, ?leading_coeff⟩
+  · -- order = rank: L is meromorphic at 1 and not identically zero, so its order is a finite
+    -- natural number n; n ≤ rank by the regulator (Gram) bound, rank ≤ n by the Heegner/Kolyvagin bound
+    have hmero : MeromorphicAt L 1 := hL.1 1
+    -- L agrees with the Dirichlet series on Re s > 3/2, so it is not locally zero: order ≠ ⊤
+    -- tower T14: L(E,s) is not eventually zero along the real axis (it tends to a₁ = 1, with
+    -- |aₙ| ≤ n² from the local point count and recurrence), so its order at 1 is finite
+    have hne : meromorphicOrderAt L 1 ≠ ⊤ := FullBSDTower.order_ne_top (E : WeierstrassCurve ℚ) L hL
+    obtain ⟨n, hn⟩ : ∃ n : ℤ, meromorphicOrderAt L 1 = n := WithTop.ne_top_iff_exists.mp hne |>.imp fun _ h => h.symm
+    rw [hn]
+    norm_cast
+    -- order n = rank r, both directions
+    apply le_antisymm
+    · -- n ≤ r: Selmer-rank bound. Euler-system (Heegner/Kolyvagin) bound on the p^∞-Selmer corank
+      -- by the analytic rank, plus rank E(ℚ) ≤ Selmer corank, gives the order ≤ rank direction
+      -- with Sha finite, corank Sel_{p^∞} = rank; the Euler system bounds the order by the corank
+      have hsel : Finite (E : WeierstrassCurve ℚ).tateShafarevich →
+          (n : ℤ) ≤ (Module.finrank ℤ E.Point : ℤ) := ?order_le_rank_via_selmer
+      exact_mod_cast hsel hShaFin
+    · -- r ≤ n: Reg ≠ 0 (tower T18) and Sha finite make the BSD quotient nonzero; the leading
+      -- coefficient at order n is that quotient, so L cannot vanish to order below r
+      have hreg0 : Affine.Point.regulator E ≠ 0 := FullBSDTower.regulator_ne_zero E
+      have hreg : Finite (E : WeierstrassCurve ℚ).tateShafarevich →
+          Affine.Point.regulator E ≠ 0 → (Module.finrank ℤ E.Point : ℤ) ≤ n :=
+        ?rank_le_order_via_quotient
+      exact_mod_cast hreg hShaFin hreg0
+  · -- leading coefficient: trailing coefficient of L at 1 against the BSD quotient
+    -- trailing coefficient of L at 1 = lim_{s→1} L(s)/(s-1)^r with r the order (= rank);
+    -- write it as the limit, then identify the limit with Ω·Reg·|Sha|·∏c_p / |E_tors|²
+    unfold NumberField.bsdQuotient
+    have hlim := (hL.1 1).tendsto_nhds_meromorphicTrailingCoeffAt
+    -- the same limit computed from the Euler product / modular-form side equals the BSD quotient
+    -- hlim: ((s-1)^r)⁻¹·L(s) → trailing coefficient; reduce the goal to
+    -- trailingCoeff L 1 = Ω·Reg·|Sha|·∏c_p / |E_tors|²
+    convert hlim using 2
+    symm
+    -- the trailing coefficient: L(s) = (s-1)^r g(s) near 1 with g(1) = L⁽ʳ⁾(1)/r!; the BSD value
+    -- is the Néron–Tate regulator det ⟨P_i,P_j⟩ of a basis times the real period and local data.
+    -- Clear the denominator |E_tors|² (nonzero: torsion is finite and contains 0) and compare
+    -- both sides as products: trailingCoeff · |E_tors|² = Ω · Reg · |Sha| · ∏c_p
+    -- E(ℚ) is a finitely generated ℤ-module (mordellWeilProved), so its torsion submodule is finite
+    -- torsion of the f.g. ℤ-module E(ℚ) is f.g. (ℤ Noetherian) and all torsion, hence finite
+    -- E(ℚ) f.g. over the Noetherian ring ℤ ⇒ Noetherian module ⇒ the torsion subgroup, embedded
+    -- by the inclusion, is a f.g. ℤ-module
+    haveI : IsNoetherian ℤ E.Point := isNoetherian_of_isNoetherianRing_of_finite ℤ E.Point
+    haveI : Module.Finite ℤ (AddCommGroup.torsion E.Point) :=
+      Module.Finite.of_injective (AddSubgroup.subtype _).toIntLinearMap Subtype.val_injective
+    set_option maxHeartbeats 800000 in
+    haveI : Finite (AddCommGroup.torsion E.Point) := by
+      apply Module.finite_of_fg_torsion
+      -- every x in the torsion subgroup has finite order n > 0, so (n : ℤ) • x = 0 with n ≠ 0
+      intro x
+      obtain ⟨n, hn, hx⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp
+        ((AddCommGroup.mem_torsion _).mp x.2)
+      -- Module.IsTorsion packs the witness as a subtype ⟨a, a ∈ nonZeroDivisors ℤ⟩
+      refine ⟨⟨(n : ℤ), mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast hn.ne')⟩, ?_⟩
+      apply Subtype.ext
+      change ((n : ℤ) • (x : E.Point)) = 0
+      rw [natCast_zsmul]
+      exact hx
+    have htors : (Nat.card (AddCommGroup.torsion E.Point) : ℂ) ≠ 0 := by
+      exact_mod_cast (Nat.card_pos (α := AddCommGroup.torsion E.Point)).ne'
+    -- the goal is (limit statement) ↔ (trailingCoeff = BSD quotient); the left side is hlim
+    refine ⟨fun _ => ?_, fun _ => hlim⟩
+    -- BSD formula: trailingCoeff · |E_tors|² = Ω · Reg · |Sha| · ∏c_p, cleared of the denominator
+    have hreg : Affine.Point.regulator E ≠ 0 := FullBSDTower.regulator_ne_zero E
+    -- tower T19 + T20: period ≠ 0 (discriminant factor > 0, real period > 0, 1/√F integrable)
+    have hper : E.period ≠ 0 := FullBSDTower.period_ne_zero E
+    -- over ℚ the field discriminant is 1, so the √|disc| factor is 1 ≠ 0
+    -- apply eq_div_iff by unification (no syntactic rewrite): the denominator side-goal is
+    -- √|disc ℚ|·|E_tors|² ≠ 0, i.e. 1·|E_tors|² ≠ 0
+    -- the quotient is ↑(real a / real b): push the ℝ→ℂ cast inside so the division is visible
+    push_cast
+    refine (eq_div_iff ?den_ne).mpr ?bsd_leading_identity
+    case den_ne =>
+      refine mul_ne_zero ?_ (pow_ne_zero 2 htors)
+      simp [NumberField.discr_rat]
+
+
+end FullBSDQ

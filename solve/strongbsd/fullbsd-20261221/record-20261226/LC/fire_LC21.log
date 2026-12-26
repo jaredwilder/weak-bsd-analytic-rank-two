@@ -1,0 +1,29 @@
+PAREN GATE OK LC21a_fullBSD_Q.lean
+HOLE LINT OK LC21a_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC21b_fullBSD_Q.lean
+HOLE LINT OK LC21b_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+PAREN GATE OK LC21c_fullBSD_Q.lean
+HOLE LINT OK LC21c_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC21a_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_real_symbol_over_real_period_is_fixed_by_every_automorphism_of_the_complex_numbers case inl case inr case neg 
+LC21a_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC21a_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC21a_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_real_symbol_over_real_period_is_fixed_by_every_automorphism_of_the_complex_numbers
+== LC21b_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_a_rational_multiple_of_the_L_value_at_1_lies_in_the_lattice_of_the_curve case Q2a_anchor_S_zero case inl case inr case neg 
+LC21b_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC21b_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC21b_fullBSD_Q.lean:4635:100)
+  holes: Q2a_a_rational_multiple_of_the_L_value_at_1_lies_in_the_lattice_of_the_curve Q2a_anchor_S_zero
+== LC21c_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_the_L_value_at_1_over_the_real_period_is_fixed_by_every_automorphism_of_the_complex_numbers case inl case inr case neg 
+LC21c_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC21c_fullBSD_Q.log: 7 errors, 2 named holes
+  only unsolved goals (first: LC21c_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_the_L_value_at_1_over_the_real_period_is_fixed_by_every_automorphism_of_the_complex_numbers
+KERNEL: LC21c_fullBSD_Q.lean:4635:100: error: unsolved goals
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

@@ -1,0 +1,186 @@
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+ArchimedeanAndPadic.lean
+ClassFieldTheory.lean
+CommonPeriodFields.lean
+ComparisonAndCurvePeriods.lean
+ComparisonAndExponentials.lean
+ComparisonAndMotives.lean
+CurvePeriodFoundations.lean
+EulerPi.lean
+ExponentialAndCurvePeriods.lean
+ExponentialAndLogarithmIndependence.lean
+ExponentialIndependence.lean
+ExponentialPi.lean
+ExponentialPowers.lean
+GeometricComparisons.lean
+GeometricPeriodFields.lean
+GeometricPeriodSystems.lean
+HoffmanBasis.lean
+JointPeriods.lean
+LogarithmIndependence.lean
+MixedTateExponentials.lean
+MotivicAndCurvePeriods.lean
+MultiplicativeRelations.lean
+PeriodAndRegulatorBounds.lean
+PeriodComparison.lean
+PeriodComparisonEstimates.lean
+PeriodsAndApproximation.lean
+PolynomialApproximation.lean
+ZetaAndCurvePeriods.lean
+ZetaAndExponentials.lean
+   479 CommonPeriodFields.lean
+  1807 GeometricPeriodFields.lean
+   983 ZetaAndCurvePeriods.lean
+  3269 total
+====CPF
+102:theorem OAI.NumberTheory.Transcendence.MixedTate.OneMotivicCurvePeriods.assembled :
+103-    OAI.NumberTheory.Transcendence.MixedTate.OneMotivicCurvePeriods :=
+104-  @OAI.NumberTheory.Transcendence.MixedTate.OneMotivicCurvePeriods.assemblyStep
+105-    (@OAI.NumberTheory.Transcendence.Curves.CurvePathGeneration.assembled)
+106-    (@OAI.NumberTheory.Transcendence.AGp.ExpTheory.assembled)
+107-    (@OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled)
+108-    (@OAI.NumberTheory.Transcendence.Curves.IteratedComparison.assembled)
+--
+110:theorem OAI.NumberTheory.Transcendence.DAgm.BettiDescent.assembled :
+111-    OAI.NumberTheory.Transcendence.DAgm.BettiDescent :=
+112-  @OAI.NumberTheory.Transcendence.DAgm.BettiDescent.assemblyStep
+113-    (@OAI.NumberTheory.Transcendence.BettiExcision.assembled)
+114-
+115:theorem OAI.NumberTheory.Transcendence.MixedTate.MT.Instruments.assembled :
+116-    OAI.NumberTheory.Transcendence.MixedTate.MT.Instruments :=
+117-  @OAI.NumberTheory.Transcendence.MixedTate.MT.Instruments.assemblyStep
+118-    (@OAI.NumberTheory.Transcendence.DAgm.BettiDescent.assembled)
+119-    (@OAI.NumberTheory.Transcendence.MumfordTate.ArchTateTheory.assembled)
+120-    (@OAI.NumberTheory.Transcendence.Cell.KunB.assembled)
+121-
+122:theorem OAI.NumberTheory.Transcendence.MixedTate.DAK.HasSystems.assembled :
+123-    OAI.NumberTheory.Transcendence.MixedTate.DAK.HasSystems :=
+124-  @OAI.NumberTheory.Transcendence.MixedTate.DAK.HasSystems.assemblyStep
+125-
+126:theorem OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasExactKModel.assembled :
+127-    OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasExactKModel :=
+128-  @OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasExactKModel.assemblyStep
+129-
+130:theorem OAI.NumberTheory.Transcendence.SmoothPD.assembled.{«u»} :
+131-    OAI.NumberTheory.Transcendence.SmoothPD.{«u»} :=
+132-  @OAI.NumberTheory.Transcendence.SmoothPD.assemblyStep.{«u»}
+133-
+134:theorem OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.BarGen.assembled :
+135-    OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.BarGen :=
+136-  @OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.BarGen.assemblyStep
+137-
+138:theorem OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StageAdditivity.assembled :
+139-    OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StageAdditivity :=
+140-  @OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StageAdditivity.assemblyStep
+141-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.BarGen.assembled)
+142-
+143:theorem OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StableIso.assembled :
+144-    OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StableIso :=
+145-  @OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StableIso.assemblyStep
+146-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StageAdditivity.assembled)
+147-
+148:theorem OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.UnitsQiso.assembled :
+149-    OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.UnitsQiso :=
+150-  @OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.UnitsQiso.assemblyStep
+151-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StageAdditivity.assembled)
+152-
+153:theorem OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.BorelBound.assembled :
+154-    OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.BorelBound :=
+155-  @OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.BorelBound.assemblyStep
+156-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StageAdditivity.assembled)
+157-
+158:theorem OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasRingKModel.assembled :
+159-    OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasRingKModel :=
+160-  @OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasRingKModel.assemblyStep
+161-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasExactKModel.assembled)
+162-    (@OAI.NumberTheory.Transcendence.SmoothPD.assembled.{0})
+163-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.StableIso.assembled)
+164-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.UnitsQiso.assembled)
+--
+167:theorem OAI.NumberTheory.Transcendence.MixedTate.DAK.TwistCancel.assembled :
+168-    OAI.NumberTheory.Transcendence.MixedTate.DAK.TwistCancel :=
+169-  @OAI.NumberTheory.Transcendence.MixedTate.DAK.assemblyStepCancellation
+170-    (@OAI.NumberTheory.Transcendence.MixedTate.DAK.HasSystems.assembled)
+171-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasRingKModel.assembled)
+172-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.UnitsQiso.assembled)
+173-
+174:theorem OAI.NumberTheory.Transcendence.MixedTate.DAK.FieldFacts.assembled :
+175-    OAI.NumberTheory.Transcendence.MixedTate.DAK.FieldFacts :=
+176-  @OAI.NumberTheory.Transcendence.MixedTate.DAK.assemblyStepField
+177-    (@OAI.NumberTheory.Transcendence.MixedTate.DAK.HasSystems.assembled)
+178-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasRingKModel.assembled)
+179-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.UnitsQiso.assembled)
+180-
+181:theorem OAI.NumberTheory.Transcendence.MixedTate.DAK.Continuity.assembled :
+182-    OAI.NumberTheory.Transcendence.MixedTate.DAK.Continuity :=
+183-  @OAI.NumberTheory.Transcendence.MixedTate.DAK.assemblyStepContinuity
+184-    (@OAI.NumberTheory.Transcendence.MixedTate.DAK.HasSystems.assembled)
+185-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.HasRingKModel.assembled)
+186-    (@OAI.NumberTheory.Transcendence.MixedTate.KTheory.Stable.UnitsQiso.assembled)
+187-    (@OAI.NumberTheory.Transcendence.MixedTate.DAK.FieldFacts.assembled)
+--
+190:theorem OAI.NumberTheory.Transcendence.Curves.Cobar.LogSimplexClasses.assembled :
+191-    OAI.NumberTheory.Transcendence.Curves.Cobar.LogSimplexClasses :=
+192-  @OAI.NumberTheory.Transcendence.Curves.Cobar.assemblyStepLogSimplexClasses
+193-    (@OAI.NumberTheory.Transcendence.Geo.Comparison.assembled)
+194-    (@OAI.NumberTheory.Transcendence.Curves.IteratedComparison.assembled)
+195-    (@OAI.NumberTheory.Transcendence.Geo.LogGammaInj.assembled)
+196-
+197:theorem OAI.NumberTheory.Transcendence.Curves.ArchPathRealization.assembled :
+198-    OAI.NumberTheory.Transcendence.Curves.ArchPathRealization :=
+199-  @OAI.NumberTheory.Transcendence.Curves.ArchPathRealization.assemblyStep
+200-    (@OAI.NumberTheory.Transcendence.MumfordTate.ArchTheory.assembled)
+201-    (@OAI.NumberTheory.Transcendence.Geo.Mixed.assembled)
+202-    (@OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled)
+203-    (@OAI.NumberTheory.Transcendence.Curves.IteratedComparison.assembled)
+--
+209:theorem OAI.NumberTheory.Transcendence.MixedTate.PathSpan.AtlasExistence.assembled :
+210-    OAI.NumberTheory.Transcendence.MixedTate.PathSpan.AtlasExistence :=
+211-  @OAI.NumberTheory.Transcendence.MixedTate.PathSpan.AtlasExistence.assemblyStep
+212-    (@OAI.NumberTheory.Transcendence.Curves.FreeLine.assembled)
+213-
+214:theorem OAI.NumberTheory.Transcendence.MixedTate.PathSpan.Independence.assembled :
+215-    OAI.NumberTheory.Transcendence.MixedTate.PathSpan.Independence :=
+216-  @OAI.NumberTheory.Transcendence.MixedTate.PathSpan.Independence.assemblyStep
+217-    (@OAI.NumberTheory.Transcendence.Curves.FreeLine.assembled)
+218-
+219:theorem OAI.NumberTheory.Transcendence.MixedTate.Interpolation.Sampling.assembled :
+220-    OAI.NumberTheory.Transcendence.MixedTate.Interpolation.Sampling :=
+221-  @OAI.NumberTheory.Transcendence.MixedTate.Interpolation.Sampling.assemblyStep
+222-
+223:theorem OAI.NumberTheory.Transcendence.MixedTate.Interpolation.ArithmeticInterpolation.assembled :
+224-    OAI.NumberTheory.Transcendence.MixedTate.Interpolation.ArithmeticInterpolation :=
+225-  @OAI.NumberTheory.Transcendence.MixedTate.Interpolation.ArithmeticInterpolation.assemblyStep
+226-    (@OAI.NumberTheory.Transcendence.MixedTate.Interpolation.Sampling.assembled)
+227-
+228:theorem OAI.NumberTheory.Transcendence.MixedTate.PathSpan.SpanningTheorem.assembled :
+229-    OAI.NumberTheory.Transcendence.MixedTate.PathSpan.SpanningTheorem :=
+230-  @OAI.NumberTheory.Transcendence.MixedTate.PathSpan.SpanningTheorem.assemblyStep
+231-    (@OAI.NumberTheory.Transcendence.MixedTate.PathSpan.AtlasExistence.assembled)
+232-    (@OAI.NumberTheory.Transcendence.MixedTate.PathSpan.Independence.assembled)
+233-    (@OAI.NumberTheory.Transcendence.MixedTate.Interpolation.ArithmeticInterpolation.assembled)
+234-
+235:theorem OAI.NumberTheory.Transcendence.MumfordTate.Example.KummerFrames.assembled :
+236-    OAI.NumberTheory.Transcendence.MumfordTate.Example.KummerFrames :=
+237-  @OAI.NumberTheory.Transcendence.MumfordTate.Example.KummerFrames.assemblyStep
+238-    (@OAI.NumberTheory.Transcendence.MumfordTate.Example.DlogTheory.assembled)
+239-
+240:theorem OAI.NumberTheory.Transcendence.MixedTate.MT.Ensemble.assembled :
+241-    OAI.NumberTheory.Transcendence.MixedTate.MT.Ensemble :=
+242-  @OAI.NumberTheory.Transcendence.MixedTate.MT.Ensemble.assemblyStep
+243-    (@OAI.NumberTheory.Transcendence.MixedTate.MT.Instruments.assembled)
+244-    (@OAI.NumberTheory.Transcendence.MixedTate.DAK.TwistCancel.assembled)
+245-    (@OAI.NumberTheory.Transcendence.MixedTate.DAK.FieldFacts.assembled)
+246-    (@OAI.NumberTheory.Transcendence.MixedTate.DAK.Continuity.assembled)
+--
+252:theorem OAI.NumberTheory.Transcendence.MixedTate.MTCurve.assembled :
+253-    OAI.NumberTheory.Transcendence.MixedTate.MTCurve :=
+254-  @OAI.NumberTheory.Transcendence.MixedTate.MTCurve.assemblyStep
+255-    (@OAI.NumberTheory.Transcendence.MixedTate.MT.Ensemble.assembled)
+256-    (@OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled)
+257-    (@OAI.NumberTheory.Transcendence.Curves.IteratedComparison.assembled)
+258-
+259:theorem OAI.NumberTheory.Transcendence.MixedTate.JointCurve.assembled :
+260-    OAI.NumberTheory.Transcendence.MixedTate.JointCurve :=
+261-  @OAI.NumberTheory.Transcendence.MixedTate.JointCurve.assemblyStep

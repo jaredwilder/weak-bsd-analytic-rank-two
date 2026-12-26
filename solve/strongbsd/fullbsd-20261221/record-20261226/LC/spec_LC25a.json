@@ -1,0 +1,9 @@
+{
+  "tag": "LC25a: THE LIBRARY'S RATIONAL PERIOD COMPARISON IS INSIDE THE PROOF (FullBSDQ.LCLib.symbol_plus_rat, on Twists.ratio + Symbols.symbol_span; needs the private build tree). The newform is gone from the one goal left in the lattice block: for EVERY algebraic period frame U of the curve and each index j with nonzero plus-period, the curve's smallest real lattice period aR is a rational multiple of U.v j + conj (U.v j)",
+  "imports": ["OAI.NumberTheory.Transcendence.Proofs.JointPeriods"],
+  "prepend_file": "LC/LCLib_ratio.lean",
+  "edits": [
+    {"old": "have hA' : {ANCH} := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hCal : ∀ (U : {ADAPTED} {ECQ}) (j : Fin 2), U.v j + (starRingEnd ℂ) (U.v j) ≠ 0 → ∃ r : ℚ, (aR : ℂ) = (r : ℂ) * (U.v j + (starRingEnd ℂ) (U.v j)) := ?Q2a_the_real_lattice_period_of_the_curve_is_a_rational_multiple_of_each_plus_period_of_its_algebraic_frames; have hA' : {ANCH} := (by obtain ⟨U⟩ := {ADAPTED}.nonempty {ECQ}; obtain ⟨j, hj, R, hR⟩ := FullBSDQ.LCLib.symbol_plus_rat {ECQ} U f ⟨hf1, funext fun n => hfa n⟩ γ1; obtain ⟨r, hr⟩ := hCal U j hj; exact FullBSDQ.LCLib.re_rat_of_two_multiples _ aR haR.ne' _ R r hR hr); "}
+  ]
+}

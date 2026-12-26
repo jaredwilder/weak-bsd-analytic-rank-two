@@ -1,0 +1,12 @@
+PAREN GATE OK LC8_fullBSD_Q.lean
+HOLE LINT OK LC8_fullBSD_Q.lean
+OM GATE WARN name:   MOVED    OAI.NumberTheory.BSD.lSeries_eq
+OM GATE WARN name:            -> _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq
+== LC8_fullBSD_Q errors=7 EXIT 1 holes: case Q2a_anchor_S_zero case Q2a_form_period_in_curve_lattice case Q2a_period_integral_in_curve_lattice case inl case inr case neg 
+LC8_fullBSD_Q.lean:4635:100: error: unsolved goals
+logs/LC8_fullBSD_Q.log: 7 errors, 3 named holes
+  only unsolved goals (first: LC8_fullBSD_Q.lean:4635:100)
+  holes: Q2a_anchor_S_zero Q2a_form_period_in_curve_lattice Q2a_period_integral_in_curve_lattice
+KERNEL: LC8_fullBSD_Q.lean:4635:100: error: unsolved goals
+NOTHING-MOVED: same error words as the last recorded KERNEL line - the Stop hook refuses this; reach a different goal first
+WALL-ONLY: every error is a named-hole `unsolved goals` - the Stop hook refuses this as SAME WALL; shoot inside a hole first

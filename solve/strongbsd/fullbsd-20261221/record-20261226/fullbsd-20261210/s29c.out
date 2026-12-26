@@ -1,0 +1,120 @@
+NAMES_KNOWN_HOLE AddCommGroup.mem_torsion (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE AddCommGroup.torsion (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE CategoryTheory.ConcreteCategory.comp_apply (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE CategoryTheory.ShortComplex.LeftHomologyData.π_comp_homologyIso_inv_assoc (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Finset.sum_apply (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Finset.sum_congr (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Finset.sum_filter (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Finset.sum_le_sum_of_subset_of_nonneg (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE HomologicalComplex.π_homologyIsoSc'_inv_assoc (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Kp.fixingSubgroup (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE L2.fixingSubgroup (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Lf.fixingSubgroup (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE M.fixingSubgroup (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Pi.zero_apply (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Q'.LiesOver (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Q'.inertia (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Q₀.LiesOver (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Q₀.inertia (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE R.natDegree (in every file: the kernel names it, fired anyway)
+===== TB15_232_fullBSD_Q.lean
+FIRE_SECONDS 67.2
+KERNEL_ERRORS 5
+  TB15_232_fullBSD_Q.lean:1017:26: error: `simp` made no progress
+  TB15_232_fullBSD_Q.lean:272:79: error: unsolved goals
+  TB15_232_fullBSD_Q.lean:1933:4: error: unsolved goals
+  TB15_232_fullBSD_Q.lean:1939:4: error: unsolved goals
+  TB15_232_fullBSD_Q.lean:1946:2: error: unsolved goals
+NAMED_HOLES 4  reported=2  silent=2
+  REPORTED ?order_le_rank_via_selmer
+  REPORTED ?rank_le_order_via_quotient
+  SILENT   ?sha_uniform_exponent
+  SILENT   ?local_decomposition_root
+AXIOM_LINES 0  with_sorryAx=0
+VERDICT OPEN
+TB15_232_fullBSD_Q.lean:1017:26: error: `simp` made no progress
+      
+      Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+      Full error:
+        Application type mismatch: The argument
+          (FullBSDSha.kerD1Equiv (TopRep.res φℓ.toMonoidHom E.galoisRepresentation)).symm fℓ
+        has type
+TB15_232_fullBSD_Q.lean:272:79: error: unsolved goals
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      N : ℕ
+      hN0 : 0 < N
+TB15_232_fullBSD_Q.lean:1933:4: error: unsolved goals
+      case order_le_rank_via_selmer
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+TB15_232_fullBSD_Q.lean:1939:4: error: unsolved goals
+      case rank_le_order_via_quotient
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+TB15_232_fullBSD_Q.lean:1946:2: error: unsolved goals
+      case bsd_leading_identity
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+===== TB15_233_fullBSD_Q.lean
+FIRE_SECONDS 68.2
+KERNEL_ERRORS 5
+  TB15_233_fullBSD_Q.lean:1017:26: error: `simp` made no progress
+  TB15_233_fullBSD_Q.lean:272:79: error: unsolved goals
+  TB15_233_fullBSD_Q.lean:1939:4: error: unsolved goals
+  TB15_233_fullBSD_Q.lean:1945:4: error: unsolved goals
+  TB15_233_fullBSD_Q.lean:1952:2: error: unsolved goals
+NAMED_HOLES 4  reported=2  silent=2
+  REPORTED ?order_le_rank_via_selmer
+  REPORTED ?rank_le_order_via_quotient
+  SILENT   ?sha_uniform_exponent
+  SILENT   ?local_decomposition_root
+AXIOM_LINES 0  with_sorryAx=0
+VERDICT OPEN
+TB15_233_fullBSD_Q.lean:1017:26: error: `simp` made no progress
+      
+      Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+      Full error:
+        Application type mismatch: The argument
+          (FullBSDSha.kerD1Equiv (TopRep.res φℓ.toMonoidHom E.galoisRepresentation)).symm fℓ
+        has type
+TB15_233_fullBSD_Q.lean:272:79: error: unsolved goals
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      N : ℕ
+      hN0 : 0 < N
+TB15_233_fullBSD_Q.lean:1939:4: error: unsolved goals
+      case order_le_rank_via_selmer
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+TB15_233_fullBSD_Q.lean:1945:4: error: unsolved goals
+      case rank_le_order_via_quotient
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+TB15_233_fullBSD_Q.lean:1952:2: error: unsolved goals
+      case bsd_leading_identity
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+K_WIDE 2 files in 68.2 s; PICK TB15_232_fullBSD_Q.lean errors=5 holes=4

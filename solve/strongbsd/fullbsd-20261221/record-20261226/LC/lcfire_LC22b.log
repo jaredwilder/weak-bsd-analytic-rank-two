@@ -1,0 +1,13 @@
+WALL 204 s
+== LC22b_fullBSD_Q errors=6 EXIT 1 holes: case Q2a_twice_a_rational_multiple_of_the_real_symbol_of_gamma1_is_a_real_lattice_point_of_the_curve case inl case inr case neg 
+=== LC22b  errors=6  at: 4635:100 4694:6 4752:4 4793:6 4794:6 6314:2877 
+=== HEAD LC22b
+LC22b_fullBSD_Q.lean:6314:2877: error: unsolved goals
+case Q2a_twice_a_rational_multiple_of_the_real_symbol_of_gamma1_is_a_real_lattice_point_of_the_curve
+⊢ ∃ d, d ≠ 0 ∧ ↑(2 * ↑d * ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) ⇑f.form).re) ∈ Mc.lattice
+LC22b_fullBSD_Q.lean:6719:4: warning: Try this: 
+  haveI̵
+
+--- signatures (first goal line per named case)
+Q2a_twice_a_rational_multiple_of_the_real_symbol_of_gamma1_is_a_real_lattice_point_of_the_curve: ⊢ ∃ d, d ≠ 0 ∧ ↑(2 * ↑d * ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ1) �
+--- errors in file: 6 unsolved goals, 6 error lines total

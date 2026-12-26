@@ -1,0 +1,23 @@
+MM_SERVICE_ERROR bled with `set_option linter.unreachableTactic false`
+/root/lc_build/mm/olean/Pre_90588bd01364ba6d.lean:5662:8: warning: Unused tactic linter: `exact Ioo_mem_nhdsWithin_Ioi' (by linarith)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/root/lc_build/mm/olean/Pre_90588bd01364ba6d.lean:5871:9: warning: `MeasureTheory.setIntegral_eq_of_subset_of_forall_diff_eq_zero` has been deprecated: Use `MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero` instead
+/root/lc_build/mm/olean/Pre_90588bd01364ba6d.lean:6629:0: error: unexpected end of input
+
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\__main__.py", line 139, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\__main__.py", line 103, in main
+    return client.main(rest)
+           ~~~~~~~~~~~^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\client.py", line 377, in main
+    run(paths, "--final" in a or "--final-all" in a, family=fam, emit=emit, no_lift="--no-lift" in a)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\mindmeld\client.py", line 258, in run
+    raise RuntimeError("mindmeld: the relay closed without a reply (host down?) - rerun; a fresh relay starts itself")
+RuntimeError: mindmeld: the relay closed without a reply (host down?) - rerun; a fresh relay starts itself

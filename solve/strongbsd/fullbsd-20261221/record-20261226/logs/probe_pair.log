@@ -1,0 +1,12 @@
+def OAI.NumberTheory.Transcendence.Modularity.EC.pair : WeierstrassCurve ℚ → Nat.Primes → ℤ × ℤ :=
+fun W q => EC.localPair ℤ_[↑q] (W.baseChange ℚ_[↑q])
+OAI.NumberTheory.Transcendence.Modularity.EC.LFunction_eq : ∀ (W : WeierstrassCurve ℚ) [W.IsElliptic],
+  W.LFunction =
+    OAI.NumberTheory.Transcendence.Modularity.euler (fun q => (OAI.NumberTheory.Transcendence.Modularity.EC.pair W q).1)
+      fun q => (OAI.NumberTheory.Transcendence.Modularity.EC.pair W q).2
+OAI.NumberTheory.Transcendence.Modularity.EC.localPolynomial_eq : ∀ (R : Type) {K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] (E : WeierstrassCurve K) [inst_3 : IsDomain R]
+  [inst_4 : IsDiscreteValuationRing R] [inst_5 : IsFractionRing R K],
+  WeierstrassCurve.localPolynomial R E =
+    1 - Polynomial.C (OAI.NumberTheory.Transcendence.Modularity.EC.localPair R E).1 * Polynomial.X +
+      Polynomial.C (OAI.NumberTheory.Transcendence.Modularity.EC.localPair R E).2 * Polynomial.X ^ 2

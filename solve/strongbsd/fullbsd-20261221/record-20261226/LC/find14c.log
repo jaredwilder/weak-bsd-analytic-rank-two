@@ -1,0 +1,151 @@
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.a_one	OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler	OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.hasSum	OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.ne_zero	OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Global.period	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Global.primitive_move	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Global.primitive_tendsto	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler_disk	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler_eq	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.global	OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral
+HITS 10
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.a_one  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform)
+335:theorem a_one (f : Newform) : f.a 1 = 1 := f.normalized
+336-
+337-theorem hasSum (f : Newform) (z : ℍ) :
+338-    HasSum (fun m : ℕ => f.a m * qParam 1 z ^ m) (f z) :=
+339-  qSum one_pos (one_period _) f.form z
+340-
+341-theorem ne_zero (f : Newform) : (f : ℍ → ℂ) ≠ 0 := by
+342-  intro h
+343-  have : coeff f 1 = 0 := by rw [h, coeff, qExpansion_zero, map_zero]
+344-  exact one_ne_zero (f.normalized.symm.trans this)
+345-
+346-end Newform
+347-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform)
+263:def eichler (f : Newform) (z : ℂ) : ℂ :=
+264-  ∑' d : ℕ, f.a d / d * Complex.exp (2 * Real.pi * Complex.I * z * d)
+265-
+266-/-- Modular symbol, from infinity to `r/M`. -/
+267-def J (f : Newform) {M : ℕ} (r : ZMod M) : ℂ :=
+268-  limUnder (𝓝[>] (0 : ℝ)) (fun y => f.eichler (r.val / (M : ℂ) + y * Complex.I))
+269-
+270-/-- Integral of `2πi f dz` on the path from i to γ i in ℍ. -/
+271-def period (f : Newform) (γ : SL(2, ℤ)) : ℂ :=
+272-  f.eichler ((γ • I : ℍ) : ℂ) - f.eichler I
+273-
+274-end Newform
+275-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.hasSum  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform)
+337:theorem hasSum (f : Newform) (z : ℍ) :
+338-    HasSum (fun m : ℕ => f.a m * qParam 1 z ^ m) (f z) :=
+339-  qSum one_pos (one_period _) f.form z
+340-
+341-theorem ne_zero (f : Newform) : (f : ℍ → ℂ) ≠ 0 := by
+342-  intro h
+343-  have : coeff f 1 = 0 := by rw [h, coeff, qExpansion_zero, map_zero]
+344-  exact one_ne_zero (f.normalized.symm.trans this)
+345-
+346-end Newform
+347-
+348-/-! ### Uniqueness at a given level -/
+349-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.ne_zero  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform)
+341:theorem ne_zero (f : Newform) : (f : ℍ → ℂ) ≠ 0 := by
+342-  intro h
+343-  have : coeff f 1 = 0 := by rw [h, coeff, qExpansion_zero, map_zero]
+344-  exact one_ne_zero (f.normalized.symm.trans this)
+345-
+346-end Newform
+347-
+348-/-! ### Uniqueness at a given level -/
+349-
+350-open Matrix
+351-
+352-theorem diamond_lift (d : ZMod N) (hd : IsUnit d) :
+353-    ∃ γ : SL(2, ℤ), γ ∈ Gamma0 N ∧ (γ 1 1 : ZMod N) = d := by
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Global.period  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+321:theorem period (h : γ ∈ Γ) (z : ℍ) : ePrimitive f (γ • z) = ePrimitive f z + symbol γ f := by
+322-  rw [hf.move, hin γ h]
+323-
+324-theorem mul_period (h : γ ∈ Γ) (δ : SL(2, ℤ)) :
+325-    symbol (γ*δ) f = symbol δ f + symbol γ f := by rw [hf.cocycle, hin γ h]
+326-
+327-theorem pow_period (h : γ ∈ Γ) (n : ℕ) : symbol (γ^n) f = n * symbol γ f := by
+328-  induction n with
+329-  | zero => simp [symbol_one]
+330-  | succ n ih => rw [pow_succ', hf.mul_period hin h, ih, Nat.cast_succ, add_one_mul]
+331-
+332-theorem period_slash (hA : 0 < A.det.val) (hδ : δ ∈ Γ) (e : A * qsl γ = qsl δ * A) :
+333-    symbol γ (f ∣[k] A) = symbol δ f := by
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Global.primitive_move  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+255:theorem primitive_move (hf : Global k f) (hA : 0 < A.det.val) (z : ℍ) :
+256-    ePrimitive f (toReal A • z) = ePrimitive (f ∣[k] A) z + eConst A f := by
+257-  rw [add_comm, ← sub_eq_iff_eq_add]
+258-  refine same_deriv_upper (F := fun z => ePrimitive f (toReal A • z)) ?_
+259-    (hf.slash A).primitive.deriv z I
+260-  intro x
+261-  rw [slash_jac hA, ← mul_assoc]
+262-  exact deriv_congr_upper (HasDerivAt.comp (x : ℂ) (by simp; exact hf.primitive.deriv _)
+263-    (deriv_smul hA x)) (by simp)
+264-
+265-theorem primitive_tendsto (hf : Global k f) (hA : 0 < A.det.val) :
+266-    Tendsto (fun z => ePrimitive f (toReal A • z)) atImInfty (𝓝 (eConst A f)) := by
+267-  simp_rw [hf.primitive_move hA]
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Global.primitive_tendsto  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+265:theorem primitive_tendsto (hf : Global k f) (hA : 0 < A.det.val) :
+266-    Tendsto (fun z => ePrimitive f (toReal A • z)) atImInfty (𝓝 (eConst A f)) := by
+267-  simp_rw [hf.primitive_move hA]
+268-  simpa using (hf.slash A).primitive.infinity.add_const (eConst A f)
+269-
+270-theorem eConst_mul (hf : Global k f) (hA : 0 < A.det.val) (B : G) :
+271-    eConst (A*B) f = eConst B (f ∣[k] A) + eConst A f := by
+272-  rw [eConst, map_mul, mul_smul, hf.primitive_move hA, SlashAction.slash_mul, add_sub_right_comm]
+273-  rfl
+274-
+275-theorem eConst_upper (hf : Global k f) (hA : 0 < A.det.val) (e : A 1 0 = 0) :
+276-    eConst A f = 0 :=
+277-  tendsto_nhds_unique (hf.primitive_tendsto hA)
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler_disk  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+365:theorem eichler_disk (z : ℂ) : f.eichler z = diskPrim 1 f (qParam 1 z) := by
+366-  simp [eichler, term, diskPrim]
+367-
+368-theorem eichler_summable (z : ℍ) :
+369-    Summable fun d : ℕ => f.a d / d * Complex.exp (τ * z * d) := by
+370-  simp_rw [term]
+371-  exact (f.width.disk_sum (f.width.q_mem z)).summable
+372-
+373-theorem eichler_eq (z : ℍ) : f.eichler z = ePrimitive f z := by
+374-  rw [eichler_disk, f.width.primitive, Nat.cast_one]
+375-
+376-theorem period_eq {γ} (h : γ ∈ Gamma1 f.level) : f.period γ = symbol γ f := by
+377-  rw [period, eichler_eq, eichler_eq, f.global.period (invAt _) h, add_sub_cancel_left]
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.eichler_eq  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+373:theorem eichler_eq (z : ℍ) : f.eichler z = ePrimitive f z := by
+374-  rw [eichler_disk, f.width.primitive, Nat.cast_one]
+375-
+376-theorem period_eq {γ} (h : γ ∈ Gamma1 f.level) : f.period γ = symbol γ f := by
+377-  rw [period, eichler_eq, eichler_eq, f.global.period (invAt _) h, add_sub_cancel_left]
+378-
+379-theorem eichler_add_int (z : ℂ) (b : ℤ) : f.eichler (z+b) = f.eichler z := by
+380-  simp [eichler_disk, qParam, mul_add, mul_comm _ (b : ℂ), Complex.exp_add]
+381-
+382-open ModularGroup
+383-
+384-private theorem pos (x : ℚ) : 0 < (Umat x * qsl S).det.val := by rw [det_mul_qsl]; exact pos_U x
+385-
+=== OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform.global  (OAI.NumberTheory.Transcendence.MixedTate.Modular.Integral)
+356:theorem global : Global k f := of_gamma1 f.form
+357-
+358-theorem width : WidthOk f 1 := WidthOk.one f.form
+359-
+360-private theorem term (z : ℂ) (d : ℕ) :
+361-    f.a d / d * Complex.exp (τ * z * d) = diskCoeff 1 f d * qParam (1 : ℕ) z ^ d := by
+362-  rw [mul_comm _ (d : ℂ), Complex.exp_nat_mul]
+363-  simp [diskCoeff, qParam, a, coeff]
+364-
+365-theorem eichler_disk (z : ℂ) : f.eichler z = diskPrim 1 f (qParam 1 z) := by
+366-  simp [eichler, term, diskPrim]
+367-
+368-theorem eichler_summable (z : ℍ) :

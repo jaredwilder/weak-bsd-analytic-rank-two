@@ -1,0 +1,9 @@
+{
+ "tag": "LC29e (step 23; fire with: bash LC/lc_fire.sh --priv LC29e_fullBSD_Q.lean): rank 2+ formula with the index cleared: n^2 times the normalized derivative = q * period * Gram determinant of the chosen points.",
+ "edits": [
+  {
+   "old": "      · trace_state",
+   "new": "      · have hLCn2 : ((n : ℝ)) ^ 2 ≠ 0 := pow_ne_zero 2 (Nat.cast_ne_zero.mpr (by first | exact hn | exact hn.ne' | exact Nat.pos_iff_ne_zero.mp hn | omega))\n        rw [← mul_div_assoc, eq_div_iff hLCn2]\n        refine ?Q2a_rank_two_up_index_squared_times_normalized_derivative_is_arithmetic_number_times_period_times_gram_determinant"
+  }
+ ]
+}

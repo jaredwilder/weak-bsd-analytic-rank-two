@@ -1,0 +1,52 @@
+LCProbe_probe_psi_neg.lean:81:2: error: ring failed, ring expressions not equal
+C : WeierstrassCurve ℚ
+τ : UpperHalfPlane
+hCE : (C.map (algebraMap ℚ ℂ)).IsElliptic
+σ :
+  (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).Iso
+    { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }
+X : ℂ
+e :
+  σ.c • { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.toWeierstrassCurve =
+    (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).toWeierstrassCurve
+s2 : (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).b₂ = 0
+s4 :
+  (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).b₄ =
+    -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ / 2
+s6 :
+  (OAI.NumberTheory.Transcendence.Modularity.EC.Short τ).b₆ =
+    -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃
+key : ∀ (n : ℕ) (A B : ℂ), ↑σ.c.u⁻¹ ^ n * A = B → A = ↑σ.c.u ^ n * B
+h2 : ↑σ.c.u⁻¹ ^ 2 * ({ toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ + 12 * σ.c.r) = 0
+h2' : (C.map (algebraMap ℚ ℂ)).b₂ + 12 * σ.c.r = ↑σ.c.u ^ 2 * 0
+h4 :
+  ↑σ.c.u⁻¹ ^ 4 *
+      ({ toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₄ +
+          σ.c.r * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ +
+        6 * σ.c.r ^ 2) =
+    -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ / 2
+h4' :
+  (C.map (algebraMap ℚ ℂ)).b₄ + σ.c.r * (C.map (algebraMap ℚ ℂ)).b₂ + 6 * σ.c.r ^ 2 =
+    ↑σ.c.u ^ 4 * (-(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ / 2)
+h6 :
+  ↑σ.c.u⁻¹ ^ 6 *
+      ({ toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₆ +
+            2 * σ.c.r * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₄ +
+          σ.c.r ^ 2 * { toWeierstrassCurve := C.map (algebraMap ℚ ℂ), elliptic := hCE }.b₂ +
+        4 * σ.c.r ^ 3) =
+    -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃
+h6' :
+  (C.map (algebraMap ℚ ℂ)).b₆ + 2 * σ.c.r * (C.map (algebraMap ℚ ℂ)).b₄ + σ.c.r ^ 2 * (C.map (algebraMap ℚ ℂ)).b₂ +
+      4 * σ.c.r ^ 3 =
+    ↑σ.c.u ^ 6 * -(OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃
+⊢ ↑σ.c.u ^ 5 * X * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ - ↑σ.c.u ^ 5 * X ^ 3 * 4 +
+            ↑σ.c.u ^ 5 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃ -
+          ↑σ.c.u ^ 6 * X * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₂ +
+        ↑σ.c.u ^ 6 * X ^ 3 * 4 -
+      ↑σ.c.u ^ 6 * (OAI.NumberTheory.Transcendence.MixedTate.Elliptic.stdPair τ).g₃ =
+    0
+'_private.LCProbe_probe_psi_neg.0.FullBSDQ.LC.psi_on_torus' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT 1

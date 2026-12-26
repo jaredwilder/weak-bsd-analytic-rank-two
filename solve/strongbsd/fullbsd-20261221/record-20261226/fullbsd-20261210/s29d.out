@@ -1,0 +1,120 @@
+NAMES_KNOWN_HOLE AddCommGroup.mem_torsion (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE AddCommGroup.torsion (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE CategoryTheory.ConcreteCategory.comp_apply (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE CategoryTheory.ShortComplex.LeftHomologyData.π_comp_homologyIso_inv_assoc (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Finset.sum_apply (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Finset.sum_congr (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Finset.sum_filter (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Finset.sum_le_sum_of_subset_of_nonneg (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE HomologicalComplex.π_homologyIsoSc'_inv_assoc (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Kp.fixingSubgroup (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE L2.fixingSubgroup (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Lf.fixingSubgroup (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE M.fixingSubgroup (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Pi.zero_apply (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Q'.LiesOver (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Q'.inertia (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Q₀.LiesOver (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE Q₀.inertia (in every file: the kernel names it, fired anyway)
+NAMES_KNOWN_HOLE R.natDegree (in every file: the kernel names it, fired anyway)
+===== TB15_234_fullBSD_Q.lean
+FIRE_SECONDS 68.8
+KERNEL_ERRORS 5
+  TB15_234_fullBSD_Q.lean:1004:65: error: unsolved goals
+  TB15_234_fullBSD_Q.lean:272:79: error: unsolved goals
+  TB15_234_fullBSD_Q.lean:1936:4: error: unsolved goals
+  TB15_234_fullBSD_Q.lean:1942:4: error: unsolved goals
+  TB15_234_fullBSD_Q.lean:1949:2: error: unsolved goals
+NAMED_HOLES 4  reported=2  silent=2
+  REPORTED ?order_le_rank_via_selmer
+  REPORTED ?rank_le_order_via_quotient
+  SILENT   ?sha_uniform_exponent
+  SILENT   ?local_decomposition_root
+AXIOM_LINES 0  with_sorryAx=0
+VERDICT OPEN
+TB15_234_fullBSD_Q.lean:1004:65: error: unsolved goals
+      case e_1
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      N : ℕ
+TB15_234_fullBSD_Q.lean:272:79: error: unsolved goals
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      N : ℕ
+      hN0 : 0 < N
+TB15_234_fullBSD_Q.lean:1936:4: error: unsolved goals
+      case order_le_rank_via_selmer
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+TB15_234_fullBSD_Q.lean:1942:4: error: unsolved goals
+      case rank_le_order_via_quotient
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+TB15_234_fullBSD_Q.lean:1949:2: error: unsolved goals
+      case bsd_leading_identity
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+===== TB15_235_fullBSD_Q.lean
+FIRE_SECONDS 68.6
+KERNEL_ERRORS 5
+  TB15_235_fullBSD_Q.lean:1004:65: error: unsolved goals
+  TB15_235_fullBSD_Q.lean:272:79: error: unsolved goals
+  TB15_235_fullBSD_Q.lean:1935:4: error: unsolved goals
+  TB15_235_fullBSD_Q.lean:1941:4: error: unsolved goals
+  TB15_235_fullBSD_Q.lean:1948:2: error: unsolved goals
+NAMED_HOLES 4  reported=2  silent=2
+  REPORTED ?order_le_rank_via_selmer
+  REPORTED ?rank_le_order_via_quotient
+  SILENT   ?sha_uniform_exponent
+  SILENT   ?local_decomposition_root
+AXIOM_LINES 0  with_sorryAx=0
+VERDICT OPEN
+TB15_235_fullBSD_Q.lean:1004:65: error: unsolved goals
+      case e_1
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      N : ℕ
+TB15_235_fullBSD_Q.lean:272:79: error: unsolved goals
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      N : ℕ
+      hN0 : 0 < N
+TB15_235_fullBSD_Q.lean:1935:4: error: unsolved goals
+      case order_le_rank_via_selmer
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+TB15_235_fullBSD_Q.lean:1941:4: error: unsolved goals
+      case rank_le_order_via_quotient
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+TB15_235_fullBSD_Q.lean:1948:2: error: unsolved goals
+      case bsd_leading_identity
+      E : Affine ℚ
+      inst✝ : WeierstrassCurve.IsElliptic E
+      L : ℂ → ℂ
+      hL : HasMeromorphicContinuation E L
+      hShaFin : Finite ↥E.tateShafarevich
+K_WIDE 2 files in 68.8 s; PICK TB15_234_fullBSD_Q.lean errors=5 holes=4

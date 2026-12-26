@@ -1,0 +1,11 @@
+PROBE LCProbe_probe_tend wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_tend.0.FullBSDQ.LC.tail_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE LCProbe_probe_pole wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_pole.0.FullBSDQ.LC.torus_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE LCProbe_probe_reflect wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_reflect.0.FullBSDQ.LC.torus_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE LCProbe_probe_split wall=40s errors=0 EXIT 0
+'_private.LCProbe_probe_split.0.FullBSDQ.LC.whole_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE LCProbe_probe_realb wall=40s errors=1 EXIT 1
+LCProbe_probe_realb.lean:54:4: error: Type mismatch: After simplification, term
+'_private.LCProbe_probe_realb.0.FullBSDQ.LC.real_branch' depends on axioms: [propext,

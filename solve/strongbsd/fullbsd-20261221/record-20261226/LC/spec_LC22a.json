@@ -1,0 +1,8 @@
+{
+  "tag": "LC22a: THE CASE SPLIT ON L(E,1) = 0 IS GONE. The lattice block proves its target (Re symbol gamma1 = q * period) directly from the anchor and the count, so the second unproved goal Q2a_anchor_S_zero and the Manin detour through symbol(S) are removed from this block; 66 clean helper theorems",
+  "edits": [
+    {"from": "by_cases hS0 : ({SYM} ModularGroup.S f).re = 0; swap; have hSr : ", "to": "(by haveI hCE : ", "new": "haveI hCE : "},
+    {"from": "obtain ⟨q1, hq1⟩ := anchor_ratio_via_S C f hfa hf1 γ1 hγ1 h0 (({SYM} ModularGroup.S f).re) 1 (by simp) hS0; ", "to": "have hA' : ", "new": "", "keep_to": true},
+    {"from": "have hC0 : ", "to": "refine ?Q2a_anchor_S_zero", "new": "exact hA"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "tag": "LC25c: THE LIBRARY'S RATIONAL PERIOD COMPARISON IS INSIDE THE PROOF (FullBSDQ.LCLib.symbol_plus_rat; needs the private build tree). One goal left in the lattice block, no newform, in lattice form: SOME algebraic period frame U of the curve has every period U.v j in the rational span of the curve's own Weierstrass lattice (a nonzero rational multiple of it is a lattice point)",
+  "imports": ["OAI.NumberTheory.Transcendence.Proofs.JointPeriods"],
+  "prepend_file": "LC/LCLib_ratio.lean",
+  "edits": [
+    {"old": "have hA' : {ANCH} := ?Q2a_real_symbol_is_rational_multiple_of_the_real_period; ",
+     "new": "have hLatE : ∃ U : {ADAPTED} {ECQ}, ∀ j : Fin 2, ∃ d : ℚ, d ≠ 0 ∧ (d : ℂ) * U.v j ∈ Mc.lattice := ?Q2a_some_algebraic_period_frame_of_the_curve_has_its_periods_in_the_rational_span_of_the_curve_lattice; have hA' : {ANCH} := (by obtain ⟨U, hU⟩ := hLatE; obtain ⟨j, hj, R, hR⟩ := FullBSDQ.LCLib.symbol_plus_rat {ECQ} U f ⟨hf1, funext fun n => hfa n⟩ γ1; obtain ⟨d, hd, hmem⟩ := hU j; obtain ⟨r, hr⟩ := FullBSDQ.LCLib.cal_of_lattice Mc hMconj aR hcyc (U.v j) d hd hmem hj; exact FullBSDQ.LCLib.re_rat_of_two_multiples _ aR haR.ne' _ R r hR hr); "}
+  ]
+}

@@ -1,0 +1,23 @@
+TARGET OAI.NumberTheory.Transcendence.MixedTate.Twists.Symbols  cone=228  to compile=2
+MIRROR of shared OAI build (symlinks) 11s
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.MellinInput rc=0 16s 
+COMPILED OAI.NumberTheory.Transcendence.MixedTate.Twists.Symbols rc=0 17s 
+PRIVATE FILES: ['A1.olean', 'A1.olean.hash', 'A1.olean.private', 'A1.olean.private.hash', 'A1.olean.server', 'A1.olean.server.hash', 'ACRange.olean', 'ACRange.olean.hash', 'ACRange.olean.private', 'ACRange.olean.private.hash', 'ACRange.olean.server', 'ACRange.olean.server.hash']
+PROBE /root/lc_build/probe/LCLib_symbols.lean rc=0 18s
+@Symbols.symbol_span : ∀ {M : ℕ} {T : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.KSModel M}
+  (S : OAI.NumberTheory.Transcendence.MumfordTate.CForms.Kuga.Space T 0) {ι : Type} [inst : Fintype ι] (r : S.Frames ι)
+  (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (v : ι → ℂ),
+  f.level ∣ M →
+    (∀ (n : ℕ), ∃ q, f.a n = ↑q) →
+      S.IsClass r (⇑f.form) v →
+        ∀ (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ),
+          (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ) ⇑f.form ∈ Submodule.span ℚ (Set.range v)
+@Symbols.period_span : ∀ {M : ℕ} {T : OAI.NumberTheory.Transcendence.MixedTate.Elliptic.KSModel M}
+  (S : OAI.NumberTheory.Transcendence.MumfordTate.CForms.Kuga.Space T 0) {ι : Type} [inst : Fintype ι] (r : S.Frames ι)
+  (f : OAI.NumberTheory.Transcendence.MixedTate.Modular.Newform) (v : ι → ℂ),
+  S.IsClass r (⇑f.form) v →
+    ∀ {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ},
+      γ ∈ CongruenceSubgroup.Gamma1 M → f.period γ ∈ Submodule.span ℚ (Set.range v)
+'OAI.NumberTheory.Transcendence.MixedTate.Twists.Symbols.symbol_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

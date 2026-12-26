@@ -1,0 +1,116 @@
+49: `exact ?Q2c_local_p_part` inside a nested by - use `refine` or term-mode Exists.elim/congrArg (OM2/OM3 lost `hreal`; OM6A/B: synthesize placeholder)
+WARN   PIN-ABSENT AlgEquiv.ofRingEquiv_apply
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+WARN   PIN-ABSENT WeierstrassCurve.isElliptic_iff
+FIRE GATE FF54v1_fullBSD_Q.lean: FIRE (0 refuse, 6 warn)
+49: `exact ?Q2c_local_p_part` inside a nested by - use `refine` or term-mode Exists.elim/congrArg (OM2/OM3 lost `hreal`; OM6A/B: synthesize placeholder)
+WARN   PIN-ABSENT AlgEquiv.ofRingEquiv_apply
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+WARN   PIN-ABSENT WeierstrassCurve.isElliptic_iff
+FIRE GATE FF54v2_fullBSD_Q.lean: FIRE (0 refuse, 6 warn)
+49: `exact ?Q2c_local_p_part` inside a nested by - use `refine` or term-mode Exists.elim/congrArg (OM2/OM3 lost `hreal`; OM6A/B: synthesize placeholder)
+WARN   PIN-ABSENT AlgEquiv.ofRingEquiv_apply
+WARN   PIN-ABSENT IsDedekindDomain.HeightOneSpectrum.finite_residueField_adicCompletionIntegers
+WARN   PIN-ABSENT WeierstrassCurve.isElliptic_iff
+FIRE GATE FF54v3_fullBSD_Q.lean: FIRE (0 refuse, 6 warn)
+== FF54v1_fullBSD_Q.lean errors=10 seams=0 EXIT 1
+FF54v1_fullBSD_Q.lean:5749:14367: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,Q2c_local_p_part,_]
+⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form).re * ↑u3 =
+FF54v1_fullBSD_Q.lean:5749:18744: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,Q2c_local_p_part,_]
+⊢ padicValRat p r =
+FF54v1_fullBSD_Q.lean:8634:113649: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑u4 *
+FF54v1_fullBSD_Q.lean:8634:113250: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ a * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form * (a + b)⁻¹ +
+FF54v1_fullBSD_Q.lean:8634:115375: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p' r.num) - padicValRat p' ↑r.den =
+FF54v1_fullBSD_Q.lean:8634:115085: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p
+FF54v1_fullBSD_Q.lean:8634:116404: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p' r.num) - padicValRat p' ↑r.den =
+FF54v1_fullBSD_Q.lean:8634:114189: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p
+FF54v1_fullBSD_Q.lean:8634:118251: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ¬(OAI.NumberTheory.Transcendence.MixedTate.Modular.eConst 1 ⇑f1.form).re = 0
+FF54v1_fullBSD_Q.lean:8634:119011: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p t.num) - padicValRat p ↑t.den =
+KERNEL: `FF54v1_fullBSD_Q.lean:5749:14367: error: unsolved goals ⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form).re * ↑u3 =`
+== FF54v2_fullBSD_Q.lean errors=10 seams=0 EXIT 1
+FF54v2_fullBSD_Q.lean:5749:14367: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,Q2c_local_p_part,_]
+⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form).re * ↑u3 =
+FF54v2_fullBSD_Q.lean:5749:18737: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,Q2c_local_p_part,_]
+⊢ padicValRat p r =
+FF54v2_fullBSD_Q.lean:8634:113649: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑u4 *
+FF54v2_fullBSD_Q.lean:8634:113250: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ a * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form * (a + b)⁻¹ +
+FF54v2_fullBSD_Q.lean:8634:115375: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p' r.num) - padicValRat p' ↑r.den =
+FF54v2_fullBSD_Q.lean:8634:115085: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p
+FF54v2_fullBSD_Q.lean:8634:116404: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p' r.num) - padicValRat p' ↑r.den =
+FF54v2_fullBSD_Q.lean:8634:114189: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p
+FF54v2_fullBSD_Q.lean:8634:118251: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ¬(OAI.NumberTheory.Transcendence.MixedTate.Modular.eConst 1 ⇑f1.form).re = 0
+FF54v2_fullBSD_Q.lean:8634:119011: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p t.num) - padicValRat p ↑t.den =
+KERNEL: `FF54v2_fullBSD_Q.lean:5749:14367: error: unsolved goals ⊢ ((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form).re * ↑u3 =`
+== FF54v3_fullBSD_Q.lean errors=12 seams=0 EXIT 1
+FF54v3_fullBSD_Q.lean:5749:14735: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,Q2c_local_p_part,_]
+⊢ ↑c2 * l5 * ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ2) ⇑f0.form).re *
+FF54v3_fullBSD_Q.lean:5749:15260: error: linarith failed to find a contradiction
+  [HOLE _,_,_,_,_,_,_,_,_,Q2c_local_p_part,_]
+FF54v3_fullBSD_Q.lean:5749:15273: error: mod_cast has type
+  [HOLE _,_,_,_,_,_,_,_,_,Q2c_local_p_part,_]
+FF54v3_fullBSD_Q.lean:5749:19393: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,Q2c_local_p_part,_]
+⊢ padicValRat p r =
+FF54v3_fullBSD_Q.lean:8634:113649: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑u4 *
+FF54v3_fullBSD_Q.lean:8634:113250: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ a * (OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol ModularGroup.S) ⇑f0.form * (a + b)⁻¹ +
+FF54v3_fullBSD_Q.lean:8634:115375: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p' r.num) - padicValRat p' ↑r.den =
+FF54v3_fullBSD_Q.lean:8634:115085: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p
+FF54v3_fullBSD_Q.lean:8634:116404: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p' r.num) - padicValRat p' ↑r.den =
+FF54v3_fullBSD_Q.lean:8634:114189: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p
+FF54v3_fullBSD_Q.lean:8634:118251: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ¬(OAI.NumberTheory.Transcendence.MixedTate.Modular.eConst 1 ⇑f1.form).re = 0
+FF54v3_fullBSD_Q.lean:8634:119011: error: unsolved goals
+  [HOLE _,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_]
+⊢ ↑(padicValInt p t.num) - padicValRat p ↑t.den =
+KERNEL: `FF54v3_fullBSD_Q.lean:5749:14735: error: unsolved goals ⊢ ↑c2 * l5 * ↑((OAI.NumberTheory.Transcendence.MixedTate.Modular.symbol γ2) ⇑f0.form).re *`
+WALL 251.5s for 3 files

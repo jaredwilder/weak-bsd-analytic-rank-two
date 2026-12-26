@@ -1,0 +1,9 @@
+{
+ "tag": "LC29g (step 23; fire with: bash LC/lc_fire.sh --priv LC29g_fullBSD_Q.lean): rank 2+ rationality restated on the normalized derivative, the same quantity the p-part theorem speaks of.",
+ "edits": [
+  {
+   "old": "Affine.Point.regulator E\n      done",
+   "new": "Affine.Point.regulator E\n      rw [hre]\n      refine ?Q1_rank_two_up_normalized_derivative_is_a_rational_multiple_of_period_times_regulator"
+  }
+ ]
+}
