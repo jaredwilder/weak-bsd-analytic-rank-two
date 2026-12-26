@@ -1,0 +1,20 @@
+I58b_every_cusp.lean:19:15: warning: This simp argument is unused:
+  Matrix.SpecialLinearGroup.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+    Matrix.cons_val_fin_one, Matrix.head_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+I58b_every_cusp.lean:20:71: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'exists_SL2_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_SL2_cusp'' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 28
+PROBE-EXIT 0

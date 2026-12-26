@@ -1,0 +1,234 @@
+-- MACHINE-GAP: attack door has no kernel (pool box 67428895 deleted, `attack --fearless` -> NO_KERNEL); base change of the library's E.galoisRepresentation along K -> L (Z_p-tower layer), hand-written, fired by offense_probe on box 67380529.
+import OAI.NumberTheory.ShaFiniteness.Comparator
+import OAI.NumberTheory.ShaCohomology
+
+/-!
+# Base change of `E(K̄)` along an algebraic extension `L / K`
+
+For `L / K` algebraic in characteristic `0` (e.g. a layer `ℚ_m` of the cyclotomic `ℤ_p`-tower),
+the chosen embedding `ι : K̄ → L̄` (the one `Field.absoluteGaloisGroup.map` uses) is an isomorphism,
+and `(x, y) ↦ (ι x, ι y)` is an isomorphism of `G_L`-modules
+`res_φ E(K̄) ≅ E_L(L̄)` with `φ = Field.absoluteGaloisGroup.map (algebraMap K L)`.
+-/
+
+noncomputable section
+
+namespace OAI.Selmer.BaseChange
+
+open WeierstrassCurve WeierstrassCurve.Affine Field CategoryTheory ContRepresentation
+open TopRep ContinuousCohomology
+
+open scoped Classical
+
+variable {K L : Type} [Field K] [Field L] [Algebra K L] (E : WeierstrassCurve.Affine K)
+
+/-- the two ways to base change `E` to `L̄` agree on the nose. -/
+theorem baseChange_defeq :
+    (E⁄(AlgebraicClosure L)).Point = ((E.baseChange L)⁄(AlgebraicClosure L)).Point := rfl
+
+variable (K L) in
+/-- `ι : K̄ → L̄`, the embedding used by `absoluteGaloisGroup.map (algebraMap K L)`. -/
+abbrev ι : AlgebraicClosure K →+* AlgebraicClosure L :=
+  OAI.NumberTheory.ShaCohomology.lift (algebraMap K L)
+
+variable (K L) in
+/-- `ι` as a `K`-algebra map. -/
+def ιA : AlgebraicClosure K →ₐ[K] AlgebraicClosure L :=
+  { ι K L with
+    commutes' := fun x => by
+      change ι K L (algebraMap K (AlgebraicClosure K) x) = _
+      rw [OAI.NumberTheory.ShaCohomology.lift_base]
+      exact (IsScalarTower.algebraMap_apply K L (AlgebraicClosure L) x).symm }
+
+lemma ιA_apply (x : AlgebraicClosure K) : ιA K L x = ι K L x := rfl
+
+variable (K L) in
+/-- the restriction `G_L → G_K`. -/
+abbrev φ : absoluteGaloisGroup L →ₜ* absoluteGaloisGroup K :=
+  absoluteGaloisGroup.map (algebraMap K L)
+
+/-- `ι (φ σ x) = σ (ι x)`. -/
+lemma ι_φ (σ : absoluteGaloisGroup L) (x : AlgebraicClosure K) :
+    ι K L ((φ K L σ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K).toAlgHom x) =
+      (σ : AlgebraicClosure L ≃ₐ[L] AlgebraicClosure L).toAlgHom (ι K L x) :=
+  OAI.NumberTheory.ShaCohomology.lift_action (algebraMap K L) σ x
+
+/-- `ι` is onto when `L / K` is algebraic (characteristic `0`). -/
+theorem ι_surjective [CharZero K] [Algebra.IsAlgebraic K L] : Function.Surjective (ι K L) := by
+  letI : Algebra (AlgebraicClosure K) (AlgebraicClosure L) := (ιA K L).toAlgebra
+  haveI : IsScalarTower K (AlgebraicClosure K) (AlgebraicClosure L) :=
+    IsScalarTower.of_algebraMap_eq fun x => ((ιA K L).commutes x).symm
+  haveI : Algebra.IsAlgebraic K (AlgebraicClosure L) := Algebra.IsAlgebraic.trans K L _
+  have : Algebra.IsAlgebraic (AlgebraicClosure K) (AlgebraicClosure L) := by
+    first
+    | exact Algebra.IsAlgebraic.tower_top (K := K) (AlgebraicClosure K)
+    | exact Algebra.IsAlgebraic.tower_top K (L := AlgebraicClosure K)
+    | exact ⟨fun y => (Algebra.IsAlgebraic.isAlgebraic (R := K) y).tower_top (AlgebraicClosure K)⟩
+  haveI : CharZero (AlgebraicClosure K) :=
+    (RingHom.charZero_iff (algebraMap K (AlgebraicClosure K)).injective).1 inferInstance
+  haveI : Algebra.IsSeparable (AlgebraicClosure K) (AlgebraicClosure L) := inferInstance
+  exact IsSepClosed.algebraMap_surjective (AlgebraicClosure K) (AlgebraicClosure L)
+
+/-- the point map `E(K̄) → E_L(L̄)`. -/
+def eB : (E⁄(AlgebraicClosure K)).Point →+ ((E.baseChange L)⁄(AlgebraicClosure L)).Point :=
+  Point.map (W' := E) (ιA K L)
+
+lemma some_congr' {F : Type*} [Field F] {W'' : Affine F} {a b a' b' : F}
+    {h : W''.Nonsingular a b} {h' : W''.Nonsingular a' b'} (ha : a = a') (hb : b = b') :
+    (Point.some a b h : W''.Point) = Point.some a' b' h' := by
+  subst ha; subst hb; rfl
+
+/-- **`eB` intertwines the actions**: `eB (φ σ • P) = σ • eB P`. -/
+theorem eB_intertwines (σ : absoluteGaloisGroup L) (P : E.galoisRepresentation) :
+    eB (L := L) E (E.galoisRepresentation.ρ (φ K L σ) P) =
+      (E.baseChange L).galoisRepresentation.ρ σ (eB (L := L) E P) := by
+  rcases P with _ | ⟨x, y, h⟩
+  · rfl
+  · exact some_congr' (ι_φ σ x) (ι_φ σ y)
+
+theorem eB_injective : Function.Injective (eB (L := L) E) :=
+  Point.map_injective (W' := E) (ιA K L)
+
+theorem eB_surjective [CharZero K] [Algebra.IsAlgebraic K L] :
+    Function.Surjective (eB (L := L) E) := by
+  rintro (_ | ⟨x', y', h'⟩)
+  · exact ⟨0, rfl⟩
+  · obtain ⟨x, rfl⟩ := ι_surjective (K := K) (L := L) x'
+    obtain ⟨y, rfl⟩ := ι_surjective (K := K) (L := L) y'
+    have h : (E⁄(AlgebraicClosure K)).Nonsingular x y :=
+      (E.baseChange_nonsingular (ιA K L).injective x y).mp h'
+    exact ⟨Point.some x y h, some_congr' rfl rfl⟩
+
+/-! ## The `TopRep` isomorphism `res_φ E(K̄) ≅ E_L(L̄)` and restriction on `H¹` -/
+
+instance discE {F : Type} [Field F] (W : WeierstrassCurve.Affine F) :
+    DiscreteTopology W.galoisRepresentation := ⟨rfl⟩
+
+variable (K L) in
+/-- `eB` as a continuous intertwining map `res_φ E(K̄) → E_L(L̄)`. -/
+def bcHom' : (E.galoisRepresentation.ρ.restrict (φ K L : absoluteGaloisGroup L →* absoluteGaloisGroup K)) →ⁱL
+    (E.baseChange L).galoisRepresentation.ρ where
+  toFun := eB (L := L) E
+  map_add' := map_add (eB (L := L) E)
+  map_smul' m P := map_zsmul (eB (L := L) E) m P
+  cont := continuous_of_discreteTopology (α := E.galoisRepresentation)
+    (β := (E.baseChange L).galoisRepresentation)
+  isIntertwining' σ := ContinuousLinearMap.ext fun P => eB_intertwines E σ P
+
+variable (K L) in
+/-- the morphism of topological `G_L`-representations. -/
+def bcHom : TopRep.res (φ K L : absoluteGaloisGroup L →* absoluteGaloisGroup K) E.galoisRepresentation ⟶
+    (E.baseChange L).galoisRepresentation :=
+  ConcreteCategory.ofHom (C := TopRep ℤ (absoluteGaloisGroup L)) (bcHom' K L E)
+
+lemma bcHom_apply (P : E.galoisRepresentation) : (bcHom K L E).hom P = eB (L := L) E P := rfl
+
+variable (K L) in
+/-- `eB` as an additive equivalence (`L / K` algebraic, characteristic `0`). -/
+def eBequiv [CharZero K] [Algebra.IsAlgebraic K L] :
+    (E⁄(AlgebraicClosure K)).Point ≃+ ((E.baseChange L)⁄(AlgebraicClosure L)).Point :=
+  AddEquiv.ofBijective (eB (L := L) E) ⟨eB_injective E, eB_surjective E⟩
+
+lemma eBequiv_symm_intertwines [CharZero K] [Algebra.IsAlgebraic K L] (σ : absoluteGaloisGroup L)
+    (Q : (E.baseChange L).galoisRepresentation) :
+    (eBequiv K L E).symm ((E.baseChange L).galoisRepresentation.ρ σ Q) =
+      E.galoisRepresentation.ρ (φ K L σ) ((eBequiv K L E).symm Q) := by
+  apply (eBequiv K L E).injective
+  exact ((eBequiv K L E).apply_symm_apply _).trans
+    ((congrArg ((E.baseChange L).galoisRepresentation.ρ σ)
+      ((eBequiv K L E).apply_symm_apply Q).symm).trans (eB_intertwines E σ _).symm)
+
+variable (K L) in
+def bcInv' [CharZero K] [Algebra.IsAlgebraic K L] : (E.baseChange L).galoisRepresentation.ρ →ⁱL
+    (E.galoisRepresentation.ρ.restrict (φ K L : absoluteGaloisGroup L →* absoluteGaloisGroup K)) where
+  toFun := (eBequiv K L E).symm
+  map_add' := map_add (eBequiv K L E).symm
+  map_smul' m P := map_zsmul (eBequiv K L E).symm m P
+  cont := continuous_of_discreteTopology (α := (E.baseChange L).galoisRepresentation)
+    (β := E.galoisRepresentation)
+  isIntertwining' σ := ContinuousLinearMap.ext fun Q => eBequiv_symm_intertwines E σ Q
+
+variable (K L) in
+/-- **The base-change isomorphism of topological `G_L`-representations**
+`res_φ E(K̄) ≅ E_L(L̄)`, for `L / K` algebraic in characteristic `0`. -/
+def bcIso [CharZero K] [Algebra.IsAlgebraic K L] :
+    TopRep.res (φ K L : absoluteGaloisGroup L →* absoluteGaloisGroup K) E.galoisRepresentation ≅ (E.baseChange L).galoisRepresentation where
+  hom := bcHom K L E
+  inv := ConcreteCategory.ofHom (C := TopRep ℤ (absoluteGaloisGroup L)) (bcInv' K L E)
+  hom_inv_id := by
+    ext P
+    exact (eBequiv K L E).symm_apply_apply P
+  inv_hom_id := by
+    ext Q
+    exact (eBequiv K L E).apply_symm_apply Q
+
+variable (K L) in
+/-- **Restriction to `L`** composed with the base-change map:
+`H¹(G_K, E(K̄)) → H¹(G_L, E_L(L̄))`. -/
+abbrev resBC : continuousCohomology 1 E.galoisRepresentation ⟶
+    continuousCohomology 1 (E.baseChange L).galoisRepresentation :=
+  ContinuousCohomology.map (φ K L) (bcHom K L E) 1
+
+/-- cocycle maps evaluate by `f ∘ z ∘ φ` (generalizes `I56b eval_restrict`). -/
+theorem eval_map {G H : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [Group H] [TopologicalSpace H] [IsTopologicalGroup H] {X : TopRep ℤ G} {Y : TopRep ℤ H}
+    (ψ : H →ₜ* G) (f : TopRep.res (ψ : H →* G) X ⟶ Y) (z : cocycles X 1) (σ : H) :
+    OAI.NumberTheory.ShaCohomology.eval ((cocyclesMap ψ f 1).hom z) σ =
+      f.hom (OAI.NumberTheory.ShaCohomology.eval z (ψ σ)) := by
+  have e : ((homogeneousCochains Y).iCycles 1).hom ((cocyclesMap ψ f 1).hom z) =
+      ((cochainsMap ψ f).f 1).hom (((homogeneousCochains X).iCycles 1).hom z) :=
+    ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i (cochainsMap ψ f) 1) _
+  unfold OAI.NumberTheory.ShaCohomology.eval OAI.NumberTheory.ShaCohomology.cochain
+  rw [e]
+  change f.hom (OAI.NumberTheory.ShaCohomology.cochain z (ψ 1) (ψ σ)) = _
+  rw [map_one]
+
+lemma map_pi {G H : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [Group H] [TopologicalSpace H] [IsTopologicalGroup H] {X : TopRep ℤ G} {Y : TopRep ℤ H}
+    (ψ : H →ₜ* G) (f : TopRep.res (ψ : H →* G) X ⟶ Y) (z : cocycles X 1) :
+    (ContinuousCohomology.map ψ f 1).hom ((ContinuousCohomology.π X 1).hom z) =
+      (ContinuousCohomology.π Y 1).hom ((cocyclesMap ψ f 1).hom z) :=
+  ConcreteCategory.congr_hom (ContinuousCohomology.π_map ψ f 1) z
+
+/-- **Local vanishing after base change.** If `x` dies in `H¹` over some `K`-field `K'`, and `K'`
+maps into an `L`-field `M` compatibly over `K`, then the base change of `x` to `L` dies over `M`.
+(The two routes `G_M → G_K` differ by the choice of lifts; `ShaCohomology.local_coboundary`
+absorbs it.) -/
+theorem resBC_local_zero (x : continuousCohomology 1 E.galoisRepresentation)
+    {K' M : Type} [Field K'] [Field M] [Algebra K K'] [Algebra L M]
+    (hx : (ContinuousCohomology.map (absoluteGaloisGroup.map (algebraMap K K')) (𝟙 _)
+      (X := E.galoisRepresentation) 1).hom x = 0)
+    (b : K' →+* M) (hb : ∀ u : K, b (algebraMap K K' u) = algebraMap L M (algebraMap K L u)) :
+    (ContinuousCohomology.map (absoluteGaloisGroup.map (algebraMap L M)) (𝟙 _)
+      (X := (E.baseChange L).galoisRepresentation) 1).hom ((resBC K L E).hom x) = 0 := by
+  let ψ := absoluteGaloisGroup.map (algebraMap L M)
+  let lw := OAI.NumberTheory.ShaCohomology.lift (algebraMap L M)
+  let i : AlgebraicClosure K →+* AlgebraicClosure M := lw.comp (ι K L)
+  let r : absoluteGaloisGroup M → absoluteGaloisGroup K := fun g => φ K L (ψ g)
+  have hi : ∀ u : K, i (algebraMap K _ u) = algebraMap M _ (b (algebraMap K K' u)) := by
+    intro u
+    change lw (ι K L (algebraMap K _ u)) = _
+    rw [OAI.NumberTheory.ShaCohomology.lift_base, OAI.NumberTheory.ShaCohomology.lift_base, hb]
+  have hr : ∀ (g : absoluteGaloisGroup M) (u : AlgebraicClosure K),
+      i ((r g : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K).toAlgHom u) =
+        (g : AlgebraicClosure M ≃ₐ[M] AlgebraicClosure M).toAlgHom (i u) := by
+    intro g u
+    change lw (ι K L ((φ K L (ψ g) : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K).toAlgHom u)) = _
+    rw [ι_φ]
+    exact OAI.NumberTheory.ShaCohomology.lift_action (algebraMap L M) g (ι K L u)
+  obtain ⟨Q, hQ⟩ := OAI.NumberTheory.ShaCohomology.local_coboundary x (algebraMap K K') hx b i hi r hr
+  rw [← OAI.NumberTheory.ShaCohomology.pi_rep x, map_pi, map_pi,
+    OAI.NumberTheory.ShaCohomology.zero_iff]
+  refine ⟨eB (L := L) E Q, fun g => ?_⟩
+  rw [eval_map, eval_map]
+  change eB (L := L) E (OAI.NumberTheory.ShaCohomology.eval
+    (OAI.NumberTheory.ShaCohomology.rep x) (r g)) = _
+  exact (congrArg (eB (L := L) E) (hQ g)).trans ((map_sub (eB (L := L) E) _ _).trans
+    (congrArg (· - eB (L := L) E Q) (eB_intertwines E (ψ g) Q)))
+
+end OAI.Selmer.BaseChange
+
+#print axioms OAI.Selmer.BaseChange.eB_intertwines
+#print axioms OAI.Selmer.BaseChange.eB_surjective
+#print axioms OAI.Selmer.BaseChange.bcIso
+#print axioms OAI.Selmer.BaseChange.resBC_local_zero

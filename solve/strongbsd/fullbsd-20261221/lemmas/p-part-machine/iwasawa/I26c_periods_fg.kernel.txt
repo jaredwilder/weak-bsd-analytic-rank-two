@@ -1,0 +1,16 @@
+I26c_periods_fg.lean:30:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.PeriodsFG.symbol_mul_of_fix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.PeriodsFG.periods_finitely_generated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROBE-SECONDS 18
+PROBE-EXIT 0

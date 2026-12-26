@@ -1,0 +1,419 @@
+warning: belyi: repository '/root/oai/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/root/oai/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/root/oai/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/root/oai/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/root/oai/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/root/oai/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/root/oai/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/root/oai/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/root/oai/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/root/oai/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/root/oai/lean/.lake/packages/iut' has local changes
+warning: TauCeti: repository '/root/oai/lean/.lake/packages/TauCeti' has local changes
+SEL12_h2_vanish.lean:20:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:92:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.mem_inv`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:182:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.f_pre`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:185:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.g_f`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:187:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.g_cob`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:237:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.surjInv_inv`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:270:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.exact_A`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:274:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.exact_B`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:373:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.smul_nsmul'`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:498:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.mem_nInv`:
+  [TopologicalSpace G]
+  [DiscreteAction G M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [DiscreteAction G M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:506:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.coe_nsmul_inv`:
+  [TopologicalSpace G]
+  [DiscreteAction G M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [DiscreteAction G M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:600:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:601:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:637:51: warning: Variable name `P` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SEL12_h2_vanish.lean:637:53: warning: Variable name `Q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SEL12_h2_vanish.lean:795:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SEL12_h2_vanish.lean:921:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.selmer_to_sha`:
+  [DiscreteAction G M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:948:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SEL12_h2_vanish.lean:953:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SEL12_h2_vanish.lean:994:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:995:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1033:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1034:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1072:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SEL12_h2_vanish.lean:1072:6: warning: Unused tactic linter: `exact (resGal K L).continuous_toFun` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SEL12_h2_vanish.lean:1113:47: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SEL12_h2_vanish.lean:1113:49: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SEL12_h2_vanish.lean:1212:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.subgroup_smul_def`:
+  [TopologicalSpace G]
+  [N.Normal]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [N.Normal] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1251:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.lc_of_comp_mk`:
+  [N.Normal]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [N.Normal] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1261:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SEL12_h2_vanish.lean:1283:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.compatSub`:
+  [N.Normal]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [N.Normal] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1419:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1438:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1439:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1468:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1469:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1477:42: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+SEL12_h2_vanish.lean:1495:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1496:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1510:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1511:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1512:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1579:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.conj_mem'`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1669:2: warning: `Pi.addMonoidHom` has been deprecated: Use `AddMonoidHom.pi` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.addMonoidHom` to `AddMonoidHom.pi x`).
+SEL12_h2_vanish.lean:1673:3: warning: `Pi.addMonoidHom` has been deprecated: Use `AddMonoidHom.pi` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.addMonoidHom` to `AddMonoidHom.pi x`).
+SEL12_h2_vanish.lean:1750:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1751:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1752:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1771:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.lc_smul`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1779:2: warning: Unused tactic linter: `change h x • f x = h x₀ • f x₀` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SEL12_h2_vanish.lean:1788:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.psum_add`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [DiscreteAction G A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [IsTopologicalGroup G] [DiscreteAction G A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1794:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.psum_eq_sum`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [DiscreteAction G A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [IsTopologicalGroup G] [DiscreteAction G A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1801:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.pow_trivial_mul`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [DiscreteAction G A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [IsTopologicalGroup G] [DiscreteAction G A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1811:32: warning: Variable name `hper` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hper
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SEL12_h2_vanish.lean:1855:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.SplitData.unique`:
+  [IsTopologicalGroup G]
+  [N.Normal]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [N.Normal] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1877:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.CycData.χ_one`:
+  [IsTopologicalGroup G]
+  [NeZero P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [NeZero P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1913:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1951:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.CycData.W_one`:
+  [DiscreteAction G A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1955:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.CycData.W_lc`:
+  [IsTopologicalGroup G]
+  [DiscreteAction G A]
+  [NeZero P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [DiscreteAction G A] [NeZero P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:1966:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL12_h2_vanish.lean:1959:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.CycData.W_g₀`:
+  [IsTopologicalGroup G]
+  [DiscreteAction G A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] [DiscreteAction G A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL12_h2_vanish.lean:2051:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+SEL12_h2_vanish.lean:2056:6: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+SEL12_h2_vanish.lean:2063:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.extZ_lc`:
+  [N.Normal]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [N.Normal] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'OAI.Selmer.CycData.act_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.CycData.W_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.Phi_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.extZ_crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.resInv_surjective_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.ec_control_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 WALL 49 s

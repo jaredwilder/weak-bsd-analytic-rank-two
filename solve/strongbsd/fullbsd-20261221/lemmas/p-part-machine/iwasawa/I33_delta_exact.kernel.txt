@@ -1,0 +1,49 @@
+I33_delta_exact.lean:17:0: warning: automatically included section variable(s) unused in theorem `deltaCochain_cocycle`:
+  [AddCommGroup C]
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I33_delta_exact.lean:23:0: warning: automatically included section variable(s) unused in theorem `deltaCochain_section_change`:
+  [AddCommGroup C]
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I33_delta_exact.lean:30:0: warning: automatically included section variable(s) unused in theorem `deltaCochain_add`:
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I33_delta_exact.lean:37:0: warning: automatically included section variable(s) unused in theorem `deltaCochain_of_invariant_lift`:
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I33_delta_exact.lean:38:13: warning: Variable name `hcb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+I33_delta_exact.lean:46:0: warning: automatically included section variable(s) unused in theorem `lift_of_delta_coboundary`:
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I33_delta_exact.lean:56:0: warning: automatically included section variable(s) unused in theorem `delta_coboundary_in_B`:
+  [AddCommGroup C]
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'lift_of_delta_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cocycle_eq_delta_of_B_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 25
+PROBE-EXIT 0

@@ -1,0 +1,88 @@
+I31b_padic_measure.lean:38:89: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I31b_padic_measure.lean:38:89: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I31b_padic_measure.lean:77:67: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I31b_padic_measure.lean:77:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I31b_padic_measure.lean:77:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+I31b_padic_measure.lean:86:46: warning: This simp argument is unused:
+  Matrix.vecMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Fin.sum_univ_two, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+I31b_padic_measure.lean:86:61: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+I31b_padic_measure.lean:86:92: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I31b_padic_measure.lean:86:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I31b_padic_measure.lean:86:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+I31b_padic_measure.lean:171:13: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_eq_symbol_S_slash' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_add_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_slash_of_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.qsl_S_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.hecke_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.hecke_identity'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_hecke' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.sum_index_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_rel_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.muAlpha_distribution_ge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.muCusp_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.padic_msd_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROBE-SECONDS 29
+PROBE-EXIT 0

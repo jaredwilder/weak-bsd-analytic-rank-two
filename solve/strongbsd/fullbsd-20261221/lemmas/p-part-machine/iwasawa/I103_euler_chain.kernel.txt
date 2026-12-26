@@ -1,0 +1,20 @@
+I103_euler_chain.lean:140:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+I103_euler_chain.lean:178:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'euler_char_invariance_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'euler_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 30
+PROBE-EXIT 0

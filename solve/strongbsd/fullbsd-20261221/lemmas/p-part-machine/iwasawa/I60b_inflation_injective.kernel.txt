@@ -1,0 +1,11 @@
+I60b_inflation_injective.lean:73:0: warning: automatically included section variable(s) unused in theorem `descend_mk`:
+  [AddCommGroup A]
+  [DistribMulAction G A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [DistribMulAction G A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'inflation_injective_core' depends on axioms: [propext]
+'descend_crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 28
+PROBE-EXIT 0

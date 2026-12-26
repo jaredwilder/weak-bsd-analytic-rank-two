@@ -1,0 +1,80 @@
+SEL7_sha_basechange.lean:59:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL7_sha_basechange.lean:60:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL7_sha_basechange.lean:62:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL7_sha_basechange.lean:68:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL7_sha_basechange.lean:70:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL7_sha_basechange.lean:66:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SEL7_sha_basechange.lean:67:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SEL7_sha_basechange.lean:66:6: warning: Unused tactic linter: `exact Algebra.IsAlgebraic.tower_top K (L := AlgebraicClosure K)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SEL7_sha_basechange.lean:67:6: warning: Unused tactic linter: `exact
+  ⟨fun y => (Algebra.IsAlgebraic.isAlgebraic (R := K) y).tower_top (AlgebraicClosure K)⟩` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SEL7_sha_basechange.lean:270:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL7_sha_basechange.lean:283:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL7_sha_basechange.lean:280:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SEL7_sha_basechange.lean:280:6: warning: Unused tactic linter: `(congr 1; simp [WithAbs.algebraMap_left_apply, WithAbs.algebraMap_right_apply])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OAI.Selmer.BaseChange.bcIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.BaseChange.resBC_local_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.BaseChange.resBC_sha' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 34
+PROBE-EXIT 0

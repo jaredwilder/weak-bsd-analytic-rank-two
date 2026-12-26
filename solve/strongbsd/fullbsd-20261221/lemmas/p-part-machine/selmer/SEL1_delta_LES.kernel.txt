@@ -1,0 +1,50 @@
+SEL1_delta_LES.lean:68:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.mem_inv`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL1_delta_LES.lean:158:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.f_pre`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL1_delta_LES.lean:161:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.g_f`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL1_delta_LES.lean:163:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.g_cob`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL1_delta_LES.lean:213:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.surjInv_inv`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL1_delta_LES.lean:246:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.exact_A`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL1_delta_LES.lean:250:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.exact_B`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'OAI.Selmer.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.exact_A' depends on axioms: [propext]
+'OAI.Selmer.exact_B' depends on axioms: [propext]
+'OAI.Selmer.exact_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.exact_H1A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.exact_H1B' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 30
+PROBE-EXIT 0
