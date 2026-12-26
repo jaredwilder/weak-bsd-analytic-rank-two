@@ -1,0 +1,121 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "bsd-congruent-567-converse",
+ "spec": {
+  "id": "bsd-congruent-567-converse",
+  "imports": [
+   "Mathlib"
+  ],
+  "definitions": "",
+  "hypotheses": [],
+  "conclusion": "\u2200 n a b c : \u211a, a ^ 2 + b ^ 2 = c ^ 2 \u2192 a * b / 2 = n \u2192 (c ^ 2 / 4) ^ 3 - n ^ 2 * (c ^ 2 / 4) = (c * (b ^ 2 - a ^ 2) / 8) ^ 2",
+  "proof": "by\n  intro n a b c h1 h2\n  have hn : n = a * b / 2 := h2.symm\n  subst hn\n  rw [\u2190 h1]\n  ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(decider ideal certificate)",
+   "status": "VERIFIED",
+   "seconds": 19.3,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_SEALED"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "cid": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_converse-20261226T115438",
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_converse-20261226T115438\\dance_cable_bsd_congruent_567_converse.lean"
+ },
+ "lean_result_block": "LEAN_RESULT bsd-congruent-567-converse\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-converse.lean\n  THEOREMS msl_bsd_congruent_567_converse\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (decider ideal certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_SEALED\n  DECIDE PROVED via ideal trust TRUSTED\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_converse.lean\n  SPEAKER_WORK NONE (the ideal decider settled it; the speaker proof was not used)",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_SEALED",
+  "errors": [],
+  "statement": "\u2200 n a b c : \u211a, a ^ 2 + b ^ 2 = c ^ 2 \u2192 a * b / 2 = n \u2192 (c ^ 2 / 4) ^ 3 - n ^ 2 * (c ^ 2 / 4) = (c * (b ^ 2 - a ^ 2) / 8) ^ 2",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "ideal",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  intro n a b c hd_1 hd_2\n  linear_combination ((-1 / 64 : \u211a) * c ^ 4 + (-1 / 64 : \u211a) * b ^ 2 * c ^ 2 + (-1 / 64 : \u211a) * a ^ 2 * c ^ 2 + (-1 / 16 : \u211a) * a ^ 2 * b ^ 2 + (1 / 4 : \u211a) * n ^ 2) * hd_1 + ((1 / 8 : \u211a) * a * b ^ 3 + (1 / 8 : \u211a) * a ^ 3 * b + (1 / 4 : \u211a) * n * b ^ 2 + (1 / 4 : \u211a) * n * a ^ 2) * hd_2"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 n a b c : \u211a, a ^ 2 + b ^ 2 = c ^ 2 \u2192 a * b / 2 = n \u2192 (c ^ 2 / 4) ^ 3 - n ^ 2 * (c ^ 2 / 4) = (c * (b ^ 2 - a ^ 2) / 8) ^ 2",
+   "library_row": {
+    "declaration": "dance_cable_bsd_congruent_567_converse",
+    "statement": "dance target cable-bsd-congruent-567-converse || LEAN: \u2200 n a b c : \u211a, a ^ 2 + b ^ 2 = c ^ 2 \u2192 a * b / 2 = n \u2192 (c ^ 2 / 4) ^ 3 - n ^ 2 * (c ^ 2 / 4) = (c * (b ^ 2 - a ^ 2) / 8) ^ 2",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_converse-20261226T115438",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_converse.lean",
+    "banked_at": "2026-12-26T19:54:48Z",
+    "sha": "d27238353cbcd47437e3eebb5cb8d19dba26d3d409b42fea090fd19d07c94576"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_converse-20261226T115438",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_converse-20261226T115438\\dance_cable_bsd_congruent_567_converse.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_converse-20261226T115438\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  },
+  "speaker_work": "NONE (the ideal decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-12-26T19:54:50Z"
+}

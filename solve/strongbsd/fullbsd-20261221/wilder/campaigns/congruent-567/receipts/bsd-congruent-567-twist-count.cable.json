@@ -1,0 +1,354 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "bsd-congruent-567-twist-count",
+ "spec": {
+  "id": "bsd-congruent-567-twist-count",
+  "imports": [
+   "Mathlib"
+  ],
+  "definitions": "",
+  "hypotheses": [],
+  "conclusion": "\u2200 (p : \u2115) [Fact p.Prime] (n : ZMod p), n \u2260 0 \u2192 \u2211 x : ZMod p, quadraticChar (ZMod p) (x ^ 3 - n ^ 2 * x) = quadraticChar (ZMod p) n * \u2211 x : ZMod p, quadraticChar (ZMod p) (x ^ 3 - x)",
+  "proof": "by\n  intro p _ n hn\n  rw [Finset.mul_sum]\n  refine (Fintype.sum_equiv (Equiv.mulLeft\u2080 n hn) (fun x => quadraticChar (ZMod p) n * quadraticChar (ZMod p) (x ^ 3 - x)) _ ?_).symm\n  intro x\n  show _ = quadraticChar (ZMod p) ((n * x) ^ 3 - n ^ 2 * (n * x))\n  have e : (n * x) ^ 3 - n ^ 2 * (n * x) = n ^ 3 * (x ^ 3 - x) := by ring\n  rw [e, map_mul, map_pow]\n  have h2 := quadraticChar_sq_one hn\n  linear_combination (-(quadraticChar (ZMod p) n * quadraticChar (ZMod p) (x ^ 3 - x))) * h2"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 11.7,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-twist-count.lean",
+  "backend": "ssh:root@ssh3.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 4.3,
+  "declarations": [
+   {
+    "declaration": "msl_bsd_congruent_567_twist_count",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT bsd-congruent-567-twist-count\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-twist-count.lean\n  THEOREMS msl_bsd_congruent_567_twist_count\n  BACKEND ssh:root@ssh3.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_twist_count.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "\u2200 (p : \u2115) [Fact p.Prime] (n : ZMod p), n \u2260 0 \u2192 \u2211 x : ZMod p, quadraticChar (ZMod p) (x ^ 3 - n ^ 2 * x) = quadraticChar (ZMod p) n * \u2211 x : ZMod p, quadraticChar (ZMod p) (x ^ 3 - x)",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "\u2211"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "\u2211"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (p : \u2115) [Fact "
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "non-linear operator ^",
+     "token": "^"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "no_pattern"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2115"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "gauss_reject_nonlinear"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "unparsed",
+     "token": "zeilberger_unparsed"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NO_COUNTEREXAMPLE_FOUND",
+     "reason": "plausible found none (evidence, not proof)",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "canonical found no term",
+     "token": null
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "duper did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 6,
+   "unknown": [
+    "Finset.mul_sum",
+    "Fintype.sum_equiv",
+    "Equiv.mulLeft\u2080",
+    "map_mul",
+    "map_pow",
+    "quadraticChar_sq_one"
+   ],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (p : \u2115) [Fact p.Prime] (n : ZMod p), n \u2260 0 \u2192 \u2211 x : ZMod p, quadraticChar (ZMod p) (x ^ 3 - n ^ 2 * x) = quadraticChar (ZMod p) n * \u2211 x : ZMod p, quadraticChar (ZMod p) (x ^ 3 - x)",
+   "library_row": {
+    "declaration": "dance_cable_bsd_congruent_567_twist_count",
+    "statement": "dance target cable-bsd-congruent-567-twist-count || LEAN: \u2200 (p : \u2115) [Fact p.Prime] (n : ZMod p), n \u2260 0 \u2192 \u2211 x : ZMod p, quadraticChar (ZMod p) (x ^ 3 - n ^ 2 * x) = quadraticChar (ZMod p) n * \u2211 x : ZMod p, quadraticChar (ZMod p) (x ^ 3 - x)",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_twist_coun-20261226T100118",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_twist_count.lean",
+    "banked_at": "2026-12-26T18:01:27Z",
+    "sha": "c2a660b94553076a822084962edaae530f954eed1f2861c62f93907fb398af16"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_twist_coun-20261226T100118",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_twist_coun-20261226T100118\\dance_cable_bsd_congruent_567_twist_count.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_twist_coun-20261226T100118\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "Finset.mul_sum",
+       "line": 4,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_weil_cos_sq_nonneg_cos_sq_finset_sum_nonneg",
+        "sq_T_weil_cos_sq_nonneg_cos_sq_nonneg_finset_sum",
+        "sq_T_weil_gauss_square_integral_non_gauss_sq_finset_sum_nonneg",
+        "sq_T_rpos_im_mul_I_im_mul_I_sum"
+       ]
+      },
+      {
+       "name": "Fintype.sum_equiv",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wp_ur_neural_run_equiv",
+        "sq_T_box_T_nonneg_sqT_spec_not_lt_equiv",
+        "termTSum_le",
+        "RM20_sum_cmp"
+       ]
+      },
+      {
+       "name": "Equiv.mulLeft\u2080",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_bd_c0_c0_mul_one_left",
+        "sq_T_bd_mul_inv_one_inv_mul_left_cancel",
+        "sq_T_bd_mul_inv_one_mul_inv_left_cancel",
+        "sq_T_bd_mul_inv_one_inv_mul_cancel_left"
+       ]
+      },
+      {
+       "name": "map_mul",
+       "line": 9,
+       "exists_nearby": [],
+       "suggest": [
+        "msl_wilder_ccomp_majority_map",
+        "dance_cable_rat_fs_swiglu_update_map_v2",
+        "sq_T_rpos_complex_cos_zero_cos_zero_via_map",
+        "cc_xi_eq_mul"
+       ]
+      },
+      {
+       "name": "map_pow",
+       "line": 9,
+       "exists_nearby": [],
+       "suggest": [
+        "msl_wilder_ccomp_majority_map",
+        "dance_cable_rat_fs_swiglu_update_map_v2",
+        "sq_T_rpos_complex_cos_zero_cos_zero_via_map",
+        "one_add_pow_le"
+       ]
+      },
+      {
+       "name": "quadraticChar_sq_one",
+       "line": 10,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_bsd_ge2_order_char",
+        "frontier_cc_quadratic_waterfill_20261004",
+        "H_one",
+        "gz_one"
+       ]
+      }
+     ],
+     "checked": 6
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-26T18:01:30Z"
+}
