@@ -1,0 +1,53 @@
+I75b_euler_formula.lean:20:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+I75b_euler_formula.lean:154:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+I75b_euler_formula.lean:157:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I75b_euler_formula.lean:157:16: warning: Unused tactic linter: `simp [pb, AdjoinRoot.powerBasis']` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I75b_euler_formula.lean:210:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+I75b_euler_formula.lean:462:6: warning: Unused tactic linter: `change Ideal.Quotient.mk _ PowerSeries.X * Ideal.Quotient.mk _ ψ - _ = 0 at *` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I75b_euler_formula.lean:497:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+I75b_euler_formula.lean:498:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'mulT_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'card_coker_mulT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'euler_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 30
+PROBE-EXIT 0

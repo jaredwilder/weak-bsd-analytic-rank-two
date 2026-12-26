@@ -1,0 +1,29 @@
+I6b_manin_tors.lean:13:48: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [maninMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+I6b_manin_tors.lean:13:66: warning: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [maninMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+I6b_manin_tors.lean:27:44: warning: Variable name `hℓ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hℓ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'maninMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maninMatrix_det'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maninMatrix_apply_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tors_iff_of_isogeny' depends on axioms: [propext, Quot.sound]
+'ker_le_tors' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 26
+PROBE-EXIT 0

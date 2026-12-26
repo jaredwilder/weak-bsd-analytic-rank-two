@@ -1,0 +1,19 @@
+I127_ord_vanish.lean:51:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+I127_ord_vanish.lean:56:57: warning: This simp argument is unused:
+  smul_comm y
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Submonoid.smul_def, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'length_torsionBy_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ord_eq_zero_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 25
+PROBE-EXIT 0

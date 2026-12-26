@@ -1,0 +1,111 @@
+import Mathlib
+
+/-! The structure theorem for p-adic L-functions in the Iwasawa algebra Lambda = Z_p[[T]]: every nonzero
+g in Z_p[[T]] is p^mu * (distinguished polynomial) * (unit). The mu-split is proved here; the rest is
+Mathlib's Weierstrass preparation. Applied to L_p(E, T) (C16L12: a bounded measure, so an element of
+Lambda) it gives the analytic mu- and lambda-invariants of the Iwasawa main conjecture. -/
+
+open PowerSeries
+
+variable {p : ℕ} [Fact p.Prime]
+
+/-- **the mu-split**: g = p^mu * g0 with g0 nonzero mod p. -/
+theorem exists_mu_split (g : PowerSeries ℤ_[p]) (hg : g ≠ 0) :
+    ∃ (μ : ℕ) (g₀ : PowerSeries ℤ_[p]), g = ((p : ℤ_[p]) ^ μ) • g₀ ∧
+      g₀.map (IsLocalRing.residue ℤ_[p]) ≠ 0 := by
+  classical
+  have hex : ∃ k, ∃ n, coeff n g ≠ 0 ∧ (coeff n g).valuation = k := by
+    obtain ⟨n, hn⟩ : ∃ n, coeff n g ≠ 0 := by
+      by_contra h
+      push_neg at h
+      exact hg (by ext n; simpa using h n)
+    exact ⟨_, n, hn, rfl⟩
+  set μ := Nat.find hex with hμ
+  obtain ⟨n₀, hn₀, hv₀⟩ := Nat.find_spec hex
+  have hdvd : ∀ n, ∃ c, coeff n g = (p : ℤ_[p]) ^ μ * c := by
+    intro n
+    by_cases h : coeff n g = 0
+    · exact ⟨0, by simp [h]⟩
+    · have hle : μ ≤ (coeff n g).valuation := Nat.find_min' hex ⟨n, h, rfl⟩
+      obtain ⟨c, hc⟩ :=
+        Ideal.mem_span_singleton'.mp ((PadicInt.mem_span_pow_iff_le_valuation _ h μ).mpr hle)
+      exact ⟨c, by rw [← hc, mul_comm]⟩
+  choose c hc using hdvd
+  refine ⟨μ, PowerSeries.mk c, ?_, ?_⟩
+  · ext n
+    simp [hc n]
+  · intro h0
+    have hz := congrArg (coeff n₀) h0
+    simp only [coeff_map, coeff_mk, map_zero] at hz
+    have hcne : c n₀ ≠ 0 := by
+      intro hz'
+      apply hn₀
+      rw [hc n₀, hz', mul_zero]
+    have hval : (c n₀).valuation = 0 := by
+      have e := congrArg PadicInt.valuation (hc n₀)
+      rw [PadicInt.valuation_p_pow_mul _ _ hcne, hv₀] at e
+      omega
+    have hu : IsUnit (c n₀) := by
+      rw [PadicInt.isUnit_iff, PadicInt.norm_eq_zpow_neg_valuation hcne, hval]
+      simp
+    exact (IsLocalRing.residue_ne_zero_iff_isUnit _).mpr hu hz
+
+/-- **the p-adic Weierstrass structure theorem**: every nonzero g in Z_p[[T]] is
+p^mu * f * h with f a distinguished polynomial and h a unit power series. -/
+theorem padic_weierstrass_structure (g : PowerSeries ℤ_[p]) (hg : g ≠ 0) :
+    ∃ (μ : ℕ) (g₀ : PowerSeries ℤ_[p]) (f : Polynomial ℤ_[p]) (h : PowerSeries ℤ_[p]),
+      g = ((p : ℤ_[p]) ^ μ) • g₀ ∧ g₀.IsWeierstrassFactorization f h := by
+  obtain ⟨μ, g₀, hg₀, hmap⟩ := exists_mu_split g hg
+  obtain ⟨f, h, H⟩ := g₀.exists_isWeierstrassFactorization hmap
+  exact ⟨μ, g₀, f, h, hg₀, H⟩
+
+
+theorem residue_p_eq_zero : IsLocalRing.residue ℤ_[p] (p : ℤ_[p]) = 0 := by
+  rw [IsLocalRing.residue_eq_zero_iff, PadicInt.maximalIdeal_eq_span_p]
+  exact Ideal.subset_span rfl
+
+theorem smul_pow_cancel {k : ℕ} {a b : PowerSeries ℤ_[p]}
+    (h : ((p : ℤ_[p]) ^ k) • a = ((p : ℤ_[p]) ^ k) • b) : a = b := by
+  have hp : ((p : ℤ_[p]) ^ k) ≠ 0 := pow_ne_zero _ (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
+  ext n
+  have e := congrArg (coeff n) h
+  simp only [coeff_smul, smul_eq_mul] at e
+  exact mul_left_cancel₀ hp e
+
+theorem map_smul_pow_eq_zero {d : ℕ} (hd : 0 < d) (x : PowerSeries ℤ_[p]) :
+    (((p : ℤ_[p]) ^ d) • x).map (IsLocalRing.residue ℤ_[p]) = 0 := by
+  ext n
+  simp only [coeff_map, coeff_smul, smul_eq_mul, map_mul, map_pow, residue_p_eq_zero, zero_pow hd.ne',
+    zero_mul, map_zero]
+
+/-- **mu and g0 are unique**: p^mu g0 = p^mu' g0' with g0, g0' nonzero mod p forces mu = mu' and
+g0 = g0'; so mu(g) and lambda(g) = deg of the distinguished factor of g0 are invariants of g. -/
+theorem mu_split_unique {μ μ' : ℕ} {g₀ g₀' : PowerSeries ℤ_[p]}
+    (h : ((p : ℤ_[p]) ^ μ) • g₀ = ((p : ℤ_[p]) ^ μ') • g₀')
+    (h0 : g₀.map (IsLocalRing.residue ℤ_[p]) ≠ 0) (h0' : g₀'.map (IsLocalRing.residue ℤ_[p]) ≠ 0) :
+    μ = μ' ∧ g₀ = g₀' := by
+  rcases lt_trichotomy μ μ' with hl | he | hg
+  · exfalso
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hl
+    have e : ((p : ℤ_[p]) ^ (μ + d + 1)) • g₀' = ((p : ℤ_[p]) ^ μ) • (((p : ℤ_[p]) ^ (d + 1)) • g₀') := by
+      rw [← mul_smul, ← pow_add]; rfl
+    rw [e] at h
+    have := smul_pow_cancel h
+    apply h0
+    rw [this]
+    exact map_smul_pow_eq_zero (Nat.succ_pos d) g₀'
+  · subst he
+    exact ⟨rfl, smul_pow_cancel h⟩
+  · exfalso
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hg
+    have e : ((p : ℤ_[p]) ^ (μ' + d + 1)) • g₀ = ((p : ℤ_[p]) ^ μ') • (((p : ℤ_[p]) ^ (d + 1)) • g₀) := by
+      rw [← mul_smul, ← pow_add]; rfl
+    rw [e] at h
+    have := smul_pow_cancel h
+    apply h0'
+    rw [← this]
+    exact map_smul_pow_eq_zero (Nat.succ_pos d) g₀
+
+#print axioms exists_mu_split
+#print axioms padic_weierstrass_structure
+#print axioms mu_split_unique

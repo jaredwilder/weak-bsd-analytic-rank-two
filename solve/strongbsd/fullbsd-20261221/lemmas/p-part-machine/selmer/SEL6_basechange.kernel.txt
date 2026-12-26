@@ -1,0 +1,59 @@
+SEL6_basechange.lean:58:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL6_basechange.lean:59:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL6_basechange.lean:61:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL6_basechange.lean:67:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL6_basechange.lean:69:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL6_basechange.lean:65:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SEL6_basechange.lean:66:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SEL6_basechange.lean:65:6: warning: Unused tactic linter: `exact Algebra.IsAlgebraic.tower_top K (L := AlgebraicClosure K)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SEL6_basechange.lean:66:6: warning: Unused tactic linter: `exact
+  ⟨fun y => (Algebra.IsAlgebraic.isAlgebraic (R := K) y).tower_top (AlgebraicClosure K)⟩` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OAI.Selmer.BaseChange.eB_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.BaseChange.eB_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.BaseChange.bcIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.BaseChange.resBC_local_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 54
+PROBE-EXIT 0

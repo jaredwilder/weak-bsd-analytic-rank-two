@@ -1,0 +1,22 @@
+I144_val_assembly.lean:13:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+I144_val_assembly.lean:35:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'le_of_padicVal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'eq_of_padicVal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sha_le_of_p_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'le_sha_of_p_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 28
+PROBE-EXIT 0

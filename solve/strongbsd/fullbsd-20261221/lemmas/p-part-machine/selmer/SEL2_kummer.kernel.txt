@@ -1,0 +1,99 @@
+SEL2_kummer.lean:68:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.mem_inv`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:158:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.f_pre`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:161:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.g_f`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:163:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.g_cob`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:213:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.surjInv_inv`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:246:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.exact_A`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:250:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.exact_B`:
+  [DiscreteAction G B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteAction G B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:349:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.smul_nsmul'`:
+  [TopologicalSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:474:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.mem_nInv`:
+  [TopologicalSpace G]
+  [DiscreteAction G M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [DiscreteAction G M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:482:0: warning: automatically included section variable(s) unused in theorem `OAI.Selmer.coe_nsmul_inv`:
+  [TopologicalSpace G]
+  [DiscreteAction G M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [DiscreteAction G M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SEL2_kummer.lean:576:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL2_kummer.lean:577:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SEL2_kummer.lean:613:51: warning: Variable name `P` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SEL2_kummer.lean:613:53: warning: Variable name `Q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OAI.Selmer.kummer_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.kummerDiv_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.kummerDelta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.galDiscrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.toInv_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.kummerEC_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Selmer.kummerEK_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE-SECONDS 32
+PROBE-EXIT 0

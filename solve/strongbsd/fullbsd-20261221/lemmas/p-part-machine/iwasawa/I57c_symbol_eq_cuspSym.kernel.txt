@@ -1,0 +1,88 @@
+I57c_symbol_eq_cuspSym.lean:37:89: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I57c_symbol_eq_cuspSym.lean:37:89: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I57c_symbol_eq_cuspSym.lean:76:67: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I57c_symbol_eq_cuspSym.lean:76:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I57c_symbol_eq_cuspSym.lean:76:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+I57c_symbol_eq_cuspSym.lean:85:46: warning: This simp argument is unused:
+  Matrix.vecMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Fin.sum_univ_two, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+I57c_symbol_eq_cuspSym.lean:85:61: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+I57c_symbol_eq_cuspSym.lean:85:92: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I57c_symbol_eq_cuspSym.lean:85:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I57c_symbol_eq_cuspSym.lean:85:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+I57c_symbol_eq_cuspSym.lean:135:93: warning: Unused tactic linter: `linear_combination hdet` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I57c_symbol_eq_cuspSym.lean:135:119: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+I57c_symbol_eq_cuspSym.lean:135:93: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I57c_symbol_eq_cuspSym.lean:135:119: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+I57c_symbol_eq_cuspSym.lean:135:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_eq_symbol_S_slash' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_add_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_slash_of_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.qsl_S_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.hecke_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.hecke_identity'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_hecke' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.cuspSym_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.qsl_eq_cuspMat_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Modular.CuspSym.symbol_eq_cuspSym' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROBE-SECONDS 20
+PROBE-EXIT 0

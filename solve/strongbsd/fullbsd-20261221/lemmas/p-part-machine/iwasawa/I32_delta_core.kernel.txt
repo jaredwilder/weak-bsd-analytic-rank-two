@@ -1,0 +1,39 @@
+I32_delta_core.lean:17:0: warning: automatically included section variable(s) unused in theorem `deltaCochain_cocycle`:
+  [AddCommGroup C]
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I32_delta_core.lean:23:0: warning: automatically included section variable(s) unused in theorem `deltaCochain_section_change`:
+  [AddCommGroup C]
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I32_delta_core.lean:30:0: warning: automatically included section variable(s) unused in theorem `deltaCochain_add`:
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I32_delta_core.lean:37:0: warning: automatically included section variable(s) unused in theorem `deltaCochain_of_invariant_lift`:
+  [DistribMulAction G C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DistribMulAction G C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+I32_delta_core.lean:38:13: warning: Variable name `hcb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'deltaCochain_mem_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'deltaCochain_cocycle' depends on axioms: [propext]
+'deltaCochain_section_change' depends on axioms: [propext]
+'deltaCochain_add' depends on axioms: [propext]
+'deltaCochain_of_invariant_lift' depends on axioms: [propext]
+PROBE-SECONDS 29
+PROBE-EXIT 0

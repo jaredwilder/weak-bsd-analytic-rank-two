@@ -1,0 +1,350 @@
+-- MACHINE-GAP: python -m oracle.sequitur attack --fearless oracle/evidence/solve-strongbsd-20261221/LC34a_fullBSD_Q.lean -> NO_KERNEL in 12 s (its Lean pool box 67428895 is deleted); fired through the Frontier Formalizer's offense_probe.py ask on the live campaign box 67380529
+import OAI.NumberTheory.ShaCohomology
+import OAI.NumberTheory.ShaFiniteness.Comparator
+
+open CategoryTheory TopRep ContinuousCohomology
+
+variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {X : TopRep ℤ G}
+
+/-- the homogeneous 1-cochain of a continuous map f : G -> X: c(x)(y) = f y - f x. -/
+def crossedCochainFun (f : C(G, X)) : C(G, C(G, X)) :=
+  ⟨fun x => f - ContinuousMap.const G (f x),
+    continuous_const.sub (ContinuousMap.continuous_const'.comp f.continuous)⟩
+
+@[simp] theorem crossedCochainFun_apply (f : C(G, X)) (x y : G) :
+    crossedCochainFun f x y = f y - f x := rfl
+
+/-- invariance of that cochain under the coinduced action, for a crossed homomorphism f:
+rho g (c (g^-1 x) (g^-1 y)) = c x y. -/
+theorem crossedCochain_invariant (f : C(G, X)) (hf : ∀ g h : G, f (g * h) = f g + X.ρ g (f h))
+    (g x y : G) :
+    X.ρ g (crossedCochainFun f (g⁻¹ * x) (g⁻¹ * y)) = crossedCochainFun f x y := by
+  simp only [crossedCochainFun_apply, map_sub]
+  have hx := hf g (g⁻¹ * x)
+  have hy := hf g (g⁻¹ * y)
+  rw [mul_inv_cancel_left] at hx hy
+  rw [show X.ρ g (f (g⁻¹ * y)) = f y - f g by rw [hy]; abel,
+    show X.ρ g (f (g⁻¹ * x)) = f x - f g by rw [hx]; abel]
+  abel
+
+theorem d_two_apply' (c : TopRep.resolutionX X 2) (x g h : G) :
+    ((TopRep.d X 2).hom c) x g h = c g h - (c x h - c x g) := rfl
+
+/-- the cochain of any map f : G -> X is killed by d (it is a coboundary-shaped cochain). -/
+theorem d_crossedCochain (f : C(G, X)) (x g h : G) :
+    ((TopRep.d X 2).hom (crossedCochainFun f : TopRep.resolutionX X 2)) x g h = 0 := by
+  rw [d_two_apply']
+  simp only [crossedCochainFun_apply]
+  abel
+
+
+section Cyc
+open CategoryTheory.Limits
+universe w
+
+theorem cycles_onto_kernel' (C : CochainComplex (TopModuleCat.{w} ℤ) ℕ) (x : C.X 1) (hx : (C.d 1 2).hom x = 0) :
+    ∃ z, (C.iCycles 1).hom z = x := by
+  let a := C.cyclesIsKernel 1 2 (by simp)
+  let b := TopModuleCat.isLimitKer (C.d 1 2)
+  let e := a.conePointUniqueUpToIso b
+  have h : e.hom ≫ TopModuleCat.kerι (C.d 1 2) = C.iCycles 1 :=
+    a.conePointUniqueUpToIso_hom_comp b WalkingParallelPair.zero
+  refine ⟨e.inv.hom ⟨x, LinearMap.mem_ker.mpr hx⟩, ?_⟩
+  have hc := ConcreteCategory.congr_hom h (e.inv.hom ⟨x, LinearMap.mem_ker.mpr hx⟩)
+  rw [← hc, ConcreteCategory.comp_apply, Iso.inv_hom_id_apply]
+  rfl
+
+end Cyc
+
+/-- every continuous crossed homomorphism f : G -> X is the eval of a library 1-cocycle. -/
+theorem exists_cocycle_of_crossed (f : C(G, X)) (hf : ∀ g h : G, f (g * h) = f g + X.ρ g (f h)) :
+    ∃ z : cocycles X 1, ∀ g, OAI.NumberTheory.ShaCohomology.eval z g = f g := by
+  let c0 : (homogeneousCochains X).X 1 := ⟨crossedCochainFun f, fun g => by
+    ext x y
+    exact crossedCochain_invariant f hf g x y⟩
+  have hd : ((homogeneousCochains X).d 1 2).hom c0 = 0 := by
+    apply Subtype.ext
+    rw [homogeneousCochains.d_apply]
+    ext x g h
+    exact d_crossedCochain f x g h
+  obtain ⟨z, hz⟩ := cycles_onto_kernel' _ c0 hd
+  refine ⟨z, fun g => ?_⟩
+  have h1 : f 1 = 0 := by
+    have h := hf 1 1
+    rw [mul_one, show X.ρ 1 (f 1) = f 1 by simp] at h
+    exact add_eq_left.mp h.symm
+  show (((homogeneousCochains X).iCycles 1).hom z).val 1 g = f g
+  rw [hz]
+  show f g - f 1 = f g
+  rw [h1, sub_zero]
+
+
+section KummerOnE
+open IntermediateField
+
+/-- the Galois elements fixing two given algebraic numbers form an open set of the absolute Galois
+group (Krull topology): it contains the fixing group of the finite extension they generate. -/
+theorem fix_pair_isOpen (x y : AlgebraicClosure ℚ) :
+    IsOpen {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ | σ x = x ∧ σ y = y} := by
+  set L : IntermediateField ℚ (AlgebraicClosure ℚ) := IntermediateField.adjoin ℚ {x, y} with hL
+  haveI : FiniteDimensional ℚ L := by
+    rw [hL]
+    exact IntermediateField.finiteDimensional_adjoin (fun z _ => Algebra.IsIntegral.isIntegral z)
+  have hopen : IsOpen (L.fixingSubgroup : Set (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :=
+    IntermediateField.fixingSubgroup_isOpen L
+  have hxL : x ∈ L := IntermediateField.subset_adjoin ℚ _ (by simp)
+  have hyL : y ∈ L := IntermediateField.subset_adjoin ℚ _ (by simp)
+  rw [isOpen_iff_forall_mem_open]
+  intro σ hσ
+  refine ⟨(fun τ => σ * τ) '' (L.fixingSubgroup : Set _), ?_, (Homeomorph.mulLeft σ).isOpenMap _ hopen,
+    ⟨1, L.fixingSubgroup.one_mem, mul_one σ⟩⟩
+  rintro _ ⟨τ, hτ, rfl⟩
+  have hτx : τ x = x := (IntermediateField.mem_fixingSubgroup_iff L τ).mp hτ x hxL
+  have hτy : τ y = y := (IntermediateField.mem_fixingSubgroup_iff L τ).mp hτ y hyL
+  refine ⟨?_, ?_⟩
+  · show σ (τ x) = x
+    rw [hτx]; exact hσ.1
+  · show σ (τ y) = y
+    rw [hτy]; exact hσ.2
+
+
+/-- orbit maps of a representation into a discrete module are continuous once the stabilizer is open. -/
+theorem rep_orbit_continuous {G X : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [AddCommGroup X] [TopologicalSpace X] [DiscreteTopology X] (ρ : G →* AddMonoid.End X) (P : X)
+    (hU : IsOpen {σ : G | ρ σ P = P}) : Continuous (fun σ : G => ρ σ P) := by
+  rw [continuous_discrete_rng]
+  intro y
+  rw [isOpen_iff_forall_mem_open]
+  intro g hg
+  refine ⟨(fun u => g * u) '' {σ : G | ρ σ P = P}, ?_, (Homeomorph.mulLeft g).isOpenMap _ hU,
+    ⟨1, by simp, mul_one g⟩⟩
+  rintro _ ⟨u, hu, rfl⟩
+  show ρ (g * u) P = y
+  rw [map_mul]
+  show ρ g (ρ u P) = y
+  rw [show ρ u P = P from hu]
+  exact hg
+
+open scoped Classical in
+open WeierstrassCurve.Affine in
+/-- the stabilizer of a geometric point of E/Q is open in Gal(Qbar/Q). -/
+theorem point_stabilizer_isOpen (E : WeierstrassCurve.Affine ℚ) (P : (E⁄(AlgebraicClosure ℚ)).Point) :
+    IsOpen {σ : Field.absoluteGaloisGroup ℚ | Point.map (W' := E) σ.toAlgHom P = P} := by
+  rcases P with _ | ⟨x, y, h⟩
+  · convert isOpen_univ using 1
+    ext σ
+    exact ⟨fun _ => trivial, fun _ => rfl⟩
+  · have : {σ : Field.absoluteGaloisGroup ℚ | Point.map (W' := E) σ.toAlgHom (Point.some x y h) = Point.some x y h} =
+        {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ | σ x = x ∧ σ y = y} := by
+      ext σ
+      simp only [Point.map_some, Set.mem_setOf_eq, Point.some.injEq]
+      rfl
+    rw [this]
+    exact fix_pair_isOpen x y
+
+
+open scoped Classical in
+/-- the Kummer cocycle of E/Q on the library's own Galois module: for any geometric point P,
+sigma |-> sigma P - P is the eval of a continuous 1-cocycle of E.galoisRepresentation (the module
+on which the library's Tate-Shafarevich group is defined). -/
+theorem kummer_cocycle_E (E : WeierstrassCurve.Affine ℚ) (P : E.galoisRepresentation) :
+    ∃ z : cocycles E.galoisRepresentation 1, ∀ σ,
+      OAI.NumberTheory.ShaCohomology.eval z σ = E.galoisRepresentation.ρ σ P - P := by
+  letI : DiscreteTopology E.galoisRepresentation := ⟨rfl⟩
+  have hU : IsOpen {σ : Field.absoluteGaloisGroup ℚ | E.galoisRepresentation.ρ σ P = P} := point_stabilizer_isOpen E P
+  have hc : Continuous (fun σ : Field.absoluteGaloisGroup ℚ => E.galoisRepresentation.ρ σ P) := by
+    rw [continuous_discrete_rng]
+    intro y
+    rw [isOpen_iff_forall_mem_open]
+    intro g hg
+    refine ⟨(fun u => g * u) '' {σ : Field.absoluteGaloisGroup ℚ | E.galoisRepresentation.ρ σ P = P}, ?_,
+      (Homeomorph.mulLeft g).isOpenMap _ hU, ⟨1, by simp, mul_one g⟩⟩
+    rintro _ ⟨u, hu, rfl⟩
+    show E.galoisRepresentation.ρ (g * u) P = y
+    rw [map_mul]
+    show E.galoisRepresentation.ρ g (E.galoisRepresentation.ρ u P) = y
+    rw [show E.galoisRepresentation.ρ u P = P from hu]
+    exact hg
+  let f : C(Field.absoluteGaloisGroup ℚ, E.galoisRepresentation) := ⟨fun σ => E.galoisRepresentation.ρ σ P - P, hc.sub continuous_const⟩
+  have hf : ∀ g h : Field.absoluteGaloisGroup ℚ, f (g * h) = f g + E.galoisRepresentation.ρ g (f h) := by
+    intro g h
+    show E.galoisRepresentation.ρ (g * h) P - P = (E.galoisRepresentation.ρ g P - P) + E.galoisRepresentation.ρ g (E.galoisRepresentation.ρ h P - P)
+    rw [map_mul]
+    show E.galoisRepresentation.ρ g (E.galoisRepresentation.ρ h P) - P = (E.galoisRepresentation.ρ g P - P) + E.galoisRepresentation.ρ g (E.galoisRepresentation.ρ h P - P)
+    rw [map_sub]
+    abel
+  obtain ⟨z, hz⟩ := exists_cocycle_of_crossed f hf
+  exact ⟨z, fun σ => hz σ⟩
+
+
+open scoped Classical in
+/-- the n-torsion of E(Qbar) as an additive subgroup. -/
+def torsionSub (E : WeierstrassCurve.Affine ℚ) (n : ℕ) : Submodule ℤ E.galoisRepresentation where
+  carrier := {P | n • P = 0}
+  add_mem' := by
+    intro a b ha hb
+    simp only [Set.mem_setOf_eq] at *
+    rw [smul_add, ha, hb, add_zero]
+  zero_mem' := by simp
+  smul_mem' := by
+    intro c a ha
+    simp only [Set.mem_setOf_eq] at *
+    rw [smul_comm, ha, smul_zero]
+
+open scoped Classical in
+theorem torsionSub_stable (E : WeierstrassCurve.Affine ℚ) (n : ℕ) (σ : Field.absoluteGaloisGroup ℚ)
+    (P : E.galoisRepresentation) (hP : P ∈ torsionSub E n) :
+    E.galoisRepresentation.ρ σ P ∈ torsionSub E n := by
+  show n • E.galoisRepresentation.ρ σ P = 0
+  have h : n • P = 0 := hP
+  rw [← map_nsmul, h, map_zero]
+
+open scoped Classical in
+/-- the Kummer cocycle takes values in E[n]: for c fixed by the Galois group and n P = c,
+n (sigma P - P) = sigma c - c = 0. -/
+theorem kummer_values_torsion (E : WeierstrassCurve.Affine ℚ) (n : ℕ) (c P : E.galoisRepresentation)
+    (hc : ∀ σ : Field.absoluteGaloisGroup ℚ, E.galoisRepresentation.ρ σ c = c) (hP : n • P = c)
+    (σ : Field.absoluteGaloisGroup ℚ) :
+    E.galoisRepresentation.ρ σ P - P ∈ torsionSub E n := by
+  show n • (E.galoisRepresentation.ρ σ P - P) = 0
+  rw [smul_sub, ← map_nsmul, hP, hc σ, sub_self]
+
+
+open scoped Classical in
+local instance torsionTop (E : WeierstrassCurve.Affine ℚ) (n : ℕ) :
+    TopologicalSpace (torsionSub E n) := ⊥
+
+open scoped Classical in
+local instance torsionDisc (E : WeierstrassCurve.Affine ℚ) (n : ℕ) :
+    DiscreteTopology (torsionSub E n) := ⟨rfl⟩
+
+open scoped Classical in
+/-- E[n] as a continuous Galois representation (discrete, restricted action). -/
+noncomputable abbrev torsionRep (E : WeierstrassCurve.Affine ℚ) (n : ℕ) :
+    TopRep ℤ (Field.absoluteGaloisGroup ℚ) := .of <|
+  .ofMonoidHom {
+    toFun σ := { __ := ((E.galoisRepresentation.ρ σ).toLinearMap.restrict
+      (fun P hP => torsionSub_stable E n σ P hP)) }
+    map_one' := by
+      ext P
+      show E.galoisRepresentation.ρ 1 P.1 = P.1
+      rw [map_one]
+      rfl
+    map_mul' σ τ := by
+      ext P
+      show E.galoisRepresentation.ρ (σ * τ) P.1 = E.galoisRepresentation.ρ σ (E.galoisRepresentation.ρ τ P.1)
+      rw [map_mul]
+      rfl }
+
+open scoped Classical in
+/-- **The Kummer class of a rational point**: for c fixed by Gal(Qbar/Q) and P with n P = c, the
+cocycle sigma |-> sigma P - P is a continuous 1-cocycle of E[n] (torsionRep). -/
+theorem kummer_class (E : WeierstrassCurve.Affine ℚ) (n : ℕ) (c P : E.galoisRepresentation)
+    (hc : ∀ σ : Field.absoluteGaloisGroup ℚ, E.galoisRepresentation.ρ σ c = c) (hP : n • P = c) :
+    ∃ z : cocycles (torsionRep E n) 1, ∀ σ,
+      ((OAI.NumberTheory.ShaCohomology.eval z σ : torsionSub E n) : E.galoisRepresentation) =
+        E.galoisRepresentation.ρ σ P - P := by
+  letI : DiscreteTopology E.galoisRepresentation := ⟨rfl⟩
+  have hU : IsOpen {σ : Field.absoluteGaloisGroup ℚ | E.galoisRepresentation.ρ σ P = P} :=
+    point_stabilizer_isOpen E P
+  have hc0 : Continuous (fun σ : Field.absoluteGaloisGroup ℚ => E.galoisRepresentation.ρ σ P) := by
+    rw [continuous_discrete_rng]
+    intro y
+    rw [isOpen_iff_forall_mem_open]
+    intro g hg
+    refine ⟨(fun u => g * u) '' {σ : Field.absoluteGaloisGroup ℚ | E.galoisRepresentation.ρ σ P = P},
+      ?_, (Homeomorph.mulLeft g).isOpenMap _ hU, ⟨1, by simp, mul_one g⟩⟩
+    rintro _ ⟨u, hu, rfl⟩
+    show E.galoisRepresentation.ρ (g * u) P = y
+    rw [map_mul]
+    show E.galoisRepresentation.ρ g (E.galoisRepresentation.ρ u P) = y
+    rw [show E.galoisRepresentation.ρ u P = P from hu]
+    exact hg
+  letI : DiscreteTopology (torsionRep E n) := ⟨rfl⟩
+  let g0 : Field.absoluteGaloisGroup ℚ → torsionSub E n := fun σ =>
+    ⟨E.galoisRepresentation.ρ σ P - P, kummer_values_torsion E n c P hc hP σ⟩
+  have hg0 : Continuous (fun σ => (g0 σ : torsionRep E n)) := by
+    rw [continuous_discrete_rng]
+    intro y
+    have hpre : (fun σ => (g0 σ : torsionRep E n)) ⁻¹' {y} =
+        (fun σ => E.galoisRepresentation.ρ σ P - P) ⁻¹' {((y : torsionSub E n) : E.galoisRepresentation)} := by
+      ext σ
+      simp only [Set.mem_preimage, Set.mem_singleton_iff]
+      constructor
+      · intro h; rw [← h]
+      · intro h; exact Subtype.ext h
+    rw [hpre]
+    exact (hc0.sub continuous_const).isOpen_preimage _ (isOpen_discrete _)
+  let f : C(Field.absoluteGaloisGroup ℚ, torsionRep E n) := ⟨fun σ => (g0 σ : torsionRep E n), hg0⟩
+  have hf : ∀ g h : Field.absoluteGaloisGroup ℚ, f (g * h) = f g + (torsionRep E n).ρ g (f h) := by
+    intro g h
+    refine @Subtype.ext _ (fun x => x ∈ torsionSub E n) _ _ ?_
+    show E.galoisRepresentation.ρ (g * h) P - P =
+      (E.galoisRepresentation.ρ g P - P) + E.galoisRepresentation.ρ g (E.galoisRepresentation.ρ h P - P)
+    rw [map_mul]
+    show E.galoisRepresentation.ρ g (E.galoisRepresentation.ρ h P) - P =
+      (E.galoisRepresentation.ρ g P - P) + E.galoisRepresentation.ρ g (E.galoisRepresentation.ρ h P - P)
+    rw [map_sub]
+    abel
+  obtain ⟨z, hz⟩ := exists_cocycle_of_crossed f hf
+  refine ⟨z, fun σ => ?_⟩
+  rw [hz σ]
+  rfl
+
+
+open scoped Classical in
+local instance pointsTop (E : WeierstrassCurve.Affine ℚ) :
+    TopologicalSpace (E.baseChange (AlgebraicClosure ℚ)).Point := ⊥
+
+open scoped Classical in
+local instance pointsDisc (E : WeierstrassCurve.Affine ℚ) :
+    DiscreteTopology (E.baseChange (AlgebraicClosure ℚ)).Point := ⟨rfl⟩
+
+open scoped Classical in
+/-- the inclusion E[n] -> E(Qbar) as a morphism of continuous Galois representations
+(restricted along the identity, the form ContinuousCohomology.map takes). -/
+noncomputable def torsionIncl (E : WeierstrassCurve.Affine ℚ) (n : ℕ) :
+    TopRep.res (ContinuousMonoidHom.id (Field.absoluteGaloisGroup ℚ)).toMonoidHom (torsionRep E n) ⟶
+      E.galoisRepresentation :=
+  TopRep.ofHom
+    { toContinuousLinearMap := ⟨(torsionSub E n).subtype, continuous_of_discreteTopology⟩
+      isIntertwining' := fun g => by
+        ext P
+        rfl }
+
+open scoped Classical in
+/-- **Kummer classes lie in the Selmer group**: the image of the Kummer class of c in
+H^1(G_Q, E(Qbar)) is zero (it is the coboundary of P), so it lies in the library's Sha and the class
+is in Sel_n = preimage of Sha. -/
+theorem kummer_class_maps_to_zero (E : WeierstrassCurve.Affine ℚ) (n : ℕ) (c P : E.galoisRepresentation)
+    (hc : ∀ σ : Field.absoluteGaloisGroup ℚ, E.galoisRepresentation.ρ σ c = c) (hP : n • P = c) :
+    ∃ z : cocycles (torsionRep E n) 1,
+      (∀ σ, ((OAI.NumberTheory.ShaCohomology.eval z σ : torsionSub E n) : E.galoisRepresentation) =
+        E.galoisRepresentation.ρ σ P - P) ∧
+      (ContinuousCohomology.map (ContinuousMonoidHom.id _) (torsionIncl E n) 1).hom
+        ((ContinuousCohomology.π (torsionRep E n) 1).hom z) = 0 := by
+  obtain ⟨z, hz⟩ := kummer_class E n c P hc hP
+  refine ⟨z, hz, ?_⟩
+  let φ := ContinuousMonoidHom.id (Field.absoluteGaloisGroup ℚ)
+  let w := cocyclesMap φ (torsionIncl E n) 1 (X := torsionRep E n) |>.hom z
+  have e := ConcreteCategory.congr_hom (π_map φ (torsionIncl E n) 1 (X := torsionRep E n)) z
+  change (ContinuousCohomology.map φ (torsionIncl E n) 1 (X := torsionRep E n)).hom
+      ((π (torsionRep E n) 1).hom z) = (π E.galoisRepresentation 1).hom w at e
+  rw [e]
+  refine (OAI.NumberTheory.ShaCohomology.zero_iff _).2 ⟨P, fun g => ?_⟩
+  have e2 : ((homogeneousCochains E.galoisRepresentation).iCycles 1).hom w =
+      ((cochainsMap φ (torsionIncl E n) (X := torsionRep E n)).f 1).hom
+        (((homogeneousCochains (torsionRep E n)).iCycles 1).hom z) :=
+    ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i (cochainsMap φ (torsionIncl E n)
+      (X := torsionRep E n)) 1) _
+  unfold OAI.NumberTheory.ShaCohomology.eval OAI.NumberTheory.ShaCohomology.cochain
+  rw [e2]
+  have h1 := hz g
+  unfold OAI.NumberTheory.ShaCohomology.eval OAI.NumberTheory.ShaCohomology.cochain at h1
+  show ((((((homogeneousCochains (torsionRep E n)).iCycles 1).hom z).val 1 g : torsionSub E n)) :
+    E.galoisRepresentation) = _
+  exact h1
+
+end KummerOnE
+
+#print axioms kummer_class_maps_to_zero
