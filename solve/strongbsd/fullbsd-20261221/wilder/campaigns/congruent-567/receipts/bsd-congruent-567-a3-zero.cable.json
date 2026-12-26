@@ -1,0 +1,121 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "bsd-congruent-567-a3-zero",
+ "spec": {
+  "id": "bsd-congruent-567-a3-zero",
+  "imports": [
+   "Mathlib"
+  ],
+  "definitions": "",
+  "hypotheses": [],
+  "conclusion": "\u2200 n : ZMod 3, n = 0 \u2192 \u2211 x : ZMod 3, quadraticChar (ZMod 3) (x ^ 3 - n ^ 2 * x) = 0",
+  "proof": "by\n  intro n hn\n  subst hn\n  decide"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(decider aesop_wrap certificate)",
+   "status": "VERIFIED",
+   "seconds": 39.4,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null,
+   "route": "DECIDER_SEALED"
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 900.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "backend": "engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)",
+  "engine_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "cid": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_a3_zero-20261226T123621",
+  "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_a3_zero-20261226T123621\\dance_cable_bsd_congruent_567_a3_zero.lean"
+ },
+ "lean_result_block": "LEAN_RESULT bsd-congruent-567-a3-zero\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-a3-zero.lean\n  THEOREMS msl_bsd_congruent_567_a3_zero\n  BACKEND engine seal (dance.beat_seal -> msl_closer_adapter.seal_direct)\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (decider aesop_wrap certificate)\n  BUDGET 900s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE DECIDER_SEALED\n  DECIDE PROVED via aesop_wrap trust TRUSTED\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_a3_zero.lean\n  SPEAKER_WORK NONE (the aesop_wrap decider settled it; the speaker proof was not used)",
+ "engine": {
+  "enabled": true,
+  "route": "DECIDER_SEALED",
+  "errors": [],
+  "statement": "\u2200 n : ZMod 3, n = 0 \u2192 \u2211 x : ZMod 3, quadraticChar (ZMod 3) (x ^ 3 - n ^ 2 * x) = 0",
+  "decide": {
+   "verdict": "PROVED",
+   "blade": "aesop_wrap",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null,
+   "proof": "by\n  aesop"
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 n : ZMod 3, n = 0 \u2192 \u2211 x : ZMod 3, quadraticChar (ZMod 3) (x ^ 3 - n ^ 2 * x) = 0",
+   "library_row": {
+    "declaration": "dance_cable_bsd_congruent_567_a3_zero",
+    "statement": "dance target cable-bsd-congruent-567-a3-zero || LEAN: \u2200 n : ZMod 3, n = 0 \u2192 \u2211 x : ZMod 3, quadraticChar (ZMod 3) (x ^ 3 - n ^ 2 * x) = 0",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_a3_zero-20261226T123621",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_a3_zero.lean",
+    "banked_at": "2026-12-26T20:36:32Z",
+    "sha": "90d101b4c974b64d71f85613ce78839b7f1cb91a5e0a90e6b2a0444418a17fcd"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_a3_zero-20261226T123621",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_a3_zero-20261226T123621\\dance_cable_bsd_congruent_567_a3_zero.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_a3_zero-20261226T123621\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  },
+  "speaker_work": "NONE (the aesop_wrap decider settled it; the speaker proof was not used)"
+ },
+ "timestamp": "2026-12-26T20:36:35Z"
+}

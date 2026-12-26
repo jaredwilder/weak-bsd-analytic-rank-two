@@ -1,0 +1,185 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "bsd-congruent-567-fricke-arith",
+ "spec": {
+  "id": "bsd-congruent-567-fricke-arith",
+  "imports": [
+   "Mathlib"
+  ],
+  "definitions": "",
+  "hypotheses": [],
+  "conclusion": "\u2200 n : \u2124, n % 2 = 1 \u2192 (if n % 4 = 1 then ZMod.\u03c7\u2088 (n : ZMod 8) else -ZMod.\u03c7\u2088 ((-n : \u2124) : ZMod 8)) = ZMod.\u03c7\u2088' (n : ZMod 8)",
+  "proof": "by\n  intro n hn\n  rw [ZMod.\u03c7\u2088_int_eq_if_mod_eight, ZMod.\u03c7\u2088_int_eq_if_mod_eight, ZMod.\u03c7\u2088'_int_eq_if_mod_eight]\n  split_ifs <;> (try norm_num) <;> omega"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 12.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-fricke-arith.lean",
+  "backend": "ssh:root@ssh3.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 6.6,
+  "declarations": [
+   {
+    "declaration": "msl_bsd_congruent_567_fricke_arith",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT bsd-congruent-567-fricke-arith\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-fricke-arith.lean\n  THEOREMS msl_bsd_congruent_567_fricke_arith\n  BACKEND ssh:root@ssh3.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE PROPOSED via presburger trust TRUSTED\n  NAME_GATE UNKNOWN_NAMES\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_fricke_arith.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "\u2200 n : \u2124, n % 2 = 1 \u2192 (if n % 4 = 1 then ZMod.\u03c7\u2088 (n : ZMod 8) else -ZMod.\u03c7\u2088 ((-n : \u2124) : ZMod 8)) = ZMod.\u03c7\u2088' (n : ZMod 8)",
+  "decide": {
+   "verdict": "PROPOSED",
+   "blade": "presburger",
+   "trust": "TRUSTED",
+   "why": null,
+   "tried": null,
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 4,
+   "unknown": [
+    "ZMod.\u03c7\u2088",
+    "ZMod.\u03c7\u2088'",
+    "ZMod.\u03c7\u2088_int_eq_if_mod_eight",
+    "ZMod.\u03c7\u2088'_int_eq_if_mod_eight"
+   ],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 n : \u2124, n % 2 = 1 \u2192 (if n % 4 = 1 then ZMod.\u03c7\u2088 (n : ZMod 8) else -ZMod.\u03c7\u2088 ((-n : \u2124) : ZMod 8)) = ZMod.\u03c7\u2088' (n : ZMod 8)",
+   "library_row": {
+    "declaration": "dance_cable_bsd_congruent_567_fricke_arith",
+    "statement": "dance target cable-bsd-congruent-567-fricke-arith || LEAN: \u2200 n : \u2124, n % 2 = 1 \u2192 (if n % 4 = 1 then ZMod.\u03c7\u2088 (n : ZMod 8) else -ZMod.\u03c7\u2088 ((-n : \u2124) : ZMod 8)) = ZMod.\u03c7\u2088' (n : ZMod 8)",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_fricke_ari-20261226T103601",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_fricke_arith.lean",
+    "banked_at": "2026-12-26T18:36:14Z",
+    "sha": "57cf955638f2aa0c93cc31ec04686b75dbcc120894fb5ab945e97575f15feed4"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_fricke_ari-20261226T103601",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_fricke_ari-20261226T103601\\dance_cable_bsd_congruent_567_fricke_arith.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_fricke_ari-20261226T103601\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "ZMod.\u03c7\u2088",
+       "line": 2,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name2_ZMod_card_units",
+        "dance_cable_name2_ZMod_val_natCast",
+        "dance_cable_name2_ZMod_wilsons_lemma",
+        "dance_cable_name2_ZMod_pow_card_sub_one_eq_one"
+       ]
+      },
+      {
+       "name": "ZMod.\u03c7\u2088'",
+       "line": 2,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name2_ZMod_card_units",
+        "dance_cable_name2_ZMod_val_natCast",
+        "dance_cable_name2_ZMod_wilsons_lemma",
+        "dance_cable_name2_ZMod_pow_card_sub_one_eq_one"
+       ]
+      },
+      {
+       "name": "ZMod.\u03c7\u2088_int_eq_if_mod_eight",
+       "line": 4,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name2_ZMod_pow_card_sub_one_eq_one",
+        "dance_cable_name2_ZMod_natCast_eq_natCast_iff_",
+        "dance_cable_name2_ZMod_card_units",
+        "dance_cable_name2_ZMod_val_natCast"
+       ]
+      },
+      {
+       "name": "ZMod.\u03c7\u2088'_int_eq_if_mod_eight",
+       "line": 4,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_name2_ZMod_pow_card_sub_one_eq_one",
+        "dance_cable_name2_ZMod_natCast_eq_natCast_iff_",
+        "dance_cable_name2_ZMod_card_units",
+        "dance_cable_name2_ZMod_val_natCast"
+       ]
+      }
+     ],
+     "checked": 4
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-26T18:36:17Z"
+}

@@ -1,0 +1,389 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "bsd-congruent-567-nontors",
+ "spec": {
+  "id": "bsd-congruent-567-nontors",
+  "imports": [
+   "Mathlib"
+  ],
+  "definitions": [],
+  "hypotheses": [],
+  "conclusion": "\u2200 (n : \u211a) (P : (WeierstrassCurve.mk 0 0 0 (-n ^ 2) 0).toAffine.Point), \u00ac IsOfFinAddOrder P \u2192 \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - n ^ 2 * x",
+  "proof": "by\n  intro n P hP\n  cases P with\n  | zero => exact absurd (IsOfFinAddOrder.zero) hP\n  | @some x y h =>\n    have heq := (WeierstrassCurve.Affine.equation_iff _ _).1 h.1\n    simp at heq\n    by_cases hy : y = 0\n    \u00b7 exfalso; apply hP\n      refine isOfFinAddOrder_iff_nsmul_eq_zero.2 \u27e82, two_pos, ?_\u27e9\n      rw [two_nsmul, add_eq_zero_iff_eq_neg, WeierstrassCurve.Affine.Point.neg_some]\n      subst hy\n      simp [WeierstrassCurve.Affine.negY]\n    \u00b7 exact \u27e8x, y, hy, by linear_combination heq\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 9.3,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-nontors.lean",
+  "backend": "ssh:root@ssh3.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 4.3,
+  "declarations": [
+   {
+    "declaration": "msl_bsd_congruent_567_nontors",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT bsd-congruent-567-nontors\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-nontors.lean\n  THEOREMS msl_bsd_congruent_567_nontors\n  BACKEND ssh:root@ssh3.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_nontors.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "\u2200 (n : \u211a) (P : (WeierstrassCurve.mk 0 0 0 (-n ^ 2) 0).toAffine.Point), \u00ac IsOfFinAddOrder P \u2192 \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - n ^ 2 * x",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "."
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "."
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (n : \u211a) (P : ("
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u211a is not Nat or Int",
+     "token": "\u211a"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "nested_quantifiers"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u211a"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "gauss_reject_nonlinear"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a top-level \u2200 with typed binders",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 9,
+   "unknown": [
+    "WeierstrassCurve.mk",
+    "IsOfFinAddOrder.zero",
+    "WeierstrassCurve.Affine.equation_iff",
+    "isOfFinAddOrder_iff_nsmul_eq_zero",
+    "two_pos",
+    "two_nsmul",
+    "add_eq_zero_iff_eq_neg",
+    "WeierstrassCurve.Affine.Point.neg_some",
+    "WeierstrassCurve.Affine.negY"
+   ],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "\u2200 (n : \u211a) (P : (WeierstrassCurve.mk 0 0 0 (-n ^ 2) 0).toAffine.Point), \u00ac IsOfFinAddOrder P \u2192 \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - n ^ 2 * x",
+   "library_row": {
+    "declaration": "dance_cable_bsd_congruent_567_nontors",
+    "statement": "dance target cable-bsd-congruent-567-nontors || LEAN: \u2200 (n : \u211a) (P : (WeierstrassCurve.mk 0 0 0 (-n ^ 2) 0).toAffine.Point), \u00ac IsOfFinAddOrder P \u2192 \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - n ^ 2 * x",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_nontors-20261226T090708",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_nontors.lean",
+    "banked_at": "2026-12-26T17:07:17Z",
+    "sha": "2f6f3623d64b03251f725c2b77e394f889a3a70fcaf231b2a263393334a14b70"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_nontors-20261226T090708",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_nontors-20261226T090708\\dance_cable_bsd_congruent_567_nontors.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_nontors-20261226T090708\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "UNKNOWN_NAMES",
+     "unknown": [
+      {
+       "name": "WeierstrassCurve.mk",
+       "line": 2,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "dance_cable_name2_Fact_mk",
+        "sq_T_rpos_I_im_one_I_eq_mk",
+        "sq_T_box_abs_nonneg_abs_im_mk"
+       ]
+      },
+      {
+       "name": "IsOfFinAddOrder.zero",
+       "line": 5,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_sqT_cos_zero_ofReal_zero_is_zero",
+        "hy_ofReal_rpow_isBigO",
+        "sq_T_sqT_cos_zero_exp_zero_is_one",
+        "sq_T_rpos_complex_cos_zero_cos_zero_isReal"
+       ]
+      },
+      {
+       "name": "WeierstrassCurve.Affine.equation_iff",
+       "line": 7,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "dance_cable_wilder_kv_affine_closed",
+        "dance_cable_wilder_rnd_affine_reduction",
+        "Xi_zero_iff"
+       ]
+      },
+      {
+       "name": "isOfFinAddOrder_iff_nsmul_eq_zero",
+       "line": 11,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_sqT_cos_zero_ofReal_zero_is_zero",
+        "sq_T_box_abs_nonneg_abs_im_eq_zero_iff",
+        "sq_T_weil_gauss_at_zero_exp_eq_one_iff",
+        "sq_T_bd_inv_ne_zero_complex_div_eq_zero_iff"
+       ]
+      },
+      {
+       "name": "two_pos",
+       "line": 11,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_log_two_pos",
+        "sq_T_log_two_pi_pos",
+        "sq_T_log_pos_of_two_le",
+        "sq_T_li_gam_div_two_pos"
+       ]
+      },
+      {
+       "name": "two_nsmul",
+       "line": 12,
+       "exists_nearby": [],
+       "suggest": [
+        "two_rpow_facts",
+        "two_cpow_neg_re",
+        "two_cpow_neg_im",
+        "sq_T_log_two_pos"
+       ]
+      },
+      {
+       "name": "add_eq_zero_iff_eq_neg",
+       "line": 12,
+       "exists_nearby": [],
+       "suggest": [
+        "sq_T_box_zeta_neg_two_zeta_neg_two_eq_zero_iff_self",
+        "sq_T_box_abs_nonneg_abs_im_eq_zero_iff",
+        "sq_T_weil_gauss_at_zero_exp_eq_one_iff",
+        "sq_T_bd_inv_ne_zero_complex_div_eq_zero_iff"
+       ]
+      },
+      {
+       "name": "WeierstrassCurve.Affine.Point.neg_some",
+       "line": 12,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "dance_cable_wilder_kv_affine_closed",
+        "dance_cable_wilder_rnd_affine_reduction",
+        "msl_wp_se_fixed_point"
+       ]
+      },
+      {
+       "name": "WeierstrassCurve.Affine.negY",
+       "line": 14,
+       "exists_nearby": [],
+       "suggest": [
+        "dance_cable_wilder_bsd_r2_E34_gens_on_curve",
+        "hySig_Y",
+        "dance_cable_wilder_kv_affine_closed"
+       ]
+      }
+     ],
+     "checked": 9
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-26T17:07:20Z"
+}

@@ -1,0 +1,3 @@
+{"id":"bsd-congruent-567-five-skel","imports":["OAI.NumberTheory.BSD.WeakBSD"],"definitions":"","hypotheses":["(n : ℕ)","(hn4 : n % 4 = 1)","(hsq : Squarefree n)","(h3n : ¬ 3 ∣ n)","(h5 : n % 8 = 5)"],
+"conclusion":"(-1 : ℂ) ^ Module.finrank ℤ (EnQ n).toAffine.Point = -1",
+"proof":"by\n  have hcoef : ∀ m, m ≠ 0 → (EnQ n).LFunction m = χJ n m * E32Q.LFunction m := En_family_coeff_sqfree n hn4 hsq h3n\n  obtain ⟨f32, hf32a, -⟩ : ∃ f : Newform, (∀ k, f.a k = (E32Q.LFunction k : ℂ)) ∧ f.w = 1 := sorry\n  obtain ⟨g, hga, hgw⟩ : ∃ g : Newform, (∀ k, g.a k = ((EnQ n).LFunction k : ℂ)) ∧ g.w = (χJ n 32 : ℂ) * f32.w * (χJ n (-1) : ℂ) := sorry\n  have hχ : (χJ n 32 : ℂ) * (χJ n (-1) : ℂ) = -1 := sorry\n  rw [← LC_fricke_sign _ g hga]\n  sorry"}

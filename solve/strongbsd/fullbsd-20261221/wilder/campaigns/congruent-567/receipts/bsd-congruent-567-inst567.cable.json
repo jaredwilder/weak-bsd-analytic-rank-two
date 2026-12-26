@@ -1,0 +1,280 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "bsd-congruent-567-inst567",
+ "spec": {
+  "id": "bsd-congruent-567-inst567",
+  "imports": [
+   "Mathlib"
+  ],
+  "definitions": [],
+  "hypotheses": [],
+  "conclusion": "(\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 5) \u2227 (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 6) \u2227 (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 7)",
+  "proof": "by\n  refine \u27e8\u27e83/2, 20/3, 41/6, by norm_num, by norm_num, by norm_num, by norm_num\u27e9, \u27e83, 4, 5, by norm_num, by norm_num, by norm_num, by norm_num\u27e9, \u27e824/5, 35/12, 337/60, by norm_num, by norm_num, by norm_num, by norm_num\u27e9\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 9.3,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-inst567.lean",
+  "backend": "ssh:root@ssh3.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 4.5,
+  "declarations": [
+   {
+    "declaration": "msl_bsd_congruent_567_inst567",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT bsd-congruent-567-inst567\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-inst567.lean\n  THEOREMS msl_bsd_congruent_567_inst567\n  BACKEND ssh:root@ssh3.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE\n  ENGINE OLD_PATH+SEAL\n  DECIDE NO_DECIDER\n  NAME_GATE CLEAN\n  SEAL SEALED LIBRARY oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_inst567.lean",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH+SEAL",
+  "errors": [],
+  "statement": "(\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 5) \u2227 (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 6) \u2227 (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 7)",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "EMPTY_BINDER",
+     "token": "\u2203"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "EMPTY_BINDER",
+     "token": "\u2203"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "(\u2203 a b c : \u211a, 0 "
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "type \u211a is not Nat or Int",
+     "token": "\u211a"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "nested_quantifiers"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2203"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a top-level \u2200 with typed binders",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "CLEAN",
+   "checked": 0,
+   "unknown": [],
+   "why": null,
+   "drift": []
+  },
+  "seal": {
+   "sealed": true,
+   "statement": "(\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 5) \u2227 (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 6) \u2227 (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 7)",
+   "library_row": {
+    "declaration": "dance_cable_bsd_congruent_567_inst567",
+    "statement": "dance target cable-bsd-congruent-567-inst567 || LEAN: (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 5) \u2227 (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 6) \u2227 (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = 7)",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "campaign": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_inst567-20261226T092452",
+    "lean_file": "oracle/frontier_formalizer/sealed-library/dance_cable_bsd_congruent_567_inst567.lean",
+    "banked_at": "2026-12-26T17:25:02Z",
+    "sha": "580697ff78879c6bb0bf4a0c289d5fd2b445f71bd495bfb910503eb0cae6b8b5"
+   },
+   "already_in_library": false,
+   "seal": {
+    "sealed": true,
+    "cid": "dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_inst567-20261226T092452",
+    "kernel_status": "VERIFIED",
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lean_file": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_inst567-20261226T092452\\dance_cable_bsd_congruent_567_inst567.lean",
+    "final": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\frontier_formalizer\\work\\dance-cable-bsd-congruent-567--dance_cable_bsd_congruent_567_inst567-20261226T092452\\receipts\\FINAL.json",
+    "errors": [],
+    "error": null,
+    "why_unsealed": null,
+    "trust": {
+     "verdict": "UNKNOWN",
+     "refused": [],
+     "unknown": [
+      "3.15",
+      "3.5"
+     ]
+    },
+    "trust_error": null,
+    "name_gate": {
+     "verdict": "CLEAN",
+     "unknown": [],
+     "checked": 0
+    },
+    "reasons": []
+   }
+  }
+ },
+ "timestamp": "2026-12-26T17:25:04Z"
+}

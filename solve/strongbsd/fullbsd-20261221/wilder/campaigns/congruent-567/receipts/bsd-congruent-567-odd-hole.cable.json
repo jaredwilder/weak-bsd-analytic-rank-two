@@ -1,0 +1,269 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "bsd-congruent-567-odd-hole",
+ "spec": {
+  "id": "bsd-congruent-567-odd-hole",
+  "imports": [
+   "Mathlib"
+  ],
+  "definitions": "",
+  "hypotheses": [
+   "(n : \u2115)",
+   "(hn : Squarefree n)",
+   "(h57 : n % 8 = 5 \u2228 n % 8 = 7)"
+  ],
+  "conclusion": "\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = n",
+  "proof": "by\n  have h8 : n % 8 = 5 \u2228 n % 8 = 6 \u2228 n % 8 = 7 := by omega\n  have PT : \u2200 (n : \u2115), 0 < n \u2192 \u2200 P : (WeierstrassCurve.mk 0 0 0 (-((n:\u211a)) ^ 2) 0).toAffine.Point, \u00ac IsOfFinAddOrder P \u2192 \u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = n := by\n      intro n hn P hP\n      have B : \u2200 n x y : \u211a, 0 < n \u2192 y ^ 2 = x ^ 3 - n ^ 2 * x \u2192 y \u2260 0 \u2192 \u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = n := by\n          intro n x y hn h hy\n          have hy2 : y ^ 2 \u2260 0 := pow_ne_zero 2 hy\n          have hprod : x * (x ^ 2 - n ^ 2) = y ^ 2 := by rw [h]; ring\n          have hx : x \u2260 0 := by\n            rintro rfl; apply hy2; rw [\u2190 hprod]; ring\n          have hd : x ^ 2 - n ^ 2 \u2260 0 := by\n            intro h0; apply hy2; rw [\u2190 hprod, h0]; ring\n          refine \u27e8|(x ^ 2 - n ^ 2) / y|, |2 * n * x / y|, (x ^ 2 + n ^ 2) / y, ?_, ?_, ?_, ?_\u27e9\n          \u00b7 exact abs_pos.mpr (div_ne_zero hd hy)\n          \u00b7 exact abs_pos.mpr (div_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero hn.ne') hx) hy)\n          \u00b7 rw [sq_abs, sq_abs]; field_simp; ring\n          \u00b7 rw [\u2190 abs_mul]\n            have : (x ^ 2 - n ^ 2) / y * (2 * n * x / y) = 2 * n := by\n              have e : (x ^ 2 - n ^ 2) / y * (2 * n * x / y) = 2 * n * (x * (x ^ 2 - n ^ 2)) / y ^ 2 := by ring\n              rw [e, hprod, mul_div_assoc, div_self hy2, mul_one]\n            rw [this, abs_of_pos (by linarith)]; ring\n      have T : \u2200 (n : \u211a) (P : (WeierstrassCurve.mk 0 0 0 (-n ^ 2) 0).toAffine.Point), \u00ac IsOfFinAddOrder P \u2192 \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - n ^ 2 * x := by\n          intro n P hP\n          cases P with\n          | zero => exact absurd (IsOfFinAddOrder.zero) hP\n          | @some x y h =>\n            have heq := (WeierstrassCurve.Affine.equation_iff _ _).1 h.1\n            simp at heq\n            by_cases hy : y = 0\n            \u00b7 exfalso; apply hP\n              refine isOfFinAddOrder_iff_nsmul_eq_zero.2 \u27e82, two_pos, ?_\u27e9\n              rw [two_nsmul, add_eq_zero_iff_eq_neg, WeierstrassCurve.Affine.Point.neg_some]\n              subst hy\n              simp [WeierstrassCurve.Affine.negY]\n            \u00b7 exact \u27e8x, y, hy, by linear_combination heq\u27e9\n      obtain \u27e8x, y, hy, h\u27e9 := T (n:\u211a) P hP\n      exact B n x y (by exact_mod_cast hn) h hy\n  have FN : \u2200 (M : Type) [AddCommGroup M], Module.finrank \u2124 M \u2260 0 \u2192 \u2203 P : M, \u00ac IsOfFinAddOrder P := by\n      intro M _ h\n      by_contra hc\n      push_neg at hc\n      apply h\n      apply Module.finrank_eq_zero_of_rank_eq_zero\n      rw [rank_eq_zero_iff]\n      intro x\n      obtain \u27e8k, hk, hkx\u27e9 := isOfFinAddOrder_iff_nsmul_eq_zero.1 (hc x)\n      exact \u27e8(k : \u2124), by exact_mod_cast hk.ne', by rw [natCast_zsmul]; exact hkx\u27e9\n  have hpos : 0 < n := Nat.pos_of_ne_zero (by rintro rfl; omega)\n  have TIE : (-1 : \u2102) ^ Module.finrank \u2124 (WeierstrassCurve.mk 0 0 0 (-((n:\u211a)) ^ 2) 0).toAffine.Point = -1 := by\n    obtain \u27e8w, hw1, hw2\u27e9 : \u2203 w : \u2102, w = (-1 : \u2102) ^ Module.finrank \u2124 (WeierstrassCurve.mk 0 0 0 (-((n:\u211a)) ^ 2) 0).toAffine.Point \u2227 w = ((ZMod.\u03c7\u2088' (n : ZMod 8) : \u2124) : \u2102) := by\n      sorry\n    have hv : ZMod.\u03c7\u2088' (n : ZMod 8) = -1 := by\n      rw [ZMod.\u03c7\u2088'_nat_eq_if_mod_eight]; split_ifs <;> omega\n    rw [\u2190 hw1, hw2, hv]; norm_num\n  have hne : Module.finrank \u2124 (WeierstrassCurve.mk 0 0 0 (-((n:\u211a)) ^ 2) 0).toAffine.Point \u2260 0 := by\n    intro h0\n    rw [h0, pow_zero] at TIE\n    norm_num at TIE\n  obtain \u27e8P, hP\u27e9 := FN _ hne\n  exact PT n hpos P hP"
+ },
+ "formal_status": "KERNEL_CHECKED_WITH_DECLARED_SORRY",
+ "events": [
+  "SORRY.DECLARED STUBBED[msl_bsd_congruent_567_odd_hole]",
+  "SORRY.DECLARED CLEAN[0 declaration(s)]",
+  "LAW a stubbed declaration proves NOTHING; a clean one beside it is kernel-checked. Read the per-declaration footprint, never this line alone."
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 10.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-odd-hole.lean",
+  "backend": "ssh:root@ssh3.vast.ai",
+  "project": "/root/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 4.9,
+  "declarations": [
+   {
+    "declaration": "msl_bsd_congruent_567_odd_hole",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT bsd-congruent-567-odd-hole\n  FORMAL_STATUS KERNEL_CHECKED_WITH_DECLARED_SORRY\n  FILE oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-odd-hole.lean\n  THEOREMS msl_bsd_congruent_567_odd_hole\n  BACKEND ssh:root@ssh3.vast.ai\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE SORRY.DECLARED STUBBED[msl_bsd_congruent_567_odd_hole]; SORRY.DECLARED CLEAN[0 declaration(s)]; LAW a stubbed declaration proves NOTHING; a clean one beside it is kernel-checked. Read the per-declaration footprint, never this line alone.\n  ENGINE OLD_PATH\n  DECIDE NO_DECIDER\n  NAME_GATE UNKNOWN_NAMES",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH",
+  "errors": [],
+  "statement": "\u2200 (n : \u2115) (hn : Squarefree n) (h57 : n % 8 = 5 \u2228 n % 8 = 7), \u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = n",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "%"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "%"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (n : \u2115) (hn : "
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "non-linear operator %",
+     "token": "%"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "nested_quantifiers"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2115"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "has_inequality",
+     "token": "gauss_reject_has_inequality"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_divisibility",
+     "token": "gcd_poly_reject_no_divisibility"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NO_COUNTEREXAMPLE_FOUND",
+     "reason": "plausible found none (evidence, not proof)",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "UNKNOWN_NAMES",
+   "checked": 28,
+   "unknown": [
+    "pow_ne_zero",
+    "abs_pos.mpr",
+    "div_ne_zero",
+    "mul_ne_zero",
+    "two_ne_zero",
+    "sq_abs",
+    "abs_mul",
+    "mul_div_assoc",
+    "div_self",
+    "mul_one",
+    "abs_of_pos",
+    "IsOfFinAddOrder.zero",
+    "WeierstrassCurve.Affine.equation_iff",
+    "isOfFinAddOrder_iff_nsmul_eq_zero",
+    "two_pos",
+    "two_nsmul",
+    "add_eq_zero_iff_eq_neg",
+    "WeierstrassCurve.Affine.Point.neg_some",
+    "WeierstrassCurve.Affine.negY",
+    "Module.finrank_eq_zero_of_rank_eq_zero",
+    "rank_eq_zero_iff",
+    "natCast_zsmul",
+    "Nat.pos_of_ne_zero",
+    "ZMod.\u03c7\u2088'",
+    "ZMod.\u03c7\u2088'_nat_eq_if_mod_eight",
+    "pow_zero"
+   ],
+   "why": null,
+   "drift": []
+  }
+ },
+ "timestamp": "2026-12-26T19:19:21Z"
+}

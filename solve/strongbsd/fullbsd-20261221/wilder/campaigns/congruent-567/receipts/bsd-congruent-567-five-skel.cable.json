@@ -1,0 +1,261 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "bsd-congruent-567-five-skel",
+ "spec": {
+  "id": "bsd-congruent-567-five-skel",
+  "imports": [
+   "OAI.NumberTheory.BSD.WeakBSD"
+  ],
+  "definitions": "",
+  "hypotheses": [
+   "(n : \u2115)",
+   "(hn4 : n % 4 = 1)",
+   "(hsq : Squarefree n)",
+   "(h3n : \u00ac 3 \u2223 n)",
+   "(h5 : n % 8 = 5)"
+  ],
+  "conclusion": "(-1 : \u2102) ^ Module.finrank \u2124 (EnQ n).toAffine.Point = -1",
+  "proof": "by\n  have hcoef : \u2200 m, m \u2260 0 \u2192 (EnQ n).LFunction m = \u03c7J n m * E32Q.LFunction m := En_family_coeff_sqfree n hn4 hsq h3n\n  obtain \u27e8f32, hf32a, -\u27e9 : \u2203 f : Newform, (\u2200 k, f.a k = (E32Q.LFunction k : \u2102)) \u2227 f.w = 1 := sorry\n  obtain \u27e8g, hga, hgw\u27e9 : \u2203 g : Newform, (\u2200 k, g.a k = ((EnQ n).LFunction k : \u2102)) \u2227 g.w = (\u03c7J n 32 : \u2102) * f32.w * (\u03c7J n (-1) : \u2102) := sorry\n  have h\u03c7 : (\u03c7J n 32 : \u2102) * (\u03c7J n (-1) : \u2102) = -1 := sorry\n  rw [\u2190 LC_fricke_sign _ g hga]\n  sorry"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL NEED[\u2115]",
+  "((supplied proof)) TYPE.FAIL NEED[Squarefree]",
+  "((supplied proof)) TYPE.FAIL NEED[\u2102]",
+  "((supplied proof)) TYPE.FAIL NEED[Module.finrank]",
+  "((supplied proof)) TYPE.FAIL NEED[\u03c7J]",
+  "((supplied proof)) TYPE.FAIL NEED[E32Q.LFunction]",
+  "((supplied proof)) TYPE.FAIL NEED[EnQ]",
+  "((supplied proof)) TYPE.FAIL NEED[En_family_coeff_sqfree]",
+  "((supplied proof)) PROOF.OPEN GOALS[tmpfqj_zrb2.lean:3:181: error: unsolved goals]",
+  "((supplied proof)) TYPE.FAIL NEED[msl_bsd_congruent_567_five_skel]"
+ ],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 10.9,
+   "errors": [
+    "tmpfqj_zrb2.lean:3:45: error(lean.unknownIdentifier): Unknown identifier `\u2115`",
+    "tmpfqj_zrb2.lean:3:73: error(lean.unknownIdentifier): Unknown identifier `Squarefree`",
+    "tmpfqj_zrb2.lean:3:128: error(lean.unknownIdentifier): Unknown identifier `\u2102`",
+    "tmpfqj_zrb2.lean:3:133: error(lean.unknownIdentifier): Unknown identifier `Module.finrank`",
+    "tmpfqj_zrb2.lean:4:50: error(lean.unknownIdentifier): Unknown identifier `\u03c7J`",
+    "tmpfqj_zrb2.lean:4:59: error(lean.unknownIdentifier): Unknown identifier `E32Q.LFunction`",
+    "tmpfqj_zrb2.lean:4:29: error(lean.unknownIdentifier): Unknown identifier `EnQ`",
+    "tmpfqj_zrb2.lean:4:79: error(lean.unknownIdentifier): Unknown identifier `En_family_coeff_sqfree`",
+    "tmpfqj_zrb2.lean:3:181: error: unsolved goals",
+    "tmpfqj_zrb2.lean:12:14: error(lean.unknownIdentifier): Unknown constant `msl_bsd_congruent_567_five_skel`"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-five-skel.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 1,
+  "seconds": 10.8,
+  "declarations": [
+   {
+    "declaration": "msl_bsd_congruent_567_five_skel",
+    "clean": false,
+    "axioms": []
+   }
+  ],
+  "errors": [
+   "tmpfqj_zrb2.lean:3:45: error(lean.unknownIdentifier): Unknown identifier `\u2115`",
+   "tmpfqj_zrb2.lean:3:73: error(lean.unknownIdentifier): Unknown identifier `Squarefree`",
+   "tmpfqj_zrb2.lean:3:128: error(lean.unknownIdentifier): Unknown identifier `\u2102`",
+   "tmpfqj_zrb2.lean:3:133: error(lean.unknownIdentifier): Unknown identifier `Module.finrank`",
+   "tmpfqj_zrb2.lean:4:50: error(lean.unknownIdentifier): Unknown identifier `\u03c7J`",
+   "tmpfqj_zrb2.lean:4:59: error(lean.unknownIdentifier): Unknown identifier `E32Q.LFunction`",
+   "tmpfqj_zrb2.lean:4:29: error(lean.unknownIdentifier): Unknown identifier `EnQ`",
+   "tmpfqj_zrb2.lean:4:79: error(lean.unknownIdentifier): Unknown identifier `En_family_coeff_sqfree`",
+   "tmpfqj_zrb2.lean:3:181: error: unsolved goals",
+   "tmpfqj_zrb2.lean:12:14: error(lean.unknownIdentifier): Unknown constant `msl_bsd_congruent_567_five_skel`"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT bsd-congruent-567-five-skel\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_bsd-congruent-567-five-skel.lean\n  THEOREMS msl_bsd_congruent_567_five_skel\n  BACKEND windows\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL NEED[\u2115]; ((supplied proof)) TYPE.FAIL NEED[Squarefree]; ((supplied proof)) TYPE.FAIL NEED[\u2102]; ((supplied proof)) TYPE.FAIL NEED[Module.finrank]; ((supplied proof)) TYPE.FAIL NEED[\u03c7J]; ((supplied proof)) TYPE.FAIL NEED[E32Q.LFunction]; ((supplied proof)) TYPE.FAIL NEED[EnQ]; ((supplied proof)) TYPE.FAIL NEED[En_family_coeff_sqfree]; ((supplied proof)) PROOF.OPEN GOALS[tmpfqj_zrb2.lean:3:181: error: unsolved goals]; ((supplied proof)) TYPE.FAIL NEED[msl_bsd_congruent_567_five_skel]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke\n  ENGINE OLD_PATH\n  DECIDE NO_DECIDER\n  NAME_GATE SKIPPED",
+ "engine": {
+  "enabled": true,
+  "route": "OLD_PATH",
+  "errors": [],
+  "statement": "\u2200 (n : \u2115) (hn4 : n % 4 = 1) (hsq : Squarefree n) (h3n : \u00ac 3 \u2223 n) (h5 : n % 8 = 5), (-1 : \u2102) ^ Module.finrank \u2124 (EnQ n).toAffine.Point = -1",
+  "decide": {
+   "verdict": "NO_DECIDER",
+   "blade": null,
+   "trust": null,
+   "why": null,
+   "tried": [
+    {
+     "blade": "sos",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "%"
+    },
+    {
+     "blade": "ideal",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "UNKNOWN_SYMBOL",
+     "token": "%"
+    },
+    {
+     "blade": "linarith_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a theorem/lemma/example declaration",
+     "token": "\u2200 (n : \u2115) (hn4 :"
+    },
+    {
+     "blade": "omega_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "non-linear operator %",
+     "token": "%"
+    },
+    {
+     "blade": "positivity",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "positivity_reject"
+    },
+    {
+     "blade": "modular",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2102"
+    },
+    {
+     "blade": "congruence",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic, ordering, or quantifier",
+     "token": null
+    },
+    {
+     "blade": "norm_num_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": null,
+     "token": "\u2115"
+    },
+    {
+     "blade": "grind_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "grind did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "boolean",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "arithmetic",
+     "token": "boolean_reject_arithmetic"
+    },
+    {
+     "blade": "gauss",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "gauss_reject_nonlinear"
+    },
+    {
+     "blade": "gcd_poly",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "unparsed_polynomial",
+     "token": "gcd_poly_unparsed"
+    },
+    {
+     "blade": "matrix_nf",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_matrix",
+     "token": "matrix_nf_reject_no_matrix"
+    },
+    {
+     "blade": "zeilberger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "no_hypergeometric",
+     "token": "zeilberger_reject_no_hypergeometric"
+    },
+    {
+     "blade": "presburger",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "nonlinear",
+     "token": "presburger_reject_nonlinear"
+    },
+    {
+     "blade": "aesop_wrap",
+     "verdict": "NOT_FOUND",
+     "reason": "aesop did not close the goal",
+     "token": null
+    },
+    {
+     "blade": "vampire_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not 'law => law' in the * syntax",
+     "token": null
+    },
+    {
+     "blade": "plausible_refute",
+     "verdict": "NO_COUNTEREXAMPLE_FOUND",
+     "reason": "plausible found none (evidence, not proof)",
+     "token": null
+    },
+    {
+     "blade": "library_search",
+     "verdict": "NOT_FOUND",
+     "reason": "no closing library term",
+     "token": null
+    },
+    {
+     "blade": "canonical_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; canonical runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "duper_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "needs Mathlib; duper runs in a core-Lean project",
+     "token": "NEEDS_MATHLIB"
+    },
+    {
+     "blade": "smt_wrap",
+     "verdict": "UNKNOWN",
+     "reason": "no #print axioms output (crash/timeout)",
+     "token": null
+    },
+    {
+     "blade": "egg_wrap",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not a `law => law` magma implication",
+     "token": "NOT_MAGMA_IMPLICATION"
+    },
+    {
+     "blade": "mace4_refute",
+     "verdict": "NOT_IN_CLASS",
+     "reason": "not `law => law` in the * syntax",
+     "token": "NOT_MAGMA"
+    }
+   ],
+   "witness": null,
+   "kernel_refuted": null,
+   "kernel_blocked": null,
+   "kernel_errors": null,
+   "axioms": null,
+   "error": null,
+   "kernel_error": null
+  },
+  "name_gate": {
+   "verdict": "SKIPPED",
+   "why": "imports=['OAI.NumberTheory.BSD.WeakBSD']; the index is pinned Mathlib",
+   "drift": []
+  }
+ },
+ "timestamp": "2026-12-26T19:47:14Z"
+}
